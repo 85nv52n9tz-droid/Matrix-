@@ -1,6 +1,6 @@
 /* VICE Alliance Command. The campaign stores one local world per player. */
 const allianceCommand = (() => {
- const version='2.2.0', playerId='operator', hour=3600000, day=24*hour;
+ const version='2.2.1', playerId='operator', hour=3600000, day=24*hour;
  const ranks=['Recruit','Runner','Specialist','Executor','Director'];
  const defaults={invite:3,review:3,manage:4,announce:3,research:3,build:3,war:3};
  const colours=['#67e8f9','#b9a1ff','#8ef4b3','#ffd187'];
@@ -587,9 +587,9 @@ const allianceCommand = (() => {
    }));
    body=picker([...existing,...available]);
   }
-  return '<section class="aw-directory aw-hq"><header class="aw-directory-head"><small>ALLIANCE WORLD</small><h2>Territory Command</h2>'+
+  return '<section class="aw-directory aw-hq">'+tabbar+'<header class="aw-directory-head"><small>ALLIANCE WORLD</small><h2>Territory Command</h2>'+
    allianceWorld.buildOverview()+'<div class="aw-actions">'+button('beacon-menu','Plan a beacon','',!has(g,'build'))+
-   (!native.some(b=>b.kind==='hq')?button('place','Establish HQ','nexus',!has(g,'build')):'')+'</div></header>'+tabbar+body+'</section>';
+   (!native.some(b=>b.kind==='hq')?button('place','Establish HQ','nexus',!has(g,'build')):'')+'</div></header>'+body+'</section>';
  }
  function changeHubField(element){
   if(element.id!=='aw-hq-structure')return false;

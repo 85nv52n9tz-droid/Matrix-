@@ -3777,10 +3777,10 @@ body:has(#world:not([hidden])) #toast{bottom:calc(var(--map-nav) + 14px + env(sa
 
 </style>
 <link rel="stylesheet" href="neon-theme.css?v=blackglass-archives-1">
-<link rel="stylesheet" href="alliance-command.css?v=2.2.0">
+<link rel="stylesheet" href="alliance-command.css?v=2.2.1">
 <script src="alliance-world.js?v=2.1.1"></script>
-<link rel="stylesheet" href="solo-campus.css?v=2.2.0">
-<script src="alliance-command.js?v=2.2.0"></script>
+<link rel="stylesheet" href="solo-campus.css?v=2.2.1">
+<script src="alliance-command.js?v=2.2.1"></script>
 <script src="cyberverse-hq.js?v=continuous-orbits-8"></script>
 </head>
 <body class="world-open">
@@ -6853,6 +6853,17 @@ const soloCampusLots=[
  {id:'bunks',label:'LAN Switch',x:78,y:43,markX:81,markY:51,ink:'#8affc8',width:19,height:10},
  {id:'yard',label:'Payload Sandbox',x:50,y:56,markX:50,markY:63,ink:'#ffc68b',width:23,height:10}
 ];
+function soloCampusReadouts(){
+ const jobs=constructionProjects().map(({job})=>job).sort((a,b)=>a.end-b.end),rank=level('core'),gear=hqRequirements(rank+1);
+ const checks=supportIds.filter(supportReady).length+hqBuildingIds.filter(id=>level(id)>=rank).length;
+ const timer=job=>'<time data-clock="'+job.end+'">'+queueClock(job)+'</time>';
+ const status=(name,value,detail='')=>'<div><dt>'+name+'</dt><dd>'+value+(detail?'<small>'+detail+'</small>':'')+'</dd></div>';
+ return '<dl class="solo-campus-controls" aria-label="HQ status">'+
+  status('Construction',jobs.length+'/'+constructionCapacity()+' busy',jobs.length?jobs.map(j=>htmlText(facilities.find(f=>f.id===j.id)?.name||j.id)+' '+timer(j)).join('<br>'):'No builds queued')+
+  status('Equipment',gear?gear.count+'/'+gear.slots.length+' ready':rank>=maxHq?'Complete':'Unlocked',gear?'Gear Lv. '+gear.target:'')+
+  status('Clearance',rank>=maxHq?'Max HQ':checks+'/6 ready')+
+  status('HQ Skin',htmlText(hqActive().name))+'</dl>';
+}
 function soloCampus(){
  const lots=soloCampusLots.map(lot=>{
   const f=facilities.find(item=>item.id===lot.id),rank=Math.min(10,level(lot.id)),job=constructionProject(lot.id);
@@ -6865,7 +6876,7 @@ function soloCampus(){
     '<strong>'+lot.label+'</strong><small>'+(job?'<time data-clock="'+job.end+'">'+queueClock(job)+'</time>':rank?'Lv. '+rank:'Build')+'</small></button>';
  }).join('');
  return '<section class="solo-campus" aria-label="Breakwater HQ campus"><img src="assets/cyberverse-ui/solo-hq-campus.webp" alt="">'+lots+
-  '<div class="solo-campus-controls"><button data-hq-status="construction">Construction</button><button data-hq-status="gear">Equipment</button><button data-hq-status="clearance">Clearance</button><button data-open-cosmetics="hq">HQ Skins</button></div>'+
+  soloCampusReadouts()+
   (level('core')>=10?'<details class="solo-campus-prestige"><summary>Prestige requirements</summary>'+prestigeBanner()+'</details>':'')+'</section>';
 }
 function equippedHqCard(){
@@ -6886,7 +6897,45 @@ function facilityButtons(){
   return '<button class="campus-lot" data-facility="'+id+'" data-prestige-lot="'+Boolean(f.hq)+'" data-locked="'+locked+'" aria-label="'+f.name+' details" style="--lot-col:'+column+';--lot-row:'+row+'">'+hardwareArt(id)+'<strong>'+f.name+'</strong><span>'+role+'</span><small>'+status+'</small></button>';
  }).join('')+'</div></section>';
 }
+const soloFacilityFraming={
+ core:[27,17,46,36],salvage:[0,13,40,29],server:[27,3,46,27],cells:[60,11,40,30],
+ lab:[0,38,41,29],bunks:[59,39,41,29],yard:[24,50,52,28]
+};
+function soloKernelRequirements(){
+ const rank=level('core'),goal=hqRequirements(rank+1);
+ if(rank>=maxHq)return '';
+ const ready=supportIds.filter(supportReady).length+hqBuildingIds.filter(id=>level(id)>=rank).length;
+ const upgradeLabel='HQ '+(rank+1)+' requirements';
+ const fields=hqBuildingIds.map(id=>{
+  const f=facilities.find(item=>item.id===id),lv=level(id);
+  return '<li><button data-facility="'+id+'">'+f.name+'</button><b>'+lv+' / '+rank+'</b></li>';
+ }).join('');
+ const support=supportIds.map(id=>'<li><button data-facility="'+id+'">'+facilities.find(f=>f.id===id).name+'</button><b>'+(supportReady(id)?'Ready':'Needs staff or power')+'</b></li>').join('');
+ return '<details class="solo-room-requirements"><summary>'+upgradeLabel+' <small>'+ready+'/6 ready'+(goal?' · Gear '+goal.count+'/'+goal.slots.length:'')+'</small></summary><ul>'+fields+support+'</ul>'+(goal?hqGearTiles(goal):'')+'</details>';
+}
+function soloFacilityRoom(f){
+ const lot=soloCampusLots.find(item=>item.id===f.id),rank=level(f.id),job=constructionProject(f.id),gate=constructionGate(f.id),running=active(f);
+ const [x,y,w,h]=soloFacilityFraming[f.id],style='--room-ratio:'+(w*1000)/(h*1424)+';--room-width:'+10000/w+'%;--room-height:'+10000/h+'%;--room-left:'+(-x*100/w)+'%;--room-top:'+(-y*100/h)+'%;--room-ink:'+lot.ink;
+ const timer=job?'<span class="solo-room-timer">Building · <time data-clock="'+job.end+'">'+queueClock(job)+'</time></span>':'';
+ const controls='<div class="solo-room-actions"><button class="primary" data-build="'+f.id+'" '+(gate?'disabled':'')+'>'+actionPrice(rank>=maxHq?'Maximum level':rank?'Upgrade to Lv. '+(rank+1):'Build facility',gate?'':costText(buildCost(f)))+'</button>'+
+  (rank&&f.power?'<button data-power="'+f.id+'">'+(running?'Standby':'Power on')+'</button>':'')+'</div>';
+ const productionInfo=rank&&f.output?'<div class="solo-room-production"><span>'+(running?production(f).toFixed(2)+' '+f.output+'/s':'Standby')+' · '+staff(f.id)+'/'+(rank+1)+' crew</span><span>'+
+  '<button data-crew="'+f.id+'" data-delta="-1" aria-label="Remove crew" '+(!staff(f.id)?'disabled':'')+'>−</button><button data-crew="'+f.id+'" data-delta="1" aria-label="Assign crew" '+(freeCrew()<1||staff(f.id)>=rank+1?'disabled':'')+'>+</button></span></div>':'';
+ const subAction={
+  core:'<button data-open-cosmetics="hq">HQ skins</button>',
+  lab:'<button data-menu="research">Open research</button>',
+  yard:'<button data-menu="yard">Open Virus Labs</button>',
+  bunks:'<button id="recruit" data-recruit>Recruit operator · '+costText(recruitCost())+'</button>'
+ }[f.id]||'';
+ const note=f.id==='core'?'Increase your power and deployment limits and unlock the next HQ tier.':f.desc;
+ return '<section class="hq-facility-detail solo-room" data-room="'+f.id+'"><div class="solo-room-heading"><button data-base-map aria-label="Back to HQ campus">‹</button><div><small>'+htmlText(f.label)+'</small><h2>'+htmlText(f.name)+'</h2></div><b>'+(rank?'Lv. '+rank:'Unbuilt')+'</b></div>'+
+  '<figure class="solo-room-art" style="'+style+'"><img src="assets/cyberverse-ui/solo-hq-campus.webp" alt="'+htmlText(f.name+' in its Breakwater district')+'">'+timer+'</figure>'+
+  '<div class="solo-room-controls"><p>'+htmlText(note)+'</p>'+productionInfo+controls+(gate?'<small class="solo-room-gate">'+htmlText(gate)+'</small>':'')+
+  (f.id==='core'?soloKernelRequirements():'')+(subAction?'<div class="solo-room-extra">'+subAction+'</div>':'')+'</div>'+
+  (f.id==='salvage'?'<details class="solo-room-requirements"><summary>Miner wallet · '+num(cryptoBalance())+' Crypto</summary>'+cryptoDesk()+'</details>':'')+'</section>';
+}
 function renderFacilityInterior(f){
+ if(!save.prestige)return soloFacilityRoom(f);
  const action=f.id==='core'?'<button data-open-cosmetics="hq">HQ skins</button>':f.id==='yard'?'<button data-menu="yard">Payload compilation</button>':f.id==='lab'?'<button data-menu="research">Research</button>':'';
  const controls='<div class="stage-tools"><button class="stage-back" data-base-map aria-label="Back to HQ map" title="Back to HQ map">‹</button>'+action+motionButton(f.id)+'</div>';
  return '<section class="facility-interior hq-facility-detail'+(enteringFacility?' entering':'')+'"><div class="interior-stage" data-move="'+f.id+'">'+stageActionArt((sceneMoves[f.id]||sceneMoves.core).name)+'<div class="building-portrait">'+buildingVisual(f)+'</div>'+controls+buildingTimers(f.id)+'</div>'+facilityCard(f)+(f.id==='salvage'?cryptoDesk():'')+(f.id==='bunks'?'<button class="wide" id="recruit" data-recruit>Recruit operator · '+costText(recruitCost())+'</button>':'')+'</section>';

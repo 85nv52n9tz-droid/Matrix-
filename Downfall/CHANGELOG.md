@@ -1,5 +1,10 @@
 # VICE changelog
 
+## HQ Campus 2.2.1
+
+- Moved Command HQ tabs to the top and redesigned solo building detail pages with focused campus views and compact upgrade controls.
+- Replaced the solo campus action bar with live readouts for construction, equipment, clearance, and the active HQ skin.
+
 ## HQ Campus 2.2.0
 
 - Made the Alliance district a static overview and moved alliance identity, progress, and active operations into a tabbed Command HQ menu.

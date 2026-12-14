@@ -175,6 +175,7 @@ const { chromium }=require('playwright');
  });
  await district.locator('[data-ac-value=territory]').click();
  assert.match(await page.locator('.aw-hq .ac-hero').textContent(),/Alliance level 30/);
+ assert.equal(await page.locator('.aw-hq').evaluate(el=>el.firstElementChild.classList.contains('aw-hq-tabs')),true);
  assert.equal(await page.locator('.aw-hq-operations time[data-clock]').count(),3);
  await page.locator('[data-ac=hq-tab][data-ac-value=network]').click();
  assert.equal(await page.locator('#aw-hq-structure').count(),1);
@@ -194,6 +195,16 @@ const { chromium }=require('playwright');
  console.log('Max Alliance unlocks level 30 and all 15 technologies without affecting HQ or granting duplicate XP');
  await page.evaluate(()=>openMainTab('hideout'));
  assert.equal(await page.locator('.solo-campus-pin').count(),7);
+ assert.equal(await page.locator('.solo-campus-controls dt').count(),4);
+ assert.equal(await page.locator('.solo-campus-controls button').count(),0);
+ for(const id of ['salvage','server','cells','lab','bunks','yard','core']){
+  await page.locator('[data-solo-lot="'+id+'"]').click();
+  assert.equal(await page.locator('.solo-room[data-room="'+id+'"] .solo-room-art img').count(),1);
+  assert.equal(await page.locator('.solo-room .interior-stage').count(),0);
+  assert.equal(await page.locator('.solo-room [data-build="'+id+'"]').count(),1);
+  await page.locator('.solo-room [data-base-map]').click();
+ }
+
  await page.locator('[data-solo-lot=core]').click();
  assert.equal(await page.locator('.hq-facility-detail').count(),1);
  await page.evaluate(()=>{

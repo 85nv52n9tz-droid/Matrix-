@@ -14,3 +14,30 @@
 #deck .solo-campus-controls button,.solo-campus-prestige summary {font-size:11px;min-height:32px;padding:5px 8px;background:#0e1e35ec;border:1px solid #5da8c6;color:#e7f9ff;border-radius:6px}
 .solo-campus-prestige {position:absolute;bottom:52px;right:12px;left:12px;max-height:55%;overflow:auto;color:#eef9ff}
 .solo-campus-prestige summary {width:max-content;margin-left:auto;cursor:pointer}
+.solo-campus-controls {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0}
+.solo-campus-controls > div {padding:5px 4px;border:1px solid #5da8c691;border-radius:6px;background:#081629f2;min-width:0}
+.solo-campus-controls dt {color:#a2d9ee;font-size:9px;font-weight:700}
+.solo-campus-controls dd {margin:2px 0 0;color:#f0f9ff;font-size:11px;overflow-wrap:anywhere}
+.solo-campus-controls dd small {display:block;color:#adcbdf;font-size:8px;line-height:1.2}
+.solo-room {width:min(100%,620px);margin:auto;display:grid;gap:7px;color:#eef8ff}
+.solo-room-heading {display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:7px;padding:6px 8px;background:#10233ce8;border:1px solid #577e9c;border-radius:9px}
+.solo-room-heading h2 {margin:2px 0;font-size:clamp(17px,4.5vw,24px)}
+.solo-room-heading small,.solo-room-heading > b {color:#a7e4ff}
+.solo-room-heading button {min-width:34px}
+.solo-room-art {position:relative;isolation:isolate;overflow:hidden;width:100%;height:clamp(160px,34dvh,340px);margin:0;background:#0a1728;box-sizing:border-box;border:1px solid var(--room-ink);border-radius:10px}
+.solo-room-art img {position:absolute;max-width:none;width:var(--room-width);height:var(--room-height);left:var(--room-left);top:var(--room-top)}
+.solo-room-timer {position:absolute;right:8px;bottom:8px;padding:4px 7px;background:#09192dee;border-radius:5px;color:#ffdf9c;font-size:11px}
+.solo-room-controls,.solo-room-requirements {padding:8px;border:1px solid #50708b88;border-radius:8px;background:#0b192ce8}
+.solo-room-controls p {margin:0 0 6px;color:#c2d8ea;font-size:12px}
+.solo-room-actions,.solo-room-production,.solo-room-extra {display:flex;align-items:center;flex-wrap:wrap;gap:5px}
+.solo-room-actions button:first-child {flex:1;min-width:140px}
+.solo-room-production {justify-content:space-between;font-size:12px;margin-bottom:5px}
+.solo-room-production button {min-width:34px;margin-left:4px}
+.solo-room-gate {display:block;margin:4px 0;color:#f5d8a3}
+.solo-room-extra {margin-top:5px}
+.solo-room-requirements {margin-top:4px}
+.solo-room-requirements summary {cursor:pointer;font-weight:600;font-size:12px}
+.solo-room-requirements summary small {margin-left:5px;color:#a0bfd4}
+.solo-room-requirements ul {list-style:none;margin:5px 0;padding:0}
+.solo-room-requirements li {display:flex;justify-content:space-between;align-items:center;font-size:11px;gap:6px}
+.solo-room-art {height:auto;aspect-ratio:var(--room-ratio);min-height:160px;max-height:min(38dvh,340px)}
