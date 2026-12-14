@@ -28,6 +28,7 @@ await p.evaluate(()=>{
  w.completeConstruction(n.beacons[1].buildEnd);
  check(w.connectivity(n).length===3,'three connected nodes');
  Object.assign(view,{x:point.x,y:point.y+300,z:.52});
+ ctx.save();ctx.strokeStyle='#67ddff85';const alliedOutline=ctx.strokeStyle;ctx.restore();
  const trace=(frame)=>{
   const tracks={boundary:[],link:[]},original={lineTo:ctx.lineTo,arc:ctx.arc,beginPath:ctx.beginPath,stroke:ctx.stroke};
   let points=[],arcs=[];
@@ -35,7 +36,7 @@ await p.evaluate(()=>{
   ctx.lineTo=function(x,y){points.push([x,y]);return original.lineTo.call(this,x,y);};
   ctx.arc=function(x,y,r,start,end,...rest){arcs.push([start,end]);return original.arc.call(this,x,y,r,start,end,...rest);};
   ctx.stroke=function(){
-   if(this.strokeStyle==='#ffdb66')tracks.boundary.push(arcs);
+   if(this.strokeStyle===alliedOutline)tracks.boundary.push(arcs);
    if(this.strokeStyle==='#dcfaff')tracks.link.push(points);
    return original.stroke.call(this);
   };
@@ -43,9 +44,9 @@ await p.evaluate(()=>{
   finally{Object.assign(ctx,original);}
  };
  const fxA=trace(1000),fxB=trace(1500);
- check(fxA.boundary.length===2&&fxA.link.length===2,'both live beacons have gold rings and electrical connections');
- check(fxA.boundary.every(ring=>ring.length>=10&&ring.slice(1).every(([start],i)=>start>ring[i][1])),'beacon strokes have gaps');
- check(JSON.stringify(fxA.boundary)!==JSON.stringify(fxB.boundary)&&JSON.stringify(fxA.link)!==JSON.stringify(fxB.link),'rings and links move over successive frames');
+ check(fxA.boundary.length===3&&fxA.link.length===2,'HQ and both live beacons have territory circles and electrical connections');
+ check(fxA.boundary.every(ring=>ring.length===1&&ring[0][0]===0&&ring[0][1]===Math.PI*2),'territory outlines are simple circles');
+ check(JSON.stringify(fxA.boundary)===JSON.stringify(fxB.boundary)&&JSON.stringify(fxA.link)!==JSON.stringify(fxB.link),'circles stay still and electrical links animate');
  Object.defineProperty(reducedEffects,'matches',{value:true,configurable:true});
  try{check(JSON.stringify(trace(1000))===JSON.stringify(trace(1500)),'reduced-motion rings and links stay static');}
  finally{delete reducedEffects.matches;}
@@ -53,7 +54,7 @@ await p.evaluate(()=>{
  check(w.issue('beacon',{x:point.x+1300,y:point.y}).includes('Connect'),'disconnected beacon rejected');
  n.beacons[0].hp=0;w.repair(n.beacons[0]);n.beacons[0].hp=0;
  check(w.connectivity(n).length===1,'downstream disconnected');
- const inactive=trace(1000);check(!inactive.boundary.length&&!inactive.link.length,'disconnected beacons lose the active ring and link effects');
+ const inactive=trace(1000);check(inactive.boundary.length===1&&!inactive.link.length,'disconnected beacons lose the active ring and link effects');
  check(!w.deployed(),'no automatic member HQ');
  check(w.relocate(w.middle()).includes('connected territory'),'cannot relocate to nexus');
  check(!w.relocate({x:point.x+125,y:point.y+93}),'relocate inside coverage');

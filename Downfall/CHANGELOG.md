@@ -1,5 +1,9 @@
 # VICE changelog
 
+## Alliance World 2.2.8
+
+- Restored thin territory circles on the Alliance Map, with blue for allied coverage. Electrical links still animate.
+
 ## Alliance World 2.2.7
 
 - Rotating gold beacon segments leave clear gaps and unshaded territory. Electrical connections keep their glow without moving packets or blue district outlines.

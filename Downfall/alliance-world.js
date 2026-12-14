@@ -923,19 +923,6 @@ const allianceWorld=(()=>{
  function structures(){
   return Object.entries(state().networks).flatMap(([owner,n])=>all(n).map(b=>Object.assign(b,{owner})));
  }
- function beaconBoundary(point,r,now,motion){
-  const turn=Math.PI*2,count=clamp(Math.round(turn*r/28),10,40);
-  const step=turn/count,phase=motion?(now/700)%turn:0;
-  ctx.beginPath();
-  for(let i=0;i<count;i++){
-   const start=phase+i*step;
-   ctx.moveTo(point.x+Math.cos(start)*r,point.y+Math.sin(start)*r);
-   ctx.arc(point.x,point.y,r,start,start+step*.58);
-  }
-  ctx.lineCap='round';
-  ctx.strokeStyle='#ffb52655';ctx.lineWidth=3.2;ctx.stroke();
-  ctx.strokeStyle='#ffdb66';ctx.lineWidth=1.5;ctx.stroke();
- }
  function beaconConnection(a,b,ink,now,seed,motion){
   const dx=b.x-a.x,dy=b.y-a.y,length=Math.hypot(dx,dy);
   if(length<3)return;
@@ -972,10 +959,7 @@ const allianceWorld=(()=>{
    for(const b of connected){
     const p=screenPoint(b),r=radius(b)*m;
     if(!visible(p,r+6))continue;
-    if(b.kind==='beacon')beaconBoundary(p,r,now,motion);
-    else{
-     ctx.beginPath();ctx.arc(p.x,p.y,r,0,Math.PI*2);ctx.strokeStyle=ink+'85';ctx.lineWidth=1;ctx.stroke();
-    }
+    ctx.beginPath();ctx.arc(p.x,p.y,r,0,Math.PI*2);ctx.strokeStyle=ink+'85';ctx.lineWidth=1;ctx.stroke();
    }
    for(const b of all(n)){
     if(b.dismantled)continue;
