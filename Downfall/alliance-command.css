@@ -54,12 +54,12 @@
  .alliance-screen #deck {background:linear-gradient(#060f22a0,#060d20d9),url("assets/alliance-command/command-district-portrait.webp") center / cover no-repeat,#060c1a}
  .alliance-screen #deck #content:has(.ac-overview) {padding:0}
  .ac-overview {position:relative;width:100%;padding:0 0 max(8px,env(safe-area-inset-bottom));gap:8px}
- .alliance-screen .ac-overview > .ac-hero {position:absolute;left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));top:12px;min-height:0;z-index:2;background:#091526c9}
+ .ac-overview > .ac-hero {margin-inline:max(10px,env(safe-area-inset-left)) max(10px,env(safe-area-inset-right))}
  .ac-overview > .ac-card {margin-inline:max(10px,env(safe-area-inset-left)) max(10px,env(safe-area-inset-right))}
  .ac-overview .ac-district {box-sizing:border-box;min-height:calc(100dvh - var(--head));width:100%;aspect-ratio:9/16;border:0;border-radius:0}
  .ac-overview .ac-district::after {opacity:.35}
  .ac-overview .ac-landmark {left:clamp(42px,var(--phone-x),calc(100% - 42px));top:var(--phone-y);min-height:38px}
- .ac-overview .ac-landmark-label {font-size:clamp(10px,2.7vw,14px)}
+ .ac-overview .ac-landmark-label {font-size:clamp(10px,2.7vw,14px);transform:none}
 }
 #warzoneIntel {width:min(92vw,455px);max-height:82dvh;overflow:auto;padding:14px;border:1px solid #72bce1;background:#0c1a30;color:#e7f5ff;border-radius:12px}
 #warzoneIntel:not([open]) {display:none}
@@ -103,6 +103,45 @@
 @media(max-width:720px) and (orientation:portrait){
  .alliance-screen .ac-overview>.ac-hero{position:relative;inset:auto;margin:8px 10px 0}
  .ac-overview>.ac-network-banner{margin:0 10px}
- .ac-overview .ac-district{min-height:0;aspect-ratio:9/16}
  .ac-overview .ac-landmark-label{font-size:clamp(9px,2.45vw,12px)}
+}
+.ac-district-effects {position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.ac-district-effects i {position:absolute;display:block;inset:0;pointer-events:none}
+.ac-water-glints {
+ background:
+  radial-gradient(ellipse 5% 24% at 16% 72%,#a362ff52,transparent 80%),
+  radial-gradient(ellipse 5% 23% at 31% 73%,#ffac485a,transparent 80%),
+  radial-gradient(ellipse 5% 26% at 53% 74%,#5beaff66,transparent 80%),
+  radial-gradient(ellipse 5% 24% at 75% 72%,#70dcff58,transparent 80%),
+  radial-gradient(ellipse 4% 19% at 86% 67%,#ffb05b66,transparent 80%);
+ mask-image:linear-gradient(transparent 48%,#000 65%,#000 86%,transparent 99%);
+ mix-blend-mode:screen;
+}
+.ac-water-glints::after {
+ content:"";position:absolute;inset:48% 0 0;
+ background:repeating-linear-gradient(0deg,transparent 0 4px,#75e9ff64 5px,transparent 7px 13px);
+ mask-image:radial-gradient(ellipse 70% 52% at 50% 48%,#000,transparent 90%);
+ animation:ac-water-shimmer 5.5s ease-in-out infinite;
+}
+.ac-city-lights {
+ background:radial-gradient(ellipse 8% 8% at 19% 56%,#4bdaff45,transparent),
+ radial-gradient(ellipse 10% 9% at 67% 45%,#c373ff55,transparent),
+ radial-gradient(ellipse 10% 8% at 84% 56%,#ffb05b46,transparent),
+ radial-gradient(ellipse 11% 9% at 39% 65%,#ffb05b42,transparent);
+ mix-blend-mode:screen;animation:ac-city-breathe 6s ease-in-out infinite alternate;
+}
+.ac-tower-light {
+ background:radial-gradient(ellipse 6% 17% at 50% 44%,#27dfff5e,transparent),
+ radial-gradient(ellipse 13% 5% at 50% 46%,#d579ff4a,transparent);
+ mix-blend-mode:screen;animation:ac-city-breathe 4.2s ease-in-out -2s infinite alternate;
+}
+@keyframes ac-water-shimmer {0%,100%{opacity:.17;transform:translate(-1%,0)}50%{opacity:.57;transform:translate(1%,2%)}}
+@keyframes ac-city-breathe {from{opacity:.24}to{opacity:.85}}
+@media (max-width:720px) and (orientation:portrait) {
+ .ac-water-glints {mask-image:linear-gradient(transparent 67%,#000 75%,#000 88%,transparent 100%)}
+ .ac-water-glints::after {inset:67% 0 0}
+}
+@media(prefers-reduced-motion:reduce){
+ .ac-water-glints::after,.ac-city-lights,.ac-tower-light {animation:none;opacity:.32}
+
 }

@@ -1,5 +1,9 @@
 # VICE changelog
 
+## Alliance World 2.1.1
+
+- Matched the portrait Alliance overview to the full-screen district composition. Added understated animated water reflections and city lights with reduced-motion support.
+
 ## Alliance World 2.1.0
 
 - Redesigned the territory directory and structure panels, with direct beacon planning and confirmed dismantling.

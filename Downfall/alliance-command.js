@@ -1,6 +1,6 @@
 /* VICE Alliance Command. The campaign stores one local world per player. */
 const allianceCommand = (() => {
- const version='2.1.0', playerId='operator', hour=3600000, day=24*hour;
+ const version='2.1.1', playerId='operator', hour=3600000, day=24*hour;
  const ranks=['Recruit','Runner','Specialist','Executor','Director'];
  const defaults={invite:3,review:3,manage:4,announce:3,research:3,build:3,war:3};
  const colours=['#67e8f9','#b9a1ff','#8ef4b3','#ffd187'];
@@ -533,23 +533,15 @@ const allianceCommand = (() => {
   ['war','Rally Hangar',68,70,10,66,64],
   ['rankings','Rankings',86,77,-11,86,70]
  ];
- const constructionLandmarks={nexus:'territory',beacon:'chat',vault:'shop',grid:'war',lab:'research',repair:'help',extractor:'gifts',relay:'chat'};
  function operationJobs(){
   const g=guild();if(!g)return [];
   return [...g.structures.filter(b=>!b.stored&&!b.ready).map(b=>({name:buildings[b.type][0]+' construction',end:b.end})),...allianceWorld.buildingJobs(),...(g.research?[{name:technology.find(t=>t[0]===g.research.id)?.[1]||'Alliance research',end:g.research.end}]:[]),...(g.rally?[{name:'Rally · '+rallyTarget(g.rally),end:g.rally.end}]:[])].filter(j=>j.end>Date.now()).sort((a,b)=>a.end-b.end);
  }
- function commandDistrict(g,now){
+ function commandDistrict(g){
   const level=rankOf(g).n;
-  const work=g.structures.filter(b=>!b.ready).map(b=>({id:constructionLandmarks[b.type],name:buildings[b.type][0],end:b.end}));
-  for(const job of allianceWorld.buildingJobs())work.push({id:'territory',...job});
-  if(g.research)work.push({id:'research',name:technology.find(t=>t[0]===g.research.id)?.[1]||'Research',end:g.research.end});
-  if(g.rally)work.push({id:'war',name:'Rally to '+rallyTarget(g.rally),end:g.rally.end});
-  work.sort((a,b)=>a.end-b.end);
-  return '<div class="ac-district" aria-label="Alliance Command district"><picture class="ac-district-picture"><source media="(max-width: 720px) and (orientation: portrait)" srcset="assets/alliance-command/command-district-portrait.webp"><img class="ac-district-art" src="assets/alliance-command/command-district.webp" alt=""></picture>'+
+  return '<div class="ac-district" aria-label="Alliance Command district"><picture class="ac-district-picture"><source media="(max-width: 720px) and (orientation: portrait)" srcset="assets/alliance-command/command-district-portrait.webp"><img class="ac-district-art" src="assets/alliance-command/command-district.webp" alt=""></picture><div class="ac-district-effects" aria-hidden="true"><i class="ac-water-glints"></i><i class="ac-city-lights"></i><i class="ac-tower-light"></i></div>'+
    districtLandmarks.map(([id,label,x,y,angle,phoneX,phoneY])=>{
     const [,destination,unlock]=pages.find(row=>row[0]===id),locked=level<unlock;
-    const jobs=work.filter(job=>job.id===id);
-    const detail=jobs.map(job=>job.name).join(', ');
     return '<button class="ac-landmark" data-ac="page" data-ac-value="'+id+'" aria-label="'+hex(label+' · '+destination+(locked?' · Alliance level '+unlock:''))+
      '" style="--land-x:'+x+'%;--land-y:'+y+'%;--land-angle:'+angle+'deg;--phone-x:'+phoneX+'%;--phone-y:'+phoneY+'%" '+(locked?'disabled':'')+'>'+
      '<span class="ac-landmark-label">'+label+(locked?' <small>Lv '+unlock+'</small>':'')+'</span>'+
@@ -594,7 +586,7 @@ const allianceCommand = (() => {
    const rallyStatus=g.rally?line('<b>'+hex(g.rally.event?events[g.rally.event][0]:'Rally')+'</b> · '+hex(rallyTarget(g.rally))+' · '+countdown(g.rally.end,now)):'';
    const buildingStatus=g.structures.filter(b=>!b.stored&&!b.ready).map(b=>line('<b>'+buildings[b.type][0]+'</b> · Building · '+countdown(b.end,now))).join('')+allianceWorld.buildingJobs().map(job=>line('<b>'+job.name+'</b> · '+countdown(job.end,now))).join('');
    const researchStatus=g.research?line('<b>'+hex(researchName)+'</b> · Rank '+g.research.rank+' · '+countdown(g.research.end,now)):'';
-   if(page==='home')body='<section class="ac-network-banner"><strong>NETWORK PROGRESS</strong><span>LEVEL '+levelInfo.n+' · '+(levelInfo.n===30?'MAXIMUM':levelInfo.remaining+' / '+threshold(levelInfo.n)+' XP')+'</span><progress value="'+levelInfo.remaining+'" max="'+threshold(levelInfo.n)+'"></progress>'+summary+line(hex(g.announcement||'No announcement posted.'))+'</section>'+commandDistrict(g,now);
+   if(page==='home')body=commandDistrict(g)+header+'<section class="ac-network-banner"><strong>NETWORK PROGRESS</strong><span>LEVEL '+levelInfo.n+' · '+(levelInfo.n===30?'MAXIMUM':levelInfo.remaining+' / '+threshold(levelInfo.n)+' XP')+'</span><progress value="'+levelInfo.remaining+'" max="'+threshold(levelInfo.n)+'"></progress>'+summary+line(hex(g.announcement||'No announcement posted.'))+'</section>'+card('Active operations',(buildingStatus+researchStatus+rallyStatus)||line('No alliance construction, research, or deployments underway.'));
    if(page==='members'){
     body=card('Roster · '+Object.keys(g.members).length+'/'+capacity(g),Object.entries(g.members).sort((a,b)=>b[1].rank-a[1].rank).map(([id,m])=>
      '<div class="ac-row"><b>'+hex(actorName(id))+'</b>'+line('R'+m.rank+' '+ranks[m.rank-1]+' · '+m.points+' contribution'+(now-m.last>day*2?' · Inactive':' · Active'))+
@@ -637,7 +629,7 @@ const allianceCommand = (() => {
    if(page==='rankings')body=card('Member contributions',Object.entries(g.members).sort((a,b)=>b[1].points-a[1].points).map(([id,m],i)=>line((i+1)+'. '+hex(actorName(id))+' · '+m.points)).join(''),11);
    if(page==='chat')body=card('Alliance chat',g.chat.map(row=>line('<b>'+hex(actorName(row.actor))+'</b> · '+hex(row.message))).join('')+data('message','Message')+button('chat','Send'),9);
   }
-  return '<section class="ac'+(g&&page==='home'?' ac-overview':'')+'">'+header+(page!=='home'?button('page','‹ Overview','home'):'')+body+'</section>';
+  return '<section class="ac'+(g&&page==='home'?' ac-overview':'')+'">'+(g&&page==='home'?'':header)+(page!=='home'?button('page','‹ Overview','home'):'')+body+'</section>';
  }
  function canMaxTestAlliance(){
   const g=guild();

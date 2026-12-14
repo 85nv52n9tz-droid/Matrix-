@@ -141,6 +141,12 @@ const { chromium }=require('playwright');
  assert.equal(await district.locator('button').count(),11);
  assert.equal((await page.request.get(new URL('assets/alliance-command/command-district.webp',page.url()).href)).ok(),true);
  assert.equal(await district.locator('button img').count(),0);
+ assert.equal(await page.locator('.ac-overview').evaluate(el=>el.firstElementChild.classList.contains('ac-district')),true);
+ assert.equal(await district.locator('.ac-water-glints').evaluate(el=>getComputedStyle(el,'::after').animationName),'ac-water-shimmer');
+ await page.emulateMedia({reducedMotion:'reduce'});
+ assert.equal(await district.locator('.ac-tower-light').evaluate(el=>getComputedStyle(el).animationName),'none');
+ await page.emulateMedia({reducedMotion:'no-preference'});
+
  assert.equal(await page.locator('.ac-overview button[data-ac=donate]').count(),0);
  const phoneLayout=await district.evaluate(el=>{
   const deck=document.getElementById('deck');
@@ -165,9 +171,7 @@ const { chromium }=require('playwright');
   g.structures.push({id:-1,type:'vault',ready:false,hp:1,end});
   render();
  });
- for(const id of ['research','shop','war']){
-  assert.equal(await district.locator('[data-ac-value="'+id+'"] time[data-clock]').count(),1);
- }
+ assert.equal(await page.locator('.ac-card').filter({hasText:'Active operations'}).locator('time[data-clock]').count(),3);
  await page.screenshot({path:'/tmp/vice-alliance-labels-mobile.png'});
  await page.evaluate(()=>{
   const state=save.allianceCommand,g=state.guilds[state.id];
