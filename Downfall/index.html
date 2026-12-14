@@ -3777,10 +3777,10 @@ body:has(#world:not([hidden])) #toast{bottom:calc(var(--map-nav) + 14px + env(sa
 
 </style>
 <link rel="stylesheet" href="neon-theme.css?v=blackglass-archives-1">
-<link rel="stylesheet" href="alliance-command.css?v=2.2.2">
-<script src="alliance-world.js?v=2.1.1"></script>
-<link rel="stylesheet" href="solo-campus.css?v=2.2.2">
-<script src="alliance-command.js?v=2.2.2"></script>
+<link rel="stylesheet" href="alliance-command.css?v=2.2.3">
+<script src="alliance-world.js?v=2.2.3"></script>
+<link rel="stylesheet" href="solo-campus.css?v=2.2.3">
+<script src="alliance-command.js?v=2.2.3"></script>
 <script src="cyberverse-hq.js?v=continuous-orbits-8"></script>
 </head>
 <body class="world-open">
@@ -6913,7 +6913,7 @@ function soloFacilityRoom(f){
  }[f.id]||'';
  const note=f.id==='core'?'Increase your power and deployment limits and unlock the next HQ tier.':f.desc;
  return '<section class="hq-facility-detail solo-room" data-room="'+f.id+'" style="--room-ink:'+lot.ink+'">'+
-  '<figure class="solo-room-art"><img src="assets/cyberverse-ui/solo-facilities/'+f.id+'.webp" alt="'+htmlText(f.name+' on its lit street platform')+'">'+timer+'</figure>'+
+  '<figure class="solo-room-art"><img src="assets/cyberverse-ui/solo-facilities/'+f.id+'.webp" alt="'+htmlText(f.name)+'">'+timer+'</figure>'+
   '<div class="solo-room-controls"><div class="solo-room-caption">'+hardwareArt(f.id)+'<div><small>'+htmlText(f.label)+'</small><h2>'+htmlText(f.name)+'</h2></div><b>'+(rank?'Lv. '+rank:'Unbuilt')+'</b></div>'+
   '<p>'+htmlText(note)+'</p>'+productionInfo+controls+(gate&&!job?'<small class="solo-room-gate">'+htmlText(gate)+'</small>':'')+
   (f.id==='core'?soloKernelRequirements():'')+(subAction?'<div class="solo-room-extra">'+subAction+'</div>':'')+'</div>'+
@@ -9950,6 +9950,7 @@ function launchForwardAttack(id,node){
 }
 function regularAssaultLosses(sent,win,protection,pvp){return clamp(Math.ceil(sent*(pvp?(win?.26:.62):(win?.17:.55)))-protection,0,sent);}
 function dispatchAttack(node,automatic=false){
+ const rallyIssue=allianceWorld.rallyDispatchIssue(node);if(rallyIssue){notice(rallyIssue);return;}
  const packetType=automatic||node?.stock?'mining':'attack';
  if(automatic&&node?.facility!=='solo')return;
  if(!automatic&&!dispatchingStage&&node&&formationFor(briefFormation)){

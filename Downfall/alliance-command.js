@@ -1,6 +1,6 @@
 /* VICE Alliance Command. The campaign stores one local world per player. */
 const allianceCommand = (() => {
- const version='2.2.2', playerId='operator', hour=3600000, day=24*hour;
+ const version='2.2.3', playerId='operator', hour=3600000, day=24*hour;
  const ranks=['Recruit','Runner','Specialist','Executor','Director'];
  const defaults={invite:3,review:3,manage:4,announce:3,research:3,build:3,war:3};
  const colours=['#67e8f9','#b9a1ff','#8ef4b3','#ffd187'];
@@ -474,6 +474,8 @@ const allianceCommand = (() => {
       if(d.ac==='recall')returnUnits(b);
       break;
      }
+     case 'beacon-launch':allianceWorld.launchBeaconRally();break;
+     case 'beacon-cancel':allianceWorld.cancelBeaconRally();break;
      case 'rally':if(!startRally(g,now,['rogue','convoy','breach'].includes(v)?v:null))notice('Rally requirements are unmet.');break;
      case 'buy':{
       const item=stock.find(x=>x[0]===v);if(!item)break;
@@ -649,7 +651,7 @@ const allianceCommand = (() => {
      (['rogue','convoy','breach'].includes(id)&&has(g,'war')?button('rally','Deploy alliance squad',id,Boolean(g.rally||run?.milestone)):'')+line((run?.total||0)+' / '+goal+' alliance points · '+points+' / '+Math.ceil(goal*.18)+' personal points')+
      button('event',run?.claimed[playerId]?'Claimed':'Claim rewards',id,Boolean(run?.claimed[playerId])||!run?.milestone||points<Math.ceil(goal*.18)),img);
    }).join('');
-   if(page==='war')body=card('Rally operations',(rallyStatus||line('Send ready viruses and spend 40 Funds. Check the result here or in Mail.'))+button('rally','Launch rally','',Boolean(g.rally)||!has(g,'war'))+
+   if(page==='war')body=allianceWorld.beaconRallyPanel()+card('Rally operations',(rallyStatus||line('Send ready viruses and spend 40 Funds. Check the result here or in Mail.'))+button('rally','Launch rally','',Boolean(g.rally)||!has(g,'war'))+
     g.reports.map(r=>line(hex(r.message))).join(''),3);
    if(page==='rankings')body=card('Member contributions',Object.entries(g.members).sort((a,b)=>b[1].points-a[1].points).map(([id,m],i)=>line((i+1)+'. '+hex(actorName(id))+' · '+m.points)).join(''),11);
    if(page==='chat')body=card('Alliance chat',g.chat.map(row=>line('<b>'+hex(actorName(row.actor))+'</b> · '+hex(row.message))).join('')+data('message','Message')+button('chat','Send'),9);

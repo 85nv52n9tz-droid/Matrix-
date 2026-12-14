@@ -1,5 +1,10 @@
 # VICE changelog
 
+## Alliance World 2.2.3
+
+- Allowed rival beacon coverage to overlap while keeping clear space around structures. Added an Alliance War muster, joined ally squads, and a ten-minute beacon occupation that simulated defenders can break.
+- Removed stage backdrops and street platforms from the seven solo facility illustrations.
+
 ## HQ Campus 2.2.2
 
 - Added seven freestanding building illustrations, streamlined their detail screens, and replaced the campus status strip with a short Breakwater story.
