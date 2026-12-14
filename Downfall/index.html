@@ -3776,7 +3776,7 @@ body:has(#world:not([hidden])) #toast{bottom:calc(var(--map-nav) + 14px + env(sa
 @media(prefers-reduced-motion:reduce){.sector-manifest img{animation:none}}
 
 </style>
-<link rel="stylesheet" href="neon-theme.css?v=matrix-fleet-1">
+<link rel="stylesheet" href="neon-theme.css?v=matrix-command-3">
 <script src="cyberverse-hq.js?v=orbit-5"></script>
 </head>
 <body class="world-open">
@@ -3785,7 +3785,7 @@ body:has(#world:not([hidden])) #toast{bottom:calc(var(--map-nav) + 14px + env(sa
 <main id="world" data-realm="city" aria-labelledby="areaTitle">
 
 <canvas id="map" tabindex="0" aria-label="Port Meridian map. Drag to pan, tap to travel, or open a named location from the Signals screen. Arrow keys pan."></canvas>
-<div class="map-overlay"><div class="map-top"><div class="map-info"><div class="realm-switch" aria-label="Map area"><button id="cityMap" aria-pressed="true">Port Meridian</button><button hidden id="allianceMap" aria-pressed="false">Alliance Map</button><button hidden id="pvpMap" aria-pressed="false">PvP</button></div><small id="mapAutoScan" class="map-status" hidden></small><small id="mapMining" class="map-status" hidden></small><small id="mapAttackTimer" class="map-status" hidden></small><small id="mapDownloadTimer" class="map-status" hidden></small><small id="mapStatus" class="map-status" hidden></small></div><div class="map-tools"><button id="gridFieldShortcut" hidden aria-label="Alliance Field Command" title="Alliance Field Command">⇄</button><button id="territoryMapTools" hidden aria-label="Show entire Alliance map">◎</button><button id="zoomIn" aria-label="Zoom in">+</button><button id="zoomOut" aria-label="Zoom out">−</button><button id="recenter" aria-label="Center on your operator" title="Center on your operator">⌖</button><button id="campaignBossButton" aria-label="Locate campaign boss" title="Locate campaign boss">♜</button><button id="soloTerminalButton" aria-label="Open hacking terminal" title="Hacking terminal">›_</button></div></div><div id="frontierTools" class="frontier-tools" hidden><button id="nanoToggle">Nano shield</button><button id="frontierWarn" hidden>Incoming · view</button><button id="allianceClock" hidden>Raid timer</button><button id="fieldCommandButton" hidden>◇ Field Command</button><div id="marchRail" class="march-rail" aria-label="March timers" hidden></div></div><div class="map-bottom"><div class="map-box map-marker-legend"><span class="legend-entry"><span aria-hidden="true" class="art illustrated world-art " style="--art-x:0.0%;--art-y:66.66666666666667%"></span>HQ</span><span class="legend-entry"><span aria-hidden="true" class="art illustrated world-art " style="--art-x:33.333333333333336%;--art-y:66.66666666666667%"></span>Mine</span><span class="legend-entry"><span aria-hidden="true" class="art illustrated world-art " style="--art-x:66.66666666666667%;--art-y:66.66666666666667%"></span>Infiltrate</span><span class="legend-entry"><span aria-hidden="true" class="art illustrated world-art " style="--art-x:100.0%;--art-y:66.66666666666667%"></span>Hostile</span><span id="mapBuildTimer" class="map-meta" hidden></span><span id="mapResearchTimer" class="map-meta" hidden></span><span id="mapVirusTimer" class="map-meta" hidden></span><span id="mapMeta" class="map-meta"></span></div><small id="mapFacilityIncome" class="map-status" hidden></small><div class="map-action"><button id="mapAction" hidden></button><button id="marchButton" aria-label="Open marches"><span aria-hidden="true" class="art illustrated nav-art map-tool-icon" style="--art-x:33.333333333333336%;--art-y:33.333333333333336%"></span></button><button id="scanButton" class="radar-button"><span aria-hidden="true" class="art illustrated nav-art map-tool-icon" style="--art-x:100.0%;--art-y:100.0%"></span><span id="scanLabel">Scan</span></button></div></div></div>
+<div class="map-overlay"><div class="map-top"><div class="map-info"><div class="realm-switch" aria-label="Map area"><button id="cityMap" aria-pressed="true">Port Meridian</button><button hidden id="allianceMap" aria-pressed="false">Alliance Map</button><button hidden id="pvpMap" aria-pressed="false">PvP</button></div><small id="mapAutoScan" class="map-status" hidden></small><small id="mapMining" class="map-status" hidden></small><small id="mapAttackTimer" class="map-status" hidden></small><small id="mapDownloadTimer" class="map-status" hidden></small><small id="mapStatus" class="map-status" hidden></small></div><div class="map-tools"><button id="gridFieldShortcut" hidden aria-label="Alliance Field Command" title="Alliance Field Command">⇄</button><button id="territoryMapTools" hidden aria-label="Show entire Alliance map">◎</button><button id="zoomIn" aria-label="Zoom in">+</button><button id="zoomOut" aria-label="Zoom out">−</button><button id="recenter" aria-label="Center on your operator" title="Center on your operator">⌖</button><button id="campaignBossButton" aria-label="Locate campaign boss" title="Locate campaign boss">♜</button><button id="soloTerminalButton" aria-label="Open hacking terminal" title="Hacking terminal">›_</button></div></div><div id="frontierTools" class="frontier-tools" hidden><button id="nanoToggle">Nano shield</button><button id="frontierWarn" hidden>Incoming · view</button><button id="allianceClock" hidden>Raid timer</button><button id="fieldCommandButton" hidden>◇ Field Command</button><div id="marchRail" class="march-rail" aria-label="March timers" hidden></div></div><div class="map-bottom"><div class="map-box map-marker-legend"><span class="legend-entry"><span aria-hidden="true" class="art illustrated world-art " style="--art-x:0.0%;--art-y:66.66666666666667%"></span>HQ</span><span class="legend-entry"><span aria-hidden="true" class="art illustrated world-art " style="--art-x:33.333333333333336%;--art-y:66.66666666666667%"></span>Mine</span><span class="legend-entry"><span aria-hidden="true" class="art illustrated world-art " style="--art-x:66.66666666666667%;--art-y:66.66666666666667%"></span>Infiltrate</span><span class="legend-entry"><span aria-hidden="true" class="art illustrated world-art " style="--art-x:100.0%;--art-y:66.66666666666667%"></span>Hostile</span><span id="mapBuildTimer" class="map-meta" hidden></span><span id="mapBuildTimer2" class="map-meta" hidden></span><span id="mapResearchTimer" class="map-meta" hidden></span><span id="mapVirusTimer" class="map-meta" hidden></span><span id="mapMeta" class="map-meta"></span></div><small id="mapFacilityIncome" class="map-status" hidden></small><div class="map-action"><button id="mapAction" hidden></button><button id="marchButton" aria-label="Open marches"><span aria-hidden="true" class="art illustrated nav-art map-tool-icon" style="--art-x:33.333333333333336%;--art-y:33.333333333333336%"></span></button><button id="scanButton" class="radar-button"><span aria-hidden="true" class="art illustrated nav-art map-tool-icon" style="--art-x:100.0%;--art-y:100.0%"></span><span id="scanLabel">Scan</span></button></div></div></div>
 </main>
 <dialog id="refineryDialog" aria-labelledby="refineryDialogTitle"></dialog>
 <main id="deck" class="deck" aria-labelledby="areaTitle" hidden><div id="content"></div></main>
@@ -4208,9 +4208,10 @@ function sync(){
  const phase=attack&&marchStage(attack,now);
  timer('mapAttackTimer',phase?'Attack · '+phase.name:'Attack',attack,phase?.end);
  timer('mapDownloadTimer','Cache download',save.cacheDownload);
- timer('mapBuildTimer','Building',constructionProjects().sort((a,b)=>a.job.end-b.job.end)[0]?.job);
+ const buildingTimers=constructionProjects().sort((a,b)=>a.job.end-b.job.end);
+ ['mapBuildTimer','mapBuildTimer2'].forEach((id,i)=>{const job=buildingTimers[i]?.job;timer(id,facilities.find(f=>f.id===job?.id)?.name||'Upgrade',job);});
  timer('mapVirusTimer','Virus lab',trainingJobs().sort((a,b)=>a.end-b.end)[0]);
- timer('mapResearchTimer','Research',save.research);
+ timer('mapResearchTimer',researchById(save.research?.id)?.name||'Research',save.research);
  const facilitiesHeld=Object.keys(save.holdings).map(siteById).filter(n=>n?.facility==='solo'&&holdStatus(n,now));
  const hourly=[0,0,0];
  for(const site of facilitiesHeld)site.holdReward.forEach((amount,index)=>{hourly[index]+=amount*3600000/site.holdMs;});
@@ -4638,8 +4639,9 @@ const sceneEase=t=>{const x=clamp(t,0,1);return x*x*(3-2*x);};
 const sceneWindow=(t,start,end)=>sceneEase((t-start)/(end-start));
 const sceneOpen=t=>sceneWindow(t,.12,.39)*(1-sceneWindow(t,.75,.96));
 function sceneSprite(g,im,x,y,w,h,angle=0,opacity=1){
- if(!im?.width||!im.height)return;
- const k=Math.min(w/im.width,h/im.height),dw=im.width*k,dh=im.height*k;
+ const width=im?.naturalWidth||im?.width,height=im?.naturalHeight||im?.height;
+ if(!width||!height)return;
+ const k=Math.min(w/width,h/height),dw=width*k,dh=height*k;
  g.save();g.translate(x,y);g.rotate(angle);g.globalAlpha=opacity;
  g.drawImage(im,-dw/2,-dh/2,dw,dh);g.restore();
 }
@@ -4687,6 +4689,13 @@ function drawActionScene(g,w,h,t,m){
   drawCyberverseHq(g,skinSprites.get(m.entry.id),w/2,h*.49,Math.min(w*.92,h*.94),hqOrbitTime(t*7.6),m.entry.id==='cyberverse'?null:m.entry.color);
   return;
  }
+ if(m.type==='bot'){
+  const glow=g.createRadialGradient(w/2,h*.48,0,w/2,h*.48,w*.56);
+  glow.addColorStop(0,m.color+'44');glow.addColorStop(1,'#071324');
+  g.fillStyle=glow;g.fillRect(0,0,w,h);
+  drawVirusActor(g,m.sprite||marchBotAssets[m.key],m.key,w*.50,h*.49,Math.min(w*.68,h*.98),t*7.6,true);
+  return;
+ }
  const x=w*.5,y=h*.53,unit=Math.min(w,h),color=m.color,open=sceneOpen(t);
  const size=Math.min(h*.65,w*.46);
  const glow=g.createRadialGradient(x,y,10,x,y,w*.67);
@@ -4698,20 +4707,6 @@ function drawActionScene(g,w,h,t,m){
  for(let i=0;i<7;i++){
   const orbit=stagePhase+i*Math.PI*2/7;
   drawEnergyPulse(g,x+Math.cos(orbit)*w*.30,ground+Math.sin(orbit)*h*.08,orbit+Math.PI/2,color,6,2.4,.27+.20*(1+Math.sin(orbit)));
- }
- if(m.type==='bot'){
-  const phase=t*4*Math.PI,diameter=Math.min(w*.66,h*.75);
-  const xShift=Math.sin(phase)*diameter*(reducedEffects.matches?.065:m.key===0?.17:.12);
-  const lift=(1-Math.cos(phase))*diameter*(m.key===1?.075:.10);
-  const sprite=m.sprite||marchBotAssets[m.key];
-  g.save();g.globalCompositeOperation='screen';
-  sceneSprite(g,sprite,x+xShift,y-lift,diameter,diameter,Math.sin(phase)*.1);
-  g.restore();
-  for(let i=0;i<5;i++){
-   const a=phase+i*Math.PI*2/5;
-   drawEnergyPulse(g,x+xShift+Math.cos(a)*diameter*.49,y-lift+Math.sin(a)*diameter*.25,a+Math.PI/2,color,9,3.5,.84);
-  }
-  return;
  }
  if(m.type==='shield'){
   g.save();g.globalCompositeOperation='screen';
@@ -5779,19 +5774,26 @@ function meridianLandmark(site){
 const meridianBossAtlas=new Image(),meridianHydraArt=new Image();
 meridianBossAtlas.src='assets/meridian-bosses.webp';
 meridianHydraArt.src='assets/meridian-hydra.webp';
+const vaultMapArt=loadSprite('assets/hardware/map-meridian-vault.webp');
+const foundryMapArt=loadSprite('assets/hardware/map-bastion-foundry.webp');
+function facilityMapArt(site){
+ const art=site.facility==='solo'&&sectorIndex(site.x,site.y)===centerSector?vaultMapArt:foundryMapArt;
+ return art.naturalWidth?art:hardwareSprites.get('core');
+}
 function meridianLandmarkArt(site,type){
  if(type==='boss'){
   const rank=Math.max(1,Math.min(10,site.level));
   return rank===1?[meridianHydraArt,-1]:[meridianBossAtlas,rank-2];
  }
- const art=type==='gather'?'cells':type==='income'?'core':['salvage','lab','server'][(site.kind||0)%3];
+ if(type==='income')return [facilityMapArt(site),-1];
+ const art=type==='gather'?'cells':['salvage','lab','server'][(site.kind||0)%3];
  return [hardwareSprites.get(art)||mapSprites.get(markerIndices[type==='gather'?'gather':'hostile']),-1];
 }
 function structureSize(site){
  if(mapLayer==='city'&&!prestigeMapReady){
   if(site.base)return Math.min(view.z*234,236);
   const type=meridianLandmark(site);
-  if(type==='boss')return Math.min(view.z*223,225);
+  if(type==='boss')return Math.min(view.z*265,270);
   if(type==='income')return Math.min(view.z*177,182);
   if(type)return Math.min(view.z*79,82);
  }
@@ -5886,17 +5888,19 @@ function drawMeridianLandmark(site,p,type,kind,active,now){
  const ground=p.y-1;
  if(type==='boss'){
   path(ctx,[[p.x-size*.32,ground],[p.x,ground-size*.09],[p.x+size*.32,ground],[p.x,ground+size*.09]],'#071225',true);
- }else{
+ }else if(type!=='income'){
   ctx.beginPath();ctx.ellipse(p.x,ground,size*.34,size*.11,0,0,Math.PI*2);
   ctx.fillStyle='#071225';ctx.fill();
   ctx.strokeStyle=color+(active?'ee':'85');ctx.lineWidth=active?1.8:1;ctx.stroke();
  }
- if(type==='income')drawFacilityOrbit(site,p,size,color,now,false,dimmed);
- ctx.globalCompositeOperation='screen';
+ if(type!=='income')ctx.globalCompositeOperation='screen';
  ctx.globalAlpha=dimmed?.76:1;
- ctx.drawImage(image,cell%columns*w,Math.floor(cell/columns)*h,w,h,p.x-size*.5,p.y-size*.9,size,size);
+ const phase=(reducedEffects.matches?.32:1)*now/660+site.x*.03;
+ const breathe=type==='boss'&&!dimmed?1+Math.sin(phase)*.045:1;
+ ctx.translate(p.x,p.y);
+ ctx.scale(2-breathe,breathe);
+ ctx.drawImage(image,cell%columns*w,Math.floor(cell/columns)*h,w,h,-size*.5,-size*.9,size,size);
  ctx.restore();
- if(type==='income')drawFacilityOrbit(site,p,size,color,now,true,dimmed);
  drawBuildingMotion(site,p,size,type,color,now,dimmed);
  if(type==='income'){
   const reclaimed=save.reclaimedBastions?.[site.id];
@@ -5908,26 +5912,9 @@ function drawMeridianLandmark(site,p,type,kind,active,now){
  }
  return true;
 }
-function drawFacilityOrbit(site,p,size,color,now,front,dimmed=false){
- if(size<15)return;
- const diameter=size*1.14,scale=diameter/900,y=p.y-size*.40;
- ctx.save();
- ctx.translate(p.x-diameter*.5,y-320*scale);
- ctx.scale(scale,scale);
- ctx.globalAlpha=dimmed?.55:front?.92:.66;
- if(!front){
-  // The rear arc is occluded by the building core, even for additive artwork.
-  const mask=new Path2D();
-  mask.rect(-70,-110,1040,1060);
-  mask.ellipse(450,324,252,292,0,0,Math.PI*2);
-  ctx.clip(mask,'evenodd');
- }
- drawCyberverseRing(ctx,hqOrbitTime(now/1000)*.76+(site.x+site.y)*.004,front,Math.max(4,640/diameter),color);
- ctx.restore();
-}
 function drawBuildingMotion(site,p,size,type,color,now,dimmed=false){
- if(reducedEffects.matches||size<13)return;
- const t=now/1000+(site.x*.031+site.y*.017),x=p.x,y=p.y-size*.39;
+ if(size<13)return;
+ const t=(reducedEffects.matches?.4:1)*now/1000+(site.x*.031+site.y*.017),x=p.x,y=p.y-size*.39;
  const radius=Math.max(1,size*.028);
  ctx.save();
  ctx.globalAlpha=dimmed?.42:.86;
@@ -5938,21 +5925,34 @@ function drawBuildingMotion(site,p,size,type,color,now,dimmed=false){
    drawEnergyPulse(ctx,u,v,-Math.PI/2,color,radius*1.65,radius*.65,(1-phase)*.75);
   }
  }else if(type==='income'){
-  const phase=t*.68%1;
-  ctx.globalAlpha*=(1-phase);
-  ctx.strokeStyle=color;ctx.lineWidth=1.25;
-  ctx.beginPath();ctx.ellipse(x,y+size*.27,size*(.16+.27*phase),size*(.046+.076*phase),0,0,Math.PI*2);ctx.stroke();
- }else if(type==='boss'){
-  const age=(t*.48)%1,span=size*.28,angle=t*1.5;
-  ctx.strokeStyle=color+Math.round((1-age)*170).toString(16).padStart(2,'0');ctx.lineWidth=1.7;
-  ctx.beginPath();ctx.ellipse(x,y+size*.21,size*(.27+age*.26),size*(.075+age*.061),0,0,Math.PI*2);ctx.stroke();
-  for(let i=0;i<3;i++){
-   const lift=(age+i/3)%1;
-   drawEnergyPulse(ctx,x+Math.sin(i*2.1+t)*size*.27,y-size*lift*.45,-Math.PI/2,color,radius*2.9,radius*.62,1-lift);
+  const active=(t*.64)%1,accent=holdStatus(site)?'#8ffcf2':color;
+  // A signal travels upward through the vault's core and its window banks.
+  for(let level=0;level<4;level++){
+   const light=Math.max(0,1-Math.abs(active*4-level)*1.2);
+   const row=y+size*(.25-level*.15),width=size*(.18-level*.025);
+   drawEnergyPulse(ctx,x,row,0,accent,width,Math.max(1,size*.026),.28+.64*light);
+   for(const side of [-1,1]){
+    const offset=side*size*(.27-level*.036);
+    drawEnergyPulse(ctx,x+offset,row,-Math.PI/2,accent,radius*2,radius*.56,.16+.72*light);
+   }
   }
-  for(const offset of [0,Math.PI]){
-   const a=angle+offset;
-   drawEnergyPulse(ctx,x+Math.cos(a)*span,y+Math.sin(a)*span*.38,a+Math.PI/2,color,radius*2.1,radius*.72,.78);
+  const rise=(t*.48)%1;
+  drawEnergyPulse(ctx,x,y+size*(.24-rise*.64),-Math.PI/2,accent,size*.23,radius*1.22,Math.sin(Math.PI*rise)*.60);
+ }else if(type==='boss'){
+  const charge=(t*(.43+(site.level||1)%3*.085))%1;
+  const originY=y-size*.18,flash=Math.pow(Math.sin(charge*Math.PI),4);
+  drawEnergyPulse(ctx,x,originY,0,color,size*.23,size*.17,.40+flash*.55);
+  for(const side of [-1,1]){
+   const reach=size*(.13+.30*charge),spread=side*reach;
+   const sparks=[[x,originY],[x+spread*.39,originY-size*.15],[x+spread*.64,originY-size*.10],[x+spread,originY-size*.29]];
+   const style=(site.level||1)%3;
+   if(style===1)path(ctx,sparks,color+Math.round(195*flash).toString(16).padStart(2,'0'),false,1.9);
+   if(style===2)drawEnergyPulse(ctx,x+spread*.62,originY-size*.16,side*charge,color,size*.22,radius*.82,flash*.84);
+   if(style===0)for(let i=0;i<3;i++){
+    const drift=(charge+i/3)%1,u=x+side*size*(.20+drift*.18),v=originY-size*(.12+drift*.34);
+    drawCyberverseLink(ctx,u,v,drift*Math.PI,radius*1.7,{shape:'prism',color});
+   }
+   drawEnergyPulse(ctx,x+spread,originY-size*(.10+.28*charge),side*.77,color,radius*(2.3+flash*1.3),radius*.81,1-charge);
   }
  }else{
   const phase=t*.50%1,angle=t*(1.25+(site.kind||0)*.25);
@@ -5979,7 +5979,7 @@ function drawSiteMarker(site,p,kind,color,now,active){
  if(landmark&&drawMeridianLandmark(site,p,landmark,kind,active,now))return;
  const skin=site.base?hqActive():null;
  const network=soloNetwork(site);
- const sprite=prestigeMapReady&&layerOf(site)==='city'?(prestigeSprites[site.base?'hq':site.boss?'boss':site.stock?'mine':'network']||activeHqImage(hqActive())):skin?activeHqImage(skin):network&&!site.boss?hardwareSprites.get(network.hardware):site.boss||site.pvpEnemy?mapSprites.get(40+site.model):site.ally?mapSprites.get(markerIndices.base):mapSprites.get(site.facility?20+facilityTypes[kind].art:markerIndices[kind]);
+ const sprite=site.facility?facilityMapArt(site):prestigeMapReady&&layerOf(site)==='city'?(prestigeSprites[site.base?'hq':site.boss?'boss':site.stock?'mine':'network']||activeHqImage(hqActive())):skin?activeHqImage(skin):network&&!site.boss?hardwareSprites.get(network.hardware):site.boss||site.pvpEnemy?mapSprites.get(40+site.model):site.ally?mapSprites.get(markerIndices.base):mapSprites.get(site.facility?20+facilityTypes[kind].art:markerIndices[kind]);
  ctx.save();
  if(site.base||site.facility||site.boss||site.ally||site.pvpEnemy){
   const size=structureSize(site);
@@ -5988,29 +5988,24 @@ function drawSiteMarker(site,p,kind,color,now,active){
    ctx.restore();
    return;
   }
-  ctx.fillStyle='#061813dc';ctx.beginPath();ctx.ellipse(p.x,p.y-2,size*.46,size*.17,0,0,Math.PI*2);ctx.fill();
-  ctx.strokeStyle=color+'72';ctx.lineWidth=1.4;
-  for(const scale of [1,.78]){
-   ctx.beginPath();ctx.ellipse(p.x,p.y-2,size*.46*scale,size*.17*scale,0,0,Math.PI*2);ctx.stroke();
+  if(!site.facility){
+   ctx.fillStyle='#061813dc';ctx.beginPath();ctx.ellipse(p.x,p.y-2,size*.46,size*.17,0,0,Math.PI*2);ctx.fill();
+   ctx.strokeStyle=color+'72';ctx.lineWidth=1.4;
+   for(const scale of [1,.78]){
+    ctx.beginPath();ctx.ellipse(p.x,p.y-2,size*.46*scale,size*.17*scale,0,0,Math.PI*2);ctx.stroke();
+   }
   }
-  if(site.facility)drawFacilityOrbit(site,p,size,color,now,false,kind==='locked');
   if(sprite){
    if(save.reclaimedBastions?.[site.id])ctx.filter='sepia(1) saturate(2.4) hue-rotate(305deg)';
    if(site.boss&&bossDefeated(site))ctx.globalAlpha=.40;else if(site.facility&&locked(site)&&!holdStatus(site))ctx.globalAlpha=.74;
    ctx.drawImage(sprite,p.x-size/2,p.y-size*.88,size,size);
    ctx.globalAlpha=1;ctx.filter='none';
   }else circle(ctx,p.x,p.y,10,color);
-  if(site.facility)drawFacilityOrbit(site,p,size,color,now,true,kind==='locked');
   if(skin){drawHqEffect(p,size,skin,now);}
   else drawBuildingMotion(site,p,size,site.boss?'boss':site.facility?'income':'attack',color,now,kind==='locked');
-  if(site.boss&&!bossDefeated(site)){
-   const y=p.y-size*.28,t=(reducedEffects.matches?0:now/1200)+site.sector;
-   ctx.strokeStyle=color+'80';ctx.lineWidth=1.35;ctx.beginPath();ctx.ellipse(p.x,y,size*.40,size*.12,0,t,t+3.7);ctx.stroke();
-   for(let i=0;i<2+site.model%3;i++)circle(ctx,p.x+Math.cos(t+i*2.4)*size*.37,y+Math.sin(t+i*2.4)*size*.16,2,color);
-  }
   if(save.reclaimedBastions?.[site.id]){circle(ctx,p.x+size*.34,p.y-5,6,'#3b080c');circle(ctx,p.x+size*.34,p.y-5,3.8,'#ff615e');}
   if(site.facility&&holdStatus(site)){circle(ctx,p.x+size*.34,p.y-5,5,'#071612');circle(ctx,p.x+size*.34,p.y-5,3.2,bastionWindow(save.holdings[site.id])?'#ffc36e':'#baff8a');}
-  if(active){ctx.strokeStyle=color;ctx.lineWidth=1.6;ctx.beginPath();ctx.ellipse(p.x,p.y-2,size*.49,size*.19,0,0,Math.PI*2);ctx.stroke();}
+  if(active&&!site.facility){ctx.strokeStyle=color;ctx.lineWidth=1.6;ctx.beginPath();ctx.ellipse(p.x,p.y-2,size*.49,size*.19,0,0,Math.PI*2);ctx.stroke();}
  }else{
   const baseSize=compactMarkerSize();
   const r=baseSize*.57;
@@ -6089,7 +6084,7 @@ function renderMap(now){
   for(const m of marches){
    if(m.fieldRally)continue;
    const style=m.reinforce?escortRoute:activeRouteStyle(m.haul?'gather':'attack');
-   drawFlowingRoute(m,wallTime,style,wallTime>=m.depart,trailActive());
+   drawFlowingRoute(m,wallTime,style,wallTime>=m.depart,marchSkinFor(m));
   }
   ctx.restore();
   const labels=[],activeTargets=new Set(marches.map(m=>m.id));
@@ -6109,7 +6104,7 @@ function renderMap(now){
    if(mapLayer==='city'&&site.base&&hqUpgradeReady())drawHqUpgradePulse(p,structureSize(site),now);
    drawSiteMarker(site,p,kind,color,now,site===selected||activeTargets.has(site.id));
    const report=targetScan(nodeScanKey(site));
-   if(enemy&&!report&&view.z>=.17){
+   if(enemy&&!site.facility&&!report&&view.z>=.17){
     const size=largeMapMarker(site)?structureSize(site):compactMarkerSize();
     const x=p.x,y=p.y-size*.40;
     ctx.save();ctx.strokeStyle='#ff91a6ce';ctx.fillStyle='#ed638923';ctx.lineWidth=1.3;
@@ -6147,7 +6142,7 @@ function renderMap(now){
   ctx.save();
   if(illustratedCity)clipMeridianHq();
   for(const m of marches){
-   const p=screenPoint(marchPosition(m,wallTime)),trail=trailActive();
+   const p=screenPoint(marchPosition(m,wallTime)),trail=marchSkinFor(m);
    if(m.fieldRally){drawRallyConvoy(m,p,now,wallTime);continue;}
    const style=m.reinforce?escortRoute:activeRouteStyle(m.haul?'gather':'attack');
    const tint=trail.id==='classic'?style.color:wallTime>=m.depart?trail.returning:trail.color;
@@ -6481,8 +6476,7 @@ function virusTierGate(virus,tier){
  return virusLabLevel(virus)<variant.hq?'Requires '+virus.building+' Lv. '+variant.hq:'';
 }
 function virusTierArt(virus,tier){
- if(save.prestige)return payloadArt(bots.indexOf(virus));
- return tier===1?payloadArt(bots.indexOf(virus)):'assets/virus-labs/'+virus.id+'-tier-'+tier+'.webp';
+ return 'assets/virus-labs/creatures/'+virus.id+'-'+tier+'.webp';
 }
 function virusTrainingCost(virus,n,tier){
  const base=batchCost(virus,n);
@@ -8040,15 +8034,15 @@ function hqActive(){
 }
 const texturedMarchArt={crown:'wafer-courier',mint:'disk-reader',arc:'pulse-router',violet:'encrypted-cache'};
 function cosmeticPath(item){
- if(item.craft&&texturedMarchArt[item.id])return 'assets/meridian-marches/'+texturedMarchArt[item.id]+'.webp';
+ if(item.craft&&texturedMarchArt[item.id])return 'assets/meridian-marches/'+texturedMarchArt[item.id]+'.webp?v=opaque-1';
  if(item.id==='cyberverse')return 'assets/vip-skins/cyberverse.jpg';
  if(item.globe)return 'assets/hq-globes/'+item.id+'.webp';
- if(item.craft)return 'assets/meridian-marches/'+item.id+'.webp';
+ if(item.craft)return 'assets/meridian-marches/'+item.id+'.webp?v=opaque-1';
  if(item.exchange)return 'assets/exchange/'+item.artId+'.webp';
  return 'assets/vip-skins/'+item.id+'.webp';
 }
 function cosmeticArt(item){
- return '<img class="cosmetic-model'+(item.globe||item.craft?' luminous-model':'')+'" alt="" src="'+cosmeticPath(item)+'">';
+ return '<img class="cosmetic-model'+(item.globe?' luminous-model':'')+'" alt="" src="'+cosmeticPath(item)+'">';
 }
 function marchSkinPreview(item){
  const glyphs={packet:'□',bolt:'ϟ',diamond:'◇',hex:'⬡',chevron:'»',prism:'✦'};
@@ -8058,17 +8052,17 @@ function marchSkinPreview(item){
 }
 function cosmeticCard(item,kind){
  const owned=cosmeticOwned(item),qualified=vipTier()>=item.min;
- const active=(kind==='hq'?hqActive():kind==='shields'?shieldSkin():kind==='operator'?operatorSkinActive():kind==='routes'?activeRouteStyle(item.mode):trailActive()).id===item.id;
+ const active=kind==='marches'?marchSkinLoadout()[marchSkinEdit]===item.id:(kind==='hq'?hqActive():kind==='shields'?shieldSkin():kind==='operator'?operatorSkinActive():kind==='routes'?activeRouteStyle(item.mode):trailActive()).id===item.id;
  const visual=kind==='routes'?'':kind==='hq'||kind==='shields'?skinPreviewArt(item,kind):kind==='marches'?marchSkinPreview(item):cosmeticArt(item);
  const routeSample=kind==='routes'?'<div class="route-preview vip-route-sample" data-route-shape="'+item.shape+'" style="--effect:'+item.color+'" aria-hidden="true"><span>'+item.glyph+'</span></div>':'';
  const applicable=!item.operator||item.operator===save.classId;
- let action=active?'Equipped':owned?(applicable?'Equip':'Owned · '+classes.find(c=>c.id===item.operator).name):qualified?'Unlock · '+item.price+' marks':'Requires VIP '+item.min;
+ let action=active?'Equipped':owned?(applicable?(kind==='marches'?'Equip in slot '+(marchSkinEdit+1):'Equip'):'Owned · '+classes.find(c=>c.id===item.operator).name):qualified?'Unlock · '+item.price+' marks':'Requires VIP '+item.min;
  if(!qualified&&!item.price)action='Requires VIP '+item.min;
  return '<article class="cosmetic-card '+(active?'active':'')+'" style="--skin-color:'+item.color+'"><div class="vip-skin-showcase">'+visual+routeSample+'</div><small class="vip-product-kicker">'+(item.min?'VIP '+item.min:'Standard')+' · '+(active?'Equipped':owned&&qualified?'In collection':!qualified?'Locked':'Permanent unlock')+'</small><h2>'+item.name+'</h2><p>'+(item.desc||'')+'</p><div class="preview-controls">'+(kind==='hq'||kind==='shields'||kind==='marches'?'<button data-cosmetic-preview="'+item.id+'">▷ Play animation</button>':'')+'<button '+(owned?'data-equip-cosmetic':'data-unlock-cosmetic')+'="'+item.id+'" '+(active||!qualified||owned&&!applicable||!owned&&save.vipMarks<item.price?'disabled':'')+'>'+action+'</button></div></article>';
 }
 function renderCosmetics(kind){
  const items=kind==='hq'?hqSkins:kind==='shields'?shieldSkins:kind==='operator'?operatorSkins:vipTrails;
- return '<div class="cosmetics-grid">'+items.filter(s=>!s.exchange).map(s=>cosmeticCard(s,kind)).join('')+'</div>';
+ return (kind==='marches'?renderMarchSkinSlots():'')+'<div class="cosmetics-grid">'+items.filter(s=>!s.exchange||kind==='marches'&&cosmeticOwned(s)).map(s=>cosmeticCard(s,kind)).join('')+'</div>';
 }
 function vipShopContent(){
  const categories=[
@@ -8081,6 +8075,8 @@ function vipShopContent(){
  return tabs+'<div class="vip-collection-title"><div><small>VIP Collection</small><h2>'+active[1]+'</h2></div><p>'+intro+'</p></div><div class="vip-shop-list">'+(cosmeticPage==='supplies'?vipStore():cosmeticPage==='routes'?renderRouteStyles():renderCosmetics(cosmeticPage))+'</div>';
 }
 function cosmeticAction(d){
+ if(d.marchSkinSlot!==undefined){marchSkinEdit=Number(d.marchSkinSlot);save.nextMarchSkinSlot=marchSkinEdit;return true;}
+ if(d.clearMarchSlot!==undefined){const slots=marchSkinLoadout();if(slots.filter(Boolean).length>1)slots[marchSkinEdit]=null;return true;}
  if(d.routeMode){routeMode=d.routeMode;return true;}
  if(d.cosmeticPage){cosmeticPage=d.cosmeticPage;$('deck').scrollTop=0;return true;}
  if(d.openCosmetics){openCosmetics(d.openCosmetics);return true;}
@@ -8088,11 +8084,11 @@ function cosmeticAction(d){
  const id=d.unlockCosmetic||d.equipCosmetic,hq=hqSkins.find(s=>s.id===id);
  const op=operatorSkins.find(item=>item.id===id);
  const shield=shieldSkins.find(t=>t.id===id),style=routeStyles.find(t=>t.id===id),item=hq||op||shield||style||vipTrails.find(t=>t.id===id);
- if(!item||item.exchange||vipTier()<item.min)return true;
+ if(!item||item.exchange&&!cosmeticOwned(item)||vipTier()<item.min)return true;
  if(d.unlockCosmetic&&!cosmeticOwned(item)&&save.vipMarks>=item.price){
   save.vipMarks-=item.price;save.cosmetics.push(item.id);notice(item.name+' unlocked.');
  }
- if(cosmeticOwned(item)){if(hq)save.hqSkin=id;else if(op){if(!op.operator||op.operator===save.classId)(save.classSkins??={})[save.classId]=id;}else if(shield)save.shieldSkin=id;else if(style)(save.routeEffects??={})[style.mode]=id;else save.trail=id;}
+ if(cosmeticOwned(item)){if(hq)save.hqSkin=id;else if(op){if(!op.operator||op.operator===save.classId)(save.classSkins??={})[save.classId]=id;}else if(shield)save.shieldSkin=id;else if(style)(save.routeEffects??={})[style.mode]=id;else equipMarchSkin(id);}
  return true;
 }
 function drawHqEffect(p,size,skin,now,g=ctx){
@@ -8168,21 +8164,34 @@ const virusMotions=[
  {name:'Armor deployment',period:3100},
  {name:'Shard orbit',period:2800}
 ];
-function drawVirusFrame(g,index,x,y,size,phase){
- const image=marchBotAssets[index],ink=bots[index].color;
- const angle=reducedEffects.matches?0:phase*Math.PI*2;
+function drawVirusActor(g,sprite,index,x,y,size,time,stage=false){
+ const ink=bots[index].color,rate=reducedEffects.matches?.48:1,t=time*rate;
+ const wave=Math.sin(t*4.2),strike=Math.pow(Math.max(0,wave),3);
+ const dx=index===0?wave*size*.12:index===1?strike*size*.16:Math.sin(t*4.5)*size*.16;
+ const dy=index===0?-wave*size*.055:index===1?-strike*size*.095:-Math.cos(t*5)*size*.072;
+ const roll=index===0?wave*.18:index===1?-strike*.14:Math.sin(t*4.5)*.20;
  g.save();
- g.globalCompositeOperation='screen';
- sceneSprite(g,image,x,y+Math.sin(angle)*size*.03,size,size,Math.sin(angle)*.035);
- g.globalCompositeOperation='source-over';
- if(!reducedEffects.matches){
-  for(let i=0;i<3;i++){
-   const orbit=angle+i*Math.PI*2/3;
-   const px=x+Math.cos(orbit)*size*.37,py=y+Math.sin(orbit)*size*.27;
-   drawEnergyPulse(g,px,py,orbit+Math.PI/2,ink,Math.max(3,size*.08),Math.max(1.5,size*.038),.69);
+ if(stage)drawEnergyPulse(g,x,y+size*.38,0,ink,size*.41,size*.11,.29);
+ if(index===2){
+  sceneSprite(g,sprite,x+dx-size*.17,y+dy+size*.025,size,size,roll,.24);
+  sceneSprite(g,sprite,x+dx-size*.095,y+dy,size,size,roll,.36);
+ }
+ g.translate(x+dx,y+dy);
+ g.scale(1+(index===0?.075*wave:.065*strike),1+(index===0?-.055*wave:.065*strike));
+ sceneSprite(g,sprite,0,0,size,size,roll);
+ if(stage){
+  for(let i=0;i<4;i++){
+   const u=(t*.76+i/4)%1;
+   const lx=index===1?size*(.13+u*.48):size*(-.16+u*.41);
+   const ly=index===1?size*(.26-u*.37):size*(.25-i*.16);
+   drawEnergyPulse(g,lx,ly,index===1?-.60:roll,ink,size*(index===1?.105:.070),size*.024,(1-u)*.74);
   }
+  if(index===0)drawEnergyPulse(g,size*.16,0,-.30,ink,size*.21,size*.052,.28+strike*.52);
  }
  g.restore();
+}
+function drawVirusFrame(g,index,x,y,size,phase){
+ drawVirusActor(g,marchBotAssets[index],index,x,y,size,phase*2.3);
 }
 
 function leadBot(march){
@@ -8191,7 +8200,7 @@ function leadBot(march){
 }
 function drawMarchSkin(g,p,angle,t,skin,animate=true,tint=skin.color,traveling=true,turn=0){
  const sprite=skinSprites.get(skin.id);
- const size=53+skin.fx*4,phase=animate?t:t*.48;
+ const size=64+skin.fx*5,phase=animate?t:t*.55;
  const bank=Math.sin(phase*3.7)*(animate?.19:.09)+Math.sin(turn)*(animate?.31:.13);
  const hover=animate?6+2.8*Math.sin(phase*3.2):4;
  g.save();g.translate(p.x,p.y);
@@ -8201,11 +8210,11 @@ function drawMarchSkin(g,p,angle,t,skin,animate=true,tint=skin.color,traveling=t
  // Clocked data blocks peel away from paired output ports behind the packet.
  if(traveling)for(const lane of [-1,1]){
   const y=lane*size*.16;
-  drawEnergyPulse(g,-size*.42,y,0,tint,size*.29,size*.046,.54);
+  drawEnergyPulse(g,-size*.42,y,0,tint,size*.37,size*.062,.85);
   for(let i=0;i<4;i++){
-   const age=(phase*2.05+i*.25+(lane<0?.15:0))%1;
+   const age=(phase*2.8+i*.25+(lane<0?.15:0))%1;
    const px=-size*(.34+.68*age),py=y*(1+age*.42);
-   g.save();g.globalAlpha*=.82*(1-age);
+   g.save();g.globalAlpha*=.98*(1-age*.88);
    drawCyberverseLink(g,px,py,age*.35,size*(.062-age*.026),{shape:skinTrails[skin.id]?.[0]||'packet',color:tint});
    g.restore();
   }
@@ -8215,12 +8224,10 @@ function drawMarchSkin(g,p,angle,t,skin,animate=true,tint=skin.color,traveling=t
  if(sprite){
   const edge=Math.min(sprite.naturalWidth,sprite.naturalHeight), artScale=edge?size/edge:0;
   const w=sprite.naturalWidth*artScale,h=sprite.naturalHeight*artScale;
-  g.globalCompositeOperation='screen';
   g.drawImage(sprite,-w/2,-h/2,w,h);
-  g.globalCompositeOperation='source-over';
   // A narrow scanner reflection crosses the hardware, leaving its texture legible.
   const scan=(phase*.80)%1;
-  drawEnergyPulse(g,size*(scan-.5)*.72,0,Math.PI/2,tint,size*.25,size*.023,.24);
+  drawEnergyPulse(g,size*(scan-.5)*.72,0,Math.PI/2,tint,size*.29,size*.028,.48);
  }else{
   drawEnergyPulse(g,0,0,0,tint,size*.38,size*.18,.68);
  }
@@ -8304,6 +8311,34 @@ const vipTrails=[
  ...extraTrails
 ];
 const trailActive=()=>vipTrails.find(t=>t.id===save.trail&&t.min<=vipTier()&&cosmeticOwned(t))||vipTrails[0];
+const allowedMarchSkin=id=>vipTrails.find(t=>t.id===id&&t.min<=vipTier()&&cosmeticOwned(t));
+function marchSkinLoadout(){
+ return save.marchSkinLoadout??=[trailActive().id,null,null];
+}
+let marchSkinEdit=0;
+function equipMarchSkin(id,slot=marchSkinEdit){
+ if(!allowedMarchSkin(id))return;
+ const equipped=marchSkinLoadout(),previous=equipped.indexOf(id);
+ if(previous>=0&&previous!==slot)[equipped[previous],equipped[slot]]=[equipped[slot],id];
+ else equipped[slot]=id;
+ save.nextMarchSkinSlot=slot;
+ if(slot===0)save.trail=id;
+}
+function nextMarchSkin(){
+ const slots=marchSkinLoadout();
+ for(let i=0;i<3;i++){
+  const slot=((save.nextMarchSkinSlot||0)+i)%3,skin=allowedMarchSkin(slots[slot]);
+  if(skin){save.nextMarchSkinSlot=(slot+1)%3;return skin.id;}
+ }
+ return trailActive().id;
+}
+const marchSkinFor=m=>allowedMarchSkin(m.skin)||trailActive();
+function renderMarchSkinSlots(){
+ return '<section class="march-paint-slots"><h3>March skin loadout</h3><small>Select a slot, then equip a skin. New marches rotate through your filled slots.</small><div class="segmented">'+marchSkinLoadout().map((id,i)=>{
+  const skin=allowedMarchSkin(id);
+  return '<button data-march-skin-slot="'+i+'" aria-pressed="'+(marchSkinEdit===i)+'"><b>Slot '+(i+1)+'</b><small>'+htmlText(skin?.name||'Empty')+'</small></button>';
+ }).join('')+'</div>'+(marchSkinLoadout()[marchSkinEdit]&&marchSkinLoadout().filter(Boolean).length>1?'<button data-clear-march-slot>Clear selected slot</button>':'')+'</section>';
+}
 const vipGoods=[
  {id:'reserve',name:'Reserve Crates',min:1,price:15,crates:3,desc:'Three Salvage Crates',use:'Store them in Items and open them when you need materials.',color:'#ffc27d'},
  {id:'research',name:'Research Grant',min:4,price:40,loot:[0,320,24],desc:'320 data and 24 cells',use:'Deposited immediately for your next research projects.',color:'#dca7ff'},
@@ -8985,7 +9020,7 @@ function sendReinforcement(site){
  if(!usableHero(briefHero)||save.alliance===null||sectorLock(sectorIndex(site.x,site.y),layerOf(site))||!rosterSize()||marchPoolFull())return;
  if(save.marches.some(m=>m.reinforce&&m.id===site.id&&m.alliance===save.alliance)||bots.some(b=>roster[b.id]>(save.bots[b.id]||0)))return;
  const path=itinerary(site),now=Date.now(),leg=heroTravel(briefHero,marchTravelTime(path.length,true)),duration=(90+Math.floor(perk('custodian',30)))*1000;
- save.marches.push({id:site.id,layer:layerOf(site),reinforce:true,alliance:save.alliance,bots:{...roster},survivors:{...roster},hero:briefHero,power:Math.floor(reinforcementPower()*(1+heroSkill(briefHero,'defense'))),
+ save.marches.push({id:site.id,layer:layerOf(site),reinforce:true,skin:nextMarchSkin(),alliance:save.alliance,bots:{...roster},survivors:{...roster},hero:briefHero,power:Math.floor(reinforcementPower()*(1+heroSkill(briefHero,'defense'))),
   start:now,arrive:now+leg,depart:now+leg+duration,end:now+leg*2+duration,...path});
  for(const b of bots)save.bots[b.id]=(save.bots[b.id]||0)-(roster[b.id]||0);
  save.peakMarches=Math.max(save.peakMarches,save.marches.length);
@@ -9267,7 +9302,7 @@ function vipAction(d){
  }
  if(d.trail){
   const t=vipTrails.find(item=>item.id===d.trail);
-  if(t&&vipTier()>=t.min&&cosmeticOwned(t))save.trail=t.id;
+  if(t&&vipTier()>=t.min&&cosmeticOwned(t))equipMarchSkin(t.id);
   return true;
  }
  if(d.vipBuy){
@@ -10012,7 +10047,7 @@ function dispatchAttack(node,automatic=false){
   if(pvpState().raid?.boss===node.id){pvpState().raid=null;pvpState().help=[];pvpState().next=now+45000;}
  }
  const operation=hauling?plan.duration:node.cityBoss?11500:node.pvpEnemy?9000:7200;
- save.marches.push({id:node.id,pool:marchPool(node),layer:layerOf(node),alliance:save.alliance,attackBoosted:power>0&&attackBoostFactor(now)>1,classId:effectiveClass(),classCreditBonus:perk('broker',.50),hero:packet,haul,miningAmount:plan?.capacity,crypto:haul?cryptoEstimate(node,haul):0,enemyDefense,odds,bots:assigned,survivors,tierSent,tierSurvivors,power,win,losses,start:now,arrive:now+leg,depart:now+leg+operation,end:now+leg*2+operation,...path,
+ save.marches.push({id:node.id,pool:marchPool(node),skin:nextMarchSkin(),layer:layerOf(node),alliance:save.alliance,attackBoosted:power>0&&attackBoostFactor(now)>1,classId:effectiveClass(),classCreditBonus:perk('broker',.50),hero:packet,haul,miningAmount:plan?.capacity,crypto:haul?cryptoEstimate(node,haul):0,enemyDefense,odds,bots:assigned,survivors,tierSent,tierSurvivors,power,win,losses,start:now,arrive:now+leg,depart:now+leg+operation,end:now+leg*2+operation,...path,
   bonus:captureBonus(mod)+heroSkill(briefHero,'loot')+(node.rally?(selectedRallyPlan()?.loot||0):0)+(!save.cleared[node.id]?perk('breaker',.10):0)});
  save.peakMarches=Math.max(save.peakMarches,save.marches.length);
  persist();notice((automatic?'Auto Hunt · ':hadShield?'Shield dropped · ':'')+'March sent to '+node.name+'.',hauling?'gather':hadShield?'warning':'attack');
@@ -10218,7 +10253,7 @@ function launchPlayerRally(job){
  const power=job.power+job.helpers.filter(h=>h.end<=job.end).reduce((sum,h)=>sum+h.power,0),defense=siteDefense(target),win=power>=defense;
  const sent=botTotals(job.bots),losses=Math.min(sent,Math.max(0,Math.ceil(sent*(win?.17:.55))-job.protection));
  const path=itinerary(target),leg=heroTravel(job.hero,marchTravelTime(path.length));
- save.marches.push({...job,...path,id:target.id,start:job.end,arrive:job.end+leg,depart:job.end+leg+9500,end:job.end+leg*2+9500,
+ save.marches.push({...job,...path,id:target.id,skin:nextMarchSkin(),start:job.end,arrive:job.end+leg,depart:job.end+leg+9500,end:job.end+leg*2+9500,
   layer:'alliance',alliance:job.team,enemyDefense:defense,win,power,losses,survivors:restoreFieldBots(job.bots,losses),fieldRally:true});
  save.peakMarches=Math.max(save.peakMarches,save.marches.length);
  fieldLog(fieldState(),'Your rally launched at '+target.name+' with '+power+' power.');
@@ -12088,7 +12123,7 @@ function hardwareArt(id,extra=''){
 }
 function loadSprite(src){const image=new Image();image.src=src;return image;}
 function payloadArt(index){
- return 'assets/cyberverse-ui/virus-'+(bots[index]||bots[0]).id+'.webp';
+ return virusTierArt(bots[index]||bots[0],1);
 }
 function cryptoBalance(){return Number(save.crypto)||0;}
 function cryptoEstimate(node,haul){
@@ -12708,10 +12743,14 @@ function renderEventCalendar(now){
   '<div><strong>'+eventRange(week,week+7*eventDay)+'</strong><small>UTC schedule</small></div><button data-event-week="1" aria-label="Next week" '+(eventWeekOffset>=4?'disabled':'')+'>›</button></div>'+
   '<div class="solo-event-days" aria-label="Choose a day">'+dates.map((at,i)=>'<button data-event-day="'+i+'" aria-pressed="'+(index===i)+'" '+(at===today?'aria-current="date"':'')+'>'+
    '<small>'+eventDayLabel.format(at)+'</small><strong>'+new Date(at).getUTCDate()+'</strong><span>'+schedule(at).length+'</span></button>').join('')+'</div>'+
-  '<h3>'+dateTitle+(date===today?' · Today':'')+'</h3><div class="solo-agenda">'+agenda.map(round=>{
+  '<h3>'+dateTitle+(date===today?' · Today':'')+'</h3><div class="command-event-cards">'+agenda.map(round=>{
    const config=eventSeries[round.id],stage=eventObjectives(round.id,date),status=now<round.start?'Upcoming':now>=round.end?'Finished':'Live';
-   return '<button data-event-open="'+round.id+'" data-event-start="'+round.start+'" data-event-date="'+date+'" style="--event-ink:'+config.ink+'">'+eventEmblem(round.id)+
-    '<span><b>'+config.title+'</b><small>'+stage.name+'</small><small>'+eventRange(round.start,round.end)+'</small></span><i data-status="'+status+'">'+status+'</i></button>';
+   const record=eventRecords()[round.key],points=record?.points||0;
+   const ready=config.goal.filter((goal,i)=>points>=goal&&!record?.claimed.includes(i)).length;
+   const next=config.goal.find(goal=>goal>points)||config.goal.at(-1);
+   return '<button data-event-open="'+round.id+'" data-event-start="'+round.start+'" data-event-date="'+date+'" style="--event-ink:'+config.ink+';--event-image:url(assets/events/briefings/'+round.id+'.webp)" class="command-event-card">'+
+    '<span class="command-event-status">'+status+(ready?' · '+ready+' reward'+(ready>1?'s':'')+' ready':'')+'</span><span class="command-event-description"><b>'+config.title+'</b><small>'+stage.name+' · '+eventRange(round.start,round.end)+'</small>'+
+    (status==='Live'?'<progress value="'+Math.min(points,next)+'" max="'+next+'" aria-label="Event points"></progress><small>'+points+' / '+next+' points</small>':'')+'</span></button>';
   }).join('')+'</div></section>';
 }
 function eventSelectedRound(now){return eventFocus===null?eventWindow(eventTab,now):eventWindow(eventTab,eventFocus);}
@@ -12729,7 +12768,7 @@ function renderEvents(){
  const score=entry?.points||0,goal=config.goal.find(n=>n>score)||config.goal.at(-1);
  const views='<div class="segmented" aria-label="Event pages">'+[['rewards','Briefing'],['rank','Rankings'],['results','Prize Vault']].map(([id,label])=>option('event-view',id,label,eventView)).join('')+'</div>';
  const status=live?'Ends in <time data-clock="'+round.end+'">'+queueClock({end:round.end})+'</time>':upcoming?'Upcoming':'Finished';
- return '<section class="event-hub event-briefing" data-event-series="'+eventTab+'" style="--event-ink:'+config.ink+'"><div class="circuit-breadcrumb"><button data-event-view="calendar">‹ Calendar</button></div>'+
+ return '<section class="event-hub event-briefing" data-event-series="'+eventTab+'" style="--event-ink:'+config.ink+';--event-backdrop:url(assets/events/briefings/'+eventTab+'.webp)"><div class="circuit-breadcrumb"><button data-event-view="calendar">‹ Calendar</button></div>'+
   '<header class="solo-event-mast solo-event-detail"><div><small>'+eventRange(round.start,round.end)+' · '+status+'</small><h2>'+config.title+'</h2><p>'+config.desc+'</p></div>'+eventEmblem(eventTab)+'</header>'+
   views+(live&&eventView==='rewards'?renderCircuitActivity(eventTab,now):'')+
   (eventView!=='rank'?(round.days>1?renderEventPlan(round,viewAt,live):renderEventObjectives(eventTab,viewAt)):'')+
@@ -13612,7 +13651,7 @@ function packExchangeAction(d){
   }
   if(d.exchangeEquip&&cosmeticOwned(item)){
    if(hqSkins.includes(item))save.hqSkin=item.id;
-   else save.trail=item.id;
+   else equipMarchSkin(item.id);
    notice(item.name+' equipped.');
   }
  }

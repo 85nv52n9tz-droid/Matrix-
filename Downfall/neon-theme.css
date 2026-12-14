@@ -485,3 +485,27 @@ body { --cyber-scene:url("assets/breakwater-city.webp"); }
 
 #deck .packet-hardware { mix-blend-mode:screen; }
 #world #mapMeta { white-space:normal; }
+
+#deck .virus-tier-stage::before { content:none; }
+#deck .virus-tier-stage .bot-portrait { inset:4px 33px 5px; }
+#deck .virus-tier-stage .bot-portrait img { mix-blend-mode:normal; opacity:1; }
+#deck .virus-tier-stage[data-locked=true] .bot-portrait img { filter:saturate(.72) brightness(.86); }
+#deck .march-preview-representative .cosmetic-model { mix-blend-mode:normal; }
+#deck .march-paint-slots { display:grid; gap:6px; padding:10px; margin:6px 0; border:1px solid #576798; border-radius:12px; background:#111f35; }
+#deck .march-paint-slots button { min-width:0; white-space:normal; padding:5px; }
+#deck .march-paint-slots button small { display:block; font-size:10px; }
+#world :is(#mapBuildTimer,#mapBuildTimer2,#mapResearchTimer) { color:#b9f3ed; overflow-wrap:anywhere; }
+
+.command-event-cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr)); gap:10px; }
+#deck .command-event-card {
+  position:relative; min-height:174px; overflow:hidden; display:flex; flex-direction:column;
+  justify-content:space-between; align-items:flex-start; padding:12px; text-align:left;
+  border:1px solid var(--event-ink); border-radius:13px;
+  background:linear-gradient(0deg,#080b19f7 3%,#0b132785 47%,#090e2620 70%),var(--event-image) center 43% / cover;
+}
+.command-event-status { padding:4px 7px; color:var(--event-ink); background:#0b1527ef; border:1px solid currentColor; border-radius:5px; font:700 10px system-ui; }
+.command-event-description { display:grid; gap:4px; width:100%; color:#f3f7ff; }
+.command-event-description b { font:800 21px/1.1 'Chakra Petch',system-ui; text-shadow:0 2px 8px #060713; }
+.command-event-description small { color:#d5e3fa; }
+.command-event-description progress { height:5px; width:100%; accent-color:var(--event-ink); }
+#deck .event-briefing .solo-event-detail { min-height:190px; background-position:center 40%; }
