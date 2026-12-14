@@ -27,17 +27,22 @@ cyberverseSilhouette.closePath();
 function hqOrbitTime(seconds){return seconds*(reducedEffects.matches?1.42:2.7);}
 
 const hqOrbits={
- standard:{count:18,rx:425,ry:126,tilt:48,rate:.84,width:13,gap:.20,lamp:'bar',metal:'#bd8f55',rail:1},
- cyberverse:{count:24,rx:414,ry:147,tilt:65,rate:.78,width:11,gap:.22,lamp:'fin',metal:'#9271bd',rail:0},
- jade:{count:28,rx:412,ry:102,tilt:-48,rate:-.78,width:15,gap:.32,lamp:'grid',metal:'#45825a',rail:1},
- aurora:{count:15,rx:423,ry:168,tilt:-67,rate:.93,width:10,gap:.42,lamp:'crystal',metal:'#54a3bc',rail:1},
- rift:{count:12,rx:430,ry:139,tilt:79,rate:-.92,width:16,gap:.49,lamp:'prism',metal:'#8858aa',rail:0},
- 'solar-throne':{count:16,rx:420,ry:120,tilt:35,rate:.64,width:18,gap:.27,lamp:'crown',metal:'#c79440',rail:2},
- 'exchange-aurora':{count:22,rx:402,ry:174,tilt:42,rate:-.83,width:13,gap:.23,lamp:'double',metal:'#83a5a9',rail:1},
- 'exchange-forge':{count:14,rx:416,ry:108,tilt:-10,rate:.64,width:18,gap:.19,lamp:'bolts',metal:'#a16644',rail:2},
- 'exchange-lens':{count:32,rx:422,ry:130,tilt:-79,rate:.77,width:9,gap:.35,lamp:'lens',metal:'#6379b3',rail:2},
- 'exchange-ember':{count:11,rx:417,ry:143,tilt:30,rate:-.73,width:18,gap:.38,lamp:'vent',metal:'#b47954',rail:1}
+ standard:{count:14,rx:425,ry:126,tilt:48,rate:.84,width:13,gap:.20,lamp:'bar',metal:'#bd8f55',rail:1},
+ cyberverse:{count:16,rx:414,ry:147,tilt:65,rate:.78,width:11,gap:.22,lamp:'fin',metal:'#9271bd',rail:0},
+ jade:{count:18,rx:412,ry:102,tilt:-48,rate:-.78,width:15,gap:.32,lamp:'grid',metal:'#45825a',rail:1},
+ aurora:{count:11,rx:423,ry:168,tilt:-67,rate:.93,width:10,gap:.42,lamp:'crystal',metal:'#54a3bc',rail:1},
+ rift:{count:9,rx:430,ry:139,tilt:79,rate:-.92,width:16,gap:.49,lamp:'prism',metal:'#8858aa',rail:0},
+ 'solar-throne':{count:10,rx:420,ry:120,tilt:35,rate:.64,width:18,gap:.27,lamp:'crown',metal:'#c79440',rail:2},
+ 'exchange-aurora':{count:14,rx:402,ry:174,tilt:42,rate:-.83,width:13,gap:.23,lamp:'double',metal:'#83a5a9',rail:1},
+ 'exchange-forge':{count:11,rx:416,ry:108,tilt:-10,rate:.64,width:18,gap:.19,lamp:'bolts',metal:'#a16644',rail:2},
+ 'exchange-lens':{count:13,rx:422,ry:130,tilt:-79,rate:.77,width:9,gap:.35,lamp:'lens',metal:'#6379b3',rail:2},
+ 'exchange-ember':{count:9,rx:417,ry:143,tilt:30,rate:-.73,width:18,gap:.38,lamp:'vent',metal:'#b47954',rail:1}
 };
+const hqRingArtwork=Object.fromEntries(Object.keys(hqOrbits).map(id=>{
+ const image=new Image();
+ image.src='assets/hq-orbits/'+id+'.webp';
+ return [id,image];
+}));
 function cyberverseOrbitPoint(angle,orbit,offset=0){
  const x=Math.cos(angle);
  return [450+(orbit.rx+offset)*x,337+(orbit.ry+offset*.27)*Math.sin(angle)+orbit.tilt*x];
@@ -63,7 +68,7 @@ function drawHqRingDetail(g,length,orbit,ink){
    break;
  }
 }
-function drawCyberverseRing(g,seconds,front,highlight,ink,orbit){
+function drawCyberverseRing(g,seconds,front,highlight,ink,orbit,sprite){
  const step=Math.PI*2/orbit.count,leader=seconds*orbit.rate;
  g.save();
  if(orbit.rail){
@@ -83,12 +88,21 @@ function drawCyberverseRing(g,seconds,front,highlight,ink,orbit){
   const [x,y]=cyberverseOrbitPoint(angle,orbit),[u,v]=cyberverseOrbitPoint(end,orbit);
   const length=Math.hypot(u-x,v-y),w=orbit.width;
   g.save();g.translate(x,y);g.rotate(Math.atan2(v-y,u-x));
-  const plate=g.createLinearGradient(0,-w,0,w);
-  plate.addColorStop(0,orbit.metal);plate.addColorStop(.48,'#211d32');plate.addColorStop(1,orbit.metal);
-  g.beginPath();g.moveTo(0,-w*.72);g.lineTo(length*.87,-w);g.lineTo(length,0);
-  g.lineTo(length*.88,w*.78);g.lineTo(0,w*.74);g.closePath();
-  g.fillStyle=plate;g.fill();g.strokeStyle=ink+'b0';g.lineWidth=highlight*.46;g.stroke();
-  drawHqRingDetail(g,length,orbit,i<2?'#fff4ff':ink);
+  if(sprite?.complete&&sprite.naturalWidth){
+   const height=w*4.50,span=Math.max(length+10,height*.69);
+   g.drawImage(sprite,(length-span)/2,-height*.52,span,height);
+   if(i===0){
+    g.fillStyle='#fff6ed';g.shadowColor=ink;g.shadowBlur=10;
+    g.fillRect(length*.29,-2,Math.max(4,length*.42),4);
+   }
+  }else{
+   const plate=g.createLinearGradient(0,-w,0,w);
+   plate.addColorStop(0,orbit.metal);plate.addColorStop(.48,'#211d32');plate.addColorStop(1,orbit.metal);
+   g.beginPath();g.moveTo(0,-w*.72);g.lineTo(length*.87,-w);g.lineTo(length,0);
+   g.lineTo(length*.88,w*.78);g.lineTo(0,w*.74);g.closePath();
+   g.fillStyle=plate;g.fill();g.strokeStyle=ink+'b0';g.lineWidth=highlight*.46;g.stroke();
+   drawHqRingDetail(g,length,orbit,i<2?'#fff4ff':ink);
+  }
   g.restore();
  }
  for(let i=0;i<6;i++){
@@ -102,14 +116,14 @@ function drawCyberverseRing(g,seconds,front,highlight,ink,orbit){
 }
 
 function drawCyberverseHq(g,sprite,x,y,size,seconds,skin){
- const orbit=hqOrbits[skin.id]||hqOrbits.standard,ink=skin.color;
+ const orbit=hqOrbits[skin.id]||hqOrbits.standard,ink=skin.color,spriteRing=hqRingArtwork[skin.id];
  g.save();g.translate(x-size*.5,y-size*.5);g.scale(size/900,size/900);
  const highlight=Math.max(3,550/size);
- g.save();g.globalAlpha=.68;drawCyberverseRing(g,seconds,false,highlight,ink,orbit);g.restore();
+ g.save();g.globalAlpha=.68;drawCyberverseRing(g,seconds,false,highlight,ink,orbit,spriteRing);g.restore();
  g.save();
  if(skin.id==='cyberverse')g.clip(cyberverseSilhouette);
  g.drawImage(sprite,0,0,900,900);
  g.restore();
- drawCyberverseRing(g,seconds,true,highlight,ink,orbit);
+ drawCyberverseRing(g,seconds,true,highlight,ink,orbit,spriteRing);
  g.restore();
 }
