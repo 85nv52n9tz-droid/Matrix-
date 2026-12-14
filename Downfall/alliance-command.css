@@ -164,3 +164,18 @@
 .ac-scene-title {position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .aw-hq .aw-directory-head,.aw-hq .ac-hero {height:auto;position:relative;z-index:auto}
 .aw-hq-tabs {position:sticky;top:0;z-index:4;padding:5px 3px;background:#091625f5;border-radius:8px}
+.ac-overview .ac-district {background:#060e20 url("assets/alliance-command/command-horizon.webp") center 6% / 100% auto no-repeat}
+@media (max-width:720px) and (orientation:portrait) {
+ .ac-overview .ac-district {background-size:auto 53%}
+ .ac-overview .ac-district-art {transform:translateY(-10%) scaleY(1.2);mask-image:linear-gradient(transparent 12%,#000 30%)}
+ .ac-overview .ac-district-effects {transform:translateY(-10%) scaleY(1.2)}
+ .ac-overview .ac-landmark {top:calc(var(--phone-y) * 1.2 - 20%)}
+}
+@media (max-width:720px) and (orientation:portrait) {
+ .ac-overview .ac-district {background:#060e20}
+ .ac-overview .ac-district-picture::after {
+  content:"";position:absolute;inset:0 0 auto;height:30%;z-index:-1;pointer-events:none;
+  background:url("assets/alliance-command/command-horizon.webp") center 54% / cover no-repeat;
+  mask-image:linear-gradient(#000 0%,#000 52%,transparent 93%);
+ }
+}

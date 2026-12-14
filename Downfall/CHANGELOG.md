@@ -1,5 +1,10 @@
 # VICE changelog
 
+## HQ Campus 2.2.2
+
+- Added seven freestanding building illustrations, streamlined their detail screens, and replaced the campus status strip with a short Breakwater story.
+- Enlarged the portrait Alliance district and added a distant harbour skyline.
+
 ## HQ Campus 2.2.1
 
 - Moved Command HQ tabs to the top and redesigned solo building detail pages with focused campus views and compact upgrade controls.

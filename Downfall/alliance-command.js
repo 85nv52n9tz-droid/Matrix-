@@ -1,6 +1,6 @@
 /* VICE Alliance Command. The campaign stores one local world per player. */
 const allianceCommand = (() => {
- const version='2.2.1', playerId='operator', hour=3600000, day=24*hour;
+ const version='2.2.2', playerId='operator', hour=3600000, day=24*hour;
  const ranks=['Recruit','Runner','Specialist','Executor','Director'];
  const defaults={invite:3,review:3,manage:4,announce:3,research:3,build:3,war:3};
  const colours=['#67e8f9','#b9a1ff','#8ef4b3','#ffd187'];

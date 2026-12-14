@@ -195,14 +195,18 @@ const { chromium }=require('playwright');
  console.log('Max Alliance unlocks level 30 and all 15 technologies without affecting HQ or granting duplicate XP');
  await page.evaluate(()=>openMainTab('hideout'));
  assert.equal(await page.locator('.solo-campus-pin').count(),7);
- assert.equal(await page.locator('.solo-campus-controls dt').count(),4);
- assert.equal(await page.locator('.solo-campus-controls button').count(),0);
+ assert.equal(await page.locator('.solo-campus-controls').count(),0);
+ assert.match(await page.locator('.solo-campus-story').textContent(),/Breakwater/);
  for(const id of ['salvage','server','cells','lab','bunks','yard','core']){
   await page.locator('[data-solo-lot="'+id+'"]').click();
   assert.equal(await page.locator('.solo-room[data-room="'+id+'"] .solo-room-art img').count(),1);
   assert.equal(await page.locator('.solo-room .interior-stage').count(),0);
   assert.equal(await page.locator('.solo-room [data-build="'+id+'"]').count(),1);
-  await page.locator('.solo-room [data-base-map]').click();
+  assert.equal(await page.locator('.solo-room [data-base-map]').count(),0);
+  const image=page.locator('.solo-room-art img');
+  await image.evaluate(img=>img.decode());
+  assert.match(await image.getAttribute('src'),new RegExp('/'+id+'\\.webp$'));
+  await page.locator('#gameBack').click();
  }
 
  await page.locator('[data-solo-lot=core]').click();
