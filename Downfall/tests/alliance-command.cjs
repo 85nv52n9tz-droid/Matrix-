@@ -205,7 +205,7 @@ const { chromium }=require('playwright');
   assert.equal(await page.locator('.solo-room [data-base-map]').count(),0);
   const image=page.locator('.solo-room-art img');
   await image.evaluate(img=>img.decode());
-  assert.match(await image.getAttribute('src'),new RegExp('/'+id+'\\.webp$'));
+  assert.match(await image.getAttribute('src'),new RegExp('/'+id+'\\.webp(?:[?]|$)'));
   await page.locator('#gameBack').click();
  }
 

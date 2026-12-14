@@ -6913,7 +6913,7 @@ function soloFacilityRoom(f){
  }[f.id]||'';
  const note=f.id==='core'?'Increase your power and deployment limits and unlock the next HQ tier.':f.desc;
  return '<section class="hq-facility-detail solo-room" data-room="'+f.id+'" style="--room-ink:'+lot.ink+'">'+
-  '<figure class="solo-room-art"><img src="assets/cyberverse-ui/solo-facilities/'+f.id+'.webp" alt="'+htmlText(f.name)+'">'+timer+'</figure>'+
+  '<figure class="solo-room-art"><img src="assets/cyberverse-ui/solo-facilities/'+f.id+'.webp?v=2.2.3" alt="'+htmlText(f.name)+'">'+timer+'</figure>'+
   '<div class="solo-room-controls"><div class="solo-room-caption">'+hardwareArt(f.id)+'<div><small>'+htmlText(f.label)+'</small><h2>'+htmlText(f.name)+'</h2></div><b>'+(rank?'Lv. '+rank:'Unbuilt')+'</b></div>'+
   '<p>'+htmlText(note)+'</p>'+productionInfo+controls+(gate&&!job?'<small class="solo-room-gate">'+htmlText(gate)+'</small>':'')+
   (f.id==='core'?soloKernelRequirements():'')+(subAction?'<div class="solo-room-extra">'+subAction+'</div>':'')+'</div>'+
