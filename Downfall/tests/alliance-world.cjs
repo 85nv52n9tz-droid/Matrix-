@@ -27,9 +27,31 @@ await p.evaluate(()=>{
  check(!w.construct('beacon',{x:point.x,y:point.y+610},now),'beacon chain');
  w.completeConstruction(n.beacons[1].buildEnd);
  check(w.connectivity(n).length===3,'three connected nodes');
+ Object.assign(view,{x:point.x,y:point.y+300,z:.52});
+ const trace=(frame)=>{
+  const tracks={boundary:[],link:[]},original={lineTo:ctx.lineTo,beginPath:ctx.beginPath,stroke:ctx.stroke};
+  let points=[];
+  ctx.beginPath=function(){points=[];return original.beginPath.call(this);};
+  ctx.lineTo=function(x,y){points.push([x,y]);return original.lineTo.call(this,x,y);};
+  ctx.stroke=function(){
+   if(this.strokeStyle==='#ffdb66')tracks.boundary.push(points);
+   if(this.strokeStyle==='#dcfaff')tracks.link.push(points);
+   return original.stroke.call(this);
+  };
+  try{w.draw(frame,now);return tracks;}
+  finally{Object.assign(ctx,original);}
+ };
+ const fxA=trace(1000),fxB=trace(1500);
+ check(fxA.boundary.length===2&&fxA.link.length===2,'both live beacons have gold rings and electrical connections');
+ check(JSON.stringify(fxA.boundary)!==JSON.stringify(fxB.boundary)&&JSON.stringify(fxA.link)!==JSON.stringify(fxB.link),'rings and links move over successive frames');
+ Object.defineProperty(reducedEffects,'matches',{value:true,configurable:true});
+ try{check(JSON.stringify(trace(1000))===JSON.stringify(trace(1500)),'reduced-motion rings and links stay static');}
+ finally{delete reducedEffects.matches;}
+
  check(w.issue('beacon',{x:point.x+1300,y:point.y}).includes('Connect'),'disconnected beacon rejected');
  n.beacons[0].hp=0;w.repair(n.beacons[0]);n.beacons[0].hp=0;
  check(w.connectivity(n).length===1,'downstream disconnected');
+ const inactive=trace(1000);check(!inactive.boundary.length&&!inactive.link.length,'disconnected beacons lose the active ring and link effects');
  check(!w.deployed(),'no automatic member HQ');
  check(w.relocate(w.middle()).includes('connected territory'),'cannot relocate to nexus');
  check(!w.relocate({x:point.x+125,y:point.y+93}),'relocate inside coverage');

@@ -1,5 +1,9 @@
 # VICE changelog
 
+## Alliance World 2.2.6
+
+- Restored rotating gold zigzag coverage rings for active beacons and added electrical data pulses to connected links. Reduced-motion mode keeps both effects static.
+
 ## HQ Campus 2.2.5
 
 - Removed the grid behind facility interiors and docked the redesigned, building-coloured upgrade panels above the game navigation.

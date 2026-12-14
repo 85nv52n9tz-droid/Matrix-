@@ -24,13 +24,13 @@ const allianceWorld=(()=>{
   if(!n)return [];
   const hit=cache.get(n);
   if(hit?.revision===networksRevision)return hit.connected;
-  const connected=operational(n.hq)?[n.hq]:[],pending=n.beacons.filter(operational);
+  const connected=operational(n.hq)?[n.hq]:[],pending=n.beacons.filter(operational),sources=new Map();
   for(let i=0;i<connected.length;i++){
    for(let j=pending.length-1;j>=0;j--)if(distance(connected[i],pending[j])<=radius(connected[i])){
-    connected.push(pending[j]);pending.splice(j,1);
+    sources.set(pending[j],connected[i]);connected.push(pending[j]);pending.splice(j,1);
    }
   }
-  cache.set(n,{revision:networksRevision,connected});return connected;
+  cache.set(n,{revision:networksRevision,connected,sources});return connected;
  }
  const covers=(n,p)=>connectivity(n).some(b=>distance(b,p)<=radius(b));
  const capacity=n=>n?.hq?capacities[n.hq.level-1]:0;
@@ -923,30 +923,94 @@ const allianceWorld=(()=>{
  function structures(){
   return Object.entries(state().networks).flatMap(([owner,n])=>all(n).map(b=>Object.assign(b,{owner})));
  }
+ function beaconBoundary(point,r,now,seed,motion){
+  ctx.beginPath();
+  ctx.arc(point.x,point.y,r,0,Math.PI*2);
+  ctx.strokeStyle='#e8b94b70';ctx.lineWidth=1;ctx.stroke();
+  const count=clamp(Math.round(r*.9),32,120),phase=motion?now/1700:0,step=Math.PI*2/count;
+  const jag=clamp(r*.022,1.2,4.1);
+  ctx.beginPath();
+  for(let i=0;i<count;i++){
+   const angle=i*step+phase;
+   const offset=(i%2?1:-1)*jag*(.55+.45*Math.sin(i*5.7+seed)**2);
+   const x=point.x+Math.cos(angle)*(r+offset),y=point.y+Math.sin(angle)*(r+offset);
+   if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+  }
+  ctx.closePath();
+  ctx.lineJoin='round';
+  ctx.strokeStyle='#ffb52639';ctx.lineWidth=5;ctx.stroke();
+  ctx.strokeStyle='#ffdb66';ctx.lineWidth=1.2;ctx.stroke();
+  if(!motion||r<32)return;
+  ctx.beginPath();ctx.arc(point.x,point.y,r,phase+seed,phase+seed+.40);
+  ctx.strokeStyle='#fff3b6';ctx.lineWidth=2.1;ctx.stroke();
+ }
+ function beaconConnection(a,b,ink,now,seed,motion){
+  const dx=b.x-a.x,dy=b.y-a.y,length=Math.hypot(dx,dy);
+  if(length<3)return;
+  const nx=-dy/length,ny=dx/length,segments=clamp(Math.ceil(length/11),8,36);
+  const phase=motion?now/210:0,amplitude=clamp(length*.027,1.5,5.8);
+  ctx.lineCap='round';ctx.lineJoin='round';
+  ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);
+  ctx.strokeStyle=ink+'33';ctx.lineWidth=6;ctx.stroke();
+  ctx.beginPath();
+  for(let i=0;i<=segments;i++){
+   const u=i/segments,fade=Math.sin(Math.PI*u);
+   const twist=Math.sin(u*15-phase+seed)*.8+Math.sin(i*3.7+Math.floor(phase)+seed)*.42;
+   const offset=amplitude*twist*fade;
+   const x=a.x+dx*u+nx*offset,y=a.y+dy*u+ny*offset;
+   if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+  }
+  ctx.strokeStyle=ink+'93';ctx.lineWidth=2;ctx.stroke();
+  ctx.strokeStyle='#dcfaff';ctx.lineWidth=.75;ctx.stroke();
+  if(!motion||length<28)return;
+  const pulses=length>140?3:2;
+  for(let i=0;i<pulses;i++){
+   const u=(now/1550+i/pulses+seed*.037)%1;
+   const x=a.x+dx*u,y=a.y+dy*u,roll=u*16-phase;
+   ctx.beginPath();
+   ctx.ellipse(x,y,4.5,2.4,Math.atan2(dy,dx)+Math.sin(roll)*.45,0,Math.PI*2);
+   ctx.fillStyle=ink;ctx.fill();
+   circle(ctx,x,y,1.45,'#fbfeff');
+  }
+ }
  function drawTerritory(now){
-  const m=mapScale();
+  const m=mapScale(),motion=!reducedEffects.matches;
+  const visible=(p,pad)=>p.x+pad>=0&&p.y+pad>=0&&p.x-pad<=view.width&&p.y-pad<=view.height;
+  ctx.save();
   for(const [id,n] of Object.entries(state().networks)){
-   const connected=connectivity(n),ink=id===own()?'#67ddff':'#bf7eff';
+   const connected=connectivity(n),ink=id===own()?'#67ddff':'#bf7eff',sources=cache.get(n).sources;
+   for(const b of connected){
+    const p=screenPoint(b),r=radius(b)*m;
+    if(visible(p,r+6))circle(ctx,p.x,p.y,r,ink+'12');
+   }
+   for(const b of connected){
+    const source=sources.get(b);
+    if(!source)continue;
+    const a=screenPoint(source),p=screenPoint(b),margin=8;
+    if(Math.max(a.x,p.x)<-margin||Math.max(a.y,p.y)<-margin||Math.min(a.x,p.x)>view.width+margin||Math.min(a.y,p.y)>view.height+margin)continue;
+    beaconConnection(a,p,ink,now,b.id,motion);
+   }
+   for(const b of connected){
+    const p=screenPoint(b),r=radius(b)*m;
+    if(!visible(p,r+6))continue;
+    if(b.kind==='beacon')beaconBoundary(p,r,now,b.id,motion);
+    else{
+     ctx.beginPath();ctx.arc(p.x,p.y,r,0,Math.PI*2);ctx.strokeStyle=ink+'85';ctx.lineWidth=1;ctx.stroke();
+    }
+   }
    for(const b of all(n)){
     if(b.dismantled)continue;
-    const p=screenPoint(b),r=radius(b)*m;
-    if(p.x+r<0||p.y+r<0||p.x-r>view.width||p.y-r>view.height)continue;
-    if(connected.includes(b)){
-     circle(ctx,p.x,p.y,r,ink+'17');
-     ctx.strokeStyle=ink+'85';ctx.beginPath();ctx.arc(p.x,p.y,r,0,Math.PI*2);ctx.stroke();
-     if(b!==n.hq){
-      const source=connected.slice(0,connected.indexOf(b)).find(a=>distance(a,b)<=radius(a));
-      if(source){const a=screenPoint(source);path(ctx,[[a.x,a.y],[p.x,p.y]],ink+'70');}
-     }
-    }
+    const p=screenPoint(b),size=Math.max(30,(b.kind==='hq'?145:86)*m);
+    if(!visible(p,size))continue;
     if(b.siege)circle(ctx,p.x,p.y,Math.max(14,60*m),'#fbc07d60');
-    sprite(b.kind==='hq'?0:1,p,Math.max(30,(b.kind==='hq'?145:86)*m),b.buildEnd?.55:b.hp?1:.25);
+    sprite(b.kind==='hq'?0:1,p,size,b.buildEnd?.55:b.hp?1:.25);
    }
   }
   if(preview){
    const p=screenPoint(preview.point);
    circle(ctx,p.x,p.y,(preview.kind==='hq'?440:350)*m,preview.valid?'#58edb346':'#ff697644');
   }
+  ctx.restore();
  }
  const images={};
  function sprite(key,p,size,alpha=1){
