@@ -3776,7 +3776,7 @@ body:has(#world:not([hidden])) #toast{bottom:calc(var(--map-nav) + 14px + env(sa
 @media(prefers-reduced-motion:reduce){.sector-manifest img{animation:none}}
 
 </style>
-<link rel="stylesheet" href="neon-theme.css?v=matrix-command-3">
+<link rel="stylesheet" href="neon-theme.css?v=blackglass-archives-1">
 <script src="cyberverse-hq.js?v=signature-6"></script>
 </head>
 <body class="world-open">
@@ -4424,7 +4424,7 @@ function openMainTab(next){
  if(next==='alliance'){alliancePage='overview';fieldFilter='action';fieldReview=null;}
  if(next==='missions'){missionView='daily';hqMissionPage=0;contractBand=0;}
  if(next==='signals')nodeView='attack';
- if(next==='championship')championshipPane='circuit';
+ if(next==='championship')championshipPane='archives';
  if(next==='events'){eventTab='daily';eventView='calendar';eventWeekOffset=0;eventFocus=null;eventDayIndex=null;}
  if(next==='ranks')rankMode='players';
  if(next==='infection'){infectionView='map';infectionChoice='standard';infectionMotion=null;}
@@ -6403,7 +6403,7 @@ function researchGate(node){
 function researchDuration(node){
  const rank=techRank(node.id);
  const base=Math.min(43200000,(15000+6500*node.hq*node.hq)*Math.pow(2.4,rank));
- return Math.round(base*(1-perk('architect',.40))*(1-exchangeSkinBonus('research'))/(1+supplyEffects.server.value()));
+ return Math.round(base*(1-archiveBonus('signal',.12))*(1-perk('architect',.40))*(1-exchangeSkinBonus('research'))/(1+supplyEffects.server.value()));
 }
 const troopCount=()=>bots.reduce((sum,b)=>sum+(save.bots[b.id]||0),0)+reservedBots()+trainingJobs().reduce((sum,job)=>sum+job.count,0);
 const troopCap=()=>10+level('bunks')*5+level('yard')*3+(premiumActive('training')?12:0);
@@ -6730,10 +6730,10 @@ function operatorLoadout(){
 }
 const percent=n=>Math.round(n*100)+'%';
 const assaultFlat=mod=>8+4*rigTier(0)+(mod==='amp'?22+10*(modRank('amp')-1):0);
-const assaultFactor=()=>(1+.12*techRank('pressure')+campaignBonus('attack'))*(1+perk('breaker',.32)+perk('warden',.08));
+const assaultFactor=()=>(1+.12*techRank('pressure')+campaignBonus('attack')+archiveBonus('security',.10))*(1+perk('breaker',.32)+perk('warden',.08));
 const preservedBots=mod=>techRank('stealth')+campaignBonus('protect')+(mod==='cloak'?modRank('cloak'):0)+Math.min(3+(fittedMk(1)-1),rigTier(1)-equippedChipTier(1))+equippedChipTier(1)+Math.floor(perk('warden',2)+perk('medic',3));
 const marchSpeed=()=>1+campaignBonus('speed')+.08*rigTier(5)+(save.alliance===2?.10:0)+perk('runner',.40)+vipTier()*.01+allianceTechBenefit('logistics')/100+districtBonuses('speed')+exchangeSkinBonus('march')+sectorOwnedBonus('march');
-const harvestBonus=()=>campaignBonus('mining')+perk('salvager',.50)+supplyEffects.salvage.value()+.08*rigTier(2)+vipPerk()+([3,guildIndex].includes(save.alliance)?.05:0)+allianceTechBenefit('spoils')/100+currentTerritoryBonus('Forge',.12)+districtBonuses('mining')+sectorOwnedBonus('mining');
+const harvestBonus=()=>archiveBonus('foundry',.15)+campaignBonus('mining')+perk('salvager',.50)+supplyEffects.salvage.value()+.08*rigTier(2)+vipPerk()+([3,guildIndex].includes(save.alliance)?.05:0)+allianceTechBenefit('spoils')/100+currentTerritoryBonus('Forge',.12)+districtBonuses('mining')+sectorOwnedBonus('mining');
 const productionBonus=(at=Date.now())=>campaignBonus('production')+(save.alliance!==null?campaignBonus('allianceProduction'):0)+.12*techRank('yield')+.06*rigTier(4)+(save.alliance===0?.08:0)+perk('architect',.20,at)+.01*vipTier()+allianceTechBenefit('network')/100+currentTerritoryBonus('Shield',.10)+objectiveProductionBonus(at)+districtBonuses('production')+sectorOwnedBonus('production');
 const scanRange=()=>420+100*rigTier(3)+Math.floor(perk('runner',160)+perk('seer',260))+sectorOwnedBonus('scan');
 const captureBonus=mod=>campaignBonus('loot')+(mod==='cache'?.15+.07*(modRank('cache')-1):0)+vipPerk()+.08*rigTier(2)+(save.alliance===1?.08:0)+allianceTechBenefit('spoils')/100+perk('broker',.25)+districtBonuses('loot')+sectorOwnedBonus('loot');
@@ -12299,9 +12299,9 @@ function drawHardwareSilkscreen(g,sector,signal,metal){
 
 const championshipInterval=45000,championshipCatchUp=12;
 const championshipHardware=[
- {id:'overclock',name:'Pulse Overclocker',fragment:'Pulse fragments',cost:9,stat:'power',bonus:.18,label:'+18% attack',ink:'#ff9eb8',clue:'The switch only exposes its timing keys after a second burst.'},
- {id:'shield',name:'Aegis Co-processor',fragment:'Shield fragments',cost:11,stat:'guard',bonus:.26,label:'+26% defense',ink:'#abb9ff',clue:'A parity chip can reroute a failing shield bank without losing its state.'},
- {id:'extractor',name:'Flux Extractor',fragment:'Flux fragments',cost:13,stat:'mining',bonus:.25,label:'+25% mining speed',ink:'#8cf3ce',clue:'The reserve controller alternates read and extraction windows.'}
+ {id:'overclock',name:'Pulse Overclocker',fragment:'Pulse fragments',cost:45,stat:'power',bonus:.18,label:'+18% attack',ink:'#ff9eb8',clue:'The switch only exposes its timing keys after a second burst.'},
+ {id:'shield',name:'Aegis Co-processor',fragment:'Shield fragments',cost:60,stat:'guard',bonus:.26,label:'+26% defense',ink:'#abb9ff',clue:'A parity chip can reroute a failing shield bank without losing its state.'},
+ {id:'extractor',name:'Flux Extractor',fragment:'Flux fragments',cost:75,stat:'mining',bonus:.25,label:'+25% mining speed',ink:'#8cf3ce',clue:'The reserve controller alternates read and extraction windows.'}
 ];
 const championshipNetworks=[
  {name:'Glass Relay',guard:.90,attack:.55,fragments:[0,2]},
@@ -12309,7 +12309,7 @@ const championshipNetworks=[
  {name:'Velvet Datavault',guard:1.17,attack:.80,fragments:[0,1]},
  {name:'Blackglass Kernel',guard:1.24,attack:1.02,fragments:[0,1,2]}
 ];
-let championshipPane='circuit';
+let championshipPane='archives';
 function championshipState(){
  return save.championship??={active:false,wave:1,battles:0,wins:0,score:0,fragments:{},built:{},equipped:{},log:[]};
 }
@@ -12336,7 +12336,7 @@ function championshipProfile(){
 }
 function championshipMatch(state){
  const network=championshipNetworks[(state.battles+state.wave-1)%championshipNetworks.length];
- const difficulty=42+state.wave*13+Math.floor(state.wave**1.22*3);
+ const difficulty=52+state.wave*17+Math.floor(state.wave**1.28*4);
  return {...network,firewall:Math.ceil(difficulty*network.guard),counter:Math.ceil(difficulty*network.attack)};
 }
 function tickChampionship(now){
@@ -12368,7 +12368,8 @@ function tickChampionship(now){
  return true;
 }
 function championshipAction(d){
- if(d.champPane&&['circuit','fragments'].includes(d.champPane)){championshipPane=d.champPane;return true;}
+ if(d.champPane&&['archives','circuit','fragments'].includes(d.champPane)){championshipPane=d.champPane;return true;}
+ if(championshipArchiveAction(d))return true;
  if(d.champToggle!==undefined){
   const state=championshipState();
   if(state.active)state.active=false;
@@ -12409,11 +12410,131 @@ function claimChampionshipTrial(id){
  claimed.push(id);give(trials[index].reward);
  notice('Circuit milestone earned · '+trials[index].name,'loot');
 }
+const championshipArchives=[
+ {id:'signal',name:'Signal Intelligence',color:'#82e7ff',benefit:'Research finishes 12% sooner',nodes:[
+  'Ghost Antenna','Listening Post','Phase Decoder','Resonance Fork','Routing Stack','Orbital Receiver','Mirror Transmitter','Noise Filter','Blackglass Array'
+ ]},
+ {id:'foundry',name:'Industrial Networks',color:'#ffd38a',benefit:'+15% mining yield',nodes:[
+  'Copper Foundry','Alloy Depot','Salvage Arms','Flux Refinery','Magnetic Forge','Cell Farm','Undercity Smelter','Twin Gantries','Titan Fabricator'
+ ]},
+ {id:'security',name:'Defense Systems',color:'#e6a0ff',benefit:'+10% standard infiltration power',nodes:[
+  'Firewall Gate','Sentry Array','Parity Lock','Quarantine Bay','Armored Bastion','Mirror Vault','Red Drone Nest','Hydra Reactor','Obsidian Fortress'
+ ]}
+];
+let archiveChapter=0,archiveSelection=0;
+const archiveKey=(chapter,node)=>championshipArchives[chapter].id+'-'+node;
+const archiveRecord=(chapter,node)=>save.championship?.archive?.nodes?.[archiveKey(chapter,node)];
+function archiveUnlocked(chapter,node=0){
+ return (chapter===0||championshipArchives[chapter-1].nodes.every((_,i)=>archiveRecord(chapter-1,i)?.clears>0))&&
+  (node===0||Boolean(archiveRecord(chapter,node-1)?.clears));
+}
+const archiveBonus=(id,value)=>save.championship?.archive?.compiled?.[id]?value:0;
+const archiveDrop=(chapter,node)=>7+chapter*2+node%3;
+const archiveCost=(chapter,node)=>archiveDrop(chapter,node)*(3+chapter+(node>=6?1:0));
+function archiveBoardSize(chapter,node){
+ return Math.min(5,3+Math.floor((chapter*9+node)/6));
+}
+function archiveToggleMask(index,size){
+ const x=index%size,y=Math.floor(index/size);
+ return [[x,y],[x-1,y],[x+1,y],[x,y-1],[x,y+1]].reduce((mask,[col,row])=>
+  col>=0&&row>=0&&col<size&&row<size?mask^(1<<(row*size+col)):mask,0);
+}
+function archiveChallenge(chapter,node,clears){
+ const size=archiveBoardSize(chapter,node),cells=size*size;
+ const complexity=Math.min(cells-2,3+chapter*3+Math.floor(node*.72)+clears%4);
+ const order=Array.from({length:cells},(_,i)=>i);
+ let seed=(chapter+1)*8191+(node+1)*4187+(clears+1)*1789;
+ for(let i=cells-1;i>0;i--){
+  seed=(Math.imul(1664525,seed)+1013904223)>>>0;
+  const j=seed%(i+1);
+  [order[i],order[j]]=[order[j],order[i]];
+ }
+ const solution=order.slice(0,complexity);
+ let mask=solution.reduce((board,index)=>board^archiveToggleMask(index,size),0);
+ if(mask===0){solution.pop();mask=solution.reduce((board,index)=>board^archiveToggleMask(index,size),0);}
+ return {size,mask,limit:solution.length+(chapter===0&&node<4?2:1)};
+}
+function archiveState(){
+ return championshipState().archive??={nodes:{},compiled:{}};
+}
+function championshipArchiveAction(d){
+ if(championshipPane!=='archives')return false;
+ if(d.archiveChapter!==undefined){
+  const chapter=Number(d.archiveChapter);
+  if(Number.isInteger(chapter)&&championshipArchives[chapter]&&archiveUnlocked(chapter)){
+   archiveChapter=chapter;archiveSelection=0;
+  }
+  return true;
+ }
+ if(d.archiveNode!==undefined){
+  const node=Number(d.archiveNode);
+  if(Number.isInteger(node)&&node>=0&&node<9&&archiveUnlocked(archiveChapter,node)){
+   archiveSelection=node;
+   requestAnimationFrame(()=>document.querySelector('.archive-puzzle')?.scrollIntoView({block:'start',behavior:'auto'}));
+  }
+  return true;
+ }
+ if(d.archiveCompile!==undefined){
+  const state=archiveState(),chapter=championshipArchives[archiveChapter];
+  if(!state.compiled[chapter.id]&&chapter.nodes.every((_,i)=>(archiveRecord(archiveChapter,i)?.fragments||0)>=archiveCost(archiveChapter,i))){
+   chapter.nodes.forEach((_,i)=>{state.nodes[archiveKey(archiveChapter,i)].fragments-=archiveCost(archiveChapter,i);});
+   state.compiled[chapter.id]=true;
+   notice(chapter.name+' decoded · '+chapter.benefit,'loot');
+  }
+  return true;
+ }
+ if(d.archiveCell===undefined&&d.archiveRestart===undefined)return false;
+ if(!archiveUnlocked(archiveChapter,archiveSelection))return true;
+ const state=archiveState(),key=archiveKey(archiveChapter,archiveSelection);
+ const record=state.nodes[key]??={clears:0,fragments:0,attempt:null};
+ const challenge=archiveChallenge(archiveChapter,archiveSelection,record.clears);
+ if(d.archiveRestart!==undefined){record.attempt=null;return true;}
+ const index=Number(d.archiveCell);
+ if(!Number.isInteger(index)||index<0||index>=challenge.size**2)return true;
+ const attempt=record.attempt??={mask:challenge.mask,moves:0};
+ if(attempt.moves>=challenge.limit)return true;
+ attempt.mask^=archiveToggleMask(index,challenge.size);
+ attempt.moves++;
+ if(attempt.mask===0){
+  const drop=archiveDrop(archiveChapter,archiveSelection);
+  record.clears++;record.fragments+=drop;record.attempt=null;
+  notice('Node decrypted · +'+drop+' '+championshipArchives[archiveChapter].nodes[archiveSelection]+' fragments','loot');
+ }else if(attempt.moves<challenge.limit){
+  queueMicrotask(()=>document.querySelector('[data-archive-cell="'+index+'"]')?.focus({preventScroll:true}));
+ }
+ return true;
+}
+function renderChampionshipArchives(){
+ const chapter=championshipArchives[archiveChapter],compiled=Boolean(save.championship?.archive?.compiled?.[chapter.id]);
+ const ready=chapter.nodes.filter((_,i)=>(archiveRecord(archiveChapter,i)?.fragments||0)>=archiveCost(archiveChapter,i)).length;
+ const tabs='<div class="archive-chapters" aria-label="Archive chapters">'+championshipArchives.map((item,i)=>
+  '<button data-archive-chapter="'+i+'" aria-pressed="'+(i===archiveChapter)+'" '+(!archiveUnlocked(i)?'disabled':'')+'>'+item.name+'<small>'+(!archiveUnlocked(i)?'Clear the previous chapter':'Chapter '+(i+1))+'</small></button>').join('')+'</div>';
+ const grid='<div class="archive-nodes" aria-label="Hacking nodes">'+chapter.nodes.map((name,i)=>{
+  const id=archiveKey(archiveChapter,i),record=archiveRecord(archiveChapter,i),count=record?.fragments||0,unlocked=archiveUnlocked(archiveChapter,i);
+  return '<button data-archive-node="'+i+'" aria-pressed="'+(archiveSelection===i)+'" '+(!unlocked?'disabled':'')+'>'+
+   '<img src="assets/championship/archives/'+id+'.webp" alt=""><strong>'+name+'</strong><small>'+(compiled?'Compiled':unlocked?count+' / '+archiveCost(archiveChapter,i)+' fragments':'Locked')+'</small></button>';
+ }).join('')+'</div>';
+ const record=archiveRecord(archiveChapter,archiveSelection),name=chapter.nodes[archiveSelection];
+ const challenge=archiveChallenge(archiveChapter,archiveSelection,record?.clears||0);
+ const attempt=record?.attempt,mask=attempt?.mask??challenge.mask,moves=attempt?.moves||0,remaining=challenge.limit-moves;
+ const puzzle='<section class="archive-puzzle" aria-label="'+name+' puzzle"><div class="split"><div class="archive-puzzle-heading"><img src="assets/championship/archives/'+archiveKey(archiveChapter,archiveSelection)+'.webp" alt=""><div><h3>'+name+'</h3><small>+'+archiveDrop(archiveChapter,archiveSelection)+' '+name+' fragments per clear</small></div></div>'+
+  '<button data-archive-restart>Reset board</button></div><p>Turn off every lit cell. Tapping a cell flips it and its four direct neighbours.</p>'+
+  '<div class="archive-board" style="--board-size:'+challenge.size+'">'+Array.from({length:challenge.size**2},(_,i)=>{
+   const lit=Boolean(mask&(1<<i));
+   return '<button aria-pressed="'+lit+'" aria-label="Row '+(Math.floor(i/challenge.size)+1)+', column '+(i%challenge.size+1)+(lit?' lit':' dark')+'" data-archive-cell="'+i+'" '+(!remaining?'disabled':'')+'><span aria-hidden="true">'+(lit?'◆':'·')+'</span></button>';
+  }).join('')+'</div><p class="archive-moves" aria-live="polite">'+(remaining?remaining+' moves remaining':'Move limit reached. Reset the board to retry.')+'</p></section>';
+ const next=archiveSelection<8&&archiveUnlocked(archiveChapter,archiveSelection+1)?'<button data-archive-node="'+(archiveSelection+1)+'">Next node ›</button>':'';
+ return '<section class="champ-archives" style="--archive-ink:'+chapter.color+'">'+tabs+
+  '<header class="archive-header" style="--archive-cover:url(assets/championship/archives/'+archiveKey(archiveChapter,8)+'.webp)"><div><small>Permanent chapter bonus</small><h3>'+chapter.benefit+'</h3>'+
+  '<p>'+(compiled?'Active':ready+'/9 fragment sets ready')+'</p><button data-archive-compile '+(compiled||ready<9?'disabled':'')+'>'+(compiled?'Compiled':'Compile chapter')+'</button></div></header>'+grid+puzzle+next+'</section>';
+}
+
 function renderChampionship(){
  const state=championshipState(),profile=championshipProfile(),match=championshipMatch(state);
  const shownAttack=Math.floor(profile.attack*attackBoostFactor());
- const tabs='<div class="segmented" aria-label="Championship areas">'+option('champ-pane','circuit','Circuit',championshipPane)+option('champ-pane','fragments','Fragments & devices',championshipPane)+'</div>';
+ const tabs='<div class="segmented" aria-label="Championship areas">'+option('champ-pane','archives','Archives',championshipPane)+option('champ-pane','circuit','Circuit',championshipPane)+option('champ-pane','fragments','Fragments & devices',championshipPane)+'</div>';
  const banner='<header class="champ-banner"><div><small>THE BLACKGLASS CIRCUIT</small><h2>Solo Championships</h2></div>'+championshipArt('crest')+'</header>';
+ if(championshipPane==='archives')return '<div class="champ-hub">'+banner+tabs+renderChampionshipArchives()+'</div>';
  const body=championshipPane==='fragments'?'<div class="champ-devices">'+championshipHardware.map(item=>{
   const count=state.fragments[item.id]||0,built=state.built[item.id];
   const owner=bots.find(b=>state.equipped[b.id]===item.id);
