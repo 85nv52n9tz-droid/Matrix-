@@ -534,6 +534,10 @@ const allianceCommand = (() => {
   ['rankings','Rankings',86,77,-11,86,70]
  ];
  const constructionLandmarks={nexus:'territory',beacon:'chat',vault:'shop',grid:'war',lab:'research',repair:'help',extractor:'gifts',relay:'chat'};
+ function operationJobs(){
+  const g=guild();if(!g)return [];
+  return [...g.structures.filter(b=>!b.stored&&!b.ready).map(b=>({name:buildings[b.type][0]+' construction',end:b.end})),...allianceWorld.buildingJobs(),...(g.research?[{name:technology.find(t=>t[0]===g.research.id)?.[1]||'Alliance research',end:g.research.end}]:[]),...(g.rally?[{name:'Rally · '+rallyTarget(g.rally),end:g.rally.end}]:[])].filter(j=>j.end>Date.now()).sort((a,b)=>a.end-b.end);
+ }
  function commandDistrict(g,now){
   const level=rankOf(g).n;
   const work=g.structures.filter(b=>!b.ready).map(b=>({id:constructionLandmarks[b.type],name:buildings[b.type][0],end:b.end}));
@@ -549,7 +553,7 @@ const allianceCommand = (() => {
     return '<button class="ac-landmark" data-ac="page" data-ac-value="'+id+'" aria-label="'+hex(label+' · '+destination+(locked?' · Alliance level '+unlock:''))+
      '" style="--land-x:'+x+'%;--land-y:'+y+'%;--land-angle:'+angle+'deg;--phone-x:'+phoneX+'%;--phone-y:'+phoneY+'%" '+(locked?'disabled':'')+'>'+
      '<span class="ac-landmark-label">'+label+(locked?' <small>Lv '+unlock+'</small>':'')+'</span>'+
-     (jobs.length?'<span class="ac-landmark-timer" title="'+hex(detail)+'">'+countdown(jobs[0].end,now)+(jobs.length>1?' <span>+'+(jobs.length-1)+'</span>':'')+'</span>':'')+'</button>';
+     '</button>';
    }).join('')+'</div>';
  }
  function repairSupport(b){
@@ -590,7 +594,7 @@ const allianceCommand = (() => {
    const rallyStatus=g.rally?line('<b>'+hex(g.rally.event?events[g.rally.event][0]:'Rally')+'</b> · '+hex(rallyTarget(g.rally))+' · '+countdown(g.rally.end,now)):'';
    const buildingStatus=g.structures.filter(b=>!b.stored&&!b.ready).map(b=>line('<b>'+buildings[b.type][0]+'</b> · Building · '+countdown(b.end,now))).join('')+allianceWorld.buildingJobs().map(job=>line('<b>'+job.name+'</b> · '+countdown(job.end,now))).join('');
    const researchStatus=g.research?line('<b>'+hex(researchName)+'</b> · Rank '+g.research.rank+' · '+countdown(g.research.end,now)):'';
-   if(page==='home')body=commandDistrict(g,now)+card('Active operations',(buildingStatus+researchStatus+rallyStatus)||line('No alliance construction, research, or deployments underway.'))+card('Network progress',summary+line(levelInfo.n===30?'Maximum level':levelInfo.remaining+' / '+threshold(levelInfo.n)+' XP')+'<progress value="'+levelInfo.remaining+'" max="'+threshold(levelInfo.n)+'"></progress>'+line(hex(g.announcement||'No announcement posted.')));
+   if(page==='home')body='<section class="ac-network-banner"><strong>NETWORK PROGRESS</strong><span>LEVEL '+levelInfo.n+' · '+(levelInfo.n===30?'MAXIMUM':levelInfo.remaining+' / '+threshold(levelInfo.n)+' XP')+'</span><progress value="'+levelInfo.remaining+'" max="'+threshold(levelInfo.n)+'"></progress>'+summary+line(hex(g.announcement||'No announcement posted.'))+'</section>'+commandDistrict(g,now);
    if(page==='members'){
     body=card('Roster · '+Object.keys(g.members).length+'/'+capacity(g),Object.entries(g.members).sort((a,b)=>b[1].rank-a[1].rank).map(([id,m])=>
      '<div class="ac-row"><b>'+hex(actorName(id))+'</b>'+line('R'+m.rank+' '+ranks[m.rank-1]+' · '+m.points+' contribution'+(now-m.last>day*2?' · Inactive':' · Active'))+
@@ -816,6 +820,6 @@ const allianceCommand = (() => {
   }
   ctx.restore();
  }
- return {worldAccess:()=>({id:state().id,guilds:state().guilds,agents:state().agents,supports:g=>g?.structures.filter(b=>!b.stored&&b.layer==='warzone')||[],supportName:b=>buildings[b.type][0],supportArt:b=>buildings[b.type][7],supportPurpose:b=>buildingPurpose[b.type],supportMax:b=>buildings[b.type][2],repairSupport,recallSupport:returnUnits,loseSupport:(b,at)=>returnUnits(b,Math.floor(b.garrison.reduce((n,row)=>n+row.count,0)/2),at),inspectSupport:inspect,donate,gainFor:gain,level:g=>rankOf(g).n,rewardCredits:n=>{state().credits+=n;},gain:(amount,kind,at)=>{const g=guild();if(g)gain(g,playerId,amount,kind,at);}}),useTestCache,canMaxTestAlliance,maxTestAlliance,joined:()=>Boolean(guild()),open,back,action,renderHub,tick,bonus,activity,reserved,stages,stageBuilding,sendStage,stageOptions,stageRows,selectStage,launchStage,finishStage,recallStage,inspectAt,draw,migrateTerritory,hasPlacement:()=>Boolean(placement),confirmPlacement,placementHint:()=>placement?(placementIssue(guild(),placement,view)||'Ready to place '+buildings[placement][0]+'.'):'',
+ return {operationJobs,worldAccess:()=>({id:state().id,guilds:state().guilds,agents:state().agents,supports:g=>g?.structures.filter(b=>!b.stored&&b.layer==='warzone')||[],supportName:b=>buildings[b.type][0],supportArt:b=>buildings[b.type][7],supportPurpose:b=>buildingPurpose[b.type],supportMax:b=>buildings[b.type][2],repairSupport,recallSupport:returnUnits,loseSupport:(b,at)=>returnUnits(b,Math.floor(b.garrison.reduce((n,row)=>n+row.count,0)/2),at),inspectSupport:inspect,donate,gainFor:gain,level:g=>rankOf(g).n,rewardCredits:n=>{state().credits+=n;},gain:(amount,kind,at)=>{const g=guild();if(g)gain(g,playerId,amount,kind,at);}}),useTestCache,canMaxTestAlliance,maxTestAlliance,joined:()=>Boolean(guild()),open,back,action,renderHub,tick,bonus,activity,reserved,stages,stageBuilding,sendStage,stageOptions,stageRows,selectStage,launchStage,finishStage,recallStage,inspectAt,draw,migrateTerritory,hasPlacement:()=>Boolean(placement),confirmPlacement,placementHint:()=>placement?(placementIssue(guild(),placement,view)||'Ready to place '+buildings[placement][0]+'.'):'',
   cancelPlacement:()=>{placement='';}};
 })();
