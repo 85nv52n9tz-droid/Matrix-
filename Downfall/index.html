@@ -3777,8 +3777,8 @@ body:has(#world:not([hidden])) #toast{bottom:calc(var(--map-nav) + 14px + env(sa
 
 </style>
 <link rel="stylesheet" href="neon-theme.css?v=blackglass-archives-1">
-<link rel="stylesheet" href="alliance-command.css?v=1.0.1">
-<script src="alliance-command.js?v=1.0.4"></script>
+<link rel="stylesheet" href="alliance-command.css?v=1.1.0">
+<script src="alliance-command.js?v=1.1.0"></script>
 <script src="cyberverse-hq.js?v=continuous-orbits-8"></script>
 </head>
 <body class="world-open">
@@ -3800,7 +3800,7 @@ body:has(#world:not([hidden])) #toast{bottom:calc(var(--map-nav) + 14px + env(sa
 <div class="toast" id="toast" role="status"></div><dialog id="milestoneBoard" aria-labelledby="hqMilestoneTitle"><div id="milestoneContents"></div></dialog>
 <section id="onboard" class="onboard" aria-labelledby="setupTitle" hidden><div class="setup"><div class="setup-heading"><b class="setup-logo">VICE <i>CURRENT</i></b><span class="tag">New campaign</span></div><h1 id="setupTitle">Choose your class</h1><p>Your class power applies to the entire campaign.</p><form id="setupForm"><div id="classChoices" class="class-grid"></div><div class="setup-footer"><label>Operator alias<input id="startAlias" placeholder="Rookie" maxlength="22" autocomplete="off"></label><button class="primary" id="enterMap" disabled>Enter Port Meridian</button></div><div id="setupStatus" class="setup-status" aria-live="polite"></div></form></div></section>
 <dialog id="soloToolsDialog" aria-label="Hacking terminal"><div id="soloToolsContent"></div></dialog>
-<dialog id="brief"><div class="split"><div class="brief-heading"><span id="briefIcon"></span><span class="eyebrow" id="briefLabel">Signal</span></div><form method="dialog"><button class="close" aria-label="Close signal briefing">×</button></form></div><h2 id="briefTitle"></h2><p id="briefText"></p><p class="reward" id="briefReward"></p><div id="battleContents"></div><div class="actions"><button id="routeOperator">Travel there</button><button class="primary" id="beginHack"></button></div></dialog>
+<dialog id="allianceSite" class="ac" aria-labelledby="allianceSiteTitle"></dialog><dialog id="brief"><div class="split"><div class="brief-heading"><span id="briefIcon"></span><span class="eyebrow" id="briefLabel">Signal</span></div><form method="dialog"><button class="close" aria-label="Close signal briefing">×</button></form></div><h2 id="briefTitle"></h2><p id="briefText"></p><p class="reward" id="briefReward"></p><div id="battleContents"></div><div class="actions"><button id="routeOperator">Travel there</button><button class="primary" id="beginHack"></button></div></dialog>
 <dialog id="sectorBrief"><div class="split"><span class="eyebrow">Restricted district</span><form method="dialog"><button aria-label="Close district briefing">×</button></form></div><h2 id="sectorTitle"></h2><p class="reward" id="sectorGate"></p><p id="sectorStory"></p><button class="primary" id="sectorGo"></button></dialog>
 <dialog id="rallyBoard"><div class="split"><div><div class="eyebrow">Alliance operation</div><h2>Black ICE Rally</h2></div><form method="dialog"><button aria-label="Close rally board">×</button></form></div><div id="rallyDetails"></div></dialog>
 <dialog id="scoutBoard"><div class="split"><div><div class="eyebrow">Rally reconnaissance</div><h2>Listening Post</h2></div><form method="dialog"><button aria-label="Close reconnaissance">×</button></form></div><p id="scoutText"></p><div class="actions"><button id="routeScout">Travel there</button><button class="primary" id="interceptScout">Intercept signal</button><button id="returnRally">Rally board</button></div></dialog>
@@ -4910,6 +4910,7 @@ $('content').onclick=e=>{
  const button=e.target.closest('button');
  if(!button||button.disabled)return;
  const d=button.dataset;
+ if(d.forwardRecall&&allianceCommand.recallStage(d.forwardRecall)){persist();render();return;}
  if(screen==='alliance'&&allianceCommand.action(d)){persist();render();sync();return;}
  if(infectionAction(d)){persist();render();sync();return;}
  if(d.vipReveal!==undefined){playVipReveal();return;}
@@ -5448,6 +5449,7 @@ function release(e){
  trackedMapMarch=null;
  const p=mapPoint(relative(e)),sector=sectorIndex(p.x,p.y);
  const tapPoint=relative(e);
+ if(allianceCommand.inspectAt(tapPoint))return;
  if(mapLayer==='alliance'){openTerritoryDistrict(territoryDistrictAt(p.x,p.y),tapPoint);return;}
  const available=visibleNodes();
  const node=[realmHome(mapLayer),...available].filter(n=>mapSiteHit(n,tapPoint))
@@ -6437,8 +6439,9 @@ function virusTierSquad(squad){
  });
 }
 function virusSquadStat(virus,count,stat){
+ if(!count)return 0;
  let left=count,total=0;
- const stock=readyVirusTiers(virus);
+ const stock=forwardStock(virus);
  for(let tier=3;tier>=1&&left>0;tier--){
   const sent=Math.min(left,stock[tier-1]);
   total+=sent*virusFieldStat(virus,stat,tier);left-=sent;
@@ -7289,9 +7292,10 @@ function resolveQueues(now){
  for(const march of ready){
   const node=siteById(march.id);
   if(!node)continue;
-  if(march.tierSurvivors){
+  const returnedToStation=march.forwardStage&&allianceCommand.finishStage(march);
+  if(!returnedToStation&&march.tierSurvivors){
    for(const row of march.tierSurvivors)changeReadyVirusTier(bots.find(b=>b.id===row.id),row.tier,row.count);
-  }else if(march.survivors)for(const b of bots)save.bots[b.id]=(save.bots[b.id]||0)+(march.survivors[b.id]||0);
+  }else if(!returnedToStation&&march.survivors)for(const b of bots)save.bots[b.id]=(save.bots[b.id]||0)+(march.survivors[b.id]||0);
   if(march.reinforce){
    const sent=botTotals(march.bots),returned=botTotals(march.survivors);
    incoming('Reinforcements returned · '+node.name,deployedHeroCaption(march.hero)+'Your squad’s deployment report is ready.',null,'Reinforcements',
@@ -9181,7 +9185,7 @@ function renderCommand(content){
   html=tabs+(missionView==='daily'?renderDaily():missionView==='hq'?renderCampaignCaches('hq')+renderHqPath():missionView==='milestones'?renderMilestones():renderContracts());
  }
  if(menu==='marches'){
-  html=frontierRaidCard()+activeBoosts('march')+'<div class="compact-row split"><div><b>'+marchCapacityLabel()+'</b><small>HQ slots '+baseMarchSlots()+(marchCapacityState().split?' · Separate gathering and facility pool active':'')+'</small></div><div class="actions"><button data-march-cap="-1" aria-label="Reduce march limit" '+(baseMarchLimit()<=Math.max(1,save.marches.length-marchSlotBoost())?'disabled':'')+'>−</button><button data-march-cap="1" aria-label="Increase march limit" '+(baseMarchLimit()>=baseMarchSlots()?'disabled':'')+'>+</button></div></div>'+
+  html=allianceCommand.stageRows()+frontierRaidCard()+activeBoosts('march')+'<div class="compact-row split"><div><b>'+marchCapacityLabel()+'</b><small>HQ slots '+baseMarchSlots()+(marchCapacityState().split?' · Separate gathering and facility pool active':'')+'</small></div><div class="actions"><button data-march-cap="-1" aria-label="Reduce march limit" '+(baseMarchLimit()<=Math.max(1,save.marches.length-marchSlotBoost())?'disabled':'')+'>−</button><button data-march-cap="1" aria-label="Increase march limit" '+(baseMarchLimit()>=baseMarchSlots()?'disabled':'')+'>+</button></div></div>'+
   (save.marches.length?save.marches.map(m=>'<div class="compact-row split"><div class="art-heading">'+nodeIcon(siteById(m.id))+'<div><b>'+siteById(m.id).name+'</b><small><span data-phase="'+m.id+'">'+marchPhase(m)+'</span>'+(m.hero&&heroById(m.hero)?' · '+htmlText(heroById(m.hero).name):'')+' · <span data-clock="'+m.end+'">'+queueClock(m)+'</span></small></div></div><button data-track="'+m.id+'">Track</button></div>').join(''):'<p>Tap a target on the city map to send a squad from HQ.</p>');
  }
  if(menu==='alliance')html=allianceCommand.renderHub();
@@ -9396,7 +9400,7 @@ function virusMatchup(virus,garrison){
 function virusTierPowerAgainst(virus,count,garrison){
  const enemyCount=garrison.reduce((sum,row)=>sum+row.count,0);
  const enemyTier=enemyCount?garrison.reduce((sum,row)=>sum+row.count*row.tier,0)/enemyCount:1;
- const tiers=readyVirusTiers(virus);
+ const tiers=forwardStock(virus);
  let left=count,power=0;
  for(let tier=3;tier>=1&&left>0;tier--){
   const sent=Math.min(left,tiers[tier-1]);
@@ -9693,6 +9697,7 @@ function renderBattle(node){
  '<small class="matchup">'+activeClass().name+' · '+(gather?'Each virus adds its extraction rate.':bots[counterPayloadIndex(node)].name+' gets +40% base payload power against this target.')+' · '+rosterSize()+'/'+squadLimit()+' bots</small>'+
  heroPicker('briefHeroSelect',briefHero)+renderBriefFormation()))+
  (!gather&&!save.soloRefreshes?.[node.id]&&last?.name===node.name?'<div role="status" class="battle-report">'+(last.win?'Access obtained':'Infiltration blocked')+' · '+last.losses+' viruses lost</div>':'');
+ if(!lock&&!owned&&!march&&!full)$('battleContents').insertAdjacentHTML('beforeend',allianceCommand.stageOptions(node));
  if(combatGate&&!owned&&!march)$('battleContents').insertAdjacentHTML('beforeend','<p class="power-margin" data-ready="false">'+htmlText(combatGate)+'</p>');
  if(save.fieldAssembly?.target===node.id){$('beginHack').disabled=true;$('beginHack').textContent='Rally assembling';return;}
  if(owned){$('beginHack').disabled=!owned.count;$('beginHack').textContent=owned.count?'Collect supplies':'Holding facility';return;}
@@ -9702,6 +9707,7 @@ function renderBattle(node){
 $('battleContents').onclick=e=>{
  const b=e.target.closest('button');
  if(!b||b.disabled||!battleNode)return;
+ if(b.dataset.forwardDeploy){launchForwardAttack(b.dataset.forwardDeploy,battleNode);return;}
  if(b.dataset.noMiningPacket!==undefined&&battleNode.stock){briefHero='';renderBattle(battleNode);$('briefHeroSelect')?.focus();return;}
  if(b.dataset.soloRefresh!==undefined){if(refreshSoloPatrol(battleNode))renderBattle(battleNode);return;}
  if(b.dataset.soloDownload!==undefined||b.dataset.soloNote!==undefined){
@@ -9735,8 +9741,7 @@ $('routeOperator').onclick=()=>{
  if(!battleNode)return;
  $('brief').close();setDestination(battleNode);
 };
-function itinerary(node){
- const origin=(layerOf(node)==='city'&&allianceCommand.origin())||realmHome(layerOf(node));
+function itinerary(node,origin=realmHome(layerOf(node))){
  const points=[{x:origin.x,y:origin.y},...streetRoute(node,origin,layerOf(node))];
  let length=0;
  const stops=points.map((p,i)=>{if(i)length+=Math.hypot(p.x-points[i-1].x,p.y-points[i-1].y);return {...p,length};});
@@ -9851,17 +9856,35 @@ function marchPosition(m,now){
  return {x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t};
 }
 $('beginHack').onclick=()=>{sync();dispatchAttack(battleNode);};
+let dispatchingStage=null;
+function forwardStock(virus){
+ return dispatchingStage?[1,2,3].map(t=>dispatchingStage.garrison.find(row=>row.id===virus.id&&row.tier===t)?.count||0):readyVirusTiers(virus);
+}
+function launchForwardAttack(id,node){
+ const stage=allianceCommand.selectStage(id),b=stage&&allianceCommand.stageBuilding(stage);
+ if(!b||!node||heroById(stage.hero)?.type!==(node.stock?'mining':'attack'))return;
+ const originalRoster=roster,originalHero=briefHero;
+ dispatchingStage=stage;
+ roster=Object.fromEntries(bots.map(v=>[v.id,forwardStock(v).reduce((n,count)=>n+count,0)]));
+ briefHero=stage.hero;
+ try{
+  if(!dispatchAttack(node,false))notice('Forward squad cannot deploy. Check scan, virus requirements, and available march slots.');
+ }finally{
+  dispatchingStage=null;roster=originalRoster;briefHero=originalHero;
+ }
+}
 function dispatchAttack(node,automatic=false){
  const packetType=automatic||node?.stock?'mining':'attack';
  if(automatic&&node?.facility!=='solo')return;
- if(!automatic&&node&&formationFor(briefFormation)){
+ if(!automatic&&!dispatchingStage&&node&&formationFor(briefFormation)){
   const displayed={...roster};applyBriefFormation(node,briefFormation);
   if(bots.some(b=>displayed[b.id]!==roster[b.id])){renderBattle(node);return;}
  }
+ if(dispatchingStage&&(layerOf(node)!=='city'||node.ally||node.base||node.facility&&holdStatus(node)))return;
  if(node&&(node.ally||node.id===allianceBase.id||node.id===pvpBase.id)){sendReinforcement(node);return;}
  if(node?.facility&&holdStatus(node)){if(claimHold(node))renderBattle(node);return;}
  if(!node||soloPatrolCleared(node)||!node.stock&&(!usableHero(briefHero)||heroById(briefHero)?.type!==packetType)||!node.stock&&(!soloToolsReady(node)||!targetScan(nodeScanKey(node)))||save.fieldAssembly?.target===node.id||locked(node)||node.rally&&(!rallyStaging()?.intel||!selectedRallyPlan()||rallyStaging().readyAt>Date.now())||marchPoolFull(marchPool(node))||save.marches.some(m=>m.id===node.id)||gatherSiteDepleted(node)||!rosterSize())return;
- if(bots.some(b=>(roster[b.id]||0)>(save.bots[b.id]||0)))return;
+ if(!dispatchingStage&&bots.some(b=>(roster[b.id]||0)>(save.bots[b.id]||0)))return;
  const network=soloNetwork(node);
  if(prestigeCombatGate(node,powerAgainst(node)))return;
  if(network&&(!targetScan(nodeScanKey(node))||!soloToolsReady(node)||missingNetworkViruses(network).length||node.stock&&powerAgainst(node)<siteDefense(node)))return;
@@ -9876,12 +9899,12 @@ function dispatchAttack(node,automatic=false){
  const range=isPrestigeAssault(node)?prestigeLossRange(node,power,sent,win,protection):null;
  const losses=hauling?0:range?range[0]+Math.floor(Math.random()*(range[1]-range[0]+1)):
   clamp(Math.ceil(sent*(node.pvpEnemy?(win?.26:.62):(win?.17:.55)))-protection,0,sent);
- const assigned={...roster},tierSent=virusTierSquad(assigned);
+ const assigned={...roster},tierSent=dispatchingStage?dispatchingStage.garrison.map(row=>({...row})):virusTierSquad(assigned);
  const tierSurvivors=tierVirusLosses(tierSent,losses,network?networkGarrison(node):[]);
  const survivors=Object.fromEntries(bots.map(virus=>[virus.id,tierSurvivors.filter(row=>row.id===virus.id).reduce((sum,row)=>sum+row.count,0)]));
- for(const row of tierSent)changeReadyVirusTier(bots.find(b=>b.id===row.id),row.tier,-row.count);
+ if(!dispatchingStage)for(const row of tierSent)changeReadyVirusTier(bots.find(b=>b.id===row.id),row.tier,-row.count);
  for(const virus of bots)roster[virus.id]=0;
- const path=itinerary(node),now=Date.now();
+ const path=itinerary(node,dispatchingStage?allianceCommand.stageBuilding(dispatchingStage):undefined),now=Date.now();
  const leg=heroTravel(packet,marchTravelTime(path.length*(layerOf(node)==='city'?1.45:1)));
  if(node.pvpEnemy){
   const record=rivalGarrison(node,now);
@@ -9889,8 +9912,9 @@ function dispatchAttack(node,automatic=false){
   if(pvpState().raid?.boss===node.id){pvpState().raid=null;pvpState().help=[];pvpState().next=now+45000;}
  }
  const operation=hauling?plan.duration:node.cityBoss?11500:node.pvpEnemy?9000:7200;
- save.marches.push({id:node.id,pool:marchPool(node),skin:nextMarchSkin(),layer:layerOf(node),alliance:save.alliance,attackBoosted:power>0&&attackBoostFactor(now)>1,classId:effectiveClass(),classCreditBonus:perk('broker',.50),hero:packet,haul,miningAmount:plan?.capacity,crypto:haul?cryptoEstimate(node,haul):0,enemyDefense,odds,bots:assigned,survivors,tierSent,tierSurvivors,power,win,losses,start:now,arrive:now+leg,depart:now+leg+operation,end:now+leg*2+operation,...path,
+ save.marches.push({id:node.id,...(dispatchingStage?{forwardStage:dispatchingStage.id}:{}),pool:marchPool(node),skin:nextMarchSkin(),layer:layerOf(node),alliance:save.alliance,attackBoosted:power>0&&attackBoostFactor(now)>1,classId:effectiveClass(),classCreditBonus:perk('broker',.50),hero:packet,haul,miningAmount:plan?.capacity,crypto:haul?cryptoEstimate(node,haul):0,enemyDefense,odds,bots:assigned,survivors,tierSent,tierSurvivors,power,win,losses,start:now,arrive:now+leg,depart:now+leg+operation,end:now+leg*2+operation,...path,
   bonus:captureBonus(mod)+heroSkill(briefHero,'loot')+(node.rally?(selectedRallyPlan()?.loot||0):0)+(!save.cleared[node.id]?perk('breaker',.10):0)});
+ if(dispatchingStage)allianceCommand.launchStage(dispatchingStage);
  save.peakMarches=Math.max(save.peakMarches,save.marches.length);
  persist();notice((automatic?'Auto Hunt · ':hadShield?'Shield dropped · ':'')+'March sent to '+node.name+'.',hauling?'gather':hadShield?'warning':'attack');
  if(!automatic){$('brief').close();sync();}
@@ -11838,7 +11862,7 @@ function objectiveDeployments(){
 }
 function activeHeroJobs(){
  const territory=save.territory;
- return [...objectiveDeployments(),...save.marches,save.sortie,save.fieldAssembly,save.fieldRecruit,territory?.job,territory?.field,...(territory?.garrisons||[]),...(territory?.traffic||[]).map(j=>j.join)].filter(Boolean);
+ return [...allianceCommand.stages().filter(x=>x!==dispatchingStage),...objectiveDeployments(),...save.marches,save.sortie,save.fieldAssembly,save.fieldRecruit,territory?.job,territory?.field,...(territory?.garrisons||[]),...(territory?.traffic||[]).map(j=>j.join)].filter(Boolean);
 }
 function heroBusy(id){return activeHeroJobs().some(job=>job.hero===id);}
 function usableHero(id){return !!id&&heroRank(id)>0&&!heroBusy(id);}

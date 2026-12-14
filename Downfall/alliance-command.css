@@ -20,3 +20,23 @@
 .ac input {display:block;max-width:100%;width:min(100%,24rem);min-height:38px;padding:6px 9px;border:1px solid #577b9b;border-radius:6px;background:#091524;color:#f5f9ff}
 .ac-row {margin-top:10px;padding:9px 0 0;border-top:1px solid #577b9b66}
 .ac progress {width:100%;accent-color:#69e7fc}
+.ac {gap:7px}
+.ac-hero {min-height:78px;padding:8px 11px;background:linear-gradient(110deg,#112846,#11172e)}
+.ac-hero .ac-art {width:55px;height:55px}
+.ac-card {border-radius:10px;padding:9px 11px}
+.ac-district {position:relative;isolation:isolate;min-height:440px;aspect-ratio:1.35;border:1px solid #71c9ee91;border-radius:12px;overflow:hidden;background:linear-gradient(180deg,#050b1f44,#050b1f91),url("assets/alliance-command/command-district.webp") center / cover,#081426;box-shadow:inset 0 0 42px #030922}
+.ac-district::after {content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(0deg,transparent 0 3px,#80d9ff13 4px 5px);pointer-events:none}
+.ac .ac-landmark {position:absolute;left:var(--land-x);top:var(--land-y);transform:translate(-50%,-50%);display:grid;justify-items:center;gap:0;min-width:65px;max-width:92px;border:0;padding:0;margin:0;background:none;filter:drop-shadow(0 4px 5px #050819)}
+.ac-landmark .ac-art {width:52px;height:52px;filter:drop-shadow(0 0 5px #38bfff7d)}
+.ac-landmark span {padding:3px 5px;border:1px solid #69d8ff8c;border-radius:5px;background:#091a33f2;font-size:11px;line-height:1.2;text-align:center}
+.ac-landmark:focus-visible span,.ac-landmark:hover span {border-color:#e6fcff;background:#25446c}
+.ac .research-network .research-node {margin:0;min-height:0}
+.ac .research-world {max-height:390px}
+.ac .research-node .ac-art,.ac .research-root .ac-art {width:40px;height:40px}
+#allianceSite {width:min(92vw,440px);max-height:85dvh;padding:14px;background:#0d1d32;border:1px solid #68c6f2;color:#e9f7ff;border-radius:14px}
+#allianceSite::backdrop {background:#060d20c7}
+#allianceSite select {display:block;width:100%;min-height:40px;padding:5px;background:#091524;color:#eaf8ff}
+#allianceSite:not([open]) {display:none}
+.ac-district::before {content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent,#59e7fa35 49%,transparent 54%);background-size:100% 40%;background-repeat:no-repeat;animation:ac-sector-sweep 8s linear infinite;pointer-events:none}
+@keyframes ac-sector-sweep {from{background-position:0 -70%}to{background-position:0 170%}}
+@media(prefers-reduced-motion:reduce){.ac-district::before{animation:none}}

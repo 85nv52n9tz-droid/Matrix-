@@ -1,5 +1,11 @@
 # VICE changelog
 
+## Alliance Command 1.1.0
+
+- Replaced the shared teleport origin with three independent forward squads, including dispatch and recall through Marches.
+- Added map inspection panels with building stories and function, daily alliance missions, earlier event access, and more frequent simulated member activity.
+- Rebuilt the hub around an illustrated command district and aligned alliance research with the campaign tree interface.
+
 ## Alliance Command 1.0.4
 
 - Added a Director-only option in the opt-in test inventory to unlock alliance level 30 and max every alliance technology.
