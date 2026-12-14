@@ -1,5 +1,9 @@
 # VICE changelog
 
+## Alliance Command 1.1.1
+
+- Used the district painting throughout Alliance Command, added clickable labels and live timers at its landmarks, and added a compact donation button to Alliance Research.
+
 ## Alliance Command 1.1.0
 
 - Replaced the shared teleport origin with three independent forward squads, including dispatch and recall through Marches.

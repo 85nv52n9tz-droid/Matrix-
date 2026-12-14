@@ -134,8 +134,27 @@ const { chromium }=require('playwright');
  const district=page.locator('.ac-district');
  assert.equal(await district.locator('button').count(),11);
  assert.equal((await page.request.get(new URL('assets/alliance-command/command-district.webp',page.url()).href)).ok(),true);
+ assert.equal(await district.locator('button img').count(),0);
+ assert.match(await district.locator('[data-ac-value="territory"]').textContent(),/Command HQ/);
+ await page.evaluate(()=>{
+  const state=save.allianceCommand,g=state.guilds[state.id],end=Date.now()+60000;
+  g.research={id:'crew',rank:1,end};
+  g.rally={id:'test',targetName:'Test target',garrison:[],helpers:{},end};
+  g.structures.push({id:-1,type:'vault',ready:false,hp:1,end});
+  render();
+ });
+ for(const id of ['research','shop','war']){
+  assert.equal(await district.locator('[data-ac-value="'+id+'"] time[data-clock]').count(),1);
+ }
+ await page.screenshot({path:'/tmp/vice-alliance-labels-mobile.png'});
+ await page.evaluate(()=>{
+  const state=save.allianceCommand,g=state.guilds[state.id];
+  g.research=null;g.rally=null;g.structures=g.structures.filter(b=>b.id!==-1);
+  render();
+ });
  await district.locator('[data-ac-value="research"]').click();
  assert.equal(await page.locator('.ac-research .research-node').count(),3);
+ assert.equal(await page.locator('.ac-research button[data-ac=donate]').count(),1);
  await page.locator('button[data-ac="research-node"][data-ac-value="yield"]').click();
  assert.match(await page.locator('.ac-research').textContent(),/Resource routing/);
 

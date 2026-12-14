@@ -24,12 +24,18 @@
 .ac-hero {min-height:78px;padding:8px 11px;background:linear-gradient(110deg,#112846,#11172e)}
 .ac-hero .ac-art {width:55px;height:55px}
 .ac-card {border-radius:10px;padding:9px 11px}
-.ac-district {position:relative;isolation:isolate;min-height:440px;aspect-ratio:1.35;border:1px solid #71c9ee91;border-radius:12px;overflow:hidden;background:linear-gradient(180deg,#050b1f44,#050b1f91),url("assets/alliance-command/command-district.webp") center / cover,#081426;box-shadow:inset 0 0 42px #030922}
+.alliance-screen #deck {background:linear-gradient(#060f22b0,#060d20bf),url("assets/alliance-command/command-district.webp") center bottom / cover no-repeat,#060c1a}
+.alliance-screen .ac-hero,.alliance-screen .ac-card {background:linear-gradient(155deg,#111f36de,#080f21e8)}
+.ac-district {position:relative;isolation:isolate;aspect-ratio:1.5;border:1px solid #71c9ee91;border-radius:12px;overflow:hidden;background:#081426}
+.ac-district-art {position:absolute;inset:0;width:100%;height:100%;object-fit:fill;z-index:-2}
 .ac-district::after {content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(0deg,transparent 0 3px,#80d9ff13 4px 5px);pointer-events:none}
-.ac .ac-landmark {position:absolute;left:var(--land-x);top:var(--land-y);transform:translate(-50%,-50%);display:grid;justify-items:center;gap:0;min-width:65px;max-width:92px;border:0;padding:0;margin:0;background:none;filter:drop-shadow(0 4px 5px #050819)}
-.ac-landmark .ac-art {width:52px;height:52px;filter:drop-shadow(0 0 5px #38bfff7d)}
-.ac-landmark span {padding:3px 5px;border:1px solid #69d8ff8c;border-radius:5px;background:#091a33f2;font-size:11px;line-height:1.2;text-align:center}
-.ac-landmark:focus-visible span,.ac-landmark:hover span {border-color:#e6fcff;background:#25446c}
+.ac .ac-landmark {position:absolute;left:var(--land-x);top:var(--land-y);transform:translate(-50%,-50%);display:grid;justify-items:center;align-content:center;min-height:32px;min-width:43px;border:0;padding:0;margin:0;background:none;z-index:1}
+.ac-landmark::after {content:"";position:absolute;top:calc(50% + 7px);height:clamp(10px,2vw,20px);left:50%;width:1px;background:linear-gradient(#8aefff,transparent);pointer-events:none}
+.ac-landmark-label {display:block;transform:rotate(var(--land-angle));padding:3px 4px;border:1px solid #73d7f2a8;border-radius:4px;background:#071529f0;color:#edfaff;box-shadow:0 0 8px #57b9f960;white-space:nowrap;font-size:clamp(9px,2.35vw,13px);font-weight:700;line-height:1.1}
+.ac-landmark-label small {font:inherit;color:#aedcf3}
+.ac-landmark-timer {position:absolute;top:calc(50% + 11px);left:50%;transform:translateX(-50%);z-index:2;white-space:nowrap;padding:2px 4px;border:1px solid #ffcb758c;border-radius:4px;background:#231b23;color:#ffe1a5;font:600 10px/1.1 monospace}
+.ac-landmark:focus-visible .ac-landmark-label,.ac-landmark:hover .ac-landmark-label {border-color:#e6fcff;background:#25446c}
+.ac-research-donate button {min-height:30px;margin:0;padding:3px 9px;font-size:12px}
 .ac .research-network .research-node {margin:0;min-height:0}
 .ac .research-world {max-height:390px}
 .ac .research-node .ac-art,.ac .research-root .ac-art {width:40px;height:40px}
