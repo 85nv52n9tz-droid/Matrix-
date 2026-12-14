@@ -1,6 +1,6 @@
 /* VICE Alliance Command. The campaign stores one local world per player. */
 const allianceCommand = (() => {
- const version='1.1.2', playerId='operator', hour=3600000, day=24*hour;
+ const version='2.0.0', playerId='operator', hour=3600000, day=24*hour;
  const ranks=['Recruit','Runner','Specialist','Executor','Director'];
  const defaults={invite:3,review:3,manage:4,announce:3,research:3,build:3,war:3};
  const colours=['#67e8f9','#b9a1ff','#8ef4b3','#ffd187'];
@@ -86,7 +86,7 @@ const allianceCommand = (() => {
  const online=(g,type)=>g.structures.some(b=>b.type===type&&connectivity(g).has(b.id));
  function bonus(metric){
   const g=guild();if(!member(g))return 0;
-  return researched(g,metric)+(metric==='production'&&online(g,'vault')?.035:0)
+  return allianceWorld.bonuses(metric)+researched(g,metric)+(metric==='production'&&online(g,'vault')?.035:0)
    +(metric==='mining'&&online(g,'extractor')?.06:0)+(metric==='research'&&online(g,'lab')?.045:0)
    +(metric==='training'&&online(g,'repair')?.04:0)+(metric==='guard'&&online(g,'grid')?.10:0)
    +(metric==='speed'&&online(g,'relay')?.045:0);
@@ -817,6 +817,6 @@ const allianceCommand = (() => {
   }
   ctx.restore();
  }
- return {useTestCache,canMaxTestAlliance,maxTestAlliance,joined:()=>Boolean(guild()),open,back,action,renderHub,tick,bonus,activity,reserved,stages,stageBuilding,sendStage,stageOptions,stageRows,selectStage,launchStage,finishStage,recallStage,inspectAt,draw,hasPlacement:()=>Boolean(placement),confirmPlacement,placementHint:()=>placement?(placementIssue(guild(),placement,view)||'Ready to place '+buildings[placement][0]+'.'):'',
+ return {worldAccess:()=>({id:state().id,guilds:state().guilds,agents:state().agents,donate,gainFor:gain,level:g=>rankOf(g).n,rewardCredits:n=>{state().credits+=n;},gain:(amount,kind,at)=>{const g=guild();if(g)gain(g,playerId,amount,kind,at);}}),useTestCache,canMaxTestAlliance,maxTestAlliance,joined:()=>Boolean(guild()),open,back,action,renderHub,tick,bonus,activity,reserved,stages,stageBuilding,sendStage,stageOptions,stageRows,selectStage,launchStage,finishStage,recallStage,inspectAt,draw,hasPlacement:()=>Boolean(placement),confirmPlacement,placementHint:()=>placement?(placementIssue(guild(),placement,view)||'Ready to place '+buildings[placement][0]+'.'):'',
   cancelPlacement:()=>{placement='';}};
 })();

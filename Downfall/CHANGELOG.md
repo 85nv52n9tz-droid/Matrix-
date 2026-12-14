@@ -1,5 +1,13 @@
 # VICE changelog
 
+## Alliance World 2.0.0
+
+- Added a persistent Alliance World map beside the campaign map, with independent camera and zoom.
+- Added buildable and upgradeable alliance headquarters, connected Supply Beacon expansion, relocation, timed support marches, and contested strategic facilities.
+- Added sparse PvE patrols, four timed Strongholds, and a weekly Central Nexus with occupation, local standings, and claimable rewards.
+- Added simulated rival construction and facility expeditions, plus original building and enemy sprites.
+- Reused campaign squads, scout reports, combat power, travel timing, march visuals, economy modifiers, and notifications. This remains a local campaign simulation.
+
 ## Alliance Command 1.1.2
 
 - Reframed the alliance district for portrait phones, removed horizontal scrolling, and moved donations exclusively into Research.
