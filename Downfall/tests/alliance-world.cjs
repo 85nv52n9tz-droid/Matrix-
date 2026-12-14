@@ -29,12 +29,13 @@ await p.evaluate(()=>{
  check(w.connectivity(n).length===3,'three connected nodes');
  Object.assign(view,{x:point.x,y:point.y+300,z:.52});
  const trace=(frame)=>{
-  const tracks={boundary:[],link:[]},original={lineTo:ctx.lineTo,beginPath:ctx.beginPath,stroke:ctx.stroke};
-  let points=[];
-  ctx.beginPath=function(){points=[];return original.beginPath.call(this);};
+  const tracks={boundary:[],link:[]},original={lineTo:ctx.lineTo,arc:ctx.arc,beginPath:ctx.beginPath,stroke:ctx.stroke};
+  let points=[],arcs=[];
+  ctx.beginPath=function(){points=[];arcs=[];return original.beginPath.call(this);};
   ctx.lineTo=function(x,y){points.push([x,y]);return original.lineTo.call(this,x,y);};
+  ctx.arc=function(x,y,r,start,end,...rest){arcs.push([start,end]);return original.arc.call(this,x,y,r,start,end,...rest);};
   ctx.stroke=function(){
-   if(this.strokeStyle==='#ffdb66')tracks.boundary.push(points);
+   if(this.strokeStyle==='#ffdb66')tracks.boundary.push(arcs);
    if(this.strokeStyle==='#dcfaff')tracks.link.push(points);
    return original.stroke.call(this);
   };
@@ -43,6 +44,7 @@ await p.evaluate(()=>{
  };
  const fxA=trace(1000),fxB=trace(1500);
  check(fxA.boundary.length===2&&fxA.link.length===2,'both live beacons have gold rings and electrical connections');
+ check(fxA.boundary.every(ring=>ring.length>=10&&ring.slice(1).every(([start],i)=>start>ring[i][1])),'beacon strokes have gaps');
  check(JSON.stringify(fxA.boundary)!==JSON.stringify(fxB.boundary)&&JSON.stringify(fxA.link)!==JSON.stringify(fxB.link),'rings and links move over successive frames');
  Object.defineProperty(reducedEffects,'matches',{value:true,configurable:true});
  try{check(JSON.stringify(trace(1000))===JSON.stringify(trace(1500)),'reduced-motion rings and links stay static');}

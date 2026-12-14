@@ -1,5 +1,9 @@
 # VICE changelog
 
+## Alliance World 2.2.7
+
+- Rotating gold beacon segments leave clear gaps and unshaded territory. Electrical connections keep their glow without moving packets or blue district outlines.
+
 ## Alliance World 2.2.6
 
 - Restored rotating gold zigzag coverage rings for active beacons and added electrical data pulses to connected links. Reduced-motion mode keeps both effects static.

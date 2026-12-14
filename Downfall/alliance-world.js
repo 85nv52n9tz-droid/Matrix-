@@ -868,7 +868,7 @@ const allianceWorld=(()=>{
    for(let col=Math.max(0,Math.floor(a.x/W));col<=Math.min(worldCols-1,Math.floor(b.x/W));col++){
     const p=screenPoint({x:col*W,y:row*H}),w=W*m,h=H*m,r=Math.max(Math.abs(col-centerCol),Math.abs(row-centerRow));
     ctx.fillStyle=central(col,row)?'#211a35':r%2?'#111e31':'#152137';ctx.fillRect(p.x,p.y,w,h);
-    ctx.strokeStyle=central(col,row)?'#73548c':'#2d4c61';ctx.strokeRect(p.x+1,p.y+1,w-2,h-2);
+    if(central(col,row)){ctx.strokeStyle='#73548c';ctx.strokeRect(p.x+1,p.y+1,w-2,h-2);}
     if(m>.25){
      ctx.strokeStyle='#6c9bc114';ctx.beginPath();ctx.moveTo(p.x+w*.10,p.y+h*.34);ctx.lineTo(p.x+w*.44,p.y+h*.34);ctx.lineTo(p.x+w*.63,p.y+h*.58);ctx.lineTo(p.x+w*.88,p.y+h*.58);ctx.stroke();
     }
@@ -923,26 +923,18 @@ const allianceWorld=(()=>{
  function structures(){
   return Object.entries(state().networks).flatMap(([owner,n])=>all(n).map(b=>Object.assign(b,{owner})));
  }
- function beaconBoundary(point,r,now,seed,motion){
-  ctx.beginPath();
-  ctx.arc(point.x,point.y,r,0,Math.PI*2);
-  ctx.strokeStyle='#e8b94b70';ctx.lineWidth=1;ctx.stroke();
-  const count=clamp(Math.round(r*.9),32,120),phase=motion?now/1700:0,step=Math.PI*2/count;
-  const jag=clamp(r*.022,1.2,4.1);
+ function beaconBoundary(point,r,now,motion){
+  const turn=Math.PI*2,count=clamp(Math.round(turn*r/28),10,40);
+  const step=turn/count,phase=motion?(now/700)%turn:0;
   ctx.beginPath();
   for(let i=0;i<count;i++){
-   const angle=i*step+phase;
-   const offset=(i%2?1:-1)*jag*(.55+.45*Math.sin(i*5.7+seed)**2);
-   const x=point.x+Math.cos(angle)*(r+offset),y=point.y+Math.sin(angle)*(r+offset);
-   if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+   const start=phase+i*step;
+   ctx.moveTo(point.x+Math.cos(start)*r,point.y+Math.sin(start)*r);
+   ctx.arc(point.x,point.y,r,start,start+step*.58);
   }
-  ctx.closePath();
-  ctx.lineJoin='round';
-  ctx.strokeStyle='#ffb52639';ctx.lineWidth=5;ctx.stroke();
-  ctx.strokeStyle='#ffdb66';ctx.lineWidth=1.2;ctx.stroke();
-  if(!motion||r<32)return;
-  ctx.beginPath();ctx.arc(point.x,point.y,r,phase+seed,phase+seed+.40);
-  ctx.strokeStyle='#fff3b6';ctx.lineWidth=2.1;ctx.stroke();
+  ctx.lineCap='round';
+  ctx.strokeStyle='#ffb52655';ctx.lineWidth=3.2;ctx.stroke();
+  ctx.strokeStyle='#ffdb66';ctx.lineWidth=1.5;ctx.stroke();
  }
  function beaconConnection(a,b,ink,now,seed,motion){
   const dx=b.x-a.x,dy=b.y-a.y,length=Math.hypot(dx,dy);
@@ -962,16 +954,7 @@ const allianceWorld=(()=>{
   }
   ctx.strokeStyle=ink+'93';ctx.lineWidth=2;ctx.stroke();
   ctx.strokeStyle='#dcfaff';ctx.lineWidth=.75;ctx.stroke();
-  if(!motion||length<28)return;
-  const pulses=length>140?3:2;
-  for(let i=0;i<pulses;i++){
-   const u=(now/1550+i/pulses+seed*.037)%1;
-   const x=a.x+dx*u,y=a.y+dy*u,roll=u*16-phase;
-   ctx.beginPath();
-   ctx.ellipse(x,y,4.5,2.4,Math.atan2(dy,dx)+Math.sin(roll)*.45,0,Math.PI*2);
-   ctx.fillStyle=ink;ctx.fill();
-   circle(ctx,x,y,1.45,'#fbfeff');
-  }
+
  }
  function drawTerritory(now){
   const m=mapScale(),motion=!reducedEffects.matches;
@@ -979,10 +962,6 @@ const allianceWorld=(()=>{
   ctx.save();
   for(const [id,n] of Object.entries(state().networks)){
    const connected=connectivity(n),ink=id===own()?'#67ddff':'#bf7eff',sources=cache.get(n).sources;
-   for(const b of connected){
-    const p=screenPoint(b),r=radius(b)*m;
-    if(visible(p,r+6))circle(ctx,p.x,p.y,r,ink+'12');
-   }
    for(const b of connected){
     const source=sources.get(b);
     if(!source)continue;
@@ -993,7 +972,7 @@ const allianceWorld=(()=>{
    for(const b of connected){
     const p=screenPoint(b),r=radius(b)*m;
     if(!visible(p,r+6))continue;
-    if(b.kind==='beacon')beaconBoundary(p,r,now,b.id,motion);
+    if(b.kind==='beacon')beaconBoundary(p,r,now,motion);
     else{
      ctx.beginPath();ctx.arc(p.x,p.y,r,0,Math.PI*2);ctx.strokeStyle=ink+'85';ctx.lineWidth=1;ctx.stroke();
     }
@@ -1008,7 +987,8 @@ const allianceWorld=(()=>{
   }
   if(preview){
    const p=screenPoint(preview.point);
-   circle(ctx,p.x,p.y,(preview.kind==='hq'?440:350)*m,preview.valid?'#58edb346':'#ff697644');
+   ctx.beginPath();ctx.arc(p.x,p.y,(preview.kind==='hq'?440:350)*m,0,Math.PI*2);
+   ctx.strokeStyle=preview.valid?'#58edb3':'#ff6976';ctx.lineWidth=1.5;ctx.stroke();
   }
   ctx.restore();
  }
