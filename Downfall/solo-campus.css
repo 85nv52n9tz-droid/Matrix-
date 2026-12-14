@@ -45,3 +45,26 @@
  background:linear-gradient(180deg,#07112238 0%,#09172c19 34%,#080f20bc 100%),
   url("assets/alliance-command/command-horizon.webp") center / cover no-repeat #080f20;
 }
+#deck:has(.solo-room)::before {content:none}
+#deck #content:has(.solo-room) {min-height:100%;box-sizing:border-box;display:flex;padding:4px clamp(6px,2vw,14px) max(48px,calc(env(safe-area-inset-bottom) + 43px))}
+#deck .solo-room {display:flex;flex-direction:column;gap:8px;width:min(100%,620px);min-width:0;margin:0 auto}
+.solo-room-art {flex:1 0 155px;height:auto;min-height:155px}
+.solo-room-art img {max-height:265px;margin:auto}
+.solo-room-dock {display:grid;flex:none;gap:5px}
+.solo-room-controls {padding:0 10px 9px;border-radius:11px;background:linear-gradient(155deg,#13253aeb,#080f20f5);box-shadow:0 8px 32px #0006}
+.solo-room-controls > p {margin:7px 2px}
+.solo-room-caption {position:relative;isolation:isolate;overflow:hidden;margin:0 -10px 7px;padding:9px 12px;min-height:56px;border-radius:10px 10px 0 0;border-bottom:1px solid color-mix(in srgb,var(--room-ink) 55%,#293c53);background:linear-gradient(110deg,color-mix(in srgb,var(--room-ink) 27%,#132239),#111b32 75%)}
+.solo-room-caption::after {content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(116deg,transparent 62%,#e7f9ff17 62.4%,transparent 63%,transparent 71%,#e7f9ff20 71.3%,transparent 72%);pointer-events:none}
+.solo-room-caption small {letter-spacing:.08em;text-transform:uppercase;color:var(--room-ink);font-size:9px}
+.solo-room-caption > b {border:1px solid color-mix(in srgb,var(--room-ink) 50%,#23364d)}
+#deck #content .solo-room-actions button[data-build] {
+ min-height:43px;border:1px solid color-mix(in srgb,var(--room-ink) 65%,#36475d);
+ border-left:3px solid var(--room-ink);border-radius:7px;padding:6px 10px;
+ background:linear-gradient(114deg,color-mix(in srgb,var(--room-ink) 36%,#1b344b),#132039 80%);
+ box-shadow:inset 0 1px #ffffff42,0 0 10px color-mix(in srgb,var(--room-ink) 20%,transparent);
+ color:#f3fbff;letter-spacing:.02em
+}
+#deck #content .solo-room-actions button[data-build]:disabled {
+ opacity:1;background:linear-gradient(114deg,color-mix(in srgb,var(--room-ink) 12%,#101921),#101825 80%);
+ color:#c0cddd;box-shadow:none;border-left-color:color-mix(in srgb,var(--room-ink) 45%,#3b4657)
+}

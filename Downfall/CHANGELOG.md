@@ -1,5 +1,9 @@
 # VICE changelog
 
+## HQ Campus 2.2.5
+
+- Removed the grid behind facility interiors and docked the redesigned, building-coloured upgrade panels above the game navigation.
+
 ## HQ Campus 2.2.4
 
 - Added a full-page harbour skyline to all solo facility interiors and gave the seven building images consistent sizing and clearance on phones.

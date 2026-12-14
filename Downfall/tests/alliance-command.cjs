@@ -202,6 +202,14 @@ const { chromium }=require('playwright');
   assert.equal(await page.locator('.solo-room[data-room="'+id+'"] .solo-room-art img').count(),1);
   assert.equal(await page.locator('.solo-room .interior-stage').count(),0);
   assert.equal(await page.locator('.solo-room [data-build="'+id+'"]').count(),1);
+  assert.equal(await page.locator('.solo-room-dock [data-build]').count(),1);
+  const dock=await page.locator('.solo-room-dock').evaluate(el=>{
+   const deck=document.getElementById('deck'),back=document.getElementById('gameBack').getBoundingClientRect();
+   return {grid:getComputedStyle(deck,'::before').content,bottom:el.getBoundingClientRect().bottom,back:back.top};
+  });
+  assert.equal(dock.grid,'none');
+  assert.ok(dock.bottom<=dock.back+2&&dock.back-dock.bottom<45);
+
   assert.equal(await page.locator('.solo-room [data-base-map]').count(),0);
   const image=page.locator('.solo-room-art img');
   await image.evaluate(img=>img.decode());
