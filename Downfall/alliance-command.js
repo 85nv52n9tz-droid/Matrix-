@@ -1,6 +1,6 @@
 /* VICE Alliance Command. The campaign stores one local world per player. */
 const allianceCommand = (() => {
- const version='1.0.2', playerId='operator', hour=3600000, day=24*hour;
+ const version='1.0.3', playerId='operator', hour=3600000, day=24*hour;
  const ranks=['Recruit','Runner','Specialist','Executor','Director'];
  const defaults={invite:3,review:3,manage:4,announce:3,research:3,build:3,war:3};
  const colours=['#67e8f9','#b9a1ff','#8ef4b3','#ffd187'];
@@ -9,6 +9,16 @@ const allianceCommand = (() => {
   vault:['Data Vault',3,160,105,28,4,0,2],grid:['Defence Grid',4,185,130,34,4,0,3],
   lab:['Research Station',5,160,150,44,5,0,4],repair:['Repair Station',6,140,150,50,5,0,5],
   extractor:['Extraction Facility',7,160,165,54,6,0,6],relay:['Network Relay',8,165,190,64,7,310,7]
+ };
+ const buildingPurpose={
+  nexus:'Anchors your territory. Other structures must connect to this network to work.',
+  beacon:'Extends territory into new ground so you can place other structures farther from the Nexus. It grants no direct resource or combat boost.',
+  vault:'Adds 3.5% to HQ resource production.',
+  grid:'Adds 10% virus defence and strengthens alliance structures against raids.',
+  lab:'Reduces personal research time by 4.5% and alliance research time by 14%.',
+  repair:'Reduces virus development time by 4% and enables recovery of alliance combat casualties.',
+  extractor:'Adds 6% to mining yield.',
+  relay:'Extends coverage and adds 4.5% to march speed.'
  };
  const trees={
   Development:[['crew','Construction crews',1,'build',.025],['compiler','Distributed compilers',3,'research',.025],['incubation','Incubation network',5,'training',.025]],
@@ -187,18 +197,23 @@ const allianceCommand = (() => {
   if(who===playerId)state().credits+=4;
   gain(g,who,3,'activity',at);return true;
  }
- function canPlace(g,type,p){
-  if(!buildings[type]||!p||!Number.isFinite(p.x)||!Number.isFinite(p.y)||p.x<70||p.y<70||p.x>worldW-70||p.y>worldH-70||
-   sectorLock(sectorIndex(p.x,p.y),'city')||rankOf(g).n<buildings[type][1])return false;
-  if([hideout,...nodes.filter(n=>layerOf(n)==='city')].some(site=>Math.hypot(site.x-p.x,site.y-p.y)<65))return false;
+ function placementIssue(g,type,p){
+  if(!g||!buildings[type])return 'Choose a structure in Alliance Territory.';
+  if(!p||!Number.isFinite(p.x)||!Number.isFinite(p.y)||p.x<70||p.y<70||p.x>worldW-70||p.y>worldH-70)return 'Move away from the map edge.';
+  if(sectorLock(sectorIndex(p.x,p.y),'city'))return 'Choose a district you have unlocked.';
+  if(rankOf(g).n<buildings[type][1])return 'Requires alliance level '+buildings[type][1]+'.';
+  if(g.funds<buildings[type][3]||g.materials<buildings[type][4])return 'Requires '+buildings[type][3]+' Funds and '+buildings[type][4]+' Network Materials.';
+  if([hideout,...nodes.filter(n=>layerOf(n)==='city')].some(site=>Math.hypot(site.x-p.x,site.y-p.y)<65))return 'Move farther from HQ or the nearby map target.';
   if(Object.values(state().guilds).some(other=>other.structures.some(b=>b.hp>0&&Math.hypot(b.x-p.x,b.y-p.y)<
-   (other===g?100:Math.max(100,buildings[b.type][6]+buildings[type][6]+40)))))return false;
-  if(type==='nexus')return !g.structures.some(b=>b.type==='nexus'&&b.hp>0);
+   (other===g?100:Math.max(100,buildings[b.type][6]+buildings[type][6]+40)))))return 'Too close to another alliance structure or its territory.';
+  if(type==='nexus')return g.structures.some(b=>b.type==='nexus'&&b.hp>0)?'Your alliance already has a Command Nexus.':'';
   const connected=connectivity(g);
-  return g.structures.length<3+rankOf(g).n&&g.structures.some(b=>connected.has(b.id)&&Math.hypot(b.x-p.x,b.y-p.y)<=buildings[b.type][6]*(1+researched(g,'range')));
+  if(!connected.size)return 'Your Command Nexus must finish construction first.';
+  if(g.structures.length>=3+rankOf(g).n)return 'Structure limit reached. Raise your alliance level.';
+  return g.structures.some(b=>connected.has(b.id)&&Math.hypot(b.x-p.x,b.y-p.y)<=buildings[b.type][6]*(1+researched(g,'range')))?'':'Move the crosshair inside the coverage of a connected structure.';
  }
  function place(g,type,p,who,at){
-  if(!has(g,'build',who)||!canPlace(g,type,p))return false;
+  if(!has(g,'build',who)||placementIssue(g,type,p))return false;
   const [label,,hp,funds,materials,minutes]=buildings[type];
   if(g.funds<funds||g.materials<materials)return false;
   g.funds-=funds;g.materials-=materials;
@@ -264,8 +279,9 @@ const allianceCommand = (() => {
   if(!target)return false;
   g.funds-=40;changeReadyVirusTier(virus,tier,-count);
   const home=origin()||realmHome('city');
-  g.rally={id:target.id,event,end:at+Math.max(90000,marchTravelTime(Math.hypot(target.x-home.x,target.y-home.y))*2),
+  g.rally={id:target.id,targetName:target.name,event,end:at+Math.max(90000,marchTravelTime(Math.hypot(target.x-home.x,target.y-home.y))*2),
    garrison:[{id:virus.id,tier,count}],helpers:{},attack:count*virusFieldStat(virus,breach?'guard':'power',tier)*assaultFactor(),defence:Math.max(40,siteDefense(target)||0)*(1.25+rankOf(g).n*.05)};
+  notice('Alliance squad deployed to '+target.name+'. Track it in Alliance Overview.');
   return true;
  }
  function completeRally(g,at){
@@ -278,7 +294,7 @@ const allianceCommand = (() => {
    for(const id of Object.keys(job.helpers))gain(g,id,10,job.event||'combat',at);
    gift(g,job.event?events[job.event][0]+' cache':'Cooperative rally cache',40,at);state().credits+=24;
   }
-  report(g,win?'Rally victorious':'Rally repelled',at);
+  report(g,(job.event?events[job.event][0]:'Rally')+' · '+rallyTarget(job)+' · '+(win?'Victory. Earned 24 Credits and an alliance gift.':'Defeat. The squad has returned.'),at);
  }
  function simulate(g,agent,at){
   const m=member(g,agent.id);
@@ -457,6 +473,8 @@ const allianceCommand = (() => {
   return true;
  }
  const timer=(at,now)=>Math.max(0,Math.ceil((at-now)/60000))+'m';
+ const countdown=(end,now)=>'<time data-clock="'+end+'">'+clockText(end-now)+'</time>';
+ const rallyTarget=job=>job.targetName||siteById(job.id)?.name||'Alliance target';
  const card=(title,body,image)=>'<article class="ac-card">'+(image===undefined?'':art(image))+'<h3>'+title+'</h3>'+body+'</article>';
  const line=value=>'<p>'+value+'</p>';
  function renderHub(){
@@ -471,7 +489,11 @@ const allianceCommand = (() => {
    body+=Object.entries(s.guilds).filter(([,a])=>(a.name+' '+a.tag).toLowerCase().includes(query)).map(([id,a])=>card('['+hex(a.tag)+'] '+hex(a.name),line('HQ '+a.minHq+' · '+a.minPower+' power · '+Object.keys(a.members).length+'/'+capacity(a)+' members')+button('apply',s.applications[id]?'Application pending':a.open?'Join':'Apply',id,Boolean(s.applications[id])),1)).join('');
   }else{
    const summary=line(s.credits+' Credits · '+g.funds+' Funds · '+g.materials+' Network Materials');
-   if(page==='home')body=card('Network progress',summary+line(levelInfo.n===30?'Maximum level':levelInfo.remaining+' / '+threshold(levelInfo.n)+' XP')+'<progress value="'+levelInfo.remaining+'" max="'+threshold(levelInfo.n)+'"></progress>'+line(hex(g.announcement||'No announcement posted.'))+button('donate','Donate 80 Parts · 55 Data · 5 Cells'))+
+   const researchName=g.research?technology.find(t=>t[0]===g.research.id)?.[1]||'Alliance research':'';
+   const rallyStatus=g.rally?line('<b>'+hex(g.rally.event?events[g.rally.event][0]:'Rally')+'</b> · '+hex(rallyTarget(g.rally))+' · '+countdown(g.rally.end,now)):'';
+   const buildingStatus=g.structures.filter(b=>!b.ready).map(b=>line('<b>'+buildings[b.type][0]+'</b> · Building · '+countdown(b.end,now))).join('');
+   const researchStatus=g.research?line('<b>'+hex(researchName)+'</b> · Rank '+g.research.rank+' · '+countdown(g.research.end,now)):'';
+   if(page==='home')body=card('Active operations',(buildingStatus+researchStatus+rallyStatus)||line('No alliance construction, research, or deployments underway.'))+card('Network progress',summary+line(levelInfo.n===30?'Maximum level':levelInfo.remaining+' / '+threshold(levelInfo.n)+' XP')+'<progress value="'+levelInfo.remaining+'" max="'+threshold(levelInfo.n)+'"></progress>'+line(hex(g.announcement||'No announcement posted.'))+button('donate','Donate 80 Parts · 55 Data · 5 Cells'))+
     '<div class="ac-grid">'+pages.slice(1).filter(([, ,l])=>l<=levelInfo.n).map(([id,label,,i])=>button('page',art(i)+label,id)).join('')+'</div>'+
     line(pages.filter(([, ,l])=>l>levelInfo.n).map(([,label,l])=>label+' unlocks at alliance level '+l).join(' · '));
    if(page==='members'){
@@ -488,7 +510,7 @@ const allianceCommand = (() => {
     Object.values(g.help).filter(r=>r.owner!==playerId&&r.expires>now&&!r.helpers[playerId]&&r.count<5).map(r=>line(hex(r.label)+' · '+r.count+'/5')).join('')+
     personalJobs().filter(([,j])=>j.end>now).map(([kind,j,label])=>button('help','Request '+label+' help',jobKey(kind,j),Boolean(g.help[jobKey(kind,j)]))).join(''),5);
    if(page==='research'){
-    body=card('Alliance research',summary+(g.research?line(hex(technology.find(t=>t[0]===g.research.id)[1])+' · '+timer(g.research.end,now)):line('Research queue open.')),4);
+    body=card('Alliance research',summary+(researchStatus||line('Research queue open.')),4);
     body+=Object.entries(trees).map(([title,items])=>card(title,items.map(([id,label,unlock,metric,amount],i)=>{
      const n=g.tech[id]||0,available=levelInfo.n>=unlock&&(!i||g.tech[items[i-1][0]]);
      return '<div class="ac-row"><b>'+label+' · '+n+'/5</b>'+line((metric==='capacity'?'+1 member per rank':'+'+Number((amount*100).toFixed(1))+'% '+metric+' per rank')+
@@ -498,11 +520,13 @@ const allianceCommand = (() => {
    }
    if(page==='territory'){
     const connected=connectivity(g);
-    body=card('Territory network',summary+line('Pan the map to position a structure, then confirm at the crosshair.'),7);
-    body+=Object.entries(buildings).map(([id,[label,unlock,,funds,materials,,,i]])=>levelInfo.n<unlock?'':card(label,line(funds+' Funds · '+materials+' Materials')+(has(g,'build')?button('place','Place on map',id):''),i)).join('');
-    body+=g.structures.map(b=>card(buildings[b.type][0],line(b.hp+' integrity · '+(!b.ready?timer(b.end,now):connected.has(b.id)?'Connected':b.hp?'Disconnected':'Destroyed'))+
+    body=card('Territory network',summary+line('Build a Nexus, extend its coverage with Beacons, then add connected buildings for production, research, mining, and defence bonuses.'),7);
+     body+=g.structures.map(b=>card(buildings[b.type][0],line(b.hp+' integrity · '+(!b.ready?'Building · '+countdown(b.end,now):connected.has(b.id)?'Connected and active':b.hp?'Disconnected · Bonuses inactive':'Destroyed'))+line(buildingPurpose[b.type])+
      button('focus','Show on map',b.id)+button('teleport','Teleport',b.id,!connected.has(b.id))+button('repair','Repair',b.id,!has(g,'build')||b.hp>=buildings[b.type][2])+
      (b.garrison.length?button('recall','Recall units',b.id):button('garrison','Reinforce',b.id,!connected.has(b.id))),buildings[b.type][7])).join('');
+    body+=Object.entries(buildings).map(([id,[label,unlock,,funds,materials,,,i]])=>card(label,line(buildingPurpose[id])+
+     (levelInfo.n<unlock?line('Unlocks at alliance level '+unlock):line(funds+' Funds · '+materials+' Materials')+
+      (has(g,'build')?button('place','Place on map',id):'')),i)).join('');
    }
    if(page==='shop')body=card('Alliance credits',summary+line('Stock refreshes in '+timer(ends('day',now),now)))+stock.filter(([, ,l])=>levelInfo.n>=l).map(([id,label,,cost,items,max])=>{
     const remaining=max-(s.shop[epoch('day',now)+':'+id]||0);
@@ -517,7 +541,7 @@ const allianceCommand = (() => {
      (['rogue','convoy','breach'].includes(id)&&has(g,'war')?button('rally','Deploy alliance squad',id,Boolean(g.rally||run?.milestone)):'')+line((run?.total||0)+' / '+goal+' alliance points · '+points+' / '+Math.ceil(goal*.18)+' personal points')+
      button('event',run?.claimed[playerId]?'Claimed':'Claim rewards',id,Boolean(run?.claimed[playerId])||!run?.milestone||points<Math.ceil(goal*.18)),img);
    }).join('');
-   if(page==='war')body=card('Rally operations',line(g.rally?'Rally resolves in '+timer(g.rally.end,now):'Commit ready viruses and 40 Funds against a local target.')+button('rally','Launch rally','',Boolean(g.rally)||!has(g,'war'))+
+   if(page==='war')body=card('Rally operations',(rallyStatus||line('Send ready viruses and spend 40 Funds. Check the result here or in Mail.'))+button('rally','Launch rally','',Boolean(g.rally)||!has(g,'war'))+
     g.reports.map(r=>line(hex(r.message))).join(''),3);
    if(page==='rankings')body=card('Member contributions',Object.entries(g.members).sort((a,b)=>b[1].points-a[1].points).map(([id,m],i)=>line((i+1)+'. '+hex(actorName(id))+' · '+m.points)).join(''),11);
    if(page==='chat')body=card('Alliance chat',g.chat.map(row=>line('<b>'+hex(actorName(row.actor))+'</b> · '+hex(row.message))).join('')+data('message','Message')+button('chat','Send'),9);
@@ -542,8 +566,11 @@ const allianceCommand = (() => {
  }
  function confirmPlacement(){
   const g=guild();if(!g||!placement)return;
-  if(!place(g,placement,{x:view.x,y:view.y},playerId,Date.now())){notice('Placement requires clear, connected ground and enough funds.');return;}
-  placement='';persist();render();notice('Construction started.');
+  if(!has(g,'build')){notice('Your alliance rank cannot place structures.');return;}
+  const issue=placementIssue(g,placement,view);
+  if(issue){notice(issue);return;}
+  if(!place(g,placement,view,playerId,Date.now()))return;
+  const label=buildings[placement][0];placement='';persist();render();notice(label+' construction started. Track it in Alliance Overview.');
  }
  const sprites={};
  function draw(now){
@@ -569,11 +596,11 @@ const allianceCommand = (() => {
   }
   ctx.globalAlpha=1;
   if(placement){
-   const p=screenPoint({x:view.x,y:view.y});ctx.strokeStyle=g&&canPlace(g,placement,view)?'#74ffb8':'#ff819d';
+   const p=screenPoint({x:view.x,y:view.y});ctx.strokeStyle=!placementIssue(g,placement,view)?'#74ffb8':'#ff819d';
    ctx.beginPath();ctx.moveTo(p.x-18,p.y);ctx.lineTo(p.x+18,p.y);ctx.moveTo(p.x,p.y-18);ctx.lineTo(p.x,p.y+18);ctx.stroke();
   }
   ctx.restore();
  }
- return {useTestCache,joined:()=>Boolean(guild()),open,back,action,renderHub,tick,bonus,activity,reserved,origin,draw,hasPlacement:()=>Boolean(placement),confirmPlacement,
+ return {useTestCache,joined:()=>Boolean(guild()),open,back,action,renderHub,tick,bonus,activity,reserved,origin,draw,hasPlacement:()=>Boolean(placement),confirmPlacement,placementHint:()=>placement?(placementIssue(guild(),placement,view)||'Ready to place '+buildings[placement][0]+'.'):'',
   cancelPlacement:()=>{placement='';}};
 })();

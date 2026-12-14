@@ -3778,7 +3778,7 @@ body:has(#world:not([hidden])) #toast{bottom:calc(var(--map-nav) + 14px + env(sa
 </style>
 <link rel="stylesheet" href="neon-theme.css?v=blackglass-archives-1">
 <link rel="stylesheet" href="alliance-command.css?v=1.0.1">
-<script src="alliance-command.js?v=1.0.2"></script>
+<script src="alliance-command.js?v=1.0.3"></script>
 <script src="cyberverse-hq.js?v=continuous-orbits-8"></script>
 </head>
 <body class="world-open">
@@ -5641,7 +5641,7 @@ function updateMapStatus(){
  const center=mapLayer==='alliance'?territoryDistrictAt(view.x,view.y):sectorIndex(view.x,view.y),district=mapLayer==='alliance'?territorySites[center].name:sectorLabel(center),gate=sectorLock(center);
  const meridian=mapLayer==='city'&&!prestigeMapReady;
  const siteName=selected&&(mapLayer==='city'?mapLandmarkName(selected):selected.name);
- const text=gate?(meridian?'District locked':gate)+' · Tap for intel':selected?(route?'En route to '+siteName:(near(selected)?'At ':'Target: ')+siteName):route?'Traveling · Tap to change route':'Drag to pan · Tap a node';
+ const text=allianceCommand.placementHint()||(gate?(meridian?'District locked':gate)+' · Tap for intel':selected?(route?'En route to '+siteName:(near(selected)?'At ':'Target: ')+siteName):route?'Traveling · Tap to change route':'Drag to pan · Tap a node');
  $('world').dataset.realm=mapLayer;
  $('cityMap').setAttribute('aria-pressed',mapLayer==='city');$('allianceMap').setAttribute('aria-pressed',mapLayer==='alliance');$('pvpMap').setAttribute('aria-pressed',mapLayer==='pvp');
  $('frontierTools').hidden=mapLayer!=='pvp';
@@ -5656,7 +5656,7 @@ function updateMapStatus(){
   const caption=operation?operation.label+' · '+queueClock(operation):(gate?'District locked':'')||'Tap a district to manage its relay';
   $('mapStatus').hidden=false;$('mapStatus').textContent=caption;$('mapAction').hidden=true;return;
  }
- const status=$('mapStatus');status.hidden=!gate&&!selected&&!route;
+ const status=$('mapStatus');status.hidden=!allianceCommand.hasPlacement()&&!gate&&!selected&&!route;
  if(status.textContent!==text)status.textContent=text;
  $('mapAction').hidden=!selected||!!route;
  const action=selected?.ally||selected?.id===allianceBase.id?'Reinforce':selected?.scout?'Intercept signal':selected?.base?'Enter HQ':selected?.facility?'Facility':selected?.stock?'Mine Crypto':'Open target';

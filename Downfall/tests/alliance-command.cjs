@@ -34,6 +34,7 @@ const { chromium }=require('playwright');
   g.funds=1000;g.materials=1000;
   act('research','drills');check('research prerequisites',!g.research);
   act('research','crew');check('research started',g.research?.id==='crew');
+  check('research countdown is visible in overview',/Construction crews<\/b>.*data-clock/.test(allianceCommand.renderHub()));
   g.research.end=now-1;s.last=now-17000;allianceCommand.tick(now);
   check('research bonus applied',allianceCommand.bonus('build')===.025);
   save.research={id:'test',start:now,end:now+90000};
@@ -51,6 +52,7 @@ const { chromium }=require('playwright');
   }
   const nexus=g.structures[0];
   check('valid nexus placement',nexus?.type==='nexus');
+  check('construction countdown is visible in overview',/Command Nexus<\/b>.*data-clock/.test(allianceCommand.renderHub()));
   nexus.end=now+47000;allianceCommand.tick(now+48000);
   check('territory completion',nexus.ready);
   const virus=bots[0];changeReadyVirusTier(virus,1,3);

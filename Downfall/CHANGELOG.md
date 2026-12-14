@@ -1,5 +1,9 @@
 # VICE changelog
 
+## Alliance Command 1.0.3
+
+- Added live alliance construction, research and rally timers, structure benefits, placement guidance, and named deployment reports.
+
 ## Alliance Command 1.0.2
 
 - Added an opt-in, reusable Alliance Test Cache to Items for local economy testing.
