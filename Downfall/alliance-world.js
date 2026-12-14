@@ -814,6 +814,12 @@ const allianceWorld=(()=>{
   }
  }
  function status(){
+  let rail=document.getElementById('allianceOperationRail');
+  if(!rail){rail=document.createElement('div');rail.id='allianceOperationRail';rail.className='ac-operation-rail';document.getElementById('mapStatus').parentElement.appendChild(rail);}
+  const jobs=allianceCommand.operationJobs(),now=Date.now();
+  const markup=jobs.map(j=>'<div><span>'+htmlText(j.name)+'</span><b>'+clockText(j.end-now)+'</b></div>').join('');
+  if(rail.innerHTML!==markup)rail.innerHTML=markup;
+  rail.hidden=!jobs.length;
   $('mapStatus').hidden=false;
   const n=network(),nexus=targets().at(-1),c=eventClock(nexus,Date.now());
   const text=allianceCommand.placementHint()||info(view)+' · '+(n?.hq?'Beacons '+used(n)+'/'+capacity(n)+' · ':'')+(c.open?'Nexus contested · ':'Nexus in ')+clockText((c.open?c.end:c.next)-eventTime(Date.now()));
