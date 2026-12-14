@@ -259,8 +259,9 @@ const allianceWorld=(()=>{
  function relocationIssue(p,at=Date.now(),id=own()){
   const n=network(id),s=state(),g=team(id);
   if(!g||!operational(n?.hq))return 'Complete your Alliance HQ first.';
+  if(!p||!Number.isFinite(p.x)||!Number.isFinite(p.y)||p.x<80||p.y<80||p.x>worldW-80||p.y>worldH-80)return 'Choose a location inside the map boundaries.';
   if(protectedAt(p)||!covers(n,p))return 'Choose open ground within connected territory outside protected districts.';
-  if(structures().some(b=>b.hp>0&&distance(b,p)<85)||targets().some(t=>distance(t,p)<100))return 'This position is too close to a structure.';
+  if(structures().some(b=>b.hp>0&&distance(b,p)<85)||targets().some(t=>distance(t,p)<100)||supportStructures().some(b=>b.hp>0&&distance(b,p)<85))return 'This position is too close to a structure.';
   if(Object.entries(state().networks).some(([other,net])=>other!==id&&covers(net,p)))return 'Choose a position outside contested overlap.';
   if(id===own()&&save.marches.some(m=>m.layer===layer))return 'Recall or finish Alliance World marches before relocating.';
   if(s.relocation?.id===id&&(s.relocation.until>at||g.funds<35))return s.relocation.until>at?'Relocation on cooldown.':'Requires 35 Alliance Funds.';
@@ -468,7 +469,7 @@ const allianceWorld=(()=>{
  function assistance(point,building){
   const error=relocationIssue(point);
   return building&&building.owner===own()&&building.buildEnd?'<button data-world-support="assist">Send construction assistance</button>':
-   !building&&!error?'<button data-world-relocate>Relocate personal HQ</button>':!building?'<p>'+htmlText(error)+'</p>':'';
+   !building?'<section class="district-summary"><h3>Personal HQ</h3><button type="button" data-world-relocate '+(error?'disabled':'')+'>Teleport HQ</button><p>'+htmlText(error||(deployed()?'Relocate to this location · 35 Alliance Funds':'Deploy your personal HQ here · Free'))+'</p></section>':'';
  }
  let lastEconomy=0;
  function tick(at){
@@ -615,12 +616,13 @@ const allianceWorld=(()=>{
    '<p>'+point.x+' / '+point.y+(building?' · '+htmlText(team(building.owner)?.name||'Alliance'):'')+'</p>'+
    (building?'<p>Level '+building.level+' · '+building.hp+' integrity · '+(building.buildEnd?'Construction '+clock(building.buildEnd):building.upgradeEnd?'Upgrading '+clock(building.upgradeEnd):connectivity(network(building.owner)).includes(building)?'Connected':'Disconnected')+'</p>':'')+
    (n?.hq?'<p>Supply Beacons: '+used(n)+'/'+capacity(n)+'</p>':'')+
+   (!building?assistance(point,null):'')+
    (!building&&op==='beacon'?'<p>Facilities in proposed coverage: '+htmlText(targets().filter(t=>t.worldKind==='facility'&&distance(point,t)<=350&&!covers(n,t)).map(t=>t.name).join(', ')||'None')+'</p>':'')+
    (permission&&(!building||(building.kind==='hq'&&building.owner===own()))?'<p>'+q.cost[0]+' Funds · '+q.cost[1]+' Materials · '+clockText(q.duration)+'</p>'+
     (invalid?'<p>'+htmlText(invalid)+'</p>':'<button data-world-build>'+({hq:'Establish Alliance HQ',beacon:'Build Supply Beacon',upgrade:'Upgrade Alliance HQ'})[op]+'</button>'):'')+
    (!building&&localDev()?'<button data-world-dev-build>Dev: finish construction</button><button data-world-dev-event>Dev: open Nexus window</button>':'')+
    (building&&building.owner===own()&&permission?'<button data-world-repair>Repair · 30 Funds / 10 Materials</button>':'')+
-   assistance(point,building);
+   (building?assistance(point,building):'');
   box.onclick=e=>{
    if(e.target.closest('[data-world-build]')){const reason=construct(op,point);if(reason)notice(reason);else{notice(q.duration?'Alliance construction started.':'Recovered building deployed.');chosenConstruction=null;persist();box.close();}}
    if(e.target.closest('[data-world-dev-build]')&&localDev()){for(const b of all(n)){if(b.buildEnd)b.buildEnd=Date.now();if(b.upgradeEnd)b.upgradeEnd=Date.now();}tick(Date.now());persist();show(point,building);}
