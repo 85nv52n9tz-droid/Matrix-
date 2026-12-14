@@ -93,6 +93,18 @@ const { chromium }=require('playwright');
  assert.equal(await cache.isEnabled(),true);
  assert.deepEqual(await currency(),before.map(value=>value+2000));
  console.log('opt-in test cache grants 1,000 of each currency per click and survives reload');
+ const hqBefore=await page.evaluate(()=>level('core'));
+ const maxButton=page.locator('[data-use="alliance-test-max"]');
+ await maxButton.click();
+ const xp=await page.evaluate(()=>save.allianceCommand.guilds[save.allianceCommand.id].xp);
+ await maxButton.click();
+ assert.deepEqual(await page.evaluate(()=>{
+  const g=save.allianceCommand.guilds[save.allianceCommand.id];
+  return [g.xp,Object.keys(g.tech).length,Object.values(g.tech).every(rank=>rank===5),level('core')];
+ }),[xp,15,true,hqBefore]);
+ await page.evaluate(()=>openMainTab('alliance'));
+ assert.match(await page.locator('.ac-hero').textContent(),/Alliance level 30/);
+ console.log('Max Alliance unlocks level 30 and all 15 technologies without affecting HQ or granting duplicate XP');
  assert.deepEqual(errors,[]);
  console.log([...report,'save restored after reload','no uncaught browser errors'].join('\n'));
 }finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});

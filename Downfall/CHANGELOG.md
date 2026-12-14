@@ -1,5 +1,9 @@
 # VICE changelog
 
+## Alliance Command 1.0.4
+
+- Added a Director-only option in the opt-in test inventory to unlock alliance level 30 and max every alliance technology.
+
 ## Alliance Command 1.0.3
 
 - Added live alliance construction, research and rally timers, structure benefits, placement guidance, and named deployment reports.

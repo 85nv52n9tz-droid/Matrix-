@@ -1,6 +1,6 @@
 /* VICE Alliance Command. The campaign stores one local world per player. */
 const allianceCommand = (() => {
- const version='1.0.3', playerId='operator', hour=3600000, day=24*hour;
+ const version='1.0.4', playerId='operator', hour=3600000, day=24*hour;
  const ranks=['Recruit','Runner','Specialist','Executor','Director'];
  const defaults={invite:3,review:3,manage:4,announce:3,research:3,build:3,war:3};
  const colours=['#67e8f9','#b9a1ff','#8ef4b3','#ffd187'];
@@ -548,6 +548,20 @@ const allianceCommand = (() => {
   }
   return '<section class="ac">'+header+(page!=='home'?button('page','‹ Overview','home'):'')+body+'</section>';
  }
+ function canMaxTestAlliance(){
+  const g=guild();
+  return Boolean(save.items.allianceTestCache&&member(g)?.rank===5);
+ }
+ function maxTestAlliance(){
+  if(!canMaxTestAlliance())return false;
+  const g=guild();
+  for(let level=rankOf(g).n,remaining=rankOf(g).remaining;level<30;level++,remaining=0){
+   g.xp+=threshold(level)-remaining;
+  }
+  for(const [id] of technology)g.tech[id]=5;
+  g.research=null;
+  return true;
+ }
  function useTestCache(){
   const g=guild();
   if(!save.items.allianceTestCache||!member(g))return false;
@@ -601,6 +615,6 @@ const allianceCommand = (() => {
   }
   ctx.restore();
  }
- return {useTestCache,joined:()=>Boolean(guild()),open,back,action,renderHub,tick,bonus,activity,reserved,origin,draw,hasPlacement:()=>Boolean(placement),confirmPlacement,placementHint:()=>placement?(placementIssue(guild(),placement,view)||'Ready to place '+buildings[placement][0]+'.'):'',
+ return {useTestCache,canMaxTestAlliance,maxTestAlliance,joined:()=>Boolean(guild()),open,back,action,renderHub,tick,bonus,activity,reserved,origin,draw,hasPlacement:()=>Boolean(placement),confirmPlacement,placementHint:()=>placement?(placementIssue(guild(),placement,view)||'Ready to place '+buildings[placement][0]+'.'):'',
   cancelPlacement:()=>{placement='';}};
 })();
