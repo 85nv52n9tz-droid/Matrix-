@@ -1,5 +1,9 @@
 # VICE changelog
 
+## Alliance Command 1.0.2
+
+- Added an opt-in, reusable Alliance Test Cache to Items for local economy testing.
+
 ## Alliance Command 1.0.1
 
 - Added recoverable alliance combat casualties with help requests, milestone mail, and a Prestige guard for deployed or recovering units.

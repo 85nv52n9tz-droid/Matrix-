@@ -1,6 +1,6 @@
 /* VICE Alliance Command. The campaign stores one local world per player. */
 const allianceCommand = (() => {
- const version='1.0.1', playerId='operator', hour=3600000, day=24*hour;
+ const version='1.0.2', playerId='operator', hour=3600000, day=24*hour;
  const ranks=['Recruit','Runner','Specialist','Executor','Director'];
  const defaults={invite:3,review:3,manage:4,announce:3,research:3,build:3,war:3};
  const colours=['#67e8f9','#b9a1ff','#8ef4b3','#ffd187'];
@@ -524,6 +524,14 @@ const allianceCommand = (() => {
   }
   return '<section class="ac">'+header+(page!=='home'?button('page','‹ Overview','home'):'')+body+'</section>';
  }
+ function useTestCache(){
+  const g=guild();
+  if(!save.items.allianceTestCache||!member(g))return false;
+  state().credits+=1000;
+  g.funds+=1000;
+  g.materials+=1000;
+  return true;
+ }
  function reserved(){
   const g=guild(),recovery=(state().recovery||[]).reduce((sum,job)=>sum+job.count,0);
   return recovery+(g?[...g.structures,...(g.rally?[g.rally]:[])].reduce((sum,b)=>sum+b.garrison.reduce((n,row)=>n+row.count,0),0):0);
@@ -566,6 +574,6 @@ const allianceCommand = (() => {
   }
   ctx.restore();
  }
- return {joined:()=>Boolean(guild()),open,back,action,renderHub,tick,bonus,activity,reserved,origin,draw,hasPlacement:()=>Boolean(placement),confirmPlacement,
+ return {useTestCache,joined:()=>Boolean(guild()),open,back,action,renderHub,tick,bonus,activity,reserved,origin,draw,hasPlacement:()=>Boolean(placement),confirmPlacement,
   cancelPlacement:()=>{placement='';}};
 })();

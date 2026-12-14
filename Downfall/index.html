@@ -3778,7 +3778,7 @@ body:has(#world:not([hidden])) #toast{bottom:calc(var(--map-nav) + 14px + env(sa
 </style>
 <link rel="stylesheet" href="neon-theme.css?v=blackglass-archives-1">
 <link rel="stylesheet" href="alliance-command.css?v=1.0.1">
-<script src="alliance-command.js?v=1.0.1"></script>
+<script src="alliance-command.js?v=1.0.2"></script>
 <script src="cyberverse-hq.js?v=continuous-orbits-8"></script>
 </head>
 <body class="world-open">
@@ -9205,9 +9205,13 @@ function renderCommand(content){
  }
  if(menu==='inventory'){
   html=pageRows(shopGoods.filter(g=>save.items[g.id]>0),4,g=>'<div class="compact-row split"><div class="art-heading">'+itemArt(g.id)+'<div><b>'+g.name+(g.id==='supply'?' ×'+save.items[g.id]:'')+'</b><small>'+g.desc+'</small></div></div><button '+(g.id==='supply'?'data-use="supply"':'data-fit="'+Number(g.id.slice(4))+'"')+'>'+(g.id==='supply'?'Open':'Equip')+'</button></div>');
-  if(!shopGoods.some(g=>save.items[g.id]>0))html=save.items.hq8>0?'':'<p>Your inventory is empty. Earn credits from missions, then browse the shop.</p>';
+  if(!shopGoods.some(g=>save.items[g.id]>0))html=(save.items.hq8>0||save.items.allianceTestCache)?'':'<p>Your inventory is empty. Earn credits from missions, then browse the shop.</p>';
   if(collectorOwned())html='<article class="card"><h2>'+collector.name+'</h2><p>'+collector.desc+'</p>'+
    (collectorEnabled()?'<p>Active · <time data-clock="'+save.collector.expires+'">'+queueClock({end:save.collector.expires})+'</time></p><button data-collector-hunt aria-pressed="'+!!save.collector.hunt+'">Auto Hunt '+(save.collector.hunt?'on':'off')+'</button>':'<button data-collector-activate>Activate pass</button>')+'</article>'+html;
+  if(save.items.allianceTestCache){
+   const joined=allianceCommand.joined();
+   html='<article class="card split hq-boost-item"><div class="art-heading"><img class="ac-art" src="assets/alliance-command/2.webp" alt=""><div><b>Alliance Test Cache</b><small>Reusable. Each use adds 1,000 Alliance Credits, 1,000 Funds and 1,000 Network Materials.</small></div></div><button data-use="alliance-test-cache" '+(joined?'':'disabled')+'>'+(joined?'Use':'Join an alliance first')+'</button></article>'+html;
+  }
   if(save.items.hq8>0)html='<article class="card split hq-boost-item"><div class="art-heading">'+standaloneSectionIcon(0)+'<div><b>Instant HQ 8</b><small>One use. Raises your Kernel Tower to level 8 immediately and opens HQ 8 features.</small></div></div><button data-use="hq8" '+(level('core')>=8||constructionProject('core')?'disabled':'')+'>'+(level('core')>=8?'HQ 8 reached':constructionProject('core')?'HQ upgrade underway':'Use')+'</button></article>'+html;
  }
  if(menu==='shop')html=renderShop();
@@ -9347,6 +9351,9 @@ function manageExtra(d){
  else if(d.buy){
   const good=shopGoods.find(g=>g.id===d.buy);
   if(good&&!ownsChip(good.id)&&save.credits>=good.price){save.credits-=good.price;if(good.id==='supply')save.items.supply=(save.items.supply||0)+1;else giveChip(good.id);notice(good.name+' added to Inventory.');}
+ }
+ else if(d.use==='alliance-test-cache'&&allianceCommand.useTestCache()){
+  notice('Added 1,000 each of Alliance Credits, Funds and Network Materials.','loot');
  }
  else if(d.use==='hq8'&&save.items.hq8>0&&level('core')<8&&!constructionProject('core')){
   save.items.hq8--;
@@ -14297,6 +14304,11 @@ $('premiumHud').onclick=()=>{
  else openMainTab('premium');
 };
 const hqSkinLink=new URL(location.href);
+if(hqSkinLink.searchParams.get('alliance-test-cache')==='1'){
+ save.items.allianceTestCache=1;
+ hqSkinLink.searchParams.delete('alliance-test-cache');
+ history.replaceState(history.state,'',hqSkinLink);
+}
 if(hqSkinLink.searchParams.get('hq-skin')==='cyberverse'){
  save.hqSkin='cyberverse';
  hqSkinLink.searchParams.delete('hq-skin');
