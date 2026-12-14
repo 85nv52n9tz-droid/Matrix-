@@ -71,20 +71,37 @@ function drawHqRingDetail(g,length,orbit,ink){
 function drawCyberverseRing(g,seconds,front,highlight,ink,orbit,sprite){
  const step=Math.PI*2/orbit.count,leader=seconds*orbit.rate;
  g.save();
- if(orbit.rail){
-  for(let rail=1;rail<=orbit.rail;rail++){
-   const offset=rail===1?19:-20;
-   g.beginPath();
-   for(let i=0;i<=38;i++){
-    const a=(front?0:Math.PI)+i*Math.PI/38,[x,y]=cyberverseOrbitPoint(a,orbit,offset);
-    if(i)g.lineTo(x,y);else g.moveTo(x,y);
-   }
-   g.strokeStyle=ink+(rail===1?'73':'48');g.lineWidth=highlight*.62;g.stroke();
+ // Join the textured plates with a closed metal band. Clip at the globe's
+ // depth axis so a plate crosses from the back to the front without popping.
+ const left=-140,right=1040,axis=x=>337+orbit.tilt*(x-450)/orbit.rx;
+ g.beginPath();
+ g.moveTo(left,axis(left));g.lineTo(right,axis(right));
+ g.lineTo(right,front?1000:-300);g.lineTo(left,front?1000:-300);
+ g.closePath();g.clip();
+ const rim=orbit.width*2.45;
+ const trace=(offset,reverse=false)=>{
+  for(let i=0;i<=96;i++){
+   const angle=(reverse?96-i:i)*Math.PI/48;
+   const [x,y]=cyberverseOrbitPoint(angle,orbit,offset);
+   if(i)g.lineTo(x,y);else g.moveTo(x,y);
   }
+ };
+ g.beginPath();trace(rim);g.closePath();trace(-rim,true);g.closePath();
+ const metal=g.createLinearGradient(0,145,0,525);
+ metal.addColorStop(0,orbit.metal);metal.addColorStop(.53,'#292538');metal.addColorStop(1,orbit.metal);
+ g.fillStyle=metal;g.fill('evenodd');
+ for(const offset of [-rim,rim]){
+  g.beginPath();trace(offset);g.closePath();
+  g.strokeStyle=ink+(offset>0?'bb':'78');g.lineWidth=highlight*.9;g.stroke();
+ }
+ if(orbit.rail){
+  g.beginPath();trace(0);g.closePath();
+  g.strokeStyle=ink+'72';g.lineWidth=highlight*.6;g.stroke();
  }
  for(let i=0;i<orbit.count;i++){
   const angle=leader+i*step,end=angle+step*(1-orbit.gap);
-  if((Math.sin((angle+end)/2)>=0)!==front)continue;
+  const midpoint=(angle+end)/2;
+  if(front?Math.sin(midpoint)<-.55:Math.sin(midpoint)>.55)continue;
   const [x,y]=cyberverseOrbitPoint(angle,orbit),[u,v]=cyberverseOrbitPoint(end,orbit);
   const length=Math.hypot(u-x,v-y),w=orbit.width;
   g.save();g.translate(x,y);g.rotate(Math.atan2(v-y,u-x));
@@ -119,7 +136,7 @@ function drawCyberverseHq(g,sprite,x,y,size,seconds,skin){
  const orbit=hqOrbits[skin.id]||hqOrbits.standard,ink=skin.color,spriteRing=hqRingArtwork[skin.id];
  g.save();g.translate(x-size*.5,y-size*.5);g.scale(size/900,size/900);
  const highlight=Math.max(3,550/size);
- g.save();g.globalAlpha=.68;drawCyberverseRing(g,seconds,false,highlight,ink,orbit,spriteRing);g.restore();
+ g.save();g.globalAlpha=.83;drawCyberverseRing(g,seconds,false,highlight,ink,orbit,spriteRing);g.restore();
  g.save();
  if(skin.id==='cyberverse')g.clip(cyberverseSilhouette);
  g.drawImage(sprite,0,0,900,900);
