@@ -1,5 +1,9 @@
 # VICE changelog
 
+## Alliance Command 1.0.1
+
+- Added recoverable alliance combat casualties with help requests, milestone mail, and a Prestige guard for deployed or recovering units.
+
 ## Alliance Command 1.0.0
 
 - Added a bottom navigation tab and mobile alliance hub with applications, local simulated members, ranks, permissions, and member assistance.

@@ -3777,8 +3777,8 @@ body:has(#world:not([hidden])) #toast{bottom:calc(var(--map-nav) + 14px + env(sa
 
 </style>
 <link rel="stylesheet" href="neon-theme.css?v=blackglass-archives-1">
-<link rel="stylesheet" href="alliance-command.css?v=1.0.0">
-<script src="alliance-command.js?v=1.0.0"></script>
+<link rel="stylesheet" href="alliance-command.css?v=1.0.1">
+<script src="alliance-command.js?v=1.0.1"></script>
 <script src="cyberverse-hq.js?v=continuous-orbits-8"></script>
 </head>
 <body class="world-open">
@@ -13704,7 +13704,7 @@ function prestigeChecklist(){
  ];
 }
 function prestigeBusy(){
- return constructionProjects().length||save.marches.length||save.research||trainingJobs().length;
+ return allianceCommand.reserved()>0||constructionProjects().length||save.marches.length||save.research||trainingJobs().length;
 }
 let prestigeConfirm=false;
 function prestigeBanner(){

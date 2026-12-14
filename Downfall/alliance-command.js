@@ -1,6 +1,6 @@
 /* VICE Alliance Command. The campaign stores one local world per player. */
 const allianceCommand = (() => {
- const version='1.0.0', playerId='operator', hour=3600000, day=24*hour;
+ const version='1.0.1', playerId='operator', hour=3600000, day=24*hour;
  const ranks=['Recruit','Runner','Specialist','Executor','Director'];
  const defaults={invite:3,review:3,manage:4,announce:3,research:3,build:3,war:3};
  const colours=['#67e8f9','#b9a1ff','#8ef4b3','#ffd187'];
@@ -123,7 +123,7 @@ const allianceCommand = (() => {
    const run=g.periods[key]??={total:0,by:{},claimed:{},milestone:false,goal:eventGoal(g,id)};
    run.total+=amount;run.by[actor]=(run.by[actor]||0)+amount;
    const goal=run.goal??eventGoal(g,id);
-   if(!run.milestone&&run.total>=goal){run.milestone=true;gift(g,events[id][0],Math.ceil(goal*.15),at);}
+   if(!run.milestone&&run.total>=goal){run.milestone=true;gift(g,events[id][0],Math.ceil(goal*.15),at);if(g===guild())notify('Alliance milestone',events[id][0]+' milestone reached.');}
   }
   if(rankOf(g).n>previous){gift(g,'Alliance level '+rankOf(g).n,25,at);if(g===guild())notify('Alliance level up',g.name+' reached level '+rankOf(g).n+'.');}
  }
@@ -162,7 +162,8 @@ const allianceCommand = (() => {
  }
  function personalJobs(){
   return [...constructionProjects().map(({job})=>['build',job,'Construction']),...(save.research?[['research',save.research,'Research']]:[]),
-   ...trainingJobs().filter(job=>!job.ready).map(job=>['training',job,'Virus development'])];
+   ...trainingJobs().filter(job=>!job.ready).map(job=>['training',job,'Virus development']),
+   ...(state().recovery||[]).map(job=>['recovery',job,'Unit recovery'])];
  }
  const jobKey=(kind,job)=>kind+':'+job.id+':'+job.start;
  function requestHelp(g,key){
@@ -214,11 +215,16 @@ const allianceCommand = (() => {
   changeReadyVirusTier(chosen,tier,-count);b.garrison=[{id:chosen.id,tier,count}];
   return true;
  }
- function returnUnits(b,loss=0){
+ function returnUnits(b,loss=0,at=Date.now()){
   for(const row of b.garrison){
    const killed=Math.min(loss,row.count);loss-=killed;
    const virus=bots.find(v=>v.id===row.id);
    if(virus&&row.count>killed)changeReadyVirusTier(virus,row.tier,row.count-killed);
+   const g=guild();
+   if(virus&&killed&&g&&online(g,'repair')){
+    (state().recovery??=[]).push({id:'unit-'+(++state().seq),virus:row.id,tier:row.tier,count:killed,start:at,
+     end:at+Math.max(60000,virusTrainingDuration(virus,killed,row.tier)*.5)});
+   }
   }
   b.garrison=[];
  }
@@ -230,7 +236,7 @@ const allianceCommand = (() => {
   const threat=130+rankOf(g).n*18,target=defence(g,b);
   const damage=Math.max(0,Math.ceil((threat-target)*.60/(1+researched(g,'structure'))));
   b.hp=Math.max(0,b.hp-damage);
-  if(b.hp===0)returnUnits(b,Math.floor(b.garrison.reduce((n,r)=>n+r.count,0)/2));
+  if(b.hp===0)returnUnits(b,Math.floor(b.garrison.reduce((n,r)=>n+r.count,0)/2),at);
   if(b.hp===0&&b.type==='nexus'){
    for(const [id,n] of Object.entries(g.npcDefenders||{}))if(state().agents[id])state().agents[id].units+=Math.max(0,n-1);
    g.npcDefenders={};
@@ -265,7 +271,7 @@ const allianceCommand = (() => {
  function completeRally(g,at){
   const job=g.rally,win=job.attack+Object.values(job.helpers).reduce((sum,row)=>sum+row.power,0)>=job.defence;
   for(const [id,row] of Object.entries(job.helpers)){const agent=state().agents[id];if(agent)agent.units+=Math.max(0,row.units-(win?0:1));}
-  returnUnits(job,win?0:Math.ceil(job.garrison[0].count*.25));g.rally=null;
+  returnUnits(job,win?0:Math.ceil(job.garrison[0].count*.25),at);g.rally=null;
   if(win){
    gain(g,playerId,50,'combat',at);
    if(job.event)gain(g,playerId,eventGoal(g,job.event),job.event,at);
@@ -322,6 +328,12 @@ const allianceCommand = (() => {
   initialize();
   const s=state();if(now-s.last<15000)return;
   const from=Math.max(s.last,now-12*hour);s.last=now;
+  const recovery=s.recovery||[];
+  for(const job of recovery.filter(job=>job.end<=now)){
+   const virus=bots.find(v=>v.id===job.virus);
+   if(virus){changeReadyVirusTier(virus,job.tier,job.count);notify('Unit recovery complete',virus.name+' · '+job.count+' returned to ready stock.');}
+  }
+  s.recovery=recovery.filter(job=>job.end>now);
   const g=guild();
   if(g){
    for(let i=3;i<17;i++){
@@ -513,7 +525,8 @@ const allianceCommand = (() => {
   return '<section class="ac">'+header+(page!=='home'?button('page','‹ Overview','home'):'')+body+'</section>';
  }
  function reserved(){
-  const g=guild();return g?[...g.structures,...(g.rally?[g.rally]:[])].reduce((sum,b)=>sum+b.garrison.reduce((n,row)=>n+row.count,0),0):0;
+  const g=guild(),recovery=(state().recovery||[]).reduce((sum,job)=>sum+job.count,0);
+  return recovery+(g?[...g.structures,...(g.rally?[g.rally]:[])].reduce((sum,b)=>sum+b.garrison.reduce((n,row)=>n+row.count,0),0):0);
  }
  function origin(){
   const g=guild(),home=state().home;
