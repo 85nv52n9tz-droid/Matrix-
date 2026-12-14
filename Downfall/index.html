@@ -3776,8 +3776,8 @@ body:has(#world:not([hidden])) #toast{bottom:calc(var(--map-nav) + 14px + env(sa
 @media(prefers-reduced-motion:reduce){.sector-manifest img{animation:none}}
 
 </style>
-<link rel="stylesheet" href="neon-theme.css?v=field-intel-1">
-<script src="cyberverse-hq.js?v=orbit-2"></script>
+<link rel="stylesheet" href="neon-theme.css?v=matrix-campaign-2">
+<script src="cyberverse-hq.js?v=orbit-3"></script>
 </head>
 <body class="world-open">
 <div id="gameNavigation" aria-label="Game navigation" hidden><button id="gameBack" aria-label="Back">Back</button></div>
@@ -3785,11 +3785,11 @@ body:has(#world:not([hidden])) #toast{bottom:calc(var(--map-nav) + 14px + env(sa
 <main id="world" data-realm="city" aria-labelledby="areaTitle">
 
 <canvas id="map" tabindex="0" aria-label="Port Meridian map. Drag to pan, tap to travel, or open a named location from the Signals screen. Arrow keys pan."></canvas>
-<div class="map-overlay"><div class="map-top"><div class="map-info"><div class="realm-switch" aria-label="Map area"><button id="cityMap" aria-pressed="true">Port Meridian</button><button hidden id="allianceMap" aria-pressed="false">Alliance Map</button><button hidden id="pvpMap" aria-pressed="false">PvP</button></div><small id="mapAutoScan" class="map-status" hidden></small><small id="mapMining" class="map-status" hidden></small><small id="mapAttackTimer" class="map-status" hidden></small><small id="mapDownloadTimer" class="map-status" hidden></small><small id="mapStatus" class="map-status" hidden></small></div><div class="map-tools"><button id="gridFieldShortcut" hidden aria-label="Alliance Field Command" title="Alliance Field Command">⇄</button><button id="territoryMapTools" hidden aria-label="Show entire Alliance map">◎</button><button id="zoomIn" aria-label="Zoom in">+</button><button id="zoomOut" aria-label="Zoom out">−</button><button id="recenter" aria-label="Center on your operator" title="Center on your operator">⌖</button><button id="campaignBossButton" aria-label="Locate campaign boss" title="Locate campaign boss">♜</button><button id="soloTerminalButton" aria-label="Open hacking terminal" title="Hacking terminal">›_</button></div></div><div id="frontierTools" class="frontier-tools" hidden><button id="nanoToggle">Nano shield</button><button id="frontierWarn" hidden>Incoming · view</button><button id="allianceClock" hidden>Raid timer</button><button id="fieldCommandButton" hidden>◇ Field Command</button><div id="marchRail" class="march-rail" aria-label="March timers" hidden></div></div><div class="map-bottom"><div class="map-box map-marker-legend"><span class="legend-entry"><span aria-hidden="true" class="art illustrated world-art " style="--art-x:0.0%;--art-y:66.66666666666667%"></span>HQ</span><span class="legend-entry"><span aria-hidden="true" class="art illustrated world-art " style="--art-x:33.333333333333336%;--art-y:66.66666666666667%"></span>Mine</span><span class="legend-entry"><span aria-hidden="true" class="art illustrated world-art " style="--art-x:66.66666666666667%;--art-y:66.66666666666667%"></span>Infiltrate</span><span class="legend-entry"><span aria-hidden="true" class="art illustrated world-art " style="--art-x:100.0%;--art-y:66.66666666666667%"></span>Hostile</span><span id="mapBuildTimer" class="map-meta" hidden></span><span id="mapVirusTimer" class="map-meta" hidden></span><span id="mapMeta" class="map-meta"></span></div><div class="map-action"><button id="mapAction" hidden></button><button id="marchButton" aria-label="Open marches"><span aria-hidden="true" class="art illustrated nav-art map-tool-icon" style="--art-x:33.333333333333336%;--art-y:33.333333333333336%"></span></button><button id="scanButton" class="radar-button"><span aria-hidden="true" class="art illustrated nav-art map-tool-icon" style="--art-x:100.0%;--art-y:100.0%"></span><span id="scanLabel">Scan</span></button></div></div></div>
+<div class="map-overlay"><div class="map-top"><div class="map-info"><div class="realm-switch" aria-label="Map area"><button id="cityMap" aria-pressed="true">Port Meridian</button><button hidden id="allianceMap" aria-pressed="false">Alliance Map</button><button hidden id="pvpMap" aria-pressed="false">PvP</button></div><small id="mapAutoScan" class="map-status" hidden></small><small id="mapMining" class="map-status" hidden></small><small id="mapAttackTimer" class="map-status" hidden></small><small id="mapDownloadTimer" class="map-status" hidden></small><small id="mapStatus" class="map-status" hidden></small></div><div class="map-tools"><button id="gridFieldShortcut" hidden aria-label="Alliance Field Command" title="Alliance Field Command">⇄</button><button id="territoryMapTools" hidden aria-label="Show entire Alliance map">◎</button><button id="zoomIn" aria-label="Zoom in">+</button><button id="zoomOut" aria-label="Zoom out">−</button><button id="recenter" aria-label="Center on your operator" title="Center on your operator">⌖</button><button id="campaignBossButton" aria-label="Locate campaign boss" title="Locate campaign boss">♜</button><button id="soloTerminalButton" aria-label="Open hacking terminal" title="Hacking terminal">›_</button></div></div><div id="frontierTools" class="frontier-tools" hidden><button id="nanoToggle">Nano shield</button><button id="frontierWarn" hidden>Incoming · view</button><button id="allianceClock" hidden>Raid timer</button><button id="fieldCommandButton" hidden>◇ Field Command</button><div id="marchRail" class="march-rail" aria-label="March timers" hidden></div></div><div class="map-bottom"><div class="map-box map-marker-legend"><span class="legend-entry"><span aria-hidden="true" class="art illustrated world-art " style="--art-x:0.0%;--art-y:66.66666666666667%"></span>HQ</span><span class="legend-entry"><span aria-hidden="true" class="art illustrated world-art " style="--art-x:33.333333333333336%;--art-y:66.66666666666667%"></span>Mine</span><span class="legend-entry"><span aria-hidden="true" class="art illustrated world-art " style="--art-x:66.66666666666667%;--art-y:66.66666666666667%"></span>Infiltrate</span><span class="legend-entry"><span aria-hidden="true" class="art illustrated world-art " style="--art-x:100.0%;--art-y:66.66666666666667%"></span>Hostile</span><span id="mapBuildTimer" class="map-meta" hidden></span><span id="mapResearchTimer" class="map-meta" hidden></span><span id="mapVirusTimer" class="map-meta" hidden></span><span id="mapMeta" class="map-meta"></span></div><small id="mapFacilityIncome" class="map-status" hidden></small><div class="map-action"><button id="mapAction" hidden></button><button id="marchButton" aria-label="Open marches"><span aria-hidden="true" class="art illustrated nav-art map-tool-icon" style="--art-x:33.333333333333336%;--art-y:33.333333333333336%"></span></button><button id="scanButton" class="radar-button"><span aria-hidden="true" class="art illustrated nav-art map-tool-icon" style="--art-x:100.0%;--art-y:100.0%"></span><span id="scanLabel">Scan</span></button></div></div></div>
 </main>
 <dialog id="refineryDialog" aria-labelledby="refineryDialogTitle"></dialog>
 <main id="deck" class="deck" aria-labelledby="areaTitle" hidden><div id="content"></div></main>
-<section id="homeLauncher" aria-label="Map navigation"><nav id="nav" aria-label="Game areas"><button data-screen="map" title="Map" aria-current="page"><span aria-hidden="true" class="art illustrated nav-art " style="--art-x:0.0%;--art-y:0.0%"></span><span>Map</span></button><button data-nav-group="hq" aria-controls="navSubmenu" aria-expanded="false" title="HQ menu" ><span aria-hidden="true" class="art illustrated nav-art " style="--art-x:33.333333333333336%;--art-y:0.0%"></span><span>HQ</span></button><button data-nav-group="command" aria-controls="navSubmenu" aria-expanded="false" title="Ops menu"><span aria-hidden="true" class="art illustrated facility-art" style="--art-x:50%;--art-y:100%"></span><span>Ops</span><i id="navOpsBadge" hidden></i></button><button data-screen="heroes" title="Data units"><span aria-hidden="true">✦</span><span>Data units</span></button><button data-screen="infection" title="Nano Infection"><span class="infection-nav-icon" aria-hidden="true"><img id="nanoNavIcon" alt=""></span><span>Nano</span></button><button data-screen="events" class="events-nav" title="Events"><img class="event-nav-emblem" src="assets/events/emblems/nav.webp" alt=""><span>Events</span></button><button data-screen="championship" class="champ-nav" title="Solo Championships" aria-label="Solo Championships"><img src="assets/championship/crest.webp" alt=""><span>Champ</span></button><button hidden data-screen="alliance" title="Alliance" ><span aria-hidden="true" class="art illustrated nav-art " style="--art-x:66.66666666666667%;--art-y:66.66666666666667%"></span><span>Alliance</span></button></nav></section><div id="navBackdrop" hidden></div><section id="navSubmenu" aria-label="Game shortcuts" hidden></section>
+<section id="homeLauncher" aria-label="Map navigation"><nav id="nav" aria-label="Game areas"><button data-screen="map" title="Map" aria-current="page"><span aria-hidden="true" class="art illustrated nav-art " style="--art-x:0.0%;--art-y:0.0%"></span><span>Map</span></button><button data-nav-group="hq" aria-controls="navSubmenu" aria-expanded="false" title="HQ menu" ><span aria-hidden="true" class="art illustrated nav-art " style="--art-x:33.333333333333336%;--art-y:0.0%"></span><span>HQ</span></button><button data-nav-group="command" aria-controls="navSubmenu" aria-expanded="false" title="Ops menu"><span aria-hidden="true" class="art illustrated facility-art" style="--art-x:50%;--art-y:100%"></span><span>Ops</span><i id="navOpsBadge" hidden></i></button><button data-screen="heroes" title="Data units"><span aria-hidden="true">✦</span><span>Data units</span></button><button data-screen="infection" title="Nano Infection"><span class="infection-nav-icon" aria-hidden="true"><img id="nanoNavIcon" alt=""></span><span>Nano</span></button><button class="event-nav-alert" data-screen="events" class="events-nav" title="Events"><img class="event-nav-emblem" src="assets/events/emblems/nav.webp" alt=""><span>Events</span></button><button data-screen="championship" class="champ-nav" title="Solo Championships" aria-label="Solo Championships"><img src="assets/championship/crest.webp" alt=""><span>Champ</span></button><button hidden data-screen="alliance" title="Alliance" ><span aria-hidden="true" class="art illustrated nav-art " style="--art-x:66.66666666666667%;--art-y:66.66666666666667%"></span><span>Alliance</span></button></nav></section><div id="navBackdrop" hidden></div><section id="navSubmenu" aria-label="Game shortcuts" hidden></section>
 <dialog id="fieldIntro" class="field-intro" aria-labelledby="fieldIntroTitle"></dialog>
 <dialog id="vipRevealDialog" aria-labelledby="vipRevealTitle"><div id="vipRevealContent"></div></dialog>
 <dialog id="heroRallyDialog" aria-labelledby="heroRallyTitle"></dialog>
@@ -4210,6 +4210,13 @@ function sync(){
  timer('mapDownloadTimer','Cache download',save.cacheDownload);
  timer('mapBuildTimer','Building',constructionProjects().sort((a,b)=>a.job.end-b.job.end)[0]?.job);
  timer('mapVirusTimer','Virus lab',trainingJobs().sort((a,b)=>a.end-b.end)[0]);
+ timer('mapResearchTimer','Research',save.research);
+ const facilitiesHeld=Object.keys(save.holdings).map(siteById).filter(n=>n?.facility==='solo'&&holdStatus(n,now));
+ const hourly=[0,0,0];
+ for(const site of facilitiesHeld)site.holdReward.forEach((amount,index)=>{hourly[index]+=amount*3600000/site.holdMs;});
+ const income=$('mapFacilityIncome');
+ income.hidden=mapLayer!=='city';
+ income.textContent=facilitiesHeld.length+' facilities · '+(facilitiesHeld.length?costText(hourly.map(Math.round))+'/hr':'0/hr')+' · Auto '+(collectorEnabled(now)?'on':'off');
  $('mapMeta').textContent=(save.marches.length+fieldCommitments())+'/'+marchLimit()+' operations · '+num(cryptoBalance())+' Crypto'+(raids?' · '+raids+' hostile':'');
  if($('rallyBoard').open)renderRallyBoard();
  $('scanButton').disabled=Date.now()<save.nextScan;
@@ -4453,6 +4460,12 @@ function refreshMainNav(){
 function refreshNavBadges(){
  const total=navDailyCount+navMailCount,badge=$('navOpsBadge');
  badge.hidden=!total;badge.textContent=total>9?'9+':total;
+ const eventButton=document.querySelector('#nav [data-screen="events"]');
+ if(eventButton){
+  const ready=eventClaimCount();
+  eventButton.dataset.ready=ready||'';
+  eventButton.setAttribute('aria-label',ready?'Events · '+ready+' rewards ready':'Events');
+ }
  const trigger=document.querySelector('[data-nav-group="command"]');
  trigger.setAttribute('aria-label','Operations menu'+(total?' · '+total+' alerts':''));
  for(const [id,count] of [['missions',navDailyCount],['mail',navMailCount]]){
@@ -4542,6 +4555,7 @@ function panelTitle(title,caption=''){
  const theme=screen==='map'?mapHeadingThemes[mapLayer]:headThemes[screen]||headThemes.hideout;
  const [index,accent,dark,angle,radius]=theme;
  const [family,weight,spacing]=screen==='map'?['Space Mono',700,'-.045em']:headerFaces[screen]||headerFaces.hideout;
+ $('deck').dataset.section=screen;
  const header=$('topHud'),label=$('areaTitle'),note=$('areaCaption'),emblem=$('areaEmblem');
  if(header.dataset.section!==screen||header.dataset.theme!==String(index)){
   header.dataset.section=screen;header.dataset.theme=String(index);
@@ -4847,23 +4861,23 @@ function renderResearchCard(){
   return '<span class="research-art" data-grade="'+grade+'" style="--rank-hue:'+(learned*4)+'deg"><img src="assets/research-tree/'+item.art+'.webp" alt=""><i aria-hidden="true"></i></span>';
  };
  const branchTabs=researchBranches.map(branch=>'<button data-research-branch="'+branch.id+'" aria-pressed="'+(node.branch===branch)+'" style="--tree-ink:'+branch.color+'">'+branch.name+'</button>').join('');
- const points=researchBranches.flatMap((branch,column)=>researchNodes.filter(item=>item.branch===branch).map((item,row)=>({
-  item,x:100+column*200+(row%2?(column<2?-14:14):0),y:131+row*101+(Math.abs(column-2)*12)
- })));
+ const branchNodes=researchNodes.filter(item=>item.branch===node.branch);
+ const height=120+branchNodes.length*112;
+ const points=branchNodes.map((item,row)=>({item,x:row%2?670:330,y:124+row*112}));
  const lines=points.map(({item,x,y})=>{
   const before=points.find(point=>point.item.id===item.previous);
   const startX=before?.x??500,startY=before?before.y+36:62,elbow=before?(startY+y-36)/2:84;
   return '<path d="M '+startX+' '+startY+' V '+elbow+' H '+x+' V '+(y-34)+'" stroke="'+item.branch.color+'" class="'+(state(item)==='locked'?'line-locked':'')+'"/>';
  }).join('');
- const tree='<div class="research-network"><svg class="research-wires" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true">'+lines+'</svg>'+
+ const tree='<div class="research-network branch-network" style="--branch-height:'+height+'px"><svg class="research-wires" viewBox="0 0 1000 '+height+'" preserveAspectRatio="none" aria-hidden="true">'+lines+'</svg>'+
   '<div class="research-root"><img src="assets/cyberverse-ui/facility-lab.webp" alt=""><strong>Compiler Lab</strong></div>'+
-  points.map(({item,x,y})=>'<button class="research-node" data-research-node="'+item.id+'" data-state="'+state(item)+'" aria-pressed="'+(item.id===node.id)+'" style="--node-x:'+x/10+'%;--node-y:'+y/6+'%;--tree-ink:'+item.branch.color+'">'+art(item)+'<span><strong>'+item.name+'</strong><small>HQ '+item.hq+' · '+({running:'Researching',complete:'Rank '+techRank(item.id)+'/'+researchRankCap(item),locked:'Locked',available:'Ready'})[state(item)]+'</small></span></button>').join('')+'</div>';
+  points.map(({item,x,y})=>'<button class="research-node" data-research-node="'+item.id+'" data-state="'+state(item)+'" aria-pressed="'+(item.id===node.id)+'" style="--node-x:'+x/10+'%;--node-y:'+y/height*100+'%;--tree-ink:'+item.branch.color+'">'+art(item)+'<span><strong>'+item.name+'</strong><small>HQ '+item.hq+' · '+({running:'Researching',complete:'Rank '+techRank(item.id)+'/'+researchRankCap(item),locked:'Locked',available:'Ready'})[state(item)]+'</small></span></button>').join('')+'</div>';
  const gate=researchGate(node),cost=techCost(node);
  const finished=gate==='Max rank',next=researchRequirements(node);
  return '<section class="research-console"><div class="research-overview"><div><h2>Research Tree</h2><p>HQ 1–20 · Compiler Lab '+(online?'online':'offline')+'</p></div>'+
   (job?'<div class="research-queue"><b>'+(researchById(job.id)?.name||'Research')+'</b><time data-clock="'+job.end+'">'+queueClock(job)+'</time></div>':'')+'</div>'+
   '<nav class="research-tabs" aria-label="Research branches">'+branchTabs+'</nav>'+
-  '<div class="research-world" tabindex="0" aria-label="Research tree. Scroll to explore all branches.">'+tree+'</div>'+
+  '<div class="research-world" tabindex="0" aria-label="Research tree. Scroll to explore this research branch.">'+tree+'</div>'+
   '<article class="research-details" style="--tree-ink:'+node.branch.color+'">'+art(node)+'<div><small>'+node.branch.name+' · HQ '+node.hq+' · Rank '+rank+'/'+researchRankCap(node)+'</small><h2>'+node.name+'</h2><p>'+node.benefit+'</p>'+
   (!finished?'<small>Next rank requires HQ '+next.hq+' and Compiler Lab Lv. '+next.lab+(node.previous?' · '+researchById(node.previous).name:'')+'</small>':'')+
   (rank?'<p class="research-rank-current">Current · '+researchRankBenefit(node,rank)+'</p>':'')+
@@ -5372,7 +5386,7 @@ const view={x:player.x,y:player.y,z:1,width:1,height:1};
 let homeFraming=false;
 function mapVerticalRatio(){return mapLayer==='alliance'?W/(2*H):1;}
 // Give Port Meridian more room around its landmarks while preserving world coordinates and sprite sizes.
-function mapSpacing(){return mapLayer==='city'&&!prestigeMapReady?1.42:1;}
+function mapSpacing(){return mapLayer==='city'&&!prestigeMapReady?1.82:1;}
 function mapScale(){return view.z*mapSpacing();}
 function homeZoom(){return (mapSpacing()>1 ? .92 : .875)*Math.min(view.width/W,view.height/(H*mapVerticalRatio()));}
 function alignMapHome(){
@@ -5777,8 +5791,8 @@ function structureSize(site){
  if(mapLayer==='city'&&!prestigeMapReady){
   if(site.base)return Math.min(view.z*234,236);
   const type=meridianLandmark(site);
-  if(type==='boss')return Math.min(view.z*179,180);
-  if(type==='income')return Math.min(view.z*157,162);
+  if(type==='boss')return Math.min(view.z*223,225);
+  if(type==='income')return Math.min(view.z*177,182);
   if(type)return Math.min(view.z*79,82);
  }
  return mapLayer==='city'?Math.min(view.z*(site.cityBoss?104:site.base?103:90),115):site.cityBoss?clamp(view.z*136,33,137):site.boss||site.pvpEnemy?clamp(view.z*106,28,111):site.ally?clamp(view.z*71,23,78):site.facility==='solo'?clamp(view.z*91,view.z<.16?11:26,99):hqSize();
@@ -5910,7 +5924,13 @@ function drawBuildingMotion(site,p,size,type,color,now,dimmed=false){
   ctx.strokeStyle=color;ctx.lineWidth=1.25;
   ctx.beginPath();ctx.ellipse(x,y+size*.27,size*(.16+.27*phase),size*(.046+.076*phase),0,0,Math.PI*2);ctx.stroke();
  }else if(type==='boss'){
-  const angle=t*1.15,span=size*.28;
+  const age=(t*.48)%1,span=size*.28,angle=t*1.5;
+  ctx.strokeStyle=color+Math.round((1-age)*170).toString(16).padStart(2,'0');ctx.lineWidth=1.7;
+  ctx.beginPath();ctx.ellipse(x,y+size*.21,size*(.27+age*.26),size*(.075+age*.061),0,0,Math.PI*2);ctx.stroke();
+  for(let i=0;i<3;i++){
+   const lift=(age+i/3)%1;
+   drawEnergyPulse(ctx,x+Math.sin(i*2.1+t)*size*.27,y-size*lift*.45,-Math.PI/2,color,radius*2.9,radius*.62,1-lift);
+  }
   for(const offset of [0,Math.PI]){
    const a=angle+offset;
    drawEnergyPulse(ctx,x+Math.cos(a)*span,y+Math.sin(a)*span*.38,a+Math.PI/2,color,radius*2.1,radius*.72,.78);
@@ -6255,28 +6275,36 @@ const researchBranches=[
  {id:'economy',name:'Economy',color:'#7ef6bb',nodes:[
   ['yield','Harvest Protocol',2,'+12% HQ production per rank. Rank 1 unlocks the Cache Injector module.'],
   ['deep-salvage','Deep Salvage',4,'+8% mining yield.','mining',.08],
+  ['isotope-separation','Isotope Separation',7,'Improves mining yield.','mining',.10],
   ['alloy-recycling','Alloy Recycling',10,'+8% HQ resource production.','production',.08],
   ['quantum-refining','Quantum Refining',13,'+12% mining yield.','mining',.12],
+  ['zero-waste-fabrication','Zero-Waste Fabrication',16,'Improves HQ production.','production',.13],
   ['closed-loop','Closed-Loop Foundry',20,'+15% HQ resource production.','production',.15]
  ]},
  {id:'attack',name:'Attack',color:'#ff9f8d',nodes:[
   ['pressure','Packet Pressure',1,'+12% standard battle power per rank. Prestige network battles use a smaller capped bonus. Rank 1 unlocks the Pulse Amplifier.'],
   ['breach-array','Breach Array',5,'+5% infiltration power.','attack',.05],
+  ['surge-capacitors','Surge Capacitors',7,'Improves infiltration power.','attack',.07],
   ['cache-recovery','Cache Recovery',9,'+8% victory loot.','loot',.08],
   ['phase-lance','Phase Lance',14,'+8% infiltration power.','attack',.08],
+  ['terminal-overload','Terminal Overload',16,'Improves victory loot.','loot',.13],
   ['nova-array','Nova Array',18,'+10% infiltration power.','attack',.10]
  ]},
  {id:'defense',name:'Defense',color:'#8fbfff',nodes:[
   ['stealth','Traffic Masking',1,'Protects one more virus from losses per rank. Rank 1 unlocks the Null Cloak.'],
   ['hard-shell','Hard Shell',6,'+8% reinforcement power.','reinforce',.08],
+  ['counterpulse','Counterpulse',8,'Improves reinforcement power.','reinforce',.10],
   ['recovery-mesh','Recovery Mesh',11,'Protects one extra virus from losses.','protect',1],
   ['shield-lattice','Shield Lattice',15,'+12% reinforcement power.','reinforce',.12],
+  ['reserve-firewall','Reserve Firewall',17,'Improves reinforcement power.','reinforce',.15],
   ['aegis-relay','Aegis Relay',19,'Protects one extra virus from losses.','protect',1]
  ]},
  {id:'logistics',name:'Logistics',color:'#ffd68a',nodes:[
   ['lane-signal','Lane Signal',3,'+8% march speed.','speed',.08],
+  ['relay-handoff','Relay Handoff',5,'Improves march speed.','speed',.06],
   ['parallel-dispatch','Parallel Dispatch',8,'+1 simultaneous march slot.','slots',1],
   ['vector-routing','Vector Routing',12,'+10% march speed.','speed',.10],
+  ['slipstream-corridor','Slipstream Corridor',15,'Improves march speed.','speed',.12],
   ['orbital-guide','Orbital Guide',17,'+12% march speed.','speed',.12],
   ['fleet-command','Fleet Command',20,'+1 simultaneous march slot.','slots',1]
  ]},
@@ -6288,13 +6316,13 @@ const researchBranches=[
 const researchNodes=researchBranches.flatMap(branch=>branch.nodes.map(([id,name,hq,benefit,metric,amount],index)=>{
  const legacy=techs.find(tech=>tech.id===id);
  const previous=index>0?branch.nodes[index-1][0]:null;
- const art=branch.id==='alliance'||index===0?branch.id:'node-'+branch.id+'-'+(index-1);
+ const art=branch.id==='alliance'||index===0?branch.id:'node-'+branch.id+'-'+((index-1)%4);
  return {id,name,hq,benefit,metric,amount,branch,legacy,previous,art,
   required:legacy?.required??Math.max(1,hq-2),
   cost:legacy?.cost??[35+hq*12,25+hq*9,2+Math.floor(hq*.85)]};
 }));
 const researchById=id=>researchNodes.find(node=>node.id===id);
-function researchRankCap(node){return node.legacy?20:4;}
+function researchRankCap(node){return Math.max(techRank(node.id),node.legacy?5:3);}
 function researchRequirements(node,rank=techRank(node.id)+1){
  const extra=rank-1;
  return node.legacy?{hq:Math.max(node.hq,rank),lab:Math.max(node.required,rank)}:
@@ -6960,13 +6988,14 @@ function holdingSummary(node){
  if(!status)return 'Control lost';
  return (status.count?status.count+' payout'+(status.count===1?'':'s')+' ready':'Next payout in '+clockText(status.left))+(status.hold.retaliates?' · '+retaliationLabel(status.hold):'');
 }
-const collector={id:'luxury-collector',name:'Sovereign Collector',min:4,price:85,
- desc:'Automatically deposits ready payouts from all facilities you control.'};
-function collectorOwned(){return save.collector?.owned===true;}
-function collectorEnabled(){return collectorOwned()&&save.collector.enabled;}
+const collector={id:'luxury-collector',name:'Sovereign Collector',min:4,price:150,
+ desc:'One 24-hour pass. Buy it in VIP and activate it in Inventory. Auto Collect claims facility payouts. Optional Auto Hunt sends available attack marches to scanned facilities you can capture.'};
+function collectorOwned(){return (save.items[collector.id]||0)>0||collectorEnabled()||Boolean(save.collector?.owned&&!save.collector.expires);}
+function collectorEnabled(now=Date.now()){return (save.collector?.expires||0)>now;}
 function autoCollectFacilities(now){
- if(!collectorEnabled()||now<(save.collector.nextScan||0))return;
+ if(!collectorEnabled(now)||now<(save.collector.nextScan||0))return;
  save.collector.nextScan=now+15000;
+ if(save.collector.hunt)huntFacility();
  const owned=Object.keys(save.holdings).map(siteById).filter(node=>node?.facility&&holdStatus(node,now)?.count);
  if(!owned.length)return;
  const totals=[0,0,0],paid=owned.filter(node=>claimHold(node,totals,now));
@@ -6975,14 +7004,24 @@ function autoCollectFacilities(now){
  persist();
 }
 function collectorAction(d){
- if(d.collectorToggle!==undefined){
-  if(collectorOwned()){save.collector.enabled=!save.collector.enabled;save.collector.nextScan=0;}
+ if(d.champTrial){claimChampionshipTrial(d.champTrial);return true;}
+ if(d.collectorHunt!==undefined){
+  if(collectorEnabled())save.collector.hunt=!save.collector.hunt;
+  return true;
+ }
+ if(d.collectorActivate!==undefined){
+  if(!collectorEnabled()&&collectorOwned()){
+   if(save.items[collector.id])save.items[collector.id]--;
+   save.collector={expires:Date.now()+86400000,hunt:false,nextScan:0};
+   notice('Sovereign Collector active for 24 hours','loot');
+  }
   return true;
  }
  if(d.collectorBuy!==undefined){
-  if(!collectorOwned()&&vipTier()>=collector.min&&save.vipMarks>=collector.price){
-   save.vipMarks-=collector.price;save.collector={owned:true,enabled:true,nextScan:0};
-   notice('Sovereign Collector purchased and enabled','loot');
+  if((save.items[collector.id]||0)<1&&vipTier()>=collector.min&&save.vipMarks>=collector.price){
+   save.vipMarks-=collector.price;
+   save.items[collector.id]=(save.items[collector.id]||0)+1;
+   notice('Collector pass added to Inventory','loot');
   }
   return true;
  }
@@ -7534,8 +7573,8 @@ function scan(){
  for(const site of surveyed){surveys.push(site.id);save.discovered.includes(site.id)||save.discovered.push(site.id);refreshGatherTile(site);}
  const recovered=nearby.filter(gatherSiteDepleted);
  for(const site of recovered){delete save.gathered[site.id];refreshGatherTile(site);}
- const found=nearby.filter(n=>(n.npc||n.scanOnly)&&!gatherSiteDepleted(n)&&!save.discovered.includes(n.id)).slice(0,mapLayer==='city'?5:2);
- for(const n of found)save.discovered.push(n.id);
+ const found=nearby.filter(n=>(n.npc||n.scanOnly)&&!gatherSiteDepleted(n)&&!save.discovered.includes(n.id)&&districtScanRoom(n)).slice(0,mapLayer==='city'?4:2);
+ for(const n of found)if(districtScanRoom(n))save.discovered.push(n.id);
  const discoveries=[...new Set([...recovered,...surveyed,...found])];
  if(discoveries.length)incoming('Scan complete',discoveries.map(n=>n.name).join(' · ')+' located.');
  const scanned=scanNearbyTargets(nearby,range,now);
@@ -7544,12 +7583,28 @@ function scan(){
  persist();sync();
 }
 const soloGatherVisible=n=>layerOf(n)!=='city'||!n.stock||save.soloSurvey?.includes(n.id);
+const districtScanLimit=4,districtBuildingLimit=7,districtGatherLimit=3;
+function districtScanRoom(site){
+ if(layerOf(site)!=='city'||!(site.npc||site.scanOnly)||save.discovered.includes(site.id))return true;
+ const district=sectorIndex(site.x,site.y);
+ return nodes.filter(n=>layerOf(n)==='city'&&(n.npc||n.scanOnly)&&sectorIndex(n.x,n.y)===district&&save.discovered.includes(n.id)&&!soloPatrolCleared(n)).length<districtScanLimit;
+}
 function visibleNodes(){
+ const counts=new Map();
  return nodes.filter(node=>{
   if(layerOf(node)!==mapLayer||sectorLock(sectorIndex(node.x,node.y),mapLayer))return false;
   if(node.ally&&!memberAtSite(node)||!soloGatherVisible(node)||gatherSiteDepleted(node))return false;
   if(!node.facility&&!node.boss&&save.prismCaptures?.[node.id]&&!prismPatrolActive(node))return false;
-  if(node.npc||node.scanOnly)return save.discovered.includes(node.id)&&!soloPatrolCleared(node);
+  const find=node.npc||node.scanOnly;
+  if(find&&(!save.discovered.includes(node.id)||soloPatrolCleared(node)))return false;
+  if(mapLayer==='city'){
+   const district=sectorIndex(node.x,node.y),kind=find?'finds':node.stock?'gather':'buildings';
+   const limit=find?districtScanLimit:node.stock?districtGatherLimit:districtBuildingLimit;
+   if(!counts.has(district))counts.set(district,{finds:0,gather:0,buildings:0});
+   const tally=counts.get(district);
+   if(tally[kind]>=limit)return false;
+   tally[kind]++;
+  }
   return true;
  });
 }
@@ -7616,7 +7671,10 @@ function reconcileGear(){
 const resourceGoods=[
  {id:'parts-bundle',name:'Alloy Shipment',detail:'180 parts delivered to HQ',price:32,reward:[180,0,0],icon:3},
  {id:'data-bundle',name:'Research Cache',detail:'150 data delivered to HQ',price:35,reward:[0,150,0],icon:4},
- {id:'cells-bundle',name:'Cell Reserve',detail:'18 cells delivered to HQ',price:39,reward:[0,0,18],icon:5}
+ {id:'cells-bundle',name:'Cell Reserve',detail:'18 cells delivered to HQ',price:39,reward:[0,0,18],icon:5},
+ {id:'compiler-kit',name:'Compiler Kit',detail:'80 parts, 260 data and 6 cells',price:54,reward:[80,260,6],icon:4},
+ {id:'district-kit',name:'District Builder Kit',detail:'450 parts, 140 data and 15 cells',price:82,reward:[450,140,15],icon:3},
+ {id:'field-rations',name:'Field Resupply',detail:'120 parts, 100 data and 30 cells',price:65,reward:[120,100,30],icon:5}
 ];
 let shopSection='resources';
 function openShopItem(id){
@@ -8088,27 +8146,47 @@ function leadBot(march){
  const counts=march.bots||{};
  return bots.reduce((lead,bot,i)=>(counts[bot.id]||0)>(counts[bots[lead].id]||0)?i:lead,0);
 }
+function drawMarchHull(g,size,t,bank,skin,tint,traveling){
+ const sweep=[.54,.75,.91,.69,.43][skin.fx%5],length=size*.48;
+ const verts=[[1,0,0],[.16,-.31,0],[-.36,-sweep,0],[-.76,-.29,-.12],
+  [-.93,0,-.07],[-.76,.29,-.12],[-.36,sweep,0],[.16,.31,0],[.15,0,.34],[-.52,0,.19],[.05,0,-.20]];
+ const yaw=.30*Math.sin(t*2.1),pitch=.24+.15*Math.sin(t*2.8),cos=Math.cos(bank),sin=Math.sin(bank);
+ const projected=verts.map(([x,y,z])=>{
+  const cross=y*cos-z*sin,rise=z*cos+y*sin;
+  const forward=x*Math.cos(yaw)-cross*Math.sin(yaw),side=x*Math.sin(yaw)+cross*Math.cos(yaw);
+  const depth=rise*Math.cos(pitch)+forward*Math.sin(pitch),perspective=1/(1.55-depth*.44);
+  return {x:forward*length*perspective,y:(side*.73-rise*.74+forward*pitch*.63)*length*perspective,z:depth};
+ });
+ const face=(indices,fill)=>({indices,fill,z:indices.reduce((sum,i)=>sum+projected[i].z,0)/indices.length});
+ const faces=[
+  face([0,1,2,3,10],'#142133'),face([0,7,6,5,10],'#1f3249'),
+  face([0,1,2,8],tint+'ba'),face([0,8,6,7],tint+'ec'),
+  face([2,3,9,8],'#394966'),face([8,9,5,6],tint+'92'),
+  face([3,4,5,9],'#151d30'),face([0,8,9,4], '#c0e7f6')
+ ];
+ faces.sort((a,b)=>a.z-b.z);
+ for(const {indices,fill} of faces){
+  const outline=indices.map(i=>[projected[i].x,projected[i].y]);
+  path(g,outline,fill,true);path(g,[...outline,outline[0]],tint+'a0',false,.7);
+ }
+ const canopy=projected[8];
+ drawEnergyPulse(g,canopy.x,canopy.y,pitch,tint,size*.12,size*.047,.94);
+ if(traveling)for(const index of [3,5]){
+  const engine=projected[index];
+  drawEnergyPulse(g,engine.x-size*.065,engine.y,0,tint,size*(.12+.06*Math.sin(t*15+index)),size*.048,.95);
+ }
+}
 function drawMarchSkin(g,p,angle,t,skin,animate=true,tint=skin.color,traveling=true){
- const art=skinSprites.get(skin.id),style=skinTrails[skin.id]?.[0]||'chevron';
- const size=44+skin.fx*3,phase=animate?t:0;
+ const size=49+skin.fx*3,phase=animate?t:0;
  g.save();g.translate(p.x,p.y);g.rotate(angle);
  const length=size*.71,offset=-phase*34;
  for(let lane=-1;traveling&&lane<=1;lane++){
   drawCyberverseTrail(g,[[-length,0],[-size*.4,lane*size*.12],[-size*.12,lane*size*.12]],tint,offset+lane*3,'gather');
  }
- if(art){
-  const scale=size/Math.max(art.width,art.height);
-  const roll=Math.sin(phase*5.5),lift=animate?2+Math.sin(phase*4)*2:0;
-  drawEnergyPulse(g,0,size*.20,0,tint,size*.34,size*.08,.29);
-  g.save();g.translate(0,-lift);g.rotate(roll*.17);
-  g.transform(1,roll*.17,0,.96+roll*.12,0,0);
-  g.globalCompositeOperation='screen';
-  g.drawImage(art,-art.width*scale/2,-art.height*scale/2,art.width*scale,art.height*scale);
-  if(traveling)for(const side of [-1,1]){
-   drawEnergyPulse(g,-size*.27,side*size*.115,0,tint,size*(.14+.06*Math.sin(phase*13+side)),size*.038,.88);
-  }
-  g.restore();
- }else drawCyberverseLink(g,0,0,0,size*.26,{shape:style,color:tint});
+ const bank=animate?Math.sin(phase*3.7)*.43:0,hover=animate?3+Math.sin(phase*3.1)*3:0;
+ drawEnergyPulse(g,0,size*.23,0,tint,size*.48,size*.11,.30);
+ g.translate(0,-hover);
+ drawMarchHull(g,size,phase,bank,skin,tint,traveling);
  if(skin.fx>=2){
   const orbit=phase*1.8;
   for(let i=0;i<3;i++){
@@ -8207,10 +8285,9 @@ function vipGoodsArtwork(id){
  return id==='collector'?facilityArt(5):iconArt('world',12+vipGoods.findIndex(g=>g.id===id));
 }
 function vipStore(){
- const enabled=collectorEnabled(),owns=collectorOwned(),missing=missingChips().length;
- const collectorControl=owns?'<button data-collector-toggle>'+(enabled?'Pause collection':'Enable collection')+'</button>':
-  '<button data-collector-buy '+(vipTier()<collector.min||save.vipMarks<collector.price?'disabled':'')+'>'+(vipTier()<collector.min?'Requires VIP '+collector.min:save.vipMarks<collector.price?'Need '+(collector.price-save.vipMarks)+' more marks':'Unlock · '+collector.price+' marks')+'</button>';
- return '<article class="vip-featured-product"><div class="vip-product-art">'+vipGoodsArtwork('collector')+'</div><div><small class="vip-product-kicker">Permanent license · VIP '+collector.min+'</small><h2>'+collector.name+'</h2><p>'+collector.desc+'</p><div class="vip-featured-actions">'+(owns?'<span class="vip-owned-state">'+(enabled?'Active':'Paused')+'</span>':'')+collectorControl+'</div></div></article>'+
+ const enabled=collectorEnabled(),missing=missingChips().length,stored=save.items[collector.id]||0;
+ const collectorControl='<button data-collector-buy '+(stored||vipTier()<collector.min||save.vipMarks<collector.price?'disabled':'')+'>'+(stored?'Pass in Inventory':vipTier()<collector.min?'Requires VIP '+collector.min:'Buy · '+collector.price+' marks')+'</button>';
+ return '<article class="vip-featured-product"><div class="vip-product-art">'+vipGoodsArtwork('collector')+'</div><div><small class="vip-product-kicker">24-hour pass · VIP '+collector.min+'</small><h2>'+collector.name+'</h2><p>'+collector.desc+'</p><div class="vip-featured-actions">'+collectorControl+'</div></div></article>'+
  '<h2 class="vip-shelf-title">Resupply vault</h2><div class="vip-product-grid">'+vipGoods.map(g=>{
   const price=vipPrice(g),qualified=vipTier()>=g.min,disabled=!qualified||!price||save.vipMarks<price;
   const action=!price?'Set complete':!qualified?'Requires VIP '+g.min:save.vipMarks<price?'Need '+(price-save.vipMarks)+' more marks':'Buy · '+price+' marks';
@@ -9212,6 +9289,8 @@ function renderCommand(content){
  if(menu==='inventory'){
   html=pageRows(shopGoods.filter(g=>save.items[g.id]>0),4,g=>'<div class="compact-row split"><div class="art-heading">'+itemArt(g.id)+'<div><b>'+g.name+(g.id==='supply'?' ×'+save.items[g.id]:'')+'</b><small>'+g.desc+'</small></div></div><button '+(g.id==='supply'?'data-use="supply"':'data-fit="'+Number(g.id.slice(4))+'"')+'>'+(g.id==='supply'?'Open':'Equip')+'</button></div>');
   if(!shopGoods.some(g=>save.items[g.id]>0))html=save.items.hq8>0?'':'<p>Your inventory is empty. Earn credits from missions, then browse the shop.</p>';
+  if(collectorOwned())html='<article class="card"><h2>'+collector.name+'</h2><p>'+collector.desc+'</p>'+
+   (collectorEnabled()?'<p>Active · <time data-clock="'+save.collector.expires+'">'+queueClock({end:save.collector.expires})+'</time></p><button data-collector-hunt aria-pressed="'+!!save.collector.hunt+'">Auto Hunt '+(save.collector.hunt?'on':'off')+'</button>':'<button data-collector-activate>Activate pass</button>')+'</article>'+html;
   if(save.items.hq8>0)html='<article class="card split hq-boost-item"><div class="art-heading">'+standaloneSectionIcon(0)+'<div><b>Instant HQ 8</b><small>One use. Raises your Kernel Tower to level 8 immediately and opens HQ 8 features.</small></div></div><button data-use="hq8" '+(level('core')>=8||constructionProject('core')?'disabled':'')+'>'+(level('core')>=8?'HQ 8 reached':constructionProject('core')?'HQ upgrade underway':'Use')+'</button></article>'+html;
  }
  if(menu==='shop')html=renderShop();
@@ -9860,10 +9939,9 @@ function marchPosition(m,now){
  const a=m.stops[i-1],b=m.stops[i],t=(distance-a.length)/(b.length-a.length);
  return {x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t};
 }
-$('beginHack').onclick=()=>{
- sync();
- const node=battleNode;
- if(node&&formationFor(briefFormation)){
+$('beginHack').onclick=()=>{sync();dispatchAttack(battleNode);};
+function dispatchAttack(node,automatic=false){
+ if(!automatic&&node&&formationFor(briefFormation)){
   const displayed={...roster};applyBriefFormation(node,briefFormation);
   if(bots.some(b=>displayed[b.id]!==roster[b.id])){renderBattle(node);return;}
  }
@@ -9891,7 +9969,7 @@ $('beginHack').onclick=()=>{
  for(const row of tierSent)changeReadyVirusTier(bots.find(b=>b.id===row.id),row.tier,-row.count);
  for(const virus of bots)roster[virus.id]=0;
  const path=itinerary(node),now=Date.now();
- const leg=heroTravel(packet,marchTravelTime(path.length));
+ const leg=heroTravel(packet,marchTravelTime(path.length*(layerOf(node)==='city'?1.45:1)));
  if(node.pvpEnemy){
   const record=rivalGarrison(node,now);
   record.truce=now+leg*2+9000+rivalTruce;
@@ -9901,8 +9979,27 @@ $('beginHack').onclick=()=>{
  save.marches.push({id:node.id,layer:layerOf(node),alliance:save.alliance,attackBoosted:power>0&&attackBoostFactor(now)>1,classId:effectiveClass(),classCreditBonus:perk('broker',.50),hero:packet,haul,miningAmount:plan?.capacity,crypto:haul?cryptoEstimate(node,haul):0,enemyDefense,odds,bots:assigned,survivors,tierSent,tierSurvivors,power,win,losses,start:now,arrive:now+leg,depart:now+leg+operation,end:now+leg*2+operation,...path,
   bonus:captureBonus(mod)+heroSkill(briefHero,'loot')+(node.rally?(selectedRallyPlan()?.loot||0):0)+(!save.cleared[node.id]?perk('breaker',.10):0)});
  save.peakMarches=Math.max(save.peakMarches,save.marches.length);
- persist();notice((hadShield?'Shield dropped · ':'')+'March sent to '+node.name+'.',hauling?'gather':hadShield?'warning':'attack');$('brief').close();sync();
-};
+ persist();notice((automatic?'Auto Hunt · ':hadShield?'Shield dropped · ':'')+'March sent to '+node.name+'.',hauling?'gather':hadShield?'warning':'attack');
+ if(!automatic){$('brief').close();sync();}
+ return true;
+}
+function huntFacility(){
+ if(save.marches.length+fieldCommitments()>=marchLimit()||$('brief').open)return;
+ const hero=defaultDataUnit('attack');if(!hero)return;
+ const home=realmHome('city'),previousRoster=roster,previousHero=briefHero;
+ const candidates=nodes.filter(n=>n.facility==='solo'&&!holdStatus(n)&&!locked(n)&&targetScan(nodeScanKey(n))&&!save.marches.some(m=>m.id===n.id))
+  .sort((a,b)=>Math.hypot(a.x-home.x,a.y-home.y)-Math.hypot(b.x-home.x,b.y-home.y));
+ try{
+  briefHero=hero;
+  for(const node of candidates){
+   const channels=soloNetwork(node)?.channels||[];
+   const order=[...channels,...bots.filter(b=>!channels.includes(b))];
+   roster=Object.fromEntries(bots.map(b=>[b.id,channels.includes(b)&&save.bots[b.id]>0?1:0]));
+   for(const virus of order)roster[virus.id]+=Math.min(Math.max(0,squadLimit()-rosterSize()),(save.bots[virus.id]||0)-roster[virus.id]);
+   if(powerAgainst(node)>=siteDefense(node)*1.20&&dispatchAttack(node,true))break;
+  }
+ }finally{roster=previousRoster;briefHero=previousHero;}
+}
 $('scanButton').onclick=scan;
 $('cityMap').onclick=()=>changeMapLayer('city');
 $('allianceMap').onclick=()=>changeMapLayer('alliance');
@@ -11730,6 +11827,9 @@ const heroGear={
  atlas:{id:'bastion',name:'Bastion Cold Vault',ability:'Second Layer',key:'protect',amount:1,cost:[130,90,7]},
  relay:{id:'tracer',name:'Slipstream Scanner',ability:'Hidden Stashes',key:'yield',amount:16,cost:[145,105,8]},
  jin:{id:'prism',name:'Fracture Decryptor',ability:'Overclock',key:'power',amount:10,cost:[170,120,10]},
+ ember:{id:'hotwire',name:'Ember Driver',ability:'Flash Point',key:'loot',amount:22,cost:[250,170,18]},
+ specter:{id:'bastion',name:'Specter Relay',ability:'Ghost Reserve',key:'protect',amount:2,cost:[420,300,26]},
+ quarry:{id:'grapple',name:'Gravity Bucket',ability:'Deep Lift',key:'loading',amount:25,cost:[220,170,16]},
  nyla:{id:'medkit',name:'Pulse Coolant Pump',ability:'Field Triage',key:'defense',amount:18,cost:[190,140,12]}
 };
 const heroEffectLabels={power:'exploit power',yield:'mining yield',speed:'shorter travel time',loading:'faster block extraction',defense:'reinforcement power',loot:'cache extraction',protect:'payloads protected per run'};
@@ -11804,8 +11904,11 @@ const heroes=[
  {id:'sable',name:'Red Override',role:'Attack packet',type:'attack',skill:'Voltage Spike',desc:'Raises exploit power. Use it to make early infiltrations stronger.',color:'#ff9579',crest:'⟐',hq:1,power:18,step:4},
  {id:'jin',name:'Prism Breach',role:'Attack packet',type:'attack',skill:'Prism Overclock',desc:'Raises exploit power and brings back a larger cache after a successful attack.',color:'#e1aeff',crest:'◈',hq:5,power:26,loot:12,step:4},
  {id:'atlas',name:'Blue Bastion',role:'Attack packet',type:'attack',skill:'Shielded Burst',desc:'Raises exploit and reinforcement power, and protects some viruses from being lost.',color:'#8daaff',crest:'⛨',hq:8,power:34,defense:30,protect:1,step:5},
+ {id:'ember',name:'Ember Spear',role:'Attack packet',type:'attack',skill:'Redline Pierce',desc:'Increases breach damage and captures more loot on a victory.',color:'#ff8f53',crest:'⟐',hq:9,power:47,loot:20,step:6,art:'assets/operators/forger.webp'},
+ {id:'specter',name:'Specter Prime',role:'Attack packet',type:'attack',skill:'Silent Cascade',desc:'Heavy attack power with a rescue buffer for viruses.',color:'#a9a5ff',crest:'◈',hq:11,power:61,defense:36,protect:2,step:8,art:'assets/operators/seer.webp'},
  {id:'mira',name:'Deep Block',role:'Mining packet',type:'mining',skill:'Expanded Buffer',desc:'Increases mining yield so each extraction brings back more Crypto and hardware.',color:'#ffd28a',crest:'⬢',hq:1,yield:25,step:5},
- {id:'nyla',name:'Cold Extract',role:'Mining packet',type:'mining',skill:'Cryogenic Transfer',desc:'Extracts blocks faster and brings back a larger haul. The extraction bonus applies at the site.',color:'#8ff3ff',crest:'✦',hq:5,yield:30,loading:30,step:4}
+ {id:'nyla',name:'Cold Extract',role:'Mining packet',type:'mining',skill:'Cryogenic Transfer',desc:'Extracts blocks faster and brings back a larger haul. The extraction bonus applies at the site.',color:'#8ff3ff',crest:'✦',hq:5,yield:30,loading:30,step:4},
+ {id:'quarry',name:'Gravity Dredge',role:'Mining packet',type:'mining',skill:'Mass Transfer',desc:'A larger extraction buffer and faster loading for long mining runs.',color:'#76ffc5',crest:'⬢',hq:8,yield:48,loading:45,step:6,art:'assets/operators/salvager.webp'}
 ];
 function defaultDataUnit(type){
  return heroes.filter(unit=>unit.type===type&&usableHero(unit.id)).sort((a,b)=>b.hq-a.hq)[0]?.id||'';
@@ -11840,7 +11943,7 @@ function heroCost(hero){
  return campaignCost([75,55,4].map(n=>n*heroRank(hero.id)),save.prestige?.7:1);
 }
 function heroImage(hero,alt=''){
- return '<img class="hero-art" src="assets/cyberverse-units/'+hero.id+'.webp" alt="'+htmlText(alt)+'">';
+ return '<img class="hero-art" src="'+(hero.art||'assets/cyberverse-units/'+hero.id+'.webp')+'" alt="'+htmlText(alt)+'">';
 }
 function renderHeroRoster(){
  const groups=[['attack','Attack packets'],['mining','Mining packets']];
@@ -12030,7 +12133,7 @@ function autoScanEligible(node){
 }
 function autoScanCandidates(){
  const distance=node=>Math.hypot(node.x-view.x,node.y-view.y);
- return nodes.filter(autoScanEligible).sort((a,b)=>distance(a)-distance(b));
+ return nodes.filter(node=>autoScanEligible(node)&&districtScanRoom(node)).sort((a,b)=>distance(a)-distance(b));
 }
 function autoScanJob(key){
  const sweep=save.autoScan;
@@ -12039,7 +12142,7 @@ function autoScanJob(key){
 function queueAutoScan(sweep,now){
  while(sweep.index<sweep.ids.length){
   const node=siteById(sweep.ids[sweep.index]);
-  if(autoScanEligible(node)){
+  if(autoScanEligible(node)&&districtScanRoom(node)){
    sweep.current=node.id;sweep.end=now+targetScanSeconds()*1000;
    return;
   }
@@ -12066,7 +12169,7 @@ function tickAutoScan(now){
  if(!sweep||now<sweep.end)return false;
  const id=sweep.current,site=siteById(id);
  let cache=false;
- if(autoScanEligible(site)){
+ if(autoScanEligible(site)&&districtScanRoom(site)){
   if(site.stock){
    const surveys=save.soloSurvey??=[];
    if(!surveys.includes(site.id)){surveys.push(site.id);refreshGatherTile(site);}
@@ -12224,6 +12327,21 @@ function championshipAction(d){
 function championshipArt(id){
  return '<img src="assets/championship/'+id+'.webp" alt="">';
 }
+function championshipTrials(state){
+ return [
+  {id:'breach',name:'Win three circuit battles',ready:state.wins>=3,reward:[120,90,8]},
+  {id:'assemble',name:'Assemble a circuit device',ready:Object.values(state.built).some(Boolean),reward:[225,150,12]},
+  {id:'equip',name:'Equip a device to a virus',ready:Object.values(state.equipped).some(Boolean),reward:[300,200,18]},
+  {id:'final',name:'Win twelve circuit battles',ready:state.wins>=12,reward:[540,360,32]}
+ ];
+}
+function claimChampionshipTrial(id){
+ const state=championshipState(),trials=championshipTrials(state),index=trials.findIndex(trial=>trial.id===id);
+ const claimed=state.trialClaims??=[];
+ if(index<0||claimed.includes(id)||!trials[index].ready||trials.slice(0,index).some(trial=>!claimed.includes(trial.id)))return;
+ claimed.push(id);give(trials[index].reward);
+ notice('Circuit milestone earned · '+trials[index].name,'loot');
+}
 function renderChampionship(){
  const state=championshipState(),profile=championshipProfile(),match=championshipMatch(state);
  const shownAttack=Math.floor(profile.attack*attackBoostFactor());
@@ -12244,7 +12362,12 @@ function renderChampionship(){
  '<section class="champ-match"><h3>Auto-selected squad</h3><div class="champ-units">'+profile.squad.map(({virus,count})=>'<span>'+botArt(bots.indexOf(virus))+virus.name+' ×'+count+'</span>').join('')+'</div>'+
  '<p>'+shownAttack+' attack · '+profile.guard+' defense</p>'+activeBoosts('damage')+'</section>'+
  '<section class="champ-match"><h3>Battle log</h3>'+(state.log.map(row=>'<p><b>'+htmlText(row.name)+'</b> · '+(row.win?'Victory':'Trace recovered')+' · +'+row.amount+' '+championshipHardware.find(x=>x.id===row.item).fragment+'</p>').join('')||'<p>No battles recorded.</p>')+'</section>';
- return '<div class="champ-hub">'+banner+tabs+body+'</div>';
+ const claimed=state.trialClaims||[],trials=championshipTrials(state);
+ const milestones='<section class="champ-match champ-trials"><h3>Circuit milestones</h3>'+trials.map((trial,i)=>{
+  const collected=claimed.includes(trial.id),ready=trial.ready&&trials.slice(0,i).every(previous=>claimed.includes(previous.id));
+  return '<div class="split"><span><b>'+trial.name+'</b><small>'+costText(trial.reward)+'</small></span><button data-champ-trial="'+trial.id+'" '+(!ready||collected?'disabled':'')+'>'+(collected?'Earned':ready?'Claim':'Locked')+'</button></div>';
+ }).join('')+'</section>';
+ return '<div class="champ-hub">'+banner+tabs+(championshipPane==='circuit'?milestones:'')+body+'</div>';
 }
 const eventDay=86400000,eventMonday=Date.UTC(2026,0,5);
 const eventActionLabels={
@@ -12336,7 +12459,20 @@ function eventWindow(id,at=Date.now()){
  if(id==='cycle'){const late=at>=monday+4*eventDay;start=monday+(late?4*eventDay:0);days=late?3:4;}
  return {id,start,end:start+days*eventDay,days,key:id+'-'+start};
 }
+function eventClaimCount(now=Date.now()){
+ return Object.entries(eventSeries).reduce((total,[id,config])=>{
+  const round=eventWindow(id,now),entry=save.circuitSeries?.[round.key];
+  return total+(entry?config.goal.filter((goal,i)=>entry.points>=goal&&!entry.claimed.includes(i)).length:0);
+ },0);
+}
 function eventRecords(){return save.circuitSeries??={};}
+function addEventPoints(entry,points){
+ if(entry.rankClaimed)return;
+ const config=eventSeries[entry.id],before=entry.points;
+ entry.points+=points;
+ const unlocked=config.goal.filter(goal=>goal>before&&goal<=entry.points).length;
+ if(unlocked)incoming(config.title+' · Milestone reached',unlocked+' event reward'+(unlocked===1?' is':'s are')+' ready to open in Events.',null,'Events');
+}
 function recordEventActivity(action,count,at,team){
  if(team!==undefined||!Number.isFinite(count)||count<=0||!Number.isFinite(at))return;
  for(const id of Object.keys(eventSeries)){
@@ -12346,7 +12482,7 @@ function recordEventActivity(action,count,at,team){
   if(at<round.start||at>=round.end)continue;
   const records=eventRecords();
   const entry=records[round.key]??={id,start:round.start,points:0,claimed:[]};
-  if(!entry.rankClaimed)entry.points+=points;
+  addEventPoints(entry,points);
  }
 }
 function eventLadder(round,entry,now){
@@ -12393,9 +12529,9 @@ function eventGrant(item,id){
 }
 function renderEventChests(round,entry){
  const config=eventSeries[round.id],points=entry?.points||0;
- return '<div class="event-rewards">'+eventMilestones.map((item,i)=>{
+ return '<div class="event-rewards" data-event-series="'+round.id+'">'+eventMilestones.map((item,i)=>{
   const claimed=entry?.claimed.includes(i),goal=config.goal[i],name=eventRewardTracks[round.id].name+' '+['I','II','III'][i];
-  return '<article class="event-chest">'+eventChestArt(round.id)+'<div><b>'+name+'</b><small>'+Math.min(points,goal)+' / '+goal+' pts</small><p>'+eventLootText(item,round.id)+'</p></div>'+
+  return '<article class="event-chest" data-ready="'+(!claimed&&points>=goal)+'" style="--event-ink:'+config.ink+'">'+eventChestArt(round.id)+'<div><b>'+name+'</b><small>'+Math.min(points,goal)+' / '+goal+' pts</small><p>'+eventLootText(item,round.id)+'</p></div>'+
    '<button data-event-chest="'+round.key+'" data-event-tier="'+i+'" '+(claimed||points<goal?'disabled':'')+'>'+(claimed?'Opened':points<goal?'Locked':'Open')+'</button></article>';
  }).join('')+'</div>';
 }
@@ -12437,7 +12573,7 @@ function awardCircuitActivity(id,at,points){
  const round=eventWindow(id,at);
  if(at<round.start||at>=round.end)return;
  const records=eventRecords(),entry=records[round.key]??={id,start:round.start,points:0,claimed:[]};
- if(!entry.rankClaimed)entry.points+=points;
+ addEventPoints(entry,points);
 }
 function signalChannels(now,stage){
  const seed=Math.floor(now/eventDay)+stage*17;
@@ -12550,14 +12686,14 @@ function eventScreenStamp(now=Date.now()){
 function renderEvents(){
  const now=Date.now(),round=eventSelectedRound(now),config=eventSeries[eventTab],entry=eventRecords()[round.key];
  eventRenderKey=eventScreenStamp(now);
- if(eventView==='calendar')return '<section class="event-hub">'+renderEventCalendar(now)+'</section>';
+ if(eventView==='calendar')return '<section class="event-hub">'+(eventClaimCount(now)?'<p class="event-reward-notice">◆ '+eventClaimCount(now)+' milestone rewards ready to open</p>':'')+renderEventCalendar(now)+'</section>';
  if(eventView==='results')return '<section class="event-hub"><header class="circuit-mast"><h2>Prize Vault</h2><button data-event-view="calendar">Calendar</button></header>'+renderPastEvents(now)+'</section>';
  const live=now>=round.start&&now<round.end,upcoming=now<round.start;
  const viewAt=eventFocus!==null?eventFocus:live?now:round.start;
  const score=entry?.points||0,goal=config.goal.find(n=>n>score)||config.goal.at(-1);
  const views='<div class="segmented" aria-label="Event pages">'+[['rewards','Briefing'],['rank','Rankings'],['results','Prize Vault']].map(([id,label])=>option('event-view',id,label,eventView)).join('')+'</div>';
  const status=live?'Ends in <time data-clock="'+round.end+'">'+queueClock({end:round.end})+'</time>':upcoming?'Upcoming':'Finished';
- return '<section class="event-hub event-briefing" style="--event-ink:'+config.ink+'"><div class="circuit-breadcrumb"><button data-event-view="calendar">‹ Calendar</button></div>'+
+ return '<section class="event-hub event-briefing" data-event-series="'+eventTab+'" style="--event-ink:'+config.ink+'"><div class="circuit-breadcrumb"><button data-event-view="calendar">‹ Calendar</button></div>'+
   '<header class="solo-event-mast solo-event-detail"><div><small>'+eventRange(round.start,round.end)+' · '+status+'</small><h2>'+config.title+'</h2><p>'+config.desc+'</p></div>'+eventEmblem(eventTab)+'</header>'+
   views+(live&&eventView==='rewards'?renderCircuitActivity(eventTab,now):'')+
   (eventView!=='rank'?(round.days>1?renderEventPlan(round,viewAt,live):renderEventObjectives(eventTab,viewAt)):'')+
@@ -13509,7 +13645,11 @@ function spaceSoloSites(){
     const distance=(site.x-pad.x)**2+(site.y-pad.y)**2;
     if(distance<best){best=distance;pick=i;}
    }
-   Object.assign(site,pads.splice(pick,1)[0]);
+   const pad=pads.splice(pick,1)[0],seed=soloCacheRoll(site.id||site.name);
+   const light=!(site.base||site.boss||site.facility);
+   const spread=light?.24:.10;
+   site.x=pad.x+((seed%997)/997-.5)*W/columns*spread;
+   site.y=pad.y+((Math.floor(seed/997)%991)/991-.5)*H/rows*spread;
   }
  }
 }
@@ -13523,7 +13663,7 @@ function prestigeChecklist(){
  const maxGear=save.rig.filter((_,i)=>fittedMk(i)===mkForHq(10)&&effectiveRigLevel(i)>=rigMax(i)).length;
  const maxBuildings=facilities.filter(f=>level(f.id)>=10).length;
  const operators=heroes.filter(hero=>heroRank(hero.id)===heroRankMax&&Object.keys(heroSlotNames).every(slot=>heroItemRank(hero.id,slot)===gearRankCap)).length;
- const research=techs.filter(tech=>techRank(tech.id)>=10).length;
+ const research=techs.filter(tech=>techRank(tech.id)>=5).length;
  return [
   ['Kernel Tower','HQ '+level('core')+' / 10',level('core')===10],
   ['Permanent Solo targets',targets.length-pending.length+' / '+targets.length,!pending.length],
@@ -14102,6 +14242,11 @@ if(!prestigeMapReady){
  if(mapLayer==='city'&&(!existing||player.x===hideout.x&&player.y===previousY)){
   player.x=hideout.x;player.y=hideout.y;
  }
+}
+for(const march of save.marches){
+ const site=siteById(march.id);
+ if(!prestigeMapReady&&!march.reinforce&&(march.layer||'city')==='city'&&site&&
+    (march.stops?.at(-1)?.x!==site.x||march.stops?.at(-1)?.y!==site.y))Object.assign(march,itinerary(site));
 }
 if(prestigeTest&&!existing)seedPrestigeTest();
 if(!save.classId){

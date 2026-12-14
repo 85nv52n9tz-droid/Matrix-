@@ -425,3 +425,60 @@ body.vip-screen #deck,body.nano-screen #deck { top:var(--head); }
 /* These renderings use black as the matte for their light and reflections. */
 #deck .vip-skin-showcase :is(.preview-skin-stage,.march-cosmetic-preview) { isolation:auto; }
 #deck .vip-skin-showcase .luminous-model { mix-blend-mode:screen; filter:none; }
+
+#deck .branch-network { height:var(--branch-height); }
+#deck .branch-network .research-root { top:36px; }
+#deck .branch-network .research-node { width:29%; min-width:100px; }
+#world #mapFacilityIncome {
+  position:absolute; right:6px; bottom:calc(100% + 4px);
+  max-width:65%; text-align:right; color:#a4f8ca; background:#102335f2;
+}
+#world .map-bottom { position:relative; }
+#nav [data-screen="events"][data-ready]:not([data-ready=""])::after {
+  content:attr(data-ready); position:absolute; top:2px; right:2px; min-width:16px; border-radius:12px;
+  padding:2px; background:#ffc86d; color:#271635; font:700 10px/1.2 system-ui; text-align:center;
+}
+#nav [data-screen="events"] { position:relative; }
+.event-reward-notice,.event-chest[data-ready=true] {
+  border:1px solid #ffc873; background:linear-gradient(130deg,#57371f,#23213d);
+  color:#fff2ca; border-radius:10px;
+}
+.event-reward-notice { padding:8px; }
+.champ-trials .split { padding:7px; border-bottom:1px solid #765b813b; }
+.champ-trials small { display:block; color:#eacfa0; }
+body { --cyber-scene:url("assets/breakwater-city.webp"); }
+#deck[data-section="hideout"],#topHud[data-section="hideout"] { --cyber-scene:url("assets/breakwater-city-portrait.webp"); }
+#deck[data-section="yard"],#topHud[data-section="yard"] { --cyber-scene:url("assets/cyberverse-ui/virus-flood.webp"); }
+#deck[data-section="research"],#topHud[data-section="research"] { --cyber-scene:url("assets/research-tree/economy.webp"); }
+#deck[data-section="signals"],#topHud[data-section="signals"] { --cyber-scene:url("assets/port-meridian-districts.webp"); }
+#deck[data-section="heroes"],#topHud[data-section="heroes"] { --cyber-scene:url("assets/cyberverse-units/atlas.webp"); }
+#deck[data-section="operator"],#topHud[data-section="operator"] { --cyber-scene:url("assets/cyberverse-ui/profile-command.webp"); }
+#deck[data-section="vip"],#topHud[data-section="vip"] { --cyber-scene:url("assets/cyberverse-ui/vip-banner.webp"); }
+#deck[data-section="events"],#topHud[data-section="events"] { --cyber-scene:url("assets/events/signal-banner.webp"); }
+#deck[data-section="championship"],#topHud[data-section="championship"] { --cyber-scene:url("assets/championship/network.webp"); }
+#deck[data-section="marches"],#topHud[data-section="marches"] { --cyber-scene:url("assets/meridian-marches/arc.webp"); }
+#deck[data-section="shop"],#topHud[data-section="shop"] { --cyber-scene:url("assets/events/trade-banner.webp"); }
+#deck[data-section="inventory"],#topHud[data-section="inventory"] { --cyber-scene:url("assets/events/vault-banner.webp"); }
+#deck[data-section="premium"],#topHud[data-section="premium"] { --cyber-scene:url("assets/cyberverse-ui/prism.webp"); }
+#deck[data-section="infection"],#topHud[data-section="infection"] { --cyber-scene:url("assets/events/siege-banner.webp"); }
+.event-rewards[data-event-series] .event-chest { border-left:3px solid var(--event-ink); }
+.event-rewards[data-event-series] .event-prize-art {
+  background:radial-gradient(circle,color-mix(in srgb,var(--event-ink) 43%,transparent),transparent 74%);
+  border-radius:9px;
+}
+#deck[data-section="missions"],#topHud[data-section="missions"] { --cyber-scene:url("assets/events/foundry-banner.webp"); }
+#deck[data-section="alliance"],#topHud[data-section="alliance"] { --cyber-scene:url("assets/alliance/dossier.webp"); }
+#deck[data-section="mail"],#topHud[data-section="mail"] { --cyber-scene:url("assets/alliance/relay.webp"); }
+#deck[data-section="ranks"],#topHud[data-section="ranks"] { --cyber-scene:url("assets/championship/crest.webp"); }
+#deck[data-section="classes"],#topHud[data-section="classes"] { --cyber-scene:url("assets/operators/architect.webp"); }
+#deck[data-section="sectors"],#topHud[data-section="sectors"] { --cyber-scene:url("assets/alliance/atlas.webp"); }
+.event-briefing { --event-backdrop:url("assets/events/signal-banner.webp"); }
+.event-briefing[data-event-series="foundry"],.event-briefing[data-event-series="weekly"] { --event-backdrop:url("assets/events/foundry-banner.webp"); }
+.event-briefing[data-event-series="vault"] { --event-backdrop:url("assets/events/vault-banner.webp"); }
+.event-briefing[data-event-series="trials"] { --event-backdrop:url("assets/events/trials-banner.webp"); }
+.event-briefing[data-event-series="trade"],.event-briefing[data-event-series="mining"] { --event-backdrop:url("assets/events/trade-banner.webp"); }
+.event-briefing[data-event-series="boss"] { --event-backdrop:url("assets/events/siege-banner.webp"); }
+#deck .event-briefing .solo-event-detail {
+ background:linear-gradient(90deg,#11192efa 14%,#11192e9c),var(--event-backdrop) center / cover;
+ border-color:var(--event-ink);
+}
