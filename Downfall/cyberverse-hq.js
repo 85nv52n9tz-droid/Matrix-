@@ -35,7 +35,8 @@ cyberverseCollectionSilhouette.lineTo(152,776);
 cyberverseCollectionSilhouette.lineTo(105,684);
 cyberverseCollectionSilhouette.closePath();
 
-const orbitClockRate=3.15;
+// Keep the stationary HQ's local orbit visible with a gentler pace in reduced-motion mode.
+function hqOrbitTime(seconds){return seconds*(reducedEffects.matches?1.55:3.15);}
 
 function cyberverseOrbitPoint(angle) {
  const x=Math.cos(angle);
@@ -69,6 +70,17 @@ function drawCyberverseRing(g,seconds,front,highlight,color) {
    g.fillStyle='#77618f';g.fill();g.strokeStyle=color||'#e8aaff';g.lineWidth=1;g.stroke();
   }
   g.restore();
+ }
+ // One asymmetric running light gives the moving ring a clear point of reference.
+ const leader=seconds*.72;
+ for(let i=0;i<7;i++){
+  const angle=leader-i*.083;
+  if((Math.sin(angle)>=0)!==front)continue;
+  const [x,y]=cyberverseOrbitPoint(angle);
+  g.save();g.globalAlpha*=1-i*.11;
+  g.shadowColor=color||'#ed9cff';g.shadowBlur=9;
+  g.fillStyle=i===0?'#fff7e8':color||'#e7a4ff';
+  g.beginPath();g.arc(x,y,i===0?12:8-i*.65,0,Math.PI*2);g.fill();g.restore();
  }
 }
 

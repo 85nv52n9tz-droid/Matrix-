@@ -482,3 +482,6 @@ body { --cyber-scene:url("assets/breakwater-city.webp"); }
  background:linear-gradient(90deg,#11192efa 14%,#11192e9c),var(--event-backdrop) center / cover;
  border-color:var(--event-ink);
 }
+
+#deck .packet-hardware { mix-blend-mode:screen; }
+#world #mapMeta { white-space:normal; }

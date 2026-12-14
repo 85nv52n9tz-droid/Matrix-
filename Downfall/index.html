@@ -3776,8 +3776,8 @@ body:has(#world:not([hidden])) #toast{bottom:calc(var(--map-nav) + 14px + env(sa
 @media(prefers-reduced-motion:reduce){.sector-manifest img{animation:none}}
 
 </style>
-<link rel="stylesheet" href="neon-theme.css?v=matrix-campaign-2">
-<script src="cyberverse-hq.js?v=orbit-3"></script>
+<link rel="stylesheet" href="neon-theme.css?v=matrix-fleet-1">
+<script src="cyberverse-hq.js?v=orbit-4"></script>
 </head>
 <body class="world-open">
 <div id="gameNavigation" aria-label="Game navigation" hidden><button id="gameBack" aria-label="Back">Back</button></div>
@@ -4217,7 +4217,7 @@ function sync(){
  const income=$('mapFacilityIncome');
  income.hidden=mapLayer!=='city';
  income.textContent=facilitiesHeld.length+' facilities · '+(facilitiesHeld.length?costText(hourly.map(Math.round))+'/hr':'0/hr')+' · Auto '+(collectorEnabled(now)?'on':'off');
- $('mapMeta').textContent=(save.marches.length+fieldCommitments())+'/'+marchLimit()+' operations · '+num(cryptoBalance())+' Crypto'+(raids?' · '+raids+' hostile':'');
+ $('mapMeta').textContent=marchCapacityLabel()+' · '+num(cryptoBalance())+' Crypto'+(raids?' · '+raids+' hostile':'');
  if($('rallyBoard').open)renderRallyBoard();
  $('scanButton').disabled=Date.now()<save.nextScan;
  $('scanLabel').textContent=$('scanButton').disabled?Math.ceil((save.nextScan-Date.now())/1000)+'s':'Scan';
@@ -4678,13 +4678,13 @@ function updateHqDisplays(now){
  const g=canvas.getContext('2d'),{width:w,height:h}=canvas;
  g.clearRect(0,0,w,h);
  if(skin.globe&&skinSprites.has(skin.id)){
-  drawCyberverseHq(g,sprite,w/2,h*.49,Math.min(h*.95,w*.87),reducedEffects.matches?0:now/1000,skin.id==='cyberverse'?null:skin.color);
+  drawCyberverseHq(g,sprite,w/2,h*.49,Math.min(h*.95,w*.87),hqOrbitTime(now/1000),skin.id==='cyberverse'?null:skin.color);
  }else drawHqDeployment(g,sprite,w/2,h*.56,Math.min(h*.73,w*.64),hqMotionPhase(now),(skin.art??-1)+1,skin.color);
 }
 function drawActionScene(g,w,h,t,m){
  if(m.type==='march'){drawMarchSkinPreview(g,w,h,t,m.entry);return;}
  if(m.entry?.globe&&skinSprites.has(m.entry.id)){
-  drawCyberverseHq(g,skinSprites.get(m.entry.id),w/2,h*.49,Math.min(w*.92,h*.94),reducedEffects.matches?0:t*3.8*orbitClockRate,m.entry.id==='cyberverse'?null:m.entry.color);
+  drawCyberverseHq(g,skinSprites.get(m.entry.id),w/2,h*.49,Math.min(w*.92,h*.94),hqOrbitTime(t*7.6),m.entry.id==='cyberverse'?null:m.entry.color);
   return;
  }
  const x=w*.5,y=h*.53,unit=Math.min(w,h),color=m.color,open=sceneOpen(t);
@@ -4764,7 +4764,7 @@ function runActionScene(canvas,button,model){
  const bounds=canvas.getBoundingClientRect(),ratio=Math.min(devicePixelRatio||1,2),w=bounds.width,h=bounds.height;
  if(!w||!h)return;
  const stage=canvas.parentElement,before=button.textContent,muted=reducedEffects.matches;
- const started=performance.now(),duration=muted?4600:3800;
+ const started=performance.now(),duration=model.entry?.globe?7600:muted?4600:3800;
  canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio);
  const g=canvas.getContext('2d');
  if(!g)return;
@@ -5965,7 +5965,7 @@ function drawSiteMarker(site,p,kind,color,now,active){
  if(site.base||site.facility||site.boss||site.ally||site.pvpEnemy){
   const size=structureSize(site);
   if(skin?.globe&&skinSprites.has(skin.id)){
-   drawCyberverseHq(ctx,skinSprites.get(skin.id),p.x,p.y-size*.43,size,reducedEffects.matches?0:now/1000*orbitClockRate,skin.id==='cyberverse'?null:skin.color);
+   drawCyberverseHq(ctx,skinSprites.get(skin.id),p.x,p.y-size*.43,size,hqOrbitTime(now/1000),skin.id==='cyberverse'?null:skin.color);
    ctx.restore();
    return;
   }
@@ -6714,7 +6714,7 @@ function renderOperatorStats(){
   ['HQ production','+'+percent(productionBonus()),'Utility belt, Harvest Protocol and active bonuses'],
   ['Scan reach',scanRange()+' units','Gauntlet and class bonuses'],
   ['Squad limit',squadLimit()+' bots','Upgrade the Kernel Tower'],
-  ['Concurrent marches',marchLimit()+' / '+marchSlots(),'Set your limit in Marches']
+  ['Concurrent marches',marchCapacityLabel(),'Manage your capacity in Marches']
  ];
  return '<div class="profile-stats">'+rows.map(([name,value,detail])=>'<div class="stat-cell"><small>'+name+'</small><b>'+value+'</b><small>'+detail+'</small></div>').join('')+'</div><div class="actions"><button data-menu="hideout">Upgrade HQ</button><button data-menu="research">Research bonuses</button><button data-menu="marches">March limits</button></div>';
 }
@@ -6989,7 +6989,7 @@ function holdingSummary(node){
  return (status.count?status.count+' payout'+(status.count===1?'':'s')+' ready':'Next payout in '+clockText(status.left))+(status.hold.retaliates?' · '+retaliationLabel(status.hold):'');
 }
 const collector={id:'luxury-collector',name:'Sovereign Collector',min:4,price:150,
- desc:'One 24-hour pass. Buy it in VIP and activate it in Inventory. Auto Collect claims facility payouts. Optional Auto Hunt sends available attack marches to scanned facilities you can capture.'};
+ desc:'One 24-hour pass. Buy it in VIP and activate it in Inventory. Auto Collect claims facility payouts. Optional Auto Hunt sends marches to capturable scanned facilities. While active, you have up to five attack marches and three shared gathering or facility marches.'};
 function collectorOwned(){return (save.items[collector.id]||0)>0||collectorEnabled()||Boolean(save.collector?.owned&&!save.collector.expires);}
 function collectorEnabled(now=Date.now()){return (save.collector?.expires||0)>now;}
 function autoCollectFacilities(now){
@@ -7548,6 +7548,26 @@ const baseMarchLimit=()=>Math.min(baseMarchSlots(),save.marchLimit||baseMarchSlo
 const marchSlotBoost=()=>premiumActive('march')?1:0;
 const marchSlots=()=>baseMarchSlots()+marchSlotBoost();
 const marchLimit=()=>baseMarchLimit()+marchSlotBoost();
+function marchPool(site){
+ return site&&(site.stock||site.facility)?'support':'attack';
+}
+function marchCapacityState(at=Date.now()){
+ const relay=premiumActive('march',at)||collectorEnabled(at),research=baseMarchSlots()>3;
+ const split=relay||research;
+ const support=save.marches.filter(m=>!m.reinforce&&(m.haul||m.pool==='support'||!m.pool&&siteById(m.id)?.facility)).length;
+ const attack=save.marches.length-support+fieldCommitments();
+ return {split,attack,support,attackMax:relay?5:Math.min(5,marchLimit()),supportMax:split?3:0};
+}
+function marchPoolFull(pool='attack'){
+ const slots=marchCapacityState();
+ if(!slots.split)return slots.attack+slots.support>=marchLimit();
+ return pool==='support'?slots.support>=slots.supportMax:slots.attack>=slots.attackMax;
+}
+function marchCapacityLabel(){
+ const slots=marchCapacityState();
+ return slots.split?'Attack '+slots.attack+'/'+slots.attackMax+' · Gather / facility '+slots.support+'/'+slots.supportMax:
+  (slots.attack+slots.support)+'/'+marchLimit()+' operations';
+}
 const reservedBots=()=>objectiveDeployments().reduce((sum,job)=>sum+botTotals(job.squad),0)+save.marches.reduce((total,m)=>total+botTotals(m.bots),0)+botTotals(save.territory?.field?.squad)+(save.territory?.garrisons||[]).reduce((sum,g)=>sum+botTotals(g.squad),0)+(save.territory?.traffic||[]).reduce((sum,j)=>sum+botTotals(j.join?.squad),0);
 const dayKey=()=>new Date().toISOString().slice(0,10);
 const creditsLabel=()=>save.credits+' CR';
@@ -7707,7 +7727,7 @@ const premiumItems=[
  {id:'shield',art:1,name:'Aegis Cell',price:24,min:3,section:'combat',detail:'Extend an active shield by five minutes, or arm your next shield for eight minutes.'},
  {id:'damage',art:2,name:'Pulse Overdrive',price:18,min:3,section:'combat',detail:'+25% attack power for assaults launched within 10 minutes.'},
  {id:'defense',art:3,name:'Bulwark Plating',price:18,min:3,section:'combat',detail:'+30% HQ and outpost garrison power for 10 minutes.'},
- {id:'march',art:4,name:'Spare Command Relay',price:30,min:4,section:'capacity',detail:'One extra active march slot for 20 minutes.'},
+ {id:'march',art:4,name:'Spare Command Relay',price:30,min:4,section:'capacity',detail:'Unlocks five attack marches and three shared gathering or facility marches for 20 minutes.'},
  {id:'training',art:5,name:'Parallel Assembly Rack',price:25,min:4,section:'capacity',detail:'+12 virus storage and +3 per training batch for 20 minutes.'},
  {id:'build',art:6,name:'Construction Accelerator',price:16,min:3,section:'speed',detail:'Remove up to 60 seconds from the current building upgrade.'},
  {id:'research',art:7,name:'Instant Compile',price:13,min:3,section:'speed',detail:'Remove up to 30 seconds from the current research project.'},
@@ -7770,7 +7790,7 @@ function premiumActive(id,at=Date.now()){
 }
 const attackBoostFactor=at=>premiumActive('damage',at)?1.25:1;
 const defenseBoostFactor=at=>premiumActive('defense',at)?1.30:1;
-const boostBenefits={damage:'+25% attack',defense:'+30% garrison',march:'+1 march slot',training:'+3 batch / +12 storage',construction:'+1 construction slot'};
+const boostBenefits={damage:'+25% attack',defense:'+30% garrison',march:'5 attack / 3 gathering or facility slots',training:'+3 batch / +12 storage',construction:'+1 construction slot'};
 function activeBoosts(...ids){
  const now=Date.now();
  const labels=ids.filter(id=>premiumActive(id,now)).map(id=>{
@@ -8147,22 +8167,24 @@ function leadBot(march){
  return bots.reduce((lead,bot,i)=>(counts[bot.id]||0)>(counts[bots[lead].id]||0)?i:lead,0);
 }
 function drawMarchHull(g,size,t,bank,skin,tint,traveling){
- const sweep=[.54,.75,.91,.69,.43][skin.fx%5],length=size*.48;
- const verts=[[1,0,0],[.16,-.31,0],[-.36,-sweep,0],[-.76,-.29,-.12],
-  [-.93,0,-.07],[-.76,.29,-.12],[-.36,sweep,0],[.16,.31,0],[.15,0,.34],[-.52,0,.19],[.05,0,-.20]];
- const yaw=.30*Math.sin(t*2.1),pitch=.24+.15*Math.sin(t*2.8),cos=Math.cos(bank),sin=Math.sin(bank);
+ const sweep=[.62,.77,.91,.83,.68][skin.fx%5],length=size*.62;
+ const verts=[[1,0,.04],[.28,-.37,.08],[-.25,-sweep,.04],[-.78,-.36,-.02],
+  [-.96,0,-.08],[-.78,.36,-.02],[-.25,sweep,.04],[.28,.37,.08],[.22,0,.56],[-.52,0,.41],[.10,0,-.36],
+  [-.65,-.35,-.30],[-.65,.35,-.30],[-.28,-.38,.30],[-.28,.38,.30]];
+ const yaw=.33+.22*Math.sin(t*2.1),pitch=.46+.20*Math.sin(t*2.8),cos=Math.cos(bank),sin=Math.sin(bank);
  const projected=verts.map(([x,y,z])=>{
   const cross=y*cos-z*sin,rise=z*cos+y*sin;
   const forward=x*Math.cos(yaw)-cross*Math.sin(yaw),side=x*Math.sin(yaw)+cross*Math.cos(yaw);
   const depth=rise*Math.cos(pitch)+forward*Math.sin(pitch),perspective=1/(1.55-depth*.44);
-  return {x:forward*length*perspective,y:(side*.73-rise*.74+forward*pitch*.63)*length*perspective,z:depth};
+  return {x:forward*length*perspective,y:(side*.84-rise*.94+forward*pitch*.76)*length*perspective,z:depth};
  });
  const face=(indices,fill)=>({indices,fill,z:indices.reduce((sum,i)=>sum+projected[i].z,0)/indices.length});
  const faces=[
-  face([0,1,2,3,10],'#142133'),face([0,7,6,5,10],'#1f3249'),
-  face([0,1,2,8],tint+'ba'),face([0,8,6,7],tint+'ec'),
-  face([2,3,9,8],'#394966'),face([8,9,5,6],tint+'92'),
-  face([3,4,5,9],'#151d30'),face([0,8,9,4], '#c0e7f6')
+  face([0,1,2,3,11,10],'#1c2437'),face([0,7,6,5,12,10],'#344c62'),
+  face([0,1,13,8],tint+'e8'),face([0,8,14,7],tint+'ff'),
+  face([1,2,3,13],tint+'ab'),face([7,14,5,6],tint+'cf'),
+  face([3,11,4,9,13],'#445770'),face([5,14,9,4,12],'#526d84'),
+  face([8,13,9,14],'#183a51'),face([3,4,5,12,11],'#161d31')
  ];
  faces.sort((a,b)=>a.z-b.z);
  for(const {indices,fill} of faces){
@@ -8177,15 +8199,15 @@ function drawMarchHull(g,size,t,bank,skin,tint,traveling){
  }
 }
 function drawMarchSkin(g,p,angle,t,skin,animate=true,tint=skin.color,traveling=true){
- const size=49+skin.fx*3,phase=animate?t:0;
- g.save();g.translate(p.x,p.y);g.rotate(angle);
- const length=size*.71,offset=-phase*34;
+ const size=58+skin.fx*4,phase=animate?t:t*.5;
+ g.save();g.translate(p.x,p.y);
+ drawEnergyPulse(g,3,3,0,'#142939',size*.42,size*.13,.65);
+ g.translate(0,-(animate?6+Math.sin(phase*3.1)*3:3));g.rotate(angle);
+ const length=size*.67,offset=-phase*34;
  for(let lane=-1;traveling&&lane<=1;lane++){
   drawCyberverseTrail(g,[[-length,0],[-size*.4,lane*size*.12],[-size*.12,lane*size*.12]],tint,offset+lane*3,'gather');
  }
- const bank=animate?Math.sin(phase*3.7)*.43:0,hover=animate?3+Math.sin(phase*3.1)*3:0;
- drawEnergyPulse(g,0,size*.23,0,tint,size*.48,size*.11,.30);
- g.translate(0,-hover);
+ const bank=Math.sin(phase*3.7)*(animate?.56:.25);
  drawMarchHull(g,size,phase,bank,skin,tint,traveling);
  if(skin.fx>=2){
   const orbit=phase*1.8;
@@ -8944,11 +8966,11 @@ function renderDefense(site){
  (reinforce?queueLine(Date.now()<reinforce.arrive?'Reinforcements en route':Date.now()<reinforce.depart?'Garrison on duty':'Reinforcements returning',reinforce):heroPicker('briefHeroSelect',briefHero)+renderBriefFormation())+
  '<small class="matchup">Garrisons hold for '+(90+Math.floor(perk('custodian',30)))+' seconds after arriving, then return to your base.</small>'+
  (raid&&site.base?'<button data-defense-help="'+site.layer+'" '+(save.alliance===null||(site.layer==='pvp'?pvpState().help.length:raid.help?.length)?'disabled':'')+'>Request alliance backup</button>':'');
- $('beginHack').disabled=!!reinforce||!usableHero(briefHero)||!rosterSize()||save.marches.length+fieldCommitments()>=marchLimit();
+ $('beginHack').disabled=!!reinforce||!usableHero(briefHero)||!rosterSize()||marchPoolFull();
  $('beginHack').textContent=reinforce?'Reinforcements assigned':missing.length?'Assign required viruses':gather&&network&&squadPower<siteDefense(node)?'Increase squad power':!gather&&!usableHero(briefHero)?'Choose a data unit':'Send reinforcements';
 }
 function sendReinforcement(site){
- if(!usableHero(briefHero)||save.alliance===null||sectorLock(sectorIndex(site.x,site.y),layerOf(site))||!rosterSize()||save.marches.length+fieldCommitments()>=marchLimit())return;
+ if(!usableHero(briefHero)||save.alliance===null||sectorLock(sectorIndex(site.x,site.y),layerOf(site))||!rosterSize()||marchPoolFull())return;
  if(save.marches.some(m=>m.reinforce&&m.id===site.id&&m.alliance===save.alliance)||bots.some(b=>roster[b.id]>(save.bots[b.id]||0)))return;
  const path=itinerary(site),now=Date.now(),leg=heroTravel(briefHero,marchTravelTime(path.length,true)),duration=(90+Math.floor(perk('custodian',30)))*1000;
  save.marches.push({id:site.id,layer:layerOf(site),reinforce:true,alliance:save.alliance,bots:{...roster},survivors:{...roster},hero:briefHero,power:Math.floor(reinforcementPower()*(1+heroSkill(briefHero,'defense'))),
@@ -9253,7 +9275,7 @@ function renderCommand(content){
   missions:'Daily objectives, contracts and milestones',mail:unread()+' unread · '+save.mail.length+' messages',
   premium:'Prism boosts and HQ challenges',vip:save.vipMarks+' marks · VIP '+vipTier(),shop:creditsLabel()+' available',
   alliance:save.alliance===null?'Find or create a team':'Alliance Lv. '+allianceLevel()+' · '+save.guildTokens+' tokens',
-  ranks:'Individual and Alliance standings',marches:save.marches.length+' / '+marchLimit()+' active',
+  ranks:'Individual and Alliance standings',marches:marchCapacityLabel(),
   inventory:Object.values(save.items).reduce((sum,count)=>sum+count,0)+' items in storage'
  };
  panelTitle(menu==='missions'?'Daily Missions':title,captions[menu]||'');
@@ -9264,7 +9286,7 @@ function renderCommand(content){
   html=tabs+(missionView==='daily'?renderDaily():missionView==='hq'?renderCampaignCaches('hq')+renderHqPath():missionView==='milestones'?renderMilestones():renderContracts());
  }
  if(menu==='marches'){
-  html=frontierRaidCard()+activeBoosts('march')+'<div class="compact-row split"><div><b>'+save.marches.length+' / '+marchLimit()+' active</b><small>HQ slots '+baseMarchSlots()+(marchSlotBoost()?' · +1 from booster':'')+'</small></div><div class="actions"><button data-march-cap="-1" aria-label="Reduce march limit" '+(baseMarchLimit()<=Math.max(1,save.marches.length-marchSlotBoost())?'disabled':'')+'>−</button><button data-march-cap="1" aria-label="Increase march limit" '+(baseMarchLimit()>=baseMarchSlots()?'disabled':'')+'>+</button></div></div>'+
+  html=frontierRaidCard()+activeBoosts('march')+'<div class="compact-row split"><div><b>'+marchCapacityLabel()+'</b><small>HQ slots '+baseMarchSlots()+(marchCapacityState().split?' · Separate gathering and facility pool active':'')+'</small></div><div class="actions"><button data-march-cap="-1" aria-label="Reduce march limit" '+(baseMarchLimit()<=Math.max(1,save.marches.length-marchSlotBoost())?'disabled':'')+'>−</button><button data-march-cap="1" aria-label="Increase march limit" '+(baseMarchLimit()>=baseMarchSlots()?'disabled':'')+'>+</button></div></div>'+
   (save.marches.length?save.marches.map(m=>'<div class="compact-row split"><div class="art-heading">'+nodeIcon(siteById(m.id))+'<div><b>'+siteById(m.id).name+'</b><small><span data-phase="'+m.id+'">'+marchPhase(m)+'</span>'+(m.hero&&heroById(m.hero)?' · '+htmlText(heroById(m.hero).name):'')+' · <span data-clock="'+m.end+'">'+queueClock(m)+'</span></small></div></div><button data-track="'+m.id+'">Track</button></div>').join(''):'<p>Tap a target on the city map to send a squad from HQ.</p>');
  }
  if(menu==='alliance')html=renderAlliance();
@@ -9709,7 +9731,7 @@ function renderBattle(node){
  $('brief').dataset.scene=node.stock?'mining':node.facility?'facility':node.ally||node.base?'defense':'infiltration';
  if(node.ally||node.id===allianceBase.id||node.id===pvpBase.id){renderDefense(node);return;}
  const gather=!!node.stock,lock=locked(node),march=save.marches.find(m=>m.id===node.id),last=save.lastBattle;
- const full=save.marches.length+fieldCommitments()>=marchLimit();
+ const full=marchPoolFull(marchPool(node));
  const owned=node.facility&&holdStatus(node);
  const network=soloNetwork(node),solo=!!network,missing=missingNetworkViruses(network),hostile=!gather&&!owned&&!lock,report=(hostile||solo)&&soloToolsReady(node)?targetScan(nodeScanKey(node)):null;
  $('briefIcon').innerHTML=network&&!node.boss?hardwareArt(network.hardware):nodeIcon(node);
@@ -9770,7 +9792,7 @@ function renderBattle(node){
  if(save.fieldAssembly?.target===node.id){$('beginHack').disabled=true;$('beginHack').textContent='Rally assembling';return;}
  if(owned){$('beginHack').disabled=!owned.count;$('beginHack').textContent=owned.count?'Collect supplies':'Holding facility';return;}
  $('beginHack').disabled=!!lock||!!combatGate||!!march||full||!rosterSize()||(!gather&&!usableHero(briefHero))||hostile&&!report||missing.length>0||gather&&network&&squadPower<siteDefense(node);
- $('beginHack').textContent=lock?'Locked':combatGate&&!march?'Upgrade squad':march?'March underway':full?'March slots full':hostile&&!soloToolsReady(node)?'Upgrade your hacking tools':hostile&&!report?'Scan target first':!gather&&!usableHero(briefHero)?'Choose a data unit':!rosterSize()?'Assign a virus':gather&&network&&squadPower<siteDefense(node)?'Increase squad power':missing.length?'Assign required viruses':gather?'Mine Crypto':layerOf(node)!=='city'&&shieldActive()?'Drop shield & infiltrate':'Infiltrate';
+ $('beginHack').textContent=lock?'Locked':combatGate&&!march?'Upgrade squad':march?'March underway':full?(marchPool(node)==='support'&&marchCapacityState().split?'Gather / facility slots full':'Attack slots full'):hostile&&!soloToolsReady(node)?'Upgrade your hacking tools':hostile&&!report?'Scan target first':!gather&&!usableHero(briefHero)?'Choose a data unit':!rosterSize()?'Assign a virus':gather&&network&&squadPower<siteDefense(node)?'Increase squad power':missing.length?'Assign required viruses':gather?'Mine Crypto':layerOf(node)!=='city'&&shieldActive()?'Drop shield & infiltrate':'Infiltrate';
 }
 $('battleContents').onclick=e=>{
  const b=e.target.closest('button');
@@ -9947,7 +9969,7 @@ function dispatchAttack(node,automatic=false){
  }
  if(node&&(node.ally||node.id===allianceBase.id||node.id===pvpBase.id)){sendReinforcement(node);return;}
  if(node?.facility&&holdStatus(node)){if(claimHold(node))renderBattle(node);return;}
- if(!node||soloPatrolCleared(node)||!node.stock&&(!usableHero(briefHero)||heroById(briefHero)?.type!=='attack')||!node.stock&&(!soloToolsReady(node)||!targetScan(nodeScanKey(node)))||save.fieldAssembly?.target===node.id||locked(node)||node.rally&&(!rallyStaging()?.intel||!selectedRallyPlan()||rallyStaging().readyAt>Date.now())||save.marches.length+fieldCommitments()>=marchLimit()||save.marches.some(m=>m.id===node.id)||gatherSiteDepleted(node)||!rosterSize())return;
+ if(!node||soloPatrolCleared(node)||!node.stock&&(!usableHero(briefHero)||heroById(briefHero)?.type!=='attack')||!node.stock&&(!soloToolsReady(node)||!targetScan(nodeScanKey(node)))||save.fieldAssembly?.target===node.id||locked(node)||node.rally&&(!rallyStaging()?.intel||!selectedRallyPlan()||rallyStaging().readyAt>Date.now())||marchPoolFull(marchPool(node))||save.marches.some(m=>m.id===node.id)||gatherSiteDepleted(node)||!rosterSize())return;
  if(bots.some(b=>(roster[b.id]||0)>(save.bots[b.id]||0)))return;
  const network=soloNetwork(node);
  if(prestigeCombatGate(node,powerAgainst(node)))return;
@@ -9976,7 +9998,7 @@ function dispatchAttack(node,automatic=false){
   if(pvpState().raid?.boss===node.id){pvpState().raid=null;pvpState().help=[];pvpState().next=now+45000;}
  }
  const operation=hauling?plan.duration:node.cityBoss?11500:node.pvpEnemy?9000:7200;
- save.marches.push({id:node.id,layer:layerOf(node),alliance:save.alliance,attackBoosted:power>0&&attackBoostFactor(now)>1,classId:effectiveClass(),classCreditBonus:perk('broker',.50),hero:packet,haul,miningAmount:plan?.capacity,crypto:haul?cryptoEstimate(node,haul):0,enemyDefense,odds,bots:assigned,survivors,tierSent,tierSurvivors,power,win,losses,start:now,arrive:now+leg,depart:now+leg+operation,end:now+leg*2+operation,...path,
+ save.marches.push({id:node.id,pool:marchPool(node),layer:layerOf(node),alliance:save.alliance,attackBoosted:power>0&&attackBoostFactor(now)>1,classId:effectiveClass(),classCreditBonus:perk('broker',.50),hero:packet,haul,miningAmount:plan?.capacity,crypto:haul?cryptoEstimate(node,haul):0,enemyDefense,odds,bots:assigned,survivors,tierSent,tierSurvivors,power,win,losses,start:now,arrive:now+leg,depart:now+leg+operation,end:now+leg*2+operation,...path,
   bonus:captureBonus(mod)+heroSkill(briefHero,'loot')+(node.rally?(selectedRallyPlan()?.loot||0):0)+(!save.cleared[node.id]?perk('breaker',.10):0)});
  save.peakMarches=Math.max(save.peakMarches,save.marches.length);
  persist();notice((automatic?'Auto Hunt · ':hadShield?'Shield dropped · ':'')+'March sent to '+node.name+'.',hauling?'gather':hadShield?'warning':'attack');
@@ -9984,7 +10006,7 @@ function dispatchAttack(node,automatic=false){
  return true;
 }
 function huntFacility(){
- if(save.marches.length+fieldCommitments()>=marchLimit()||$('brief').open)return;
+ if(marchPoolFull('support')||$('brief').open)return;
  const hero=defaultDataUnit('attack');if(!hero)return;
  const home=realmHome('city'),previousRoster=roster,previousHero=briefHero;
  const candidates=nodes.filter(n=>n.facility==='solo'&&!holdStatus(n)&&!locked(n)&&targetScan(nodeScanKey(n))&&!save.marches.some(m=>m.id===n.id))
@@ -10154,7 +10176,7 @@ function drawRallyConvoy(m,p,now,wall){
 }
 function startPlayerRally(target){
  if(!usableHero(briefHero)||!soloToolsReady(target)||!targetScan(nodeScanKey(target)))return;
- if(bots.some(b=>(roster[b.id]||0)>(save.bots[b.id]||0))||!canRallyTarget(target)||locked(target)||holdStatus(target)||playerRallyActive()||save.marches.some(m=>m.id===target.id)||save.marches.length+fieldCommitments()>=marchLimit()||!rosterSize())return;
+ if(bots.some(b=>(roster[b.id]||0)>(save.bots[b.id]||0))||!canRallyTarget(target)||locked(target)||holdStatus(target)||playerRallyActive()||save.marches.some(m=>m.id===target.id)||marchPoolFull()||!rosterSize())return;
  if(bots.some(b=>(roster[b.id]||0)>(save.bots[b.id]||0)))return;
  const now=Date.now(),assigned={...roster},helpers=automaticBackup(allianceBase,now,now+30000);
  if(!helpers.length){notice('Recruit alliance members before starting a rally.','warning');return;}
@@ -10195,7 +10217,7 @@ function rallyJoinStatus(job,now=Date.now()){
  const target=siteById(job.target);
  if(target?.boss&&bossDefeated(target))return {reason:'Stronghold neutralized'};
  if(save.fieldRecruit)return {reason:'Already assigned to a rally'};
- if(save.marches.length+fieldCommitments()>=marchLimit())return {reason:'No free march slot'};
+ if(marchPoolFull())return {reason:'No free march slot'};
  const units=bots.filter(b=>(save.bots[b.id]||0)>0);
  return units.length?{units}:{reason:'Train at least one bot'};
 }
@@ -11904,11 +11926,11 @@ const heroes=[
  {id:'sable',name:'Red Override',role:'Attack packet',type:'attack',skill:'Voltage Spike',desc:'Raises exploit power. Use it to make early infiltrations stronger.',color:'#ff9579',crest:'⟐',hq:1,power:18,step:4},
  {id:'jin',name:'Prism Breach',role:'Attack packet',type:'attack',skill:'Prism Overclock',desc:'Raises exploit power and brings back a larger cache after a successful attack.',color:'#e1aeff',crest:'◈',hq:5,power:26,loot:12,step:4},
  {id:'atlas',name:'Blue Bastion',role:'Attack packet',type:'attack',skill:'Shielded Burst',desc:'Raises exploit and reinforcement power, and protects some viruses from being lost.',color:'#8daaff',crest:'⛨',hq:8,power:34,defense:30,protect:1,step:5},
- {id:'ember',name:'Ember Spear',role:'Attack packet',type:'attack',skill:'Redline Pierce',desc:'Increases breach damage and captures more loot on a victory.',color:'#ff8f53',crest:'⟐',hq:9,power:47,loot:20,step:6,art:'assets/operators/forger.webp'},
- {id:'specter',name:'Specter Prime',role:'Attack packet',type:'attack',skill:'Silent Cascade',desc:'Heavy attack power with a rescue buffer for viruses.',color:'#a9a5ff',crest:'◈',hq:11,power:61,defense:36,protect:2,step:8,art:'assets/operators/seer.webp'},
+ {id:'ember',name:'Ember Spear',role:'Attack packet',type:'attack',skill:'Redline Pierce',desc:'Increases breach damage and captures more loot on a victory.',color:'#ff8f53',crest:'⟐',hq:9,power:47,loot:20,step:6},
+ {id:'specter',name:'Specter Prime',role:'Attack packet',type:'attack',skill:'Silent Cascade',desc:'Heavy attack power with a rescue buffer for viruses.',color:'#a9a5ff',crest:'◈',hq:11,power:61,defense:36,protect:2,step:8},
  {id:'mira',name:'Deep Block',role:'Mining packet',type:'mining',skill:'Expanded Buffer',desc:'Increases mining yield so each extraction brings back more Crypto and hardware.',color:'#ffd28a',crest:'⬢',hq:1,yield:25,step:5},
  {id:'nyla',name:'Cold Extract',role:'Mining packet',type:'mining',skill:'Cryogenic Transfer',desc:'Extracts blocks faster and brings back a larger haul. The extraction bonus applies at the site.',color:'#8ff3ff',crest:'✦',hq:5,yield:30,loading:30,step:4},
- {id:'quarry',name:'Gravity Dredge',role:'Mining packet',type:'mining',skill:'Mass Transfer',desc:'A larger extraction buffer and faster loading for long mining runs.',color:'#76ffc5',crest:'⬢',hq:8,yield:48,loading:45,step:6,art:'assets/operators/salvager.webp'}
+ {id:'quarry',name:'Gravity Dredge',role:'Mining packet',type:'mining',skill:'Mass Transfer',desc:'A larger extraction buffer and faster loading for long mining runs.',color:'#76ffc5',crest:'⬢',hq:8,yield:48,loading:45,step:6}
 ];
 function defaultDataUnit(type){
  return heroes.filter(unit=>unit.type===type&&usableHero(unit.id)).sort((a,b)=>b.hq-a.hq)[0]?.id||'';
@@ -11943,7 +11965,7 @@ function heroCost(hero){
  return campaignCost([75,55,4].map(n=>n*heroRank(hero.id)),save.prestige?.7:1);
 }
 function heroImage(hero,alt=''){
- return '<img class="hero-art" src="'+(hero.art||'assets/cyberverse-units/'+hero.id+'.webp')+'" alt="'+htmlText(alt)+'">';
+ return '<img class="hero-art'+(['ember','specter','quarry'].includes(hero.id)?' packet-hardware':'')+'" src="assets/cyberverse-units/'+hero.id+'.webp" alt="'+htmlText(alt)+'">';
 }
 function renderHeroRoster(){
  const groups=[['attack','Attack packets'],['mining','Mining packets']];
