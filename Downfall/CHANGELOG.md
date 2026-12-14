@@ -1,0 +1,10 @@
+# VICE changelog
+
+## Alliance Command 1.0.0
+
+- Added a bottom navigation tab and mobile alliance hub with applications, local simulated members, ranks, permissions, and member assistance.
+- Added 30 alliance levels, five research trees, credits and stock limits, and shared rewards.
+- Added a connected territory network on the campaign map with building construction, garrisons, raids, and repair.
+- Connected alliance research to existing construction, training, research, resource, and march calculations.
+- Added daily, weekly, and monthly alliance objectives and cooperative rallies.
+- Migrated existing campaign saves to the new alliance membership model. Alliance Command runs in the local solo campaign.

@@ -3319,7 +3319,7 @@ img.full-class,img.signature-pose{object-fit:contain;background:none!important}
 #briefIcon .hardware-model{width:32px;height:32px}
 
 #homeLauncher #nav{grid-template-columns:repeat(8,minmax(0,1fr))}
-#nav [data-screen=alliance],#allianceMap,#pvpMap{display:none!important}
+#allianceMap,#pvpMap{display:none!important}
 .packet-roster .packet-group{margin:12px 0;padding:8px;border:1px solid #4d697f;background:#111f30;border-radius:10px}
 .packet-group h3{margin:0 0 6px}
 .packet-group .hero-directory{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -3777,6 +3777,8 @@ body:has(#world:not([hidden])) #toast{bottom:calc(var(--map-nav) + 14px + env(sa
 
 </style>
 <link rel="stylesheet" href="neon-theme.css?v=blackglass-archives-1">
+<link rel="stylesheet" href="alliance-command.css?v=1.0.0">
+<script src="alliance-command.js?v=1.0.0"></script>
 <script src="cyberverse-hq.js?v=continuous-orbits-8"></script>
 </head>
 <body class="world-open">
@@ -3785,11 +3787,11 @@ body:has(#world:not([hidden])) #toast{bottom:calc(var(--map-nav) + 14px + env(sa
 <main id="world" data-realm="city" aria-labelledby="areaTitle">
 
 <canvas id="map" tabindex="0" aria-label="Port Meridian map. Drag to pan, tap to travel, or open a named location from the Signals screen. Arrow keys pan."></canvas>
-<div class="map-overlay"><div class="map-top"><div class="map-info"><div class="realm-switch" aria-label="Map area"><button id="cityMap" aria-pressed="true">Port Meridian</button><button hidden id="allianceMap" aria-pressed="false">Alliance Map</button><button hidden id="pvpMap" aria-pressed="false">PvP</button></div><small id="mapAutoScan" class="map-status" hidden></small><small id="mapMining" class="map-status" hidden></small><small id="mapAttackTimer" class="map-status" hidden></small><small id="mapDownloadTimer" class="map-status" hidden></small><small id="mapStatus" class="map-status" hidden></small></div><div class="map-tools"><button id="gridFieldShortcut" hidden aria-label="Alliance Field Command" title="Alliance Field Command">⇄</button><button id="territoryMapTools" hidden aria-label="Show entire Alliance map">◎</button><button id="zoomIn" aria-label="Zoom in">+</button><button id="zoomOut" aria-label="Zoom out">−</button><button id="recenter" aria-label="Center on your operator" title="Center on your operator">⌖</button><button id="campaignBossButton" aria-label="Locate campaign boss" title="Locate campaign boss">♜</button><button id="soloTerminalButton" aria-label="Open hacking terminal" title="Hacking terminal">›_</button></div></div><div id="frontierTools" class="frontier-tools" hidden><button id="nanoToggle">Nano shield</button><button id="frontierWarn" hidden>Incoming · view</button><button id="allianceClock" hidden>Raid timer</button><button id="fieldCommandButton" hidden>◇ Field Command</button><div id="marchRail" class="march-rail" aria-label="March timers" hidden></div></div><div class="map-bottom"><div class="map-box map-marker-legend"><span class="legend-entry"><span aria-hidden="true" class="art illustrated world-art " style="--art-x:0.0%;--art-y:66.66666666666667%"></span>HQ</span><span class="legend-entry"><span aria-hidden="true" class="art illustrated world-art " style="--art-x:33.333333333333336%;--art-y:66.66666666666667%"></span>Mine</span><span class="legend-entry"><span aria-hidden="true" class="art illustrated world-art " style="--art-x:66.66666666666667%;--art-y:66.66666666666667%"></span>Infiltrate</span><span class="legend-entry"><span aria-hidden="true" class="art illustrated world-art " style="--art-x:100.0%;--art-y:66.66666666666667%"></span>Hostile</span><span id="mapBuildTimer" class="map-meta" hidden></span><span id="mapBuildTimer2" class="map-meta" hidden></span><span id="mapResearchTimer" class="map-meta" hidden></span><span id="mapVirusTimer" class="map-meta" hidden></span><span id="mapMeta" class="map-meta"></span></div><small id="mapFacilityIncome" class="map-status" hidden></small><div class="map-action"><button id="mapAction" hidden></button><button id="marchButton" aria-label="Open marches"><span aria-hidden="true" class="art illustrated nav-art map-tool-icon" style="--art-x:33.333333333333336%;--art-y:33.333333333333336%"></span></button><button id="scanButton" class="radar-button"><span aria-hidden="true" class="art illustrated nav-art map-tool-icon" style="--art-x:100.0%;--art-y:100.0%"></span><span id="scanLabel">Scan</span></button></div></div></div>
+<div class="map-overlay"><div class="map-top"><div class="map-info"><div class="realm-switch" aria-label="Map area"><button id="cityMap" aria-pressed="true">Port Meridian</button><button hidden id="allianceMap" aria-pressed="false">Alliance Map</button><button hidden id="pvpMap" aria-pressed="false">PvP</button></div><small id="mapAutoScan" class="map-status" hidden></small><small id="mapMining" class="map-status" hidden></small><small id="mapAttackTimer" class="map-status" hidden></small><small id="mapDownloadTimer" class="map-status" hidden></small><small id="mapStatus" class="map-status" hidden></small></div><div class="map-tools"><button id="gridFieldShortcut" hidden aria-label="Alliance Field Command" title="Alliance Field Command">⇄</button><button id="territoryMapTools" hidden aria-label="Show entire Alliance map">◎</button><button id="zoomIn" aria-label="Zoom in">+</button><button id="zoomOut" aria-label="Zoom out">−</button><button id="recenter" aria-label="Center on your operator" title="Center on your operator">⌖</button><button id="campaignBossButton" aria-label="Locate campaign boss" title="Locate campaign boss">♜</button><button id="soloTerminalButton" aria-label="Open hacking terminal" title="Hacking terminal">›_</button></div></div><div id="frontierTools" class="frontier-tools" hidden><button id="nanoToggle">Nano shield</button><button id="frontierWarn" hidden>Incoming · view</button><button id="allianceClock" hidden>Raid timer</button><button id="fieldCommandButton" hidden>◇ Field Command</button><div id="marchRail" class="march-rail" aria-label="March timers" hidden></div></div><div class="map-bottom"><div class="map-box map-marker-legend"><span class="legend-entry"><span aria-hidden="true" class="art illustrated world-art " style="--art-x:0.0%;--art-y:66.66666666666667%"></span>HQ</span><span class="legend-entry"><span aria-hidden="true" class="art illustrated world-art " style="--art-x:33.333333333333336%;--art-y:66.66666666666667%"></span>Mine</span><span class="legend-entry"><span aria-hidden="true" class="art illustrated world-art " style="--art-x:66.66666666666667%;--art-y:66.66666666666667%"></span>Infiltrate</span><span class="legend-entry"><span aria-hidden="true" class="art illustrated world-art " style="--art-x:100.0%;--art-y:66.66666666666667%"></span>Hostile</span><span id="mapBuildTimer" class="map-meta" hidden></span><span id="mapBuildTimer2" class="map-meta" hidden></span><span id="mapResearchTimer" class="map-meta" hidden></span><span id="mapVirusTimer" class="map-meta" hidden></span><span id="mapMeta" class="map-meta"></span></div><small id="mapFacilityIncome" class="map-status" hidden></small><div class="map-action"><button id="allianceCancel" hidden>Cancel</button><button id="alliancePlace" hidden>Place</button><button id="mapAction" hidden></button><button id="marchButton" aria-label="Open marches"><span aria-hidden="true" class="art illustrated nav-art map-tool-icon" style="--art-x:33.333333333333336%;--art-y:33.333333333333336%"></span></button><button id="scanButton" class="radar-button"><span aria-hidden="true" class="art illustrated nav-art map-tool-icon" style="--art-x:100.0%;--art-y:100.0%"></span><span id="scanLabel">Scan</span></button></div></div></div>
 </main>
 <dialog id="refineryDialog" aria-labelledby="refineryDialogTitle"></dialog>
 <main id="deck" class="deck" aria-labelledby="areaTitle" hidden><div id="content"></div></main>
-<section id="homeLauncher" aria-label="Map navigation"><nav id="nav" aria-label="Game areas"><button data-screen="map" title="Map" aria-current="page"><span aria-hidden="true" class="art illustrated nav-art " style="--art-x:0.0%;--art-y:0.0%"></span><span>Map</span></button><button data-nav-group="hq" aria-controls="navSubmenu" aria-expanded="false" title="HQ menu" ><span aria-hidden="true" class="art illustrated nav-art " style="--art-x:33.333333333333336%;--art-y:0.0%"></span><span>HQ</span></button><button data-nav-group="command" aria-controls="navSubmenu" aria-expanded="false" title="Ops menu"><span aria-hidden="true" class="art illustrated facility-art" style="--art-x:50%;--art-y:100%"></span><span>Ops</span><i id="navOpsBadge" hidden></i></button><button data-screen="heroes" title="Data units"><span aria-hidden="true">✦</span><span>Data units</span></button><button data-screen="infection" title="Nano Infection"><span class="infection-nav-icon" aria-hidden="true"><img id="nanoNavIcon" alt=""></span><span>Nano</span></button><button class="event-nav-alert" data-screen="events" class="events-nav" title="Events"><img class="event-nav-emblem" src="assets/events/emblems/nav.webp" alt=""><span>Events</span></button><button data-screen="championship" class="champ-nav" title="Solo Championships" aria-label="Solo Championships"><img src="assets/championship/crest.webp" alt=""><span>Champ</span></button><button hidden data-screen="alliance" title="Alliance" ><span aria-hidden="true" class="art illustrated nav-art " style="--art-x:66.66666666666667%;--art-y:66.66666666666667%"></span><span>Alliance</span></button></nav></section><div id="navBackdrop" hidden></div><section id="navSubmenu" aria-label="Game shortcuts" hidden></section>
+<section id="homeLauncher" aria-label="Map navigation"><nav id="nav" aria-label="Game areas"><button data-screen="map" title="Map" aria-current="page"><span aria-hidden="true" class="art illustrated nav-art " style="--art-x:0.0%;--art-y:0.0%"></span><span>Map</span></button><button data-nav-group="hq" aria-controls="navSubmenu" aria-expanded="false" title="HQ menu" ><span aria-hidden="true" class="art illustrated nav-art " style="--art-x:33.333333333333336%;--art-y:0.0%"></span><span>HQ</span></button><button data-nav-group="command" aria-controls="navSubmenu" aria-expanded="false" title="Ops menu"><span aria-hidden="true" class="art illustrated facility-art" style="--art-x:50%;--art-y:100%"></span><span>Ops</span><i id="navOpsBadge" hidden></i></button><button data-screen="heroes" title="Data units"><span aria-hidden="true">✦</span><span>Data units</span></button><button data-screen="infection" title="Nano Infection"><span class="infection-nav-icon" aria-hidden="true"><img id="nanoNavIcon" alt=""></span><span>Nano</span></button><button class="event-nav-alert" data-screen="events" class="events-nav" title="Events"><img class="event-nav-emblem" src="assets/events/emblems/nav.webp" alt=""><span>Events</span></button><button data-screen="championship" class="champ-nav" title="Solo Championships" aria-label="Solo Championships"><img src="assets/championship/crest.webp" alt=""><span>Champ</span></button><button data-screen="alliance" title="Alliance" ><span aria-hidden="true" class="art illustrated nav-art " style="--art-x:66.66666666666667%;--art-y:66.66666666666667%"></span><span>Alliance</span></button></nav></section><div id="navBackdrop" hidden></div><section id="navSubmenu" aria-label="Game shortcuts" hidden></section>
 <dialog id="fieldIntro" class="field-intro" aria-labelledby="fieldIntroTitle"></dialog>
 <dialog id="vipRevealDialog" aria-labelledby="vipRevealTitle"><div id="vipRevealContent"></div></dialog>
 <dialog id="heroRallyDialog" aria-labelledby="heroRallyTitle"></dialog>
@@ -4147,7 +4149,7 @@ const locked=node=>{
 function sync(){
  const oldDay=save.daily?.date;
  const state=daily();
- const now=Date.now();if(tickSectorFront(now)){persist();if(screen==='sectors')render();}if(tickAllianceRecruitment(now)){persist();if(screen==='alliance'&&alliancePage==='leadership')render();}tickTerritory(now);deployedMembers('alliance');deployedMembers('pvp');
+ const now=Date.now();if(tickSectorFront(now)){persist();if(screen==='sectors')render();}allianceCommand.tick(now);deployedMembers('pvp');
  const messages=[...progressTo(now),...resolveQueues(now)];
  autoCollectFacilities(now);
  if(messages.length&&$('brief').open&&battleNode?.facility==='solo')renderBattle(battleNode);
@@ -4371,7 +4373,7 @@ function goGameBack(){
  }
  if(screen==='hideout'&&facilitySelected){facilitySelected=null;$('deck').scrollTop=0;render();return;}
  if(screen==='mail'&&openedMail){openedMail=null;$('deck').scrollTop=0;render();return;}
- if(screen==='alliance'&&alliancePage!=='overview'){alliancePage='overview';$('deck').scrollTop=0;render();return;}
+ if(screen==='alliance'&&allianceCommand.back()){$('deck').scrollTop=0;render();return;}
  if(screen==='signals'&&nodeDistrictOpen){nodeDistrictOpen=false;$('deck').scrollTop=0;render();return;}
  if(screen==='shop'&&shopFocus){shopFocus=null;$('deck').scrollTop=0;render();return;}
  if(screen==='infection'&&infectionView!=='map'){infectionView='map';infectionPreview=null;$('deck').scrollTop=0;render();return;}
@@ -4387,7 +4389,7 @@ function goGameBack(){
 }
 $('gameBack').onclick=goGameBack;
 function switchScreen(next,remember=true){
- if(!save.classId||next==='alliance'||next==='territory')return;
+ if(!save.classId||next==='territory')return;
  if(remember&&screen!==next){
   gameBackStack.push({screen,layer:mapLayer});
   if(gameBackStack.length>45)gameBackStack.shift();
@@ -4416,12 +4418,12 @@ function switchScreen(next,remember=true){
  sync();
 }
 function openMainTab(next){
- if(next==='territory'){switchScreen('map');changeMapLayer('alliance');return;}
+ if(next==='territory')next='alliance';
  listPage=0;openedMail=null;
  if(next==='mail'){mailFolder='all';confirmMailDelete=false;}
  if(next==='operator'){profilePage='equipment';gearKind='suit';rigIndex=0;moduleIndex=0;}
  if(next==='vip'){vipPage='tiers';vipSelected=null;cosmeticPage='supplies';}
- if(next==='alliance'){alliancePage='overview';fieldFilter='action';fieldReview=null;}
+ if(next==='alliance')allianceCommand.open();
  if(next==='missions'){missionView='daily';hqMissionPage=0;contractBand=0;}
  if(next==='signals')nodeView='attack';
  if(next==='championship')championshipPane='archives';
@@ -4505,7 +4507,7 @@ for(const id of ['hudProfile','hudVip'])$(id).onclick=()=>{closeNavGroup();openM
 $('navSubmenu').onclick=e=>{
  const b=e.target.closest('button');if(!b)return;
  if(b.dataset.closeNav!==undefined){closeNavGroup(true);return;}
- if(b.dataset.navGo){const page=b.dataset.navAlliance;openMainTab(b.dataset.navGo);if(page){alliancePage=page;render();sync();}}
+ if(b.dataset.navGo)openMainTab(b.dataset.navGo);
 };
 $('navBackdrop').onclick=()=>closeNavGroup(true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&navGroup){e.preventDefault();closeNavGroup(true);}});
@@ -4886,33 +4888,6 @@ function facilityCard(f){
  const l=level(f.id), running=active(f),nullglass=constructionNullglass(f);
  return '<article class="card facility"><div class="split"><span class="eyebrow">'+f.label+'</span><span class="tag">'+(l?'Level '+l:'Unbuilt')+'</span></div><div class="facility-title">'+hardwareArt(f.id)+'<div><h2>'+f.name+'</h2><small>'+f.desc+'</small></div></div>'+(f.output?'<div class="support-detail"><b>'+supplyEffects[f.id].title+' · +'+percent(supplyEffects[f.id].value())+'</b><small>'+supplyEffects[f.id].description+' (up to 3 operators). Requires power. '+freeCrew()+' crew available.</small>'+(freeCrew()<1?'<button data-facility="bunks">Recruit at LAN Switch</button>':'')+'</div>':'')+(l&&f.power?'<div class="reward">'+(running?'Online · '+drawPower(f)+' power':'Standby')+(f.output?' · '+production(f).toFixed(2)+'/s':'')+'</div>':'')+(l&&f.output?'<div class="crew split"><button data-crew="'+f.id+'" data-delta="-1" aria-label="Remove crew from '+f.name+'" '+(!staff(f.id)?'disabled':'')+'>−</button><b>'+staff(f.id)+' / '+(l+1)+' crew</b><button data-crew="'+f.id+'" data-delta="1" aria-label="Assign crew to '+f.name+'" '+(freeCrew()<1||staff(f.id)>=l+1?'disabled':'')+'>+</button></div>':'')+'<div class="actions"><button data-build="'+f.id+'" '+(constructionGate(f.id)?'disabled':'')+'>'+actionPrice(constructionGate(f.id)||(l?'Upgrade to Lv. '+(l+1):'Build '+f.name),constructionGate(f.id)?'':costText(buildCost(f)))+'</button>'+(l&&f.power?'<button data-power="'+f.id+'">'+(running?'Standby':'Power on')+'</button>':'')+'</div>'+(nullglass&&l<(prestigeFacilities.includes(f)?level('core')-f.hq+1:maxHq)?'<div class="facility-material"><span>Nullglass '+num(refineryState().balance)+' / '+nullglass+'</span><button data-menu="refinery">Open Refinery</button></div>':'')+(f.id==='core'?hqCommandBanner()+requirementsCard():'')+'</article>';
 }
-$('content').onsubmit=e=>{
- if(e.target.id!=='allianceForm')return;
- e.preventDefault();
- if(realmGate('alliance'))return;
- if(save.guild)return;
- const values=new FormData(e.target),name=String(values.get('name')).trim(),tag=String(values.get('tag')).trim().toUpperCase();
- if(!name||!(/^[A-Z0-9]{2,4}$/).test(tag)||alliances.some(a=>a.tag===tag)){notice('Enter a name and an unused tag.');return;}
- const now=Date.now();
- save.guild={name,tag,recruiting:'approval',pending:[],members:[],foundedAt:now,nextRecruit:now+4*60000};
- if(save.territory?.districtVersion===1){
-  const state=save.territory;
-  state.pins.forEach((holder,id)=>{if(holder===3&&territorySites[id].home<0)state.pins[id]=-1;});
-  if(state.memberRelays)delete state.memberRelays[3];
-  if(state.controller===3){state.controller=-1;state.guard=95;state.lockUntil=0;}
-  for(const entry of Object.values(state.objectives||{})){
-   if(entry.owner===3){entry.owner=-1;entry.garrison=[];}
-   if(entry.winner===3)entry.winner=-1;
-   entry.times[3]=0;
-   entry.history=entry.history.filter(item=>item.team!==3);
-   if(entry.raid?.team===3)delete entry.raid;
-  }
- }
-
- save.alliance=guildIndex;save.application=null;alliancePage='overview';
- incoming('Alliance founded','Recruiting starts in Approval mode. Simulated operators will apply as the alliance grows.',null,'Alliance');
- persist();render();sync();
-};
 $('content').oninput=e=>{
  const id=e.target.dataset.virusBatch;
  if(id){
@@ -4933,8 +4908,9 @@ $('content').oninput=e=>{
 $('content').onchange=e=>{if(e.target.dataset.fieldSquad){fieldSquads[e.target.dataset.fieldSquad]=e.target.value;return;}if(e.target.matches('[data-contract-band]')){contractBand=Number(e.target.value);listPage=0;render();}else if(e.target.matches('[data-sector]')){districtIndex=Number(e.target.value);listPage=0;render();}};
 $('content').onclick=e=>{
  const button=e.target.closest('button');
- if(!button||button.disabled||button.form?.id==='allianceForm')return;
+ if(!button||button.disabled)return;
  const d=button.dataset;
+ if(screen==='alliance'&&allianceCommand.action(d)){persist();render();sync();return;}
  if(infectionAction(d)){persist();render();sync();return;}
  if(d.vipReveal!==undefined){playVipReveal();return;}
  if(d.hqStatus){hqStatusTab=d.hqStatus;renderHqStatus();$('hqStatusDialog').showModal();return;}
@@ -4962,7 +4938,7 @@ $('content').onclick=e=>{
   spend(cost);
   const now=Date.now();
   const time=prestigeFacilities.includes(f)?45+l*33+l*l*7:8+l*7+Math.max(0,l-2)*18;
-  save[slot]={id:f.id,start:now,end:now+time*1000*(1-perk('architect',.15))*(1-exchangeSkinBonus('build'))};
+  save[slot]={id:f.id,start:now,end:now+time*1000*(1-perk('architect',.15))*(1-exchangeSkinBonus('build'))*(1-allianceCommand.bonus('build'))};
   recordDaily('construction');
   if(f.power&&!l)save.paused[f.id]=true;
   notice(f.name+' added to the build queue.');
@@ -5661,6 +5637,7 @@ function setDestination(node){
  updateMapStatus();
 }
 function updateMapStatus(){
+ $('alliancePlace').hidden=$('allianceCancel').hidden=!allianceCommand.hasPlacement();
  const center=mapLayer==='alliance'?territoryDistrictAt(view.x,view.y):sectorIndex(view.x,view.y),district=mapLayer==='alliance'?territorySites[center].name:sectorLabel(center),gate=sectorLock(center);
  const meridian=mapLayer==='city'&&!prestigeMapReady;
  const siteName=selected&&(mapLayer==='city'?mapLandmarkName(selected):selected.name);
@@ -6087,6 +6064,7 @@ function renderMap(now){
   if(mapLayer==='alliance'){drawDistrictTerritory(now,wallTime);updateMapStatus();requestAnimationFrame(renderMap);return;}
   const sites=[realmHome(mapLayer),...visibleNodes()];
   drawTerrain(origin,sites,now);
+  allianceCommand.draw(now);
   ctx.save();
   if(illustratedCity)clipMeridianHq();
   if(route){
@@ -6403,7 +6381,7 @@ function researchGate(node){
 function researchDuration(node){
  const rank=techRank(node.id);
  const base=Math.min(43200000,(15000+6500*node.hq*node.hq)*Math.pow(2.4,rank));
- return Math.round(base*(1-archiveBonus('signal',.12))*(1-perk('architect',.40))*(1-exchangeSkinBonus('research'))/(1+supplyEffects.server.value()));
+ return Math.round(base*(1-archiveBonus('signal',.12))*(1-perk('architect',.40))*(1-exchangeSkinBonus('research'))*(1-allianceCommand.bonus('research'))/(1+supplyEffects.server.value()));
 }
 const troopCount=()=>bots.reduce((sum,b)=>sum+(save.bots[b.id]||0),0)+reservedBots()+trainingJobs().reduce((sum,job)=>sum+job.count,0);
 const troopCap=()=>10+level('bunks')*5+level('yard')*3+(premiumActive('training')?12:0);
@@ -6536,7 +6514,7 @@ function virusBatchButton(virus,count,tier,promote){
 }
 function virusTrainingDuration(virus,n,tier=1){
  const speed=(1+.16*(virusLabLevel(virus)-prestigeOffset()-1))*(1+supplyEffects.cells.value());
- return Math.max(30000,Math.round((42+n*(23+virus.hq*2))*[1,1.31,1.68][tier-1]*1000*(1-perk('medic',.30))*(1-exchangeSkinBonus('training'))*(1+(level('core')-1)*.045)/(speed*(1+.07*level('synapse')))));
+ return Math.max(30000,Math.round((42+n*(23+virus.hq*2))*[1,1.31,1.68][tier-1]*1000*(1-perk('medic',.30))*(1-exchangeSkinBonus('training'))*(1-allianceCommand.bonus('training'))*(1+(level('core')-1)*.045)/(speed*(1+.07*level('synapse')))));
 }
 let facilitySelected=null,enteringFacility=false;
 function queueLine(label,queue){
@@ -6730,13 +6708,13 @@ function operatorLoadout(){
 }
 const percent=n=>Math.round(n*100)+'%';
 const assaultFlat=mod=>8+4*rigTier(0)+(mod==='amp'?22+10*(modRank('amp')-1):0);
-const assaultFactor=()=>(1+.12*techRank('pressure')+campaignBonus('attack')+archiveBonus('security',.10))*(1+perk('breaker',.32)+perk('warden',.08));
+const assaultFactor=()=>(1+allianceCommand.bonus('attack')+.12*techRank('pressure')+campaignBonus('attack')+archiveBonus('security',.10))*(1+perk('breaker',.32)+perk('warden',.08));
 const preservedBots=mod=>techRank('stealth')+campaignBonus('protect')+(mod==='cloak'?modRank('cloak'):0)+Math.min(3+(fittedMk(1)-1),rigTier(1)-equippedChipTier(1))+equippedChipTier(1)+Math.floor(perk('warden',2)+perk('medic',3));
-const marchSpeed=()=>1+campaignBonus('speed')+.08*rigTier(5)+(save.alliance===2?.10:0)+perk('runner',.40)+vipTier()*.01+allianceTechBenefit('logistics')/100+districtBonuses('speed')+exchangeSkinBonus('march')+sectorOwnedBonus('march');
-const harvestBonus=()=>archiveBonus('foundry',.15)+campaignBonus('mining')+perk('salvager',.50)+supplyEffects.salvage.value()+.08*rigTier(2)+vipPerk()+([3,guildIndex].includes(save.alliance)?.05:0)+allianceTechBenefit('spoils')/100+currentTerritoryBonus('Forge',.12)+districtBonuses('mining')+sectorOwnedBonus('mining');
-const productionBonus=(at=Date.now())=>campaignBonus('production')+(save.alliance!==null?campaignBonus('allianceProduction'):0)+.12*techRank('yield')+.06*rigTier(4)+(save.alliance===0?.08:0)+perk('architect',.20,at)+.01*vipTier()+allianceTechBenefit('network')/100+currentTerritoryBonus('Shield',.10)+objectiveProductionBonus(at)+districtBonuses('production')+sectorOwnedBonus('production');
+const marchSpeed=()=>1+allianceCommand.bonus('speed')+campaignBonus('speed')+.08*rigTier(5)+(save.alliance===2?.10:0)+perk('runner',.40)+vipTier()*.01+allianceTechBenefit('logistics')/100+districtBonuses('speed')+exchangeSkinBonus('march')+sectorOwnedBonus('march');
+const harvestBonus=()=>allianceCommand.bonus('mining')+archiveBonus('foundry',.15)+campaignBonus('mining')+perk('salvager',.50)+supplyEffects.salvage.value()+.08*rigTier(2)+vipPerk()+([3,guildIndex].includes(save.alliance)?.05:0)+allianceTechBenefit('spoils')/100+currentTerritoryBonus('Forge',.12)+districtBonuses('mining')+sectorOwnedBonus('mining');
+const productionBonus=(at=Date.now())=>allianceCommand.bonus('production')+campaignBonus('production')+(allianceCommand.joined()?campaignBonus('allianceProduction'):0)+.12*techRank('yield')+.06*rigTier(4)+(save.alliance===0?.08:0)+perk('architect',.20,at)+.01*vipTier()+allianceTechBenefit('network')/100+currentTerritoryBonus('Shield',.10)+objectiveProductionBonus(at)+districtBonuses('production')+sectorOwnedBonus('production');
 const scanRange=()=>420+100*rigTier(3)+Math.floor(perk('runner',160)+perk('seer',260))+sectorOwnedBonus('scan');
-const captureBonus=mod=>campaignBonus('loot')+(mod==='cache'?.15+.07*(modRank('cache')-1):0)+vipPerk()+.08*rigTier(2)+(save.alliance===1?.08:0)+allianceTechBenefit('spoils')/100+perk('broker',.25)+districtBonuses('loot')+sectorOwnedBonus('loot');
+const captureBonus=mod=>allianceCommand.bonus('loot')+campaignBonus('loot')+(mod==='cache'?.15+.07*(modRank('cache')-1):0)+vipPerk()+.08*rigTier(2)+(save.alliance===1?.08:0)+allianceTechBenefit('spoils')/100+perk('broker',.25)+districtBonuses('loot')+sectorOwnedBonus('loot');
 function renderOperatorStats(){
  const mod=activeModule();
  const rows=[
@@ -6917,7 +6895,7 @@ function daily(){
  return save.daily;
 }
 function recordDaily(id,count=1,when=Date.now(),scoreEvent=true){
- if(scoreEvent)recordEventActivity(id,count,when);
+ if(scoreEvent){recordEventActivity(id,count,when);allianceCommand.activity(id,count,when);}
  if(new Date(when).toISOString().slice(0,10)!==dayKey())return;
  if(scoreEvent&&id!=='research')earnExchangeMarks(id);
  const state=daily(),m=dailyObjectives.find(item=>item.id===id),before=state.counters[id]||0;
@@ -7293,11 +7271,6 @@ function resolveQueues(now){
  }
  advanceFrontier(now);
  advanceFieldCommand(now);
- if(save.application&&save.application.end<=now&&!realmGate('alliance')){
-  const a=alliances[save.application.id];
-  if(save.alliance===null){save.alliance=save.application.id;alliancePage='overview';incoming('Application accepted',a.name+' accepted you. Your alliance perk is active.',null,'Alliance');done.push('Accepted into '+a.name);}
-  save.application=null;
- }
  for(const job of trainingJobs()){
   if(job.ready||job.end>now)continue;
   job.ready=true;
@@ -7603,7 +7576,7 @@ function marchCapacityLabel(){
  return slots.split?'Attack '+slots.attack+'/'+slots.attackMax+' · Gather / facility '+slots.support+'/'+slots.supportMax:
   (slots.attack+slots.support)+'/'+marchLimit()+' operations';
 }
-const reservedBots=()=>objectiveDeployments().reduce((sum,job)=>sum+botTotals(job.squad),0)+save.marches.reduce((total,m)=>total+botTotals(m.bots),0)+botTotals(save.territory?.field?.squad)+(save.territory?.garrisons||[]).reduce((sum,g)=>sum+botTotals(g.squad),0)+(save.territory?.traffic||[]).reduce((sum,j)=>sum+botTotals(j.join?.squad),0);
+const reservedBots=()=>allianceCommand.reserved()+objectiveDeployments().reduce((sum,job)=>sum+botTotals(job.squad),0)+save.marches.reduce((total,m)=>total+botTotals(m.bots),0)+botTotals(save.territory?.field?.squad)+(save.territory?.garrisons||[]).reduce((sum,g)=>sum+botTotals(g.squad),0)+(save.territory?.traffic||[]).reduce((sum,j)=>sum+botTotals(j.join?.squad),0);
 const dayKey=()=>new Date().toISOString().slice(0,10);
 const creditsLabel=()=>save.credits+' CR';
 let moduleIndex=0,rigIndex=0,unitIndex=0,districtIndex=sectorIndex(player.x,player.y),menu='missions',listPage=0,rankMode='players',scanPulse=null;
@@ -9158,43 +9131,6 @@ function rallyLocked(){
  if(day.retry>Date.now())return 'Reforming squad · '+clockText(day.retry-Date.now());
  return '';
 }
-function renderAllianceOperations(){
- const day=allianceToday(),jobs=constructionProjects();
- const help='<div class="card"><div class="art-heading">'+iconArt('world',0)+'<div><h2>Construction support</h2><small>'+(jobs.length?'One assist per construction slot.':'Start a building upgrade to request help.')+'</small></div></div><div class="actions">'+jobs.map(({key,job})=>'<button data-guild-help="'+key+'" '+(job.allianceHelp?'disabled':'')+'>'+(job.allianceHelp?'Assisted · ':'Request support · ')+facilities.find(f=>f.id===job.id).name+'</button>').join('')+'</div></div>';
- const rally='<div class="card"><div class="art-heading">'+iconArt('world',11)+'<div><h2>Black ICE Rally</h2><small>+'+rallySupport()+' allied power · '+rallyStageStatus()+'</small></div></div><button data-open-rally>Open rally board</button></div>';
- const ops=allianceOperations.map(op=>{
-  const p=day.player[op.id]||0,a=simulatedWork(op),ready=p>0&&p+a>=op.goal,claimed=day.claimed.includes(op.id);
-  return '<article class="card"><div class="split"><div class="art-heading">'+iconArt('nav',op.icon)+'<div><h2>'+op.name+'</h2><small>'+op.desc+'</small></div></div><span class="tag">'+Math.min(p+a,op.goal)+' / '+op.goal+'</span></div><progress max="'+op.goal+'" value="'+Math.min(p+a,op.goal)+'"></progress><small>You '+p+' · Simulated allies '+a+' · '+op.tokens+' tokens · '+op.insight+' research</small><button data-operation-claim="'+op.id+'" '+(!ready||claimed?'disabled':'')+'>'+(claimed?'Claimed':ready?'Claim supplies':'Contribute to unlock')+'</button></article>';
- }).join('');
- return renderRaidWatch()+rally+help+'<div class="alliance-subheading"><b>Daily team operations</b><small>Reset at 00:00 UTC</small></div>'+ops;
-}
-function renderAllianceResearch(){return renderAllianceTechTree();}
-function allianceProgressAction(d){
- if(!d.operationClaim&&d.guildHelp===undefined&&!d.allianceTech)return false;
- const state=allianceState(),day=allianceToday(state);
- if(!state)return true;
- if(d.operationClaim){
-  const op=allianceOperations.find(item=>item.id===d.operationClaim);
-  const p=day.player[op.id]||0;
-  if(!day.claimed.includes(op.id)&&p>0&&p+simulatedWork(op)>=op.goal){
-   day.claimed.push(op.id);give(op.loot);save.guildTokens+=op.tokens;state.insight+=op.insight;addAllianceContribution(state,2);recordDaily('alliance');recordEventActivity('operation',1,Date.now(),save.alliance);addAllianceGift(2,'Alliance operation · '+op.name);
-   incoming('Alliance operation · '+op.name,costText(op.loot)+' deposited. You earned '+op.tokens+' tokens and '+op.insight+' research insight.',null,'Alliance');
-   notice(op.name+' rewards collected.');
-  }
- }
- if(d.allianceTech){
-  const project=allianceTechById[d.allianceTech];
-  if(!project||!Object.hasOwn(allianceTechById,d.allianceTech))return true;
-  const rank=allianceResearchRank(project.id),cost=project.base+rank*14;
-  if(rank<project.levels.length&&!allianceTechLock(project,rank)&&state.insight>=cost){state.insight-=cost;state.research[project.id]=rank+1;addAllianceContribution(state,2);recordEventActivity('allianceTech',1,Date.now(),save.alliance);notice(project.name+' upgraded.');}
- }
- const supportJob=d.guildHelp!==undefined?constructionQueueFor(d.guildHelp):null;
- if(supportJob&&!supportJob.allianceHelp){
-  const q=supportJob,now=Date.now(),seconds=Math.min(18,Math.ceil(Math.max(0,q.end-now)*.25/1000));
-  if(seconds>0){q.end=Math.max(now,q.end-seconds*1000);q.allianceHelp=true;addAllianceContribution(state,1);notice('Alliance builders saved '+seconds+' seconds.');}
- }
- return true;
-}
 function settleRally(march,at){
  const state=allianceState(march.alliance);
  if(!state)return;
@@ -9204,106 +9140,6 @@ function settleRally(march,at){
   if(march.win)day.rallyWon=true;else day.retry=at+45000;
  }
  if(march.win)incoming('Black ICE Rally secured','Alliance reinforcements helped overrun the relay. +18 alliance tokens and +24 research insight.',null,'Alliance');
-}
-function renderAllianceNav(){
- if(alliancePage!=='overview')return '<div class="alliance-return"><button data-alliance-page="overview">‹ Command Dossier</button></div>'+alliancePanelBanner(alliancePage);
- const gifts=readyAllianceGifts().length;
- const cards=[['map',['Alliance Map','outpost','#76f4db']],...Object.entries(alliancePanels).filter(([id])=>id!=='overview')];
- return '<div role="navigation" class="alliance-command-grid" aria-label="Alliance sections">'+cards.map(([id,[title,art,ink]])=>
-  '<button '+(id==='map'?'data-open-alliance-map':'data-alliance-page="'+id+'"')+' style="--alliance-ink:'+ink+'">'+allianceArt(art)+'<b>'+title+'</b>'+(id==='gifts'&&gifts?'<small aria-label="'+gifts+' gifts ready">'+gifts+'</small>':'')+'</button>').join('')+'</div>';
-}
-function renderAllianceDirectory(a,lead){
-  const rows=activeGridTeamIds().filter(i=>i!==guildIndex).map(i=>{const team=teamAt(i);return '<div class="compact-row split"><div class="art-heading">'+iconArt('system',9+i)+'<div><b>['+team.tag+'] '+team.name+'</b><small>'+team.perk+'</small></div></div><button data-apply-guild="'+i+'" '+(a||save.application?'disabled':'')+'>'+(a?.tag===team.tag?'Joined':save.application?.id===i?'Application sent':'Apply')+'</button></div>';}).join('');
-  const create=save.guild?'<button data-rejoin-guild '+(lead?'disabled':'')+'>Return to your alliance</button>':'<form id="allianceForm" class="card"><h2>Found an alliance</h2><label>Name<input name="name" maxlength="23" required></label><label>Tag<input name="tag" maxlength="4" pattern="[A-Za-z0-9]{2,4}" required placeholder="2–4 letters or digits"></label><button class="primary">Create alliance</button></form>';
-  return '<section class="alliance-recruitment"><h2>Join an alliance</h2>'+(a?'<p>You’re already a member of '+htmlText(a.name)+'.</p>':'')+(save.application?queueLine('Application to '+alliances[save.application.id].name,save.application):'')+rows+(a?'':create)+'</section>';
-}
-function renderAlliance(){
- const a=teamAt(save.alliance);
- const lead=save.alliance===guildIndex&&!!save.guild;
- if(realmGate('alliance'))return '<section class="command-cover"><h2>Alliance opens at HQ 3</h2><p>Upgrade Breakwater Mainframe to apply to an alliance or found your own.</p><button data-menu="hideout">Open HQ</button></section>';
- if(!a)return alliancePanelBanner('overview')+renderAllianceDirectory(null,false);
- const tabs=renderAllianceNav();
- if(alliancePage==='war')return tabs+(a?renderSiegeControl():'<p>Join an alliance to compete for objectives.</p>');
- if(alliancePage==='gifts')return tabs+(a?renderAllianceGifts():'<p>Join an alliance to start earning gifts.</p>');
- if(alliancePage==='standings')return tabs+renderAllianceStandings();
- if(alliancePage==='territory')return tabs+(a?renderTerritoryOverview():'<p>Join an alliance to build territory relays.</p>');
- if(alliancePage==='operations'||alliancePage==='research')return tabs+(a?(alliancePage==='operations'?renderAllianceOperations():renderAllianceResearch()):'<p>Join or found an alliance to unlock shared operations and research.</p>');
- if(alliancePage==='members'||alliancePage==='field')return tabs+(a?(alliancePage==='members'?renderMembers():renderFieldCommand()+(fieldRealm==='alliance'?renderSiegeTraffic():'')):'<p>Join an alliance to open the command roster.</p>');
- if(alliancePage==='directory')return tabs+renderAllianceDirectory(a,lead);
- if(alliancePage==='leadership'){
-  if(!lead)return tabs+'<article class="card"><h2>Leadership</h2><p>Found your own alliance in Directory to review applications and appoint officers.</p></article>';
-  const guild=save.guild;
-  const candidates=guild.pending.slice(0,3).map(id=>allianceRoster.find(m=>m.id===id)).filter(Boolean);
-  const members=guild.members.map(m=>'<div class="compact-row split"><div><b>'+m.name+'</b><small>'+m.role+' · '+num(m.power)+' rating</small></div><button data-promote="'+m.id+'">'+(m.role==='Officer'?'Demote':'Promote')+'</button></div>').join('');
-  return tabs+'<div class="alliance-id"><div class="art-heading">'+iconArt('system',12)+'<h2>['+htmlText(guild.tag)+'] '+htmlText(guild.name)+'</h2></div><p>Leader · '+htmlText(save.name)+'</p><div class="segmented">'+option('recruiting','open','Open',guild.recruiting)+option('recruiting','approval','Approval',guild.recruiting)+option('recruiting','closed','Closed',guild.recruiting)+'</div></div><button data-recruit-guild '+(guild.recruiting==='closed'||guild.members.length+guild.pending.length>=allianceRoster.length?'disabled':'')+'>Invite new applicants</button>'+candidates.map(m=>'<div class="compact-row split"><div><b>'+m.name+'</b><small>Applicant · '+num(m.power)+' rating</small></div><div class="actions"><button data-accept="'+m.id+'">Accept</button><button data-decline="'+m.id+'">Decline</button></div></div>').join('')+members;
- }
- if(alliancePage==='shop')return tabs+(a?'<div class="alliance-tech-balance"><strong>'+num(save.guildTokens)+' alliance tokens</strong></div><div class="alliance-shop-grid">'+allianceOffers.map((g,i)=>'<article>'+allianceArt(['exchange','gift-2','module'][i])+'<h3>'+g.name+'</h3><p>'+g.desc+'</p><button data-guild-buy="'+i+'" '+(save.guildTokens<g.price||i===2&&!missingChips().length?'disabled':'')+'>'+(i===2&&!missingChips().length?'Owned':g.price+' tokens')+'</button></article>').join('')+'</div>':'<p>Join an alliance to unlock its exchange.</p>');
-
- const state=allianceState(),lv=allianceLevel(),goal=allianceThresholds[lv],tiers=[2,4,6,8,10,12].filter(rank=>lv>=rank).length;
- const stats=[[allianceMemberCount(),'Members'],[save.guildTokens,'Tokens'],[state.insight,'Insight'],[tiers+'/6','Territory tiers']];
- return '<section class="alliance-console"><header class="alliance-console-header">'+allianceArt('crest')+'<div><small>COMMAND DOSSIER · '+(lead?'Leader':'Member')+'</small><h2>['+htmlText(a.tag)+'] '+htmlText(a.name)+'</h2><p>'+htmlText(a.perk)+'</p></div><span class="alliance-console-level"><small>ALLIANCE</small><b>Lv. '+lv+'</b></span></header>'+
-  '<div class="alliance-console-stats">'+stats.map(([value,label])=>'<div><strong>'+value+'</strong><small>'+label+'</small></div>').join('')+'</div>'+
-  '<div class="alliance-console-progress"><span>'+state.total+(goal?' / '+goal:'')+' contributions</span><b>'+(goal?'Next · Lv. '+(lv+1):'Max level')+'</b>'+
-  (goal?'<progress aria-label="Progress to next alliance level" max="'+goal+'" value="'+state.total+'"></progress>':'')+'</div>'+
-  tabs+'<div class="alliance-console-actions"><button data-aid '+(save.aidDay===dayKey()?'disabled':'')+'>Daily aid</button><button data-donate '+(!canPay(donation)?'disabled':'')+'>Donate <small>20 parts · 12 data</small></button>'+(lead?'':'<button data-leave-guild>Leave</button>')+'</div></section>';
-}
-function allianceAction(d){
- if(realmGate('alliance'))return false;
- if(d.allianceGift){claimAllianceGift(d.allianceGift);return true;}
- if(['power','kills','contribution'].includes(d.allianceStandings)){allianceStandings=d.allianceStandings;return true;}
- if(['facilities','strongholds'].includes(d.objectiveFilter)){objectiveFilter=d.objectiveFilter;return true;}
- if(['all','owned','reachable'].includes(d.objectiveOwnership)){objectiveOwnership=d.objectiveOwnership;return true;}
- if(d.memberExpansion!==undefined){
-  if(teamAt(save.alliance)){const state=territoryState();state.memberExpansion=state.memberExpansion===false;}
-  return true;
- }
- if(d.objectiveLocate||d.districtLocate){
-  const site=territorySites[Number(d.objectiveLocate||d.districtLocate)];
-  if(!site||!teamAt(save.alliance))return true;
-  switchScreen('map');
-  if(changeMapLayer('alliance')){homeFraming=false;view.x=site.x;view.y=site.y;constrainView();openTerritoryDistrict(site.id);}
-  return true;
- }
- if(d.openAllianceMap!==undefined){switchScreen('map');changeMapLayer('alliance');return true;}
- if(Object.hasOwn(alliancePanels,d.alliancePage)){alliancePage=d.alliancePage;fieldReview=null;$('deck').scrollTop=0;return true;}
- if(d.applyGuild!==undefined){
-  const id=Number(d.applyGuild);
-  if(save.alliance!==null||save.application||id===guildIndex||!activeGridTeamIds().includes(id))return true;
-  const now=Date.now();save.application={id,start:now,end:now+14000};
-  notice('Alliance application sent.');return true;
- }
- if(d.rejoinGuild!==undefined&&save.guild){save.alliance=guildIndex;save.application=null;alliancePage='overview';return true;}
- if(d.leaveGuild!==undefined&&save.alliance!==guildIndex){save.alliance=null;return true;}
- if(d.donate!==undefined&&teamAt(save.alliance)&&canPay(donation)){
-  spend(donation);save.guildTokens+=7;save.guildDonations++;allianceState().insight+=10;allianceEvent('donation');addAllianceGift(1,'Hardware donation');notice('Donation sent. +7 tokens and +10 research insight.');return true;
- }
- if(d.guildBuy!==undefined&&teamAt(save.alliance)){
-  const i=+d.guildBuy,g=allianceOffers[i];
-  if(!g||save.guildTokens<g.price||i===2&&!missingChips().length)return true;
-  save.guildTokens-=g.price;
-  if(i===0)save.items.supply=(save.items.supply||0)+1;
-  if(i===1)give([0,100,8]);
-  if(i===2){const key='chip'+rigIndex;giveChip(ownsChip(key)?missingChips()[0]:key);}
-  notice(g.name+' received.');return true;
- }
- const guild=save.guild;
- if(save.alliance!==guildIndex||!guild)return false;
- if(['open','approval','closed'].includes(d.recruiting)){guild.recruiting=d.recruiting;return true;}
- if(d.accept||d.decline){
-  const id=d.accept||d.decline;
-  if(guild.pending.includes(id)){
-   if(d.accept&&guild.members.length<49)guild.members.push({...allianceRoster.find(m=>m.id===id)});
-   if(d.decline)(guild.declined??=[]).push(id);
-   guild.pending=guild.pending.filter(x=>x!==id);
-  }
-  return true;
- }
- if(d.promote){
-  const m=guild.members.find(item=>item.id===d.promote);
-  if(m)m.role=m.role==='Officer'?'Member':'Officer';
-  return true;
- }
- return false;
 }
 function vipAction(d){
  if(d.vipPage){vipPage=d.vipPage;$('deck').scrollTop=0;return true;}
@@ -9333,7 +9169,7 @@ function renderCommand(content){
  const captions={
   missions:'Daily objectives, contracts and milestones',mail:unread()+' unread · '+save.mail.length+' messages',
   premium:'Prism boosts and HQ challenges',vip:save.vipMarks+' marks · VIP '+vipTier(),shop:creditsLabel()+' available',
-  alliance:save.alliance===null?'Find or create a team':'Alliance Lv. '+allianceLevel()+' · '+save.guildTokens+' tokens',
+  alliance:'Cooperative campaign network',
   ranks:'Individual and Alliance standings',marches:marchCapacityLabel(),
   inventory:Object.values(save.items).reduce((sum,count)=>sum+count,0)+' items in storage'
  };
@@ -9348,7 +9184,7 @@ function renderCommand(content){
   html=frontierRaidCard()+activeBoosts('march')+'<div class="compact-row split"><div><b>'+marchCapacityLabel()+'</b><small>HQ slots '+baseMarchSlots()+(marchCapacityState().split?' · Separate gathering and facility pool active':'')+'</small></div><div class="actions"><button data-march-cap="-1" aria-label="Reduce march limit" '+(baseMarchLimit()<=Math.max(1,save.marches.length-marchSlotBoost())?'disabled':'')+'>−</button><button data-march-cap="1" aria-label="Increase march limit" '+(baseMarchLimit()>=baseMarchSlots()?'disabled':'')+'>+</button></div></div>'+
   (save.marches.length?save.marches.map(m=>'<div class="compact-row split"><div class="art-heading">'+nodeIcon(siteById(m.id))+'<div><b>'+siteById(m.id).name+'</b><small><span data-phase="'+m.id+'">'+marchPhase(m)+'</span>'+(m.hero&&heroById(m.hero)?' · '+htmlText(heroById(m.hero).name):'')+' · <span data-clock="'+m.end+'">'+queueClock(m)+'</span></small></div></div><button data-track="'+m.id+'">Track</button></div>').join(''):'<p>Tap a target on the city map to send a squad from HQ.</p>');
  }
- if(menu==='alliance')html=renderAlliance();
+ if(menu==='alliance')html=allianceCommand.renderHub();
  if(menu==='ranks'){
   const player={name:save.name,score:playerScore(),alliance:save.alliance,you:true,combat:gridStats().operators.player};
   const base=[...peers,player];
@@ -9472,11 +9308,10 @@ function manageExtra(d){
  }
  if(fieldCommandAction(d))return true;
  if(d.frontierHelp!==undefined){requestFrontierHelp();return true;}
- if(d.allianceHelp!==undefined){requestAllianceHelp();return true;}
  if(d.collectBastions!==undefined){collectAllBastions();return true;}
  if(d.openRally!==undefined){openRallyBoard();return true;}
  if(d.shopItem){openShopItem(d.shopItem);return true;}
- if(gridTrafficAction(d)||territoryAction(d)||shopAction(d)||premiumAction(d)||collectorAction(d)||progressionAction(d)||classAction(d)||mailAction(d)||allianceProgressAction(d)||allianceAction(d)||vipAction(d)||dailyAction(d)||cosmeticAction(d)||profileAction(d)||gearProgressionAction(d))return true;
+ if(gridTrafficAction(d)||territoryAction(d)||shopAction(d)||premiumAction(d)||collectorAction(d)||progressionAction(d)||classAction(d)||mailAction(d)||vipAction(d)||dailyAction(d)||cosmeticAction(d)||profileAction(d)||gearProgressionAction(d))return true;
  if(d.close!==undefined){switchScreen('map');return true;}
  if(d.openHq!==undefined){facilitySelected=d.facility;enteringFacility=true;switchScreen('hideout');return true;}
  if(d.moduleIndex!==undefined)moduleIndex=+d.moduleIndex;
@@ -9890,7 +9725,7 @@ $('routeOperator').onclick=()=>{
  $('brief').close();setDestination(battleNode);
 };
 function itinerary(node){
- const origin=realmHome(layerOf(node));
+ const origin=(layerOf(node)==='city'&&allianceCommand.origin())||realmHome(layerOf(node));
  const points=[{x:origin.x,y:origin.y},...streetRoute(node,origin,layerOf(node))];
  let length=0;
  const stops=points.map((p,i)=>{if(i)length+=Math.hypot(p.x-points[i-1].x,p.y-points[i-1].y);return {...p,length};});
@@ -12317,7 +12152,7 @@ function virusFieldStat(virus,stat,tier=activeVirusTier(virus)){
  const deviceId=save.championship?.equipped?.[virus.id];
  const device=deviceId?championshipHardware.find(item=>item.id===deviceId):null;
  const sandbox=stat==='mining'?0:(save.prestige?13+3*Math.max(0,level('yard')-11)+2*Math.max(0,virusLabLevel(virus)-11):2*Math.max(0,level('yard')-1));
- return (virus[stat]+sandbox)*[1,1.25,1.55][tier-1]*(device?.stat===stat?1+device.bonus:1);
+ return (virus[stat]+sandbox)*[1,1.25,1.55][tier-1]*(device?.stat===stat?1+device.bonus:1)*(stat==='guard'?1+allianceCommand.bonus('guard'):1);
 }
 function championshipSquad(){
  let remaining=squadLimit();
@@ -14467,6 +14302,9 @@ if(hqSkinLink.searchParams.get('hq-skin')==='cyberverse'){
  hqSkinLink.searchParams.delete('hq-skin');
  history.replaceState(history.state,'',hqSkinLink);
 }
+allianceCommand.open();
+$('alliancePlace').onclick=()=>{allianceCommand.confirmPlacement();updateMapStatus();};
+$('allianceCancel').onclick=()=>{allianceCommand.cancelPlacement();updateMapStatus();};
 initializeHqMilestone();
 const previousStamp=save.stamp;
 const firstCompletion=progressTo(Date.now());
