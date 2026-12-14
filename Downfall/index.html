@@ -3776,8 +3776,8 @@ body:has(#world:not([hidden])) #toast{bottom:calc(var(--map-nav) + 14px + env(sa
 @media(prefers-reduced-motion:reduce){.sector-manifest img{animation:none}}
 
 </style>
-<link rel="stylesheet" href="neon-theme.css?v=map-motion-1">
-<script src="cyberverse-hq.js"></script>
+<link rel="stylesheet" href="neon-theme.css?v=field-intel-1">
+<script src="cyberverse-hq.js?v=orbit-2"></script>
 </head>
 <body class="world-open">
 <div id="gameNavigation" aria-label="Game navigation" hidden><button id="gameBack" aria-label="Back">Back</button></div>
@@ -3785,7 +3785,7 @@ body:has(#world:not([hidden])) #toast{bottom:calc(var(--map-nav) + 14px + env(sa
 <main id="world" data-realm="city" aria-labelledby="areaTitle">
 
 <canvas id="map" tabindex="0" aria-label="Port Meridian map. Drag to pan, tap to travel, or open a named location from the Signals screen. Arrow keys pan."></canvas>
-<div class="map-overlay"><div class="map-top"><div class="map-info"><div class="realm-switch" aria-label="Map area"><button id="cityMap" aria-pressed="true">Port Meridian</button><button hidden id="allianceMap" aria-pressed="false">Alliance Map</button><button hidden id="pvpMap" aria-pressed="false">PvP</button></div><small id="mapAutoScan" class="map-status" hidden></small><small id="mapMining" class="map-status" hidden></small><small id="mapStatus" class="map-status" hidden></small></div><div class="map-tools"><button id="gridFieldShortcut" hidden aria-label="Alliance Field Command" title="Alliance Field Command">⇄</button><button id="territoryMapTools" hidden aria-label="Show entire Alliance map">◎</button><button id="zoomIn" aria-label="Zoom in">+</button><button id="zoomOut" aria-label="Zoom out">−</button><button id="recenter" aria-label="Center on your operator" title="Center on your operator">⌖</button><button id="campaignBossButton" aria-label="Locate campaign boss" title="Locate campaign boss">♜</button><button id="soloTerminalButton" aria-label="Open hacking terminal" title="Hacking terminal">›_</button></div></div><div id="frontierTools" class="frontier-tools" hidden><button id="nanoToggle">Nano shield</button><button id="frontierWarn" hidden>Incoming · view</button><button id="allianceClock" hidden>Raid timer</button><button id="fieldCommandButton" hidden>◇ Field Command</button><div id="marchRail" class="march-rail" aria-label="March timers" hidden></div></div><div class="map-bottom"><div class="map-box map-marker-legend"><span class="legend-entry"><span aria-hidden="true" class="art illustrated world-art " style="--art-x:0.0%;--art-y:66.66666666666667%"></span>HQ</span><span class="legend-entry"><span aria-hidden="true" class="art illustrated world-art " style="--art-x:33.333333333333336%;--art-y:66.66666666666667%"></span>Mine</span><span class="legend-entry"><span aria-hidden="true" class="art illustrated world-art " style="--art-x:66.66666666666667%;--art-y:66.66666666666667%"></span>Infiltrate</span><span class="legend-entry"><span aria-hidden="true" class="art illustrated world-art " style="--art-x:100.0%;--art-y:66.66666666666667%"></span>Hostile</span><span id="mapMeta" class="map-meta"></span></div><div class="map-action"><button id="mapAction" hidden></button><button id="marchButton" aria-label="Open marches"><span aria-hidden="true" class="art illustrated nav-art map-tool-icon" style="--art-x:33.333333333333336%;--art-y:33.333333333333336%"></span></button><button id="scanButton" class="radar-button"><span aria-hidden="true" class="art illustrated nav-art map-tool-icon" style="--art-x:100.0%;--art-y:100.0%"></span><span id="scanLabel">Scan</span></button></div></div></div>
+<div class="map-overlay"><div class="map-top"><div class="map-info"><div class="realm-switch" aria-label="Map area"><button id="cityMap" aria-pressed="true">Port Meridian</button><button hidden id="allianceMap" aria-pressed="false">Alliance Map</button><button hidden id="pvpMap" aria-pressed="false">PvP</button></div><small id="mapAutoScan" class="map-status" hidden></small><small id="mapMining" class="map-status" hidden></small><small id="mapAttackTimer" class="map-status" hidden></small><small id="mapDownloadTimer" class="map-status" hidden></small><small id="mapStatus" class="map-status" hidden></small></div><div class="map-tools"><button id="gridFieldShortcut" hidden aria-label="Alliance Field Command" title="Alliance Field Command">⇄</button><button id="territoryMapTools" hidden aria-label="Show entire Alliance map">◎</button><button id="zoomIn" aria-label="Zoom in">+</button><button id="zoomOut" aria-label="Zoom out">−</button><button id="recenter" aria-label="Center on your operator" title="Center on your operator">⌖</button><button id="campaignBossButton" aria-label="Locate campaign boss" title="Locate campaign boss">♜</button><button id="soloTerminalButton" aria-label="Open hacking terminal" title="Hacking terminal">›_</button></div></div><div id="frontierTools" class="frontier-tools" hidden><button id="nanoToggle">Nano shield</button><button id="frontierWarn" hidden>Incoming · view</button><button id="allianceClock" hidden>Raid timer</button><button id="fieldCommandButton" hidden>◇ Field Command</button><div id="marchRail" class="march-rail" aria-label="March timers" hidden></div></div><div class="map-bottom"><div class="map-box map-marker-legend"><span class="legend-entry"><span aria-hidden="true" class="art illustrated world-art " style="--art-x:0.0%;--art-y:66.66666666666667%"></span>HQ</span><span class="legend-entry"><span aria-hidden="true" class="art illustrated world-art " style="--art-x:33.333333333333336%;--art-y:66.66666666666667%"></span>Mine</span><span class="legend-entry"><span aria-hidden="true" class="art illustrated world-art " style="--art-x:66.66666666666667%;--art-y:66.66666666666667%"></span>Infiltrate</span><span class="legend-entry"><span aria-hidden="true" class="art illustrated world-art " style="--art-x:100.0%;--art-y:66.66666666666667%"></span>Hostile</span><span id="mapBuildTimer" class="map-meta" hidden></span><span id="mapVirusTimer" class="map-meta" hidden></span><span id="mapMeta" class="map-meta"></span></div><div class="map-action"><button id="mapAction" hidden></button><button id="marchButton" aria-label="Open marches"><span aria-hidden="true" class="art illustrated nav-art map-tool-icon" style="--art-x:33.333333333333336%;--art-y:33.333333333333336%"></span></button><button id="scanButton" class="radar-button"><span aria-hidden="true" class="art illustrated nav-art map-tool-icon" style="--art-x:100.0%;--art-y:100.0%"></span><span id="scanLabel">Scan</span></button></div></div></div>
 </main>
 <dialog id="refineryDialog" aria-labelledby="refineryDialogTitle"></dialog>
 <main id="deck" class="deck" aria-labelledby="areaTitle" hidden><div id="content"></div></main>
@@ -4203,6 +4203,13 @@ function sync(){
  const mining=save.marches.find(m=>m.haul&&m.layer==='city'&&Date.now()>=m.arrive&&Date.now()<m.depart);
  $('mapMining').hidden=!mining||mapLayer!=='city';
  if(mining)$('mapMining').textContent='Mining · '+miningProgressText(mining);
+ const timer=(id,label,job,end=job?.end)=>{const element=$(id);element.hidden=!job;if(job)element.textContent=label+' · '+(end>now?clockText(end-now):'Ready');};
+ const attack=save.marches.find(m=>!m.haul&&!m.reinforce&&(m.layer||'city')===mapLayer);
+ const phase=attack&&marchStage(attack,now);
+ timer('mapAttackTimer',phase?'Attack · '+phase.name:'Attack',attack,phase?.end);
+ timer('mapDownloadTimer','Cache download',save.cacheDownload);
+ timer('mapBuildTimer','Building',constructionProjects().sort((a,b)=>a.job.end-b.job.end)[0]?.job);
+ timer('mapVirusTimer','Virus lab',trainingJobs().sort((a,b)=>a.end-b.end)[0]);
  $('mapMeta').textContent=(save.marches.length+fieldCommitments())+'/'+marchLimit()+' operations · '+num(cryptoBalance())+' Crypto'+(raids?' · '+raids+' hostile':'');
  if($('rallyBoard').open)renderRallyBoard();
  $('scanButton').disabled=Date.now()<save.nextScan;
@@ -4408,7 +4415,7 @@ function openMainTab(next){
  if(next==='vip'){vipPage='tiers';vipSelected=null;cosmeticPage='supplies';}
  if(next==='alliance'){alliancePage='overview';fieldFilter='action';fieldReview=null;}
  if(next==='missions'){missionView='daily';hqMissionPage=0;contractBand=0;}
- if(next==='signals'){nodeView='sector';nodeRealm=mapLayer;districtIndex=sectorIndex(view.x,view.y);nodeDistrictOpen=false;nodeSearch='';nodeFilter='open';nodeDirectoryPage=0;}
+ if(next==='signals')nodeView='attack';
  if(next==='championship')championshipPane='circuit';
  if(next==='events'){eventTab='daily';eventView='calendar';eventWeekOffset=0;eventFocus=null;eventDayIndex=null;}
  if(next==='ranks')rankMode='players';
@@ -4591,7 +4598,7 @@ function render(){
   content.querySelector('.research-world').scrollTo(left,top);
  }
  if(screen==='signals'){
-  panelTitle('Nodes',(nodeRealms.find(([id])=>id===nodeRealm)?.[1]||'Port Meridian')+' · '+nodeKinds[nodeView][0]);
+  panelTitle('Nodes','Port Meridian · Scanned intelligence');
   content.innerHTML=renderNodeCommand();
  }
  if(screen==='infection'){panelTitle('Nano Infection','Containment campaign');content.innerHTML=renderInfection();return;}
@@ -4662,6 +4669,10 @@ function updateHqDisplays(now){
 }
 function drawActionScene(g,w,h,t,m){
  if(m.type==='march'){drawMarchSkinPreview(g,w,h,t,m.entry);return;}
+ if(m.entry?.globe&&skinSprites.has(m.entry.id)){
+  drawCyberverseHq(g,skinSprites.get(m.entry.id),w/2,h*.49,Math.min(w*.92,h*.94),reducedEffects.matches?0:t*3.8*orbitClockRate,m.entry.id==='cyberverse'?null:m.entry.color);
+  return;
+ }
  const x=w*.5,y=h*.53,unit=Math.min(w,h),color=m.color,open=sceneOpen(t);
  const size=Math.min(h*.65,w*.46);
  const glow=g.createRadialGradient(x,y,10,x,y,w*.67);
@@ -4692,13 +4703,6 @@ function drawActionScene(g,w,h,t,m){
   g.save();g.globalCompositeOperation='screen';
   sceneSprite(g,m.sprite,x,y,size*1.2,size,0);g.restore();
   drawNanoShield({x,y:y+size*.35},size*(.61+.41*Math.min(1,t*3)),m.entry,t*7200,g,true);
-  return;
- }
- if(m.entry?.globe&&skinSprites.has(m.entry.id)){
-  const diameter=Math.min(w*.92,h*.93);
-  const hover=Math.sin(t*Math.PI*2)*diameter*(reducedEffects.matches?.018:.06);
-  drawCyberverseHq(g,skinSprites.get(m.entry.id),w/2,h*.47-hover,diameter*(.90+.10*open),t*(reducedEffects.matches?12:23),m.entry.id==='cyberverse'?null:m.entry.color);
-  drawEnergyPulse(g,x,h*.87,0,color,diameter*(.36+.10*Math.sin(stagePhase)),h*.08,.35);
   return;
  }
  if(m.key==='core'||m.type==='skin'){
@@ -4915,10 +4919,7 @@ $('content').oninput=e=>{
   }
   return;
  }
- if(updateFormationDraft(e.target))return;
- if(e.target.id!=='nodeDistrictSearch')return;
- nodeSearch=e.target.value;nodeDirectoryPage=0;
- const results=$('nodeDistrictResults');if(results)results.innerHTML=renderDistrictChoices();
+ updateFormationDraft(e.target);
 };
 $('content').onchange=e=>{if(e.target.dataset.fieldSquad){fieldSquads[e.target.dataset.fieldSquad]=e.target.value;return;}if(e.target.matches('[data-contract-band]')){contractBand=Number(e.target.value);listPage=0;render();}else if(e.target.matches('[data-sector]')){districtIndex=Number(e.target.value);listPage=0;render();}};
 $('content').onclick=e=>{
@@ -5761,8 +5762,7 @@ function meridianLandmark(site){
  if(site.stock)return 'gather';
  return site.scout||site.ally||site.facility?'':'attack';
 }
-const meridianLandmarkAtlas=new Image(),meridianBossAtlas=new Image(),meridianHydraArt=new Image();
-meridianLandmarkAtlas.src='assets/meridian-landmarks.webp';
+const meridianBossAtlas=new Image(),meridianHydraArt=new Image();
 meridianBossAtlas.src='assets/meridian-bosses.webp';
 meridianHydraArt.src='assets/meridian-hydra.webp';
 function meridianLandmarkArt(site,type){
@@ -5770,16 +5770,15 @@ function meridianLandmarkArt(site,type){
   const rank=Math.max(1,Math.min(10,site.level));
   return rank===1?[meridianHydraArt,-1]:[meridianBossAtlas,rank-2];
  }
- if(type==='gather')return [meridianLandmarkAtlas,0];
- if(type==='income')return [meridianLandmarkAtlas,1+(site.kind===1?1:0)];
- return [meridianLandmarkAtlas,3+(site.kind||0)%3];
+ const art=type==='gather'?'cells':type==='income'?'core':['salvage','lab','server'][(site.kind||0)%3];
+ return [hardwareSprites.get(art)||mapSprites.get(markerIndices[type==='gather'?'gather':'hostile']),-1];
 }
 function structureSize(site){
  if(mapLayer==='city'&&!prestigeMapReady){
-  if(site.base)return Math.min(view.z*192,195);
+  if(site.base)return Math.min(view.z*234,236);
   const type=meridianLandmark(site);
   if(type==='boss')return Math.min(view.z*179,180);
-  if(type==='income')return Math.min(view.z*120,125);
+  if(type==='income')return Math.min(view.z*157,162);
   if(type)return Math.min(view.z*79,82);
  }
  return mapLayer==='city'?Math.min(view.z*(site.cityBoss?104:site.base?103:90),115):site.cityBoss?clamp(view.z*136,33,137):site.boss||site.pvpEnemy?clamp(view.z*106,28,111):site.ally?clamp(view.z*71,23,78):site.facility==='solo'?clamp(view.z*91,view.z<.16?11:26,99):hqSize();
@@ -5864,7 +5863,7 @@ function drawPrismPatrolBadge(p,secured){
 }
 function drawMeridianLandmark(site,p,type,kind,active,now){
  const [image,index]=meridianLandmarkArt(site,type);
- if(!image.naturalWidth)return false;
+ if(!image?.naturalWidth)return false;
  const columns=index<0?1:3,cell=Math.max(0,index);
  const w=image.naturalWidth/columns,h=image.naturalHeight/columns,size=structureSize(site);
  const color=type==='gather'?'#83eeb5':type==='income'?'#ffda8b':type==='boss'?bossColor(site):'#ff9a8e';
@@ -5923,16 +5922,6 @@ function drawBuildingMotion(site,p,size,type,color,now,dimmed=false){
  }
  ctx.restore();
 }
-function drawMapShield(site,p,size,now){
- const realm=layerOf(site);
- if(realm!=='city'&&realm!=='pvp')return;
- const active=shieldActive();
- const skin=shieldSkin();
- ctx.save();
- ctx.globalAlpha=active?1:.45;
- drawNanoShield({x:p.x,y:p.y-size*.08},size,skin,now);
- ctx.restore();
-}
 function hqUpgradeReady(){
  const core=facilities.find(f=>f.id==='core');
  return !constructionGate('core')&&canPay(buildCost(core));
@@ -5956,8 +5945,7 @@ function drawSiteMarker(site,p,kind,color,now,active){
  if(site.base||site.facility||site.boss||site.ally||site.pvpEnemy){
   const size=structureSize(site);
   if(skin?.globe&&skinSprites.has(skin.id)){
-   drawCyberverseHq(ctx,skinSprites.get(skin.id),p.x,p.y-size*.43,size,reducedEffects.matches?0:now/430,skin.id==='cyberverse'?null:skin.color);
-   drawMapShield(site,p,size,now);
+   drawCyberverseHq(ctx,skinSprites.get(skin.id),p.x,p.y-size*.43,size,reducedEffects.matches?0:now/1000*orbitClockRate,skin.id==='cyberverse'?null:skin.color);
    ctx.restore();
    return;
   }
@@ -5972,7 +5960,7 @@ function drawSiteMarker(site,p,kind,color,now,active){
    ctx.drawImage(sprite,p.x-size/2,p.y-size*.88,size,size);
    ctx.globalAlpha=1;ctx.filter='none';
   }else circle(ctx,p.x,p.y,10,color);
-  if(skin){drawHqEffect(p,size,skin,now);drawMapShield(site,p,size,now);}
+  if(skin){drawHqEffect(p,size,skin,now);}
   else drawBuildingMotion(site,p,size,site.boss?'boss':site.facility?'income':'attack',color,now,kind==='locked');
   if(site.boss&&!bossDefeated(site)){
    const y=p.y-size*.28,t=(reducedEffects.matches?0:now/1200)+site.sector;
@@ -5994,7 +5982,7 @@ function drawSiteMarker(site,p,kind,color,now,active){
    ctx.globalAlpha=1;
   }else circle(ctx,p.x,p.y,3,color);
   if(site.stock||site.scout)drawBuildingMotion(site,p,baseSize,site.stock?'gather':'attack',color,now,kind==='secured');
-  if(kind==='secured'){circle(ctx,p.x+r*.72,p.y+r*.72,4,'#07171a');circle(ctx,p.x+r*.72,p.y+r*.72,2.6,color);}
+  if(kind==='secured'&&mapLayer!=='city'){circle(ctx,p.x+r*.72,p.y+r*.72,4,'#07171a');circle(ctx,p.x+r*.72,p.y+r*.72,2.6,color);}
  }
  ctx.restore();
 }
@@ -6070,7 +6058,7 @@ function renderMap(now){
    if(p.x< -75||p.x>view.width+75||p.y< -42||p.y>view.height+(site.base?structureSize(site):largeMapMarker(site)?110:42))continue;
    const kind=mapSiteKind(site);
    const color=site.facility==='solo'&&save.reclaimedBastions?.[site.id]?'#ff615e':site.facility==='solo'&&save.holdings[site.id]?'#91fb90':site.boss||site.pvpEnemy?(site.boss&&bossDefeated(site)?'#8f9399':bossColor(site)):site.ally?'#8ffbb8':site.base?hqActive().color:site.facility?facilityTypes[kind].color:markerColor[kind];
-   const enemy=illustratedCity&&(kind==='hostile'||kind==='npc'||kind==='boss'&&!bossDefeated(site));
+   const enemy=illustratedCity&&(kind==='hostile'||kind==='npc'||kind==='solo'&&!holdStatus(site)||kind==='boss'&&!bossDefeated(site));
    if(illustratedCity){
     const marker=largeMapMarker(site)?structureSize(site):compactMarkerSize();
     const shade=ctx.createRadialGradient(p.x,p.y-marker*.14,marker*.07,p.x,p.y-marker*.14,marker*.73);
@@ -6079,19 +6067,21 @@ function renderMap(now){
    }
    if(mapLayer==='city'&&site.base&&hqUpgradeReady())drawHqUpgradePulse(p,structureSize(site),now);
    drawSiteMarker(site,p,kind,color,now,site===selected||activeTargets.has(site.id));
-   if(enemy&&view.z>=.25){
+   const report=targetScan(nodeScanKey(site));
+   if(enemy&&!report&&view.z>=.17){
     const size=largeMapMarker(site)?structureSize(site):compactMarkerSize();
-    const x=p.x+size*.40,y=p.y-size*(largeMapMarker(site)?.55:.36);
-    const diamond=[[x,y-7],[x+7,y],[x,y+7],[x-7,y]];
-    path(ctx,diamond,'#421b33',true);
-    path(ctx,[...diamond,diamond[0]],'#ff91a6',false,1.35);
-    path(ctx,[[x,y-3],[x,y+1]],'#fff0f3',false,1.5);
-    circle(ctx,x,y+3,1,'#fff0f3');
+    const x=p.x,y=p.y-size*.40;
+    ctx.save();ctx.strokeStyle='#ff91a6ce';ctx.fillStyle='#ed638923';ctx.lineWidth=1.3;
+    ctx.beginPath();ctx.ellipse(x,y,size*.46,size*.41,0,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.restore();
+   }
+   if(illustratedCity&&report&&!site.base){
+    const half=Math.min(8,(largeMapMarker(site)?structureSize(site):compactMarkerSize())*.15);
+    path(ctx,[[p.x-half,p.y+3],[p.x+half,p.y+3]],'#8cddcead',false,1.4);
    }
    const cache=knownToolCache(site);
-   if(cache)drawToolCacheMarker(p,site,now);
-   if(scanning||!cache&&soloNetwork(site)&&(!illustratedCity||targetScan(nodeScanKey(site))))drawReconBadge(p,site,scanning,now);
-   if(prismPatrolActive(site)||save.prismCaptures?.[site.id])drawPrismPatrolBadge(p,!prismPatrolActive(site));
+   if(cache&&(!illustratedCity||site===selected))drawToolCacheMarker(p,site,now);
+   if(scanning||!illustratedCity&&!cache&&soloNetwork(site))drawReconBadge(p,site,scanning,now);
+   if(prismPatrolActive(site))drawPrismPatrolBadge(p,false);
    if(p.x>=0&&p.x<=view.width&&(view.z>.55||site===selected||site.facility&&site.facility!=='solo'||site.base&&(illustratedCity||view.z<.12)||illustratedCity&&(site.facility==='solo'||activeTargets.has(site.id)||enemy&&view.z>=.36)))labels.push({site,p,color:enemy?'#ff91a6':color});
   }
   const occupied=[];
@@ -6853,7 +6843,7 @@ const hqObjectives=[
  {id:'core-6',facility:'core',name:'Reach Kernel Tower level 6',level:6,cost:[300,225,22]},
  ...[7,8,9,10].map(level=>({id:'core-'+level,facility:'core',name:'Reach Kernel Tower level '+level,level,cost:[level*57,level*43,level*6]}))
 ];
-let nodeView='sector',missionView='daily',hqMissionPage=0,lastChest=null;
+let nodeView='attack',missionView='daily',hqMissionPage=0,lastChest=null;
 function daily(){
  const key=dayKey();
  if(save.daily?.date!==key)save.daily={date:key,counters:{},chests:[],completionFormat:true};
@@ -7218,6 +7208,15 @@ function depleteGatherSite(march,at){
 }
 function resolveQueues(now){
  const done=advanceBastions(now);
+ const download=save.cacheDownload;
+ if(download&&download.end<=now){
+  const {levels}=soloTools();
+  levels[download.id]=Math.max(levels[download.id]||0,download.tier);
+  delete save.cacheDownload;
+  recordEventActivity('tool',1,download.end);
+  done.push(soloToolNames[download.id]+' download complete');
+  if($('brief').open&&battleNode)renderBattle(battleNode);
+ }
  advanceFrontier(now);
  advanceFieldCommand(now);
  if(save.application&&save.application.end<=now&&!realmGate('alliance')){
@@ -7549,6 +7548,7 @@ function visibleNodes(){
  return nodes.filter(node=>{
   if(layerOf(node)!==mapLayer||sectorLock(sectorIndex(node.x,node.y),mapLayer))return false;
   if(node.ally&&!memberAtSite(node)||!soloGatherVisible(node)||gatherSiteDepleted(node))return false;
+  if(!node.facility&&!node.boss&&save.prismCaptures?.[node.id]&&!prismPatrolActive(node))return false;
   if(node.npc||node.scanOnly)return save.discovered.includes(node.id)&&!soloPatrolCleared(node);
   return true;
  });
@@ -8098,8 +8098,16 @@ function drawMarchSkin(g,p,angle,t,skin,animate=true,tint=skin.color,traveling=t
  }
  if(art){
   const scale=size/Math.max(art.width,art.height);
-  g.save();g.globalCompositeOperation='screen';
-  g.drawImage(art,-art.width*scale/2,-art.height*scale/2,art.width*scale,art.height*scale);g.restore();
+  const roll=Math.sin(phase*5.5),lift=animate?2+Math.sin(phase*4)*2:0;
+  drawEnergyPulse(g,0,size*.20,0,tint,size*.34,size*.08,.29);
+  g.save();g.translate(0,-lift);g.rotate(roll*.17);
+  g.transform(1,roll*.17,0,.96+roll*.12,0,0);
+  g.globalCompositeOperation='screen';
+  g.drawImage(art,-art.width*scale/2,-art.height*scale/2,art.width*scale,art.height*scale);
+  if(traveling)for(const side of [-1,1]){
+   drawEnergyPulse(g,-size*.27,side*size*.115,0,tint,size*(.14+.06*Math.sin(phase*13+side)),size*.038,.88);
+  }
+  g.restore();
  }else drawCyberverseLink(g,0,0,0,size*.26,{shape:style,color:tint});
  if(skin.fx>=2){
   const orbit=phase*1.8;
@@ -9315,7 +9323,7 @@ function manageExtra(d){
  else if(d.unitIndex!==undefined&&bots[Number(d.unitIndex)]){unitIndex=Number(d.unitIndex);yardPreviewPending=true;$('deck').scrollTop=0;}
  else if(d.districtSet!==undefined){districtIndex=+d.districtSet;listPage=0;}
  else if(d.district){districtIndex=(districtIndex+Number(d.district)+districts.length)%districts.length;listPage=0;}
- else if(d.nodeView){nodeView=d.nodeView;if(nodeView!=='sector'&&nodeRealm==='alliance')nodeRealm='city';listPage=0;}
+
  else if(d.page){listPage=Math.max(0,listPage+Number(d.page));}
  else if(d.target){openMapTarget(siteById(d.target));return true;}
  else if(d.track){
@@ -9587,16 +9595,17 @@ function refreshSoloPatrol(node){
  persist();
  return true;
 }
+const cacheDownloadDuration=(node,tier)=>18000+12000*soloNodeTier(node)+9000*tier;
 function soloTerminal(node,report){
  if(!soloTerminalOpen(node)||!report)return '';
  const {levels,notes}=soloTools(),downloads=soloDownloads(node),roll=soloCacheRoll(node.id);
  const note=roll%3===0||node.id==='first',won=soloVictory(node);
  const rows=downloads.map(({id,tier})=>{
   const name=soloToolNames[id]+' · Lv. '+tier;
-  const art=hardwareArt(soloToolArt[id]),installed=(levels[id]||0)>=tier;
+  const art=hardwareArt(soloToolArt[id]),installed=(levels[id]||0)>=tier,job=save.cacheDownload;
   if(!won)return '<div class="defended-cache">'+art+'<b>'+name+'</b></div>';
   return '<button data-solo-download="'+id+'" '+(installed?'disabled':'')+'>'+
-   art+'<span>'+name+'</span><small>'+(installed?'Installed':'Download')+'</small></button>';
+   art+'<span>'+name+'</span><small>'+(installed?'Installed':job?.id===id&&job.tier===tier?'Downloading · '+queueClock(job):'Download · '+clockText(cacheDownloadDuration(node,tier)))+'</small></button>';
  }).join('');
  return '<section class="solo-terminal"><div class="split"><h3>Scanned cache</h3></div>'+
   (rows?'<div class="solo-downloads">'+rows+'</div>':'<p>No toolkit downloads detected.</p>')+
@@ -9694,7 +9703,9 @@ $('battleContents').onclick=e=>{
   if(!soloTerminalOpen(node)||!targetScan(nodeScanKey(node))||!soloVictory(node))return;
   const toolkit=soloTools(),download=soloDownloads(node).find(item=>item.id===b.dataset.soloDownload);
   const roll=soloCacheRoll(node.id);
-  if(download&&(toolkit.levels[download.id]||0)<download.tier){toolkit.levels[download.id]=download.tier;recordEventActivity('tool',1,Date.now());}
+  if(download&&!save.cacheDownload&&(toolkit.levels[download.id]||0)<download.tier){
+   const start=Date.now();save.cacheDownload={...download,start,end:start+cacheDownloadDuration(node,download.tier)};
+  }
   if(b.dataset.soloNote!==undefined&&(roll%3===0||node.id==='first'))toolkit.notes[node.id]=roll%soloNotes.length;
   persist();renderBattle(node);return;
  }
@@ -10395,85 +10406,28 @@ function fieldCommandAction(d){
  }
  return false;
 }
-let nodeRealm='city',nodeDistrictOpen=false,nodeSearch='',nodeFilter='open',nodeDirectoryPage=0;
-const nodeRealms=[['city','Port Meridian'],['alliance','Violet Grid'],['pvp','Ember Frontier']];
-const nodeKinds={sector:['Districts',0],holdings:['Facilities',1],bosses:['Bosses',6]};
 function nodeDirectoryAction(d){
- if(screen!=='signals')return false;
- if(d.nodeView){nodeView=d.nodeView;if(nodeView!=='sector'&&nodeRealm==='alliance')nodeRealm='city';nodeFilter=d.nodeView==='holdings'?'held':d.nodeView==='bosses'?'live':'open';listPage=0;return true;}
- if(d.nodeRealm){nodeRealm=d.nodeRealm;if(nodeRealm==='alliance')nodeView='sector';districtIndex=nodeRealm==='alliance'?(territoryHomes[territorySlot()]??centerSector):centerSector;nodeDistrictOpen=false;nodeSearch='';nodeDirectoryPage=0;listPage=0;return true;}
- if(d.nodeFilter){nodeFilter=d.nodeFilter;nodeDirectoryPage=0;listPage=0;return true;}
- if(d.nodeDistrict!==undefined){
-  districtIndex=Number(d.nodeDistrict);
-  if(nodeRealm==='alliance'){
-   switchScreen('map');
-   if(changeMapLayer('alliance')){
-    const site=territorySites[districtIndex];homeFraming=false;view.x=site.x;view.y=site.y;constrainView();openTerritoryDistrict(site.id);
-   }
-   return true;
-  }
-  nodeDistrictOpen=true;listPage=0;$('deck').scrollTop=0;return true;
- }
- if(d.nodeBack!==undefined){nodeDistrictOpen=false;listPage=0;$('deck').scrollTop=0;return true;}
- if(d.nodeHere!==undefined){nodeRealm=mapLayer;districtIndex=sectorIndex(view.x,view.y);nodeDistrictOpen=true;listPage=0;return true;}
- if(d.nodeDirectoryPage){nodeDirectoryPage+=Number(d.nodeDirectoryPage);return true;}
- return false;
-}
-function renderDistrictChoices(){
- const needle=nodeSearch.trim().toLowerCase();
- const entries=districts.map((_,i)=>({i,name:sectorLabel(i,nodeRealm),gate:sectorLock(i,nodeRealm)}))
-  .filter(d=>d.name.toLowerCase().includes(needle)&&(nodeFilter==='all'||!d.gate))
-  .sort((a,b)=>needle?a.name.localeCompare(b.name):Number(a.i!==districtIndex)-Number(b.i!==districtIndex)||
-   Number(!!a.gate)-Number(!!b.gate)||Math.hypot(a.i%worldCols-centerCol,Math.floor(a.i/worldCols)-centerRow)-Math.hypot(b.i%worldCols-centerCol,Math.floor(b.i/worldCols)-centerRow)||a.name.localeCompare(b.name));
- const pageSize=8,pages=Math.max(1,Math.ceil(entries.length/pageSize));
- nodeDirectoryPage=Math.max(0,Math.min(pages-1,nodeDirectoryPage));
- if(!entries.length)return '<p class="node-empty">No matching districts. Try a shorter name or choose All districts.</p>';
- return '<div class="node-district-grid">'+entries.slice(nodeDirectoryPage*pageSize,(nodeDirectoryPage+1)*pageSize).map(d=>
-  '<button data-node-district="'+d.i+'" data-locked="'+!!d.gate+'"><span aria-hidden="true" class="district-pin">◇</span><span><b>'+htmlText(d.name)+'</b><small>'+htmlText(d.gate||'Open')+'</small></span><b aria-hidden="true">›</b></button>').join('')+'</div>'+
-  (pages>1?'<div class="pagination node-directory-paging"><button data-node-directory-page="-1" aria-label="Previous districts" '+(!nodeDirectoryPage?'disabled':'')+'>‹</button><span>'+(nodeDirectoryPage+1)+' / '+pages+'</span><button data-node-directory-page="1" aria-label="Next districts" '+(nodeDirectoryPage>=pages-1?'disabled':'')+'>›</button></div>':'');
-}
-function nodeDirectoryCard(n){
- const realm=layerOf(n),gate=locked(n),held=n.facility?holdStatus(n):null,position=sectorLabel(sectorIndex(n.x,n.y),realm);
- const type=n.boss||n.pvpEnemy?'boss':n.facility?'facility':n.stock?'supply':'signal';
- const label=n.boss?'Stronghold':n.pvpEnemy?'Rival HQ':n.facility?facilityTypes[n.facility].title:n.stock?'Resource site':n.ally?'Allied outpost':'Field signal';
- const value=held?holdingSummary(n):gate|| (n.ally?memberPower(n)+' defense':n.stock?'Lv. '+soloNodeTier(n)+' · '+num(miningCapacity(n))+' resources':n.defense?siteDefense(n)+' defense':'Recon waypoint');
- return '<article class="node-record" data-node-kind="'+type+'">'+nodeIcon(n)+'<div><small>'+label+' · '+htmlText(position)+'</small><h3>'+htmlText(n.name)+'</h3><span '+(held?'data-hold-row="'+n.id+'"':'')+'>'+htmlText(value)+'</span></div><button data-target="'+n.id+'">'+(held?'Manage':gate?'View':n.ally?'Reinforce':'Inspect')+'</button></article>';
+ if(screen!=='signals'||!d.scannedCategory)return false;
+ nodeView=d.scannedCategory;
+ listPage=0;
+ return true;
 }
 function renderNodeCommand(){
- const seen=nodes.filter(n=>soloGatherVisible(n)&&!gatherSiteDepleted(n)&&layerOf(n)===nodeRealm&&(!n.ally||memberAtSite(n))&&(!(n.npc||n.scanOnly)||save.discovered.includes(n.id)));
- const owned=nodes.filter(n=>n.facility&&holdStatus(n));
- const bosses=nodes.filter(n=>layerOf(n)===nodeRealm&&(n.boss||n.pvpEnemy));
- const ready=owned.reduce((sum,n)=>sum+(holdStatus(n)?.count||0),0);
- const filters=(items)=>'<div class="node-filter-bar">'+items.map(([id,label])=>option('node-filter',id,label,nodeFilter)).join('')+'</div>';
- const realmImages={city:15,alliance:9,pvp:4};
- const realms='<div class="node-realms" aria-label="Region">'+nodeRealms.map(([id,title])=>option('node-realm',id,'<img class="node-banner-art" alt="" src="'+sectionImages[realmImages[id]]+'"><span>'+title+'</span>',nodeRealm)).join('')+'</div>';
- const categoryImages={sector:3,holdings:0,bosses:8};
- const tabs='<div class="node-primary-tabs" aria-label="Intelligence categories">'+Object.entries(nodeKinds).map(([id,[label]])=>option('node-view',id,'<img class="node-banner-art" alt="" src="'+sectionImages[categoryImages[id]]+'"><span>'+label+'</span>',nodeView)).join('')+'</div>';
- let content='';
- if(nodeView==='sector'){
-  if(nodeDistrictOpen){
-   const restriction=sectorLock(districtIndex,nodeRealm);
-   const sites=seen.filter(n=>sectorIndex(n.x,n.y)===districtIndex).sort((a,b)=>Number(!!(b.boss||b.pvpEnemy))-Number(!!(a.boss||a.pvpEnemy))||Number(!!b.facility)-Number(!!a.facility));
-   content='<div class="node-section-title"><div><small>District report</small><h2>'+htmlText(sectorLabel(districtIndex,nodeRealm))+'</h2></div><button data-node-back>‹ Districts</button></div>'+
-    (restriction?'<p class="node-empty">'+htmlText(restriction)+'</p>':sites.length?pageRows(sites,7,nodeDirectoryCard):'<p class="node-empty">No visible signals. Scan from the map to uncover more.</p>');
-  }else content='<div class="node-section-title"><div><small>District directory</small><h2>Find a district</h2></div><button data-node-here>Current district</button></div>'+
-   '<label class="node-search"><span aria-hidden="true">⌕</span><input id="nodeDistrictSearch" type="search" aria-label="Search districts" placeholder="Search district names" value="'+htmlText(nodeSearch)+'"></label>'+
-   filters([['open','Unlocked'],['all','All districts']])+'<div id="nodeDistrictResults">'+renderDistrictChoices()+'</div>';
- }else if(nodeView==='holdings'){
-  const held=nodeFilter!=='targets';
-  const list=held?owned.slice().sort((a,b)=>(holdStatus(b)?.count||0)-(holdStatus(a)?.count||0)):seen.filter(n=>n.facility&&!holdStatus(n)&&!locked(n));
-  content='<div class="node-section-title"><div><small>Facility operations</small><h2>'+(held?'Your facilities':'Capture targets')+'</h2></div><span>'+ready+' payouts ready</span></div>'+
-   filters([['held','Controlled · '+owned.length],['targets','Capture targets']])+
-   (held?'<div class="node-logistics"><button data-collect-bastions '+(!logisticsUnlocked()?'disabled':'')+'>Collect solo payouts</button><button data-open-cosmetics="supplies">Collector · '+(collectorEnabled()?'On':collectorOwned()?'Paused':'VIP Shop')+'</button></div>':'')+
-   (list.length?pageRows(list,7,nodeDirectoryCard):'<p class="node-empty">'+(held?'Capture a facility to start earning payouts.':realmGate(nodeRealm)||'No available facilities in this region.')+'</p>');
- }else{
-  const list=bosses.filter(n=>nodeFilter==='all'||(nodeFilter==='live'?!locked(n):n.boss&&bossDefeated(n))).sort((a,b)=>a.level-b.level||a.name.localeCompare(b.name));
-  content='<div class="node-section-title"><div><small>Threat registry</small><h2>'+(nodeRealm==='pvp'?'Rival headquarters':'Boss strongholds')+'</h2></div><span>'+bosses.filter(n=>!locked(n)).length+' available</span></div>'+
-   filters([['live','Available'],['all','All'],...(nodeRealm==='pvp'?[]:[['cleared','Defeated']])])+
-   (list.length?pageRows(list,7,nodeDirectoryCard):'<p class="node-empty">'+(realmGate(nodeRealm)||'No targets match this filter. Select All to see other targets and their requirements.')+'</p>');
- }
- const showRealms=!(nodeView==='holdings'&&nodeFilter!=='targets');
- return '<section class="node-console">'+tabs+(showRealms?realms:'')+'<div class="node-directory">'+content+'</div></section>';
+ const categories=[['gather','Gathering'],['attack','Attack nodes'],['signals','Scan finds'],['holdings','Facilities'],['bosses','Bosses']];
+ const current=categories.some(([id])=>id===nodeView)?nodeView:'attack',home=realmHome('city');
+ const distance=n=>Math.hypot(n.x-home.x,n.y-home.y);
+ const scanned=n=>targetScan(nodeScanKey(n))||n.stock&&save.soloSurvey?.includes(n.id)||(n.npc||n.scanOnly)&&save.discovered.includes(n.id);
+ const group=n=>n.boss?'bosses':n.facility?'holdings':n.stock?'gather':n.npc||n.scanOnly?'signals':'attack';
+ const list=nodes.filter(n=>layerOf(n)==='city'&&!n.ally&&group(n)===current&&scanned(n)).sort((a,b)=>distance(a)-distance(b)||a.name.localeCompare(b.name));
+ const tabs='<div class="node-filter-bar" aria-label="Scanned target categories">'+categories.map(([id,label])=>option('scanned-category',id,label,current)).join('')+'</div>';
+ const row=n=>{
+  const defeated=n.boss&&bossDefeated(n),cleared=Boolean(save.cleared[n.id])&&!prismPatrolActive(n),held=n.facility&&holdStatus(n);
+  const status=held?'Controlled · '+(held.count||0)+' payouts ready':defeated?'Defeated':gatherSiteDepleted(n)?'Depleted':cleared?'Attacked':prismPatrolActive(n)?'Prism target':'Scanned';
+  return '<article class="node-record">'+nodeIcon(n)+'<div><small>'+htmlText(sectorLabel(sectorIndex(n.x,n.y),'city'))+'</small><h3>'+htmlText(n.name)+'</h3><span>'+status+' · '+num(Math.round(distance(n)))+' from HQ</span></div><button data-target="'+n.id+'">Inspect</button></article>';
+ };
+ const facilityActions=current==='holdings'&&list.some(n=>holdStatus(n))?'<div class="node-logistics"><button data-collect-bastions '+(!logisticsUnlocked()?'disabled':'')+'>Collect facility payouts</button></div>':'';
+ return '<section class="node-console"><div class="node-section-title"><div><small>Nearest to HQ first</small><h2>Scanned nodes</h2></div></div>'+tabs+facilityActions+
+  (list.length?pageRows(list,7,row):'<p class="node-empty">No scanned targets in this category.</p>')+'</section>';
 }
 
 const facilityNames=['Bastion','Vault','Citadel','Foundry','Lockhouse','Anchor','Nexus','Ward','Redoubt','Relay Keep'];

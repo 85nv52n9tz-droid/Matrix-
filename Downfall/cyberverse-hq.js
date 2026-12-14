@@ -35,6 +35,8 @@ cyberverseCollectionSilhouette.lineTo(152,776);
 cyberverseCollectionSilhouette.lineTo(105,684);
 cyberverseCollectionSilhouette.closePath();
 
+const orbitClockRate=3.15;
+
 function cyberverseOrbitPoint(angle) {
  const x=Math.cos(angle);
  return [450+405*x,320+145*Math.sin(angle)+65*x];
@@ -73,9 +75,15 @@ function drawCyberverseRing(g,seconds,front,highlight,color) {
 function drawCyberverseHq(g,sprite,x,y,size,seconds,color=null) {
  g.save();g.translate(x-size*.5,y-size*.5);g.scale(size/900,size/900);
  const highlight=Math.max(3,720/size);
- g.save();g.globalAlpha=.72;drawCyberverseRing(g,seconds,false,highlight,color);g.restore();
+ const silhouette=color?cyberverseCollectionSilhouette:cyberverseSilhouette;
+ // Occlude the rear arc even when the glass art is composited additively.
+ const behind=new Path2D();
+ behind.rect(-50,-50,1000,1000);
+ behind.addPath(silhouette);
+ g.save();g.clip(behind,'evenodd');g.globalAlpha=.72;
+ drawCyberverseRing(g,seconds,false,highlight,color);g.restore();
  g.save();
- g.clip(color?cyberverseCollectionSilhouette:cyberverseSilhouette);
+ g.clip(silhouette);
  if(color)g.globalCompositeOperation='screen';
  g.drawImage(sprite,0,0,900,900);
  g.restore();
