@@ -46,3 +46,18 @@
 .ac-district::before {content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent,#59e7fa35 49%,transparent 54%);background-size:100% 40%;background-repeat:no-repeat;animation:ac-sector-sweep 8s linear infinite;pointer-events:none}
 @keyframes ac-sector-sweep {from{background-position:0 -70%}to{background-position:0 170%}}
 @media(prefers-reduced-motion:reduce){.ac-district::before{animation:none}}
+.alliance-screen #deck {overflow-x:hidden}
+.alliance-screen #deck #content,.alliance-screen .ac,.alliance-screen .ac-card {min-width:0;box-sizing:border-box}
+.ac-research-donate {display:flex;align-items:center;flex-wrap:wrap;gap:5px 9px}
+.ac-research-donate small {letter-spacing:normal}
+@media (max-width:720px) and (orientation:portrait) {
+ .alliance-screen #deck {background:linear-gradient(#060f22a0,#060d20d9),url("assets/alliance-command/command-district-portrait.webp") center / cover no-repeat,#060c1a}
+ .alliance-screen #deck #content:has(.ac-overview) {padding:0}
+ .ac-overview {position:relative;width:100%;padding:0 0 max(8px,env(safe-area-inset-bottom));gap:8px}
+ .alliance-screen .ac-overview > .ac-hero {position:absolute;left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));top:12px;min-height:0;z-index:2;background:#091526c9}
+ .ac-overview > .ac-card {margin-inline:max(10px,env(safe-area-inset-left)) max(10px,env(safe-area-inset-right))}
+ .ac-overview .ac-district {box-sizing:border-box;min-height:calc(100dvh - var(--head));width:100%;aspect-ratio:9/16;border:0;border-radius:0}
+ .ac-overview .ac-district::after {opacity:.35}
+ .ac-overview .ac-landmark {left:clamp(42px,var(--phone-x),calc(100% - 42px));top:var(--phone-y);min-height:38px}
+ .ac-overview .ac-landmark-label {font-size:clamp(10px,2.7vw,14px)}
+}

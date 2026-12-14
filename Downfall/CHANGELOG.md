@@ -1,5 +1,9 @@
 # VICE changelog
 
+## Alliance Command 1.1.2
+
+- Reframed the alliance district for portrait phones, removed horizontal scrolling, and moved donations exclusively into Research.
+
 ## Alliance Command 1.1.1
 
 - Used the district painting throughout Alliance Command, added clickable labels and live timers at its landmarks, and added a compact donation button to Alliance Research.

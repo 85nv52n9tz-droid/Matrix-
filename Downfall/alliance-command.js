@@ -1,6 +1,6 @@
 /* VICE Alliance Command. The campaign stores one local world per player. */
 const allianceCommand = (() => {
- const version='1.1.1', playerId='operator', hour=3600000, day=24*hour;
+ const version='1.1.2', playerId='operator', hour=3600000, day=24*hour;
  const ranks=['Recruit','Runner','Specialist','Executor','Director'];
  const defaults={invite:3,review:3,manage:4,announce:3,research:3,build:3,war:3};
  const colours=['#67e8f9','#b9a1ff','#8ef4b3','#ffd187'];
@@ -519,7 +519,7 @@ const allianceCommand = (() => {
   const i=Math.max(0,items.findIndex(row=>row[0]===treeNode)),[id,label,unlock,metric,amount]=items[i];
   const rank=g.tech[id]||0,available=levelInfo.n>=unlock&&(!i||g.tech[items[i-1][0]]);
   const cost=85+rank*75+unlock*16,materials=18+rank*15;
-  return '<section class="research-console ac-research">'+card('Alliance Research',summary+(researchStatus||line('Research queue open.'))+'<div class="ac-research-donate">'+button('donate','Donate','',!canPay(donationCost)||member(g).donated===epoch('day'))+'</div>')+
+  return '<section class="research-console ac-research">'+card('Alliance Research',summary+(researchStatus||line('Research queue open.'))+'<div class="ac-research-donate">'+button('donate','Donate','',!canPay(donationCost)||member(g).donated===epoch('day'))+'<small>80 Parts · 55 Data · 5 Cells</small></div>')+
    '<nav class="research-tabs" aria-label="Research branches">'+entries.map(([name,rows],index)=>'<button data-ac="research-node" data-ac-value="'+rows[0][0]+'" aria-pressed="'+(name===title)+'" style="--tree-ink:'+colors[index]+'">'+name+'</button>').join('')+'</nav>'+
    '<div class="research-world"><div class="research-network branch-network" style="--branch-height:365px"><svg class="research-wires" viewBox="0 0 1000 365" preserveAspectRatio="none" aria-hidden="true"><path d="M500 61 V82 H350 V130 H650 V205 H350 V290" stroke="'+color+'"/></svg>'+
    '<div class="research-root">'+art(4)+'<strong>Network Compiler</strong></div>'+nodes+'</div></div>'+
@@ -529,17 +529,17 @@ const allianceCommand = (() => {
  }
  // Anchor the labels to the buildings in the district painting.
  const districtLandmarks=[
-  ['chat','Comms Relay',14,33,-12],
-  ['members','Roster Hall',31,36,9],
-  ['territory','Command HQ',50,19,0],
-  ['research','Research Lab',65,35,10],
-  ['help','Support Depot',87,41,12],
-  ['events','Event Terminal',20,52,-13],
-  ['shop','Exchange Vault',78,51,9],
-  ['missions','Mission Board',15,71,11],
-  ['gifts','Supply Docks',41,68,-11],
-  ['war','Rally Hangar',68,70,10],
-  ['rankings','Rankings',86,77,-11]
+  ['chat','Comms Relay',14,33,-12,15,43],
+  ['members','Roster Hall',31,36,9,32,47],
+  ['territory','Command HQ',50,19,0,50,31],
+  ['research','Research Lab',65,35,10,69,44],
+  ['help','Support Depot',87,41,12,86,50],
+  ['events','Event Terminal',20,52,-13,20,55],
+  ['shop','Exchange Vault',78,51,9,79,58],
+  ['missions','Mission Board',15,71,11,18,65],
+  ['gifts','Supply Docks',41,68,-11,42,73],
+  ['war','Rally Hangar',68,70,10,66,64],
+  ['rankings','Rankings',86,77,-11,86,70]
  ];
  const constructionLandmarks={nexus:'territory',beacon:'chat',vault:'shop',grid:'war',lab:'research',repair:'help',extractor:'gifts',relay:'chat'};
  function commandDistrict(g,now){
@@ -548,13 +548,13 @@ const allianceCommand = (() => {
   if(g.research)work.push({id:'research',name:technology.find(t=>t[0]===g.research.id)?.[1]||'Research',end:g.research.end});
   if(g.rally)work.push({id:'war',name:'Rally to '+rallyTarget(g.rally),end:g.rally.end});
   work.sort((a,b)=>a.end-b.end);
-  return '<div class="ac-district" aria-label="Alliance Command district"><img class="ac-district-art" src="assets/alliance-command/command-district.webp" alt="">'+
-   districtLandmarks.map(([id,label,x,y,angle])=>{
+  return '<div class="ac-district" aria-label="Alliance Command district"><picture class="ac-district-picture"><source media="(max-width: 720px) and (orientation: portrait)" srcset="assets/alliance-command/command-district-portrait.webp"><img class="ac-district-art" src="assets/alliance-command/command-district.webp" alt=""></picture>'+
+   districtLandmarks.map(([id,label,x,y,angle,phoneX,phoneY])=>{
     const [,destination,unlock]=pages.find(row=>row[0]===id),locked=level<unlock;
     const jobs=work.filter(job=>job.id===id);
     const detail=jobs.map(job=>job.name).join(', ');
     return '<button class="ac-landmark" data-ac="page" data-ac-value="'+id+'" aria-label="'+hex(label+' · '+destination+(locked?' · Alliance level '+unlock:''))+
-     '" style="--land-x:'+x+'%;--land-y:'+y+'%;--land-angle:'+angle+'deg" '+(locked?'disabled':'')+'>'+
+     '" style="--land-x:'+x+'%;--land-y:'+y+'%;--land-angle:'+angle+'deg;--phone-x:'+phoneX+'%;--phone-y:'+phoneY+'%" '+(locked?'disabled':'')+'>'+
      '<span class="ac-landmark-label">'+label+(locked?' <small>Lv '+unlock+'</small>':'')+'</span>'+
      (jobs.length?'<span class="ac-landmark-timer" title="'+hex(detail)+'">'+countdown(jobs[0].end,now)+(jobs.length>1?' <span>+'+(jobs.length-1)+'</span>':'')+'</span>':'')+'</button>';
    }).join('')+'</div>';
@@ -575,7 +575,7 @@ const allianceCommand = (() => {
    const rallyStatus=g.rally?line('<b>'+hex(g.rally.event?events[g.rally.event][0]:'Rally')+'</b> · '+hex(rallyTarget(g.rally))+' · '+countdown(g.rally.end,now)):'';
    const buildingStatus=g.structures.filter(b=>!b.ready).map(b=>line('<b>'+buildings[b.type][0]+'</b> · Building · '+countdown(b.end,now))).join('');
    const researchStatus=g.research?line('<b>'+hex(researchName)+'</b> · Rank '+g.research.rank+' · '+countdown(g.research.end,now)):'';
-   if(page==='home')body=commandDistrict(g,now)+card('Active operations',(buildingStatus+researchStatus+rallyStatus)||line('No alliance construction, research, or deployments underway.'))+card('Network progress',summary+line(levelInfo.n===30?'Maximum level':levelInfo.remaining+' / '+threshold(levelInfo.n)+' XP')+'<progress value="'+levelInfo.remaining+'" max="'+threshold(levelInfo.n)+'"></progress>'+line(hex(g.announcement||'No announcement posted.'))+button('donate','Donate 80 Parts · 55 Data · 5 Cells'));
+   if(page==='home')body=commandDistrict(g,now)+card('Active operations',(buildingStatus+researchStatus+rallyStatus)||line('No alliance construction, research, or deployments underway.'))+card('Network progress',summary+line(levelInfo.n===30?'Maximum level':levelInfo.remaining+' / '+threshold(levelInfo.n)+' XP')+'<progress value="'+levelInfo.remaining+'" max="'+threshold(levelInfo.n)+'"></progress>'+line(hex(g.announcement||'No announcement posted.')));
    if(page==='members'){
     body=card('Roster · '+Object.keys(g.members).length+'/'+capacity(g),Object.entries(g.members).sort((a,b)=>b[1].rank-a[1].rank).map(([id,m])=>
      '<div class="ac-row"><b>'+hex(actorName(id))+'</b>'+line('R'+m.rank+' '+ranks[m.rank-1]+' · '+m.points+' contribution'+(now-m.last>day*2?' · Inactive':' · Active'))+
@@ -627,7 +627,7 @@ const allianceCommand = (() => {
    if(page==='rankings')body=card('Member contributions',Object.entries(g.members).sort((a,b)=>b[1].points-a[1].points).map(([id,m],i)=>line((i+1)+'. '+hex(actorName(id))+' · '+m.points)).join(''),11);
    if(page==='chat')body=card('Alliance chat',g.chat.map(row=>line('<b>'+hex(actorName(row.actor))+'</b> · '+hex(row.message))).join('')+data('message','Message')+button('chat','Send'),9);
   }
-  return '<section class="ac">'+header+(page!=='home'?button('page','‹ Overview','home'):'')+body+'</section>';
+  return '<section class="ac'+(g&&page==='home'?' ac-overview':'')+'">'+header+(page!=='home'?button('page','‹ Overview','home'):'')+body+'</section>';
  }
  function canMaxTestAlliance(){
   const g=guild();

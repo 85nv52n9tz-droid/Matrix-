@@ -135,6 +135,22 @@ const { chromium }=require('playwright');
  assert.equal(await district.locator('button').count(),11);
  assert.equal((await page.request.get(new URL('assets/alliance-command/command-district.webp',page.url()).href)).ok(),true);
  assert.equal(await district.locator('button img').count(),0);
+ assert.equal(await page.locator('.ac-overview button[data-ac=donate]').count(),0);
+ const phoneLayout=await district.evaluate(el=>{
+  const deck=document.getElementById('deck');
+  const rect=el.getBoundingClientRect();
+  return {asset:el.querySelector('img').currentSrc,fullHeight:rect.height>=deck.clientHeight-1,
+   noHorizontalOverflow:deck.scrollWidth<=deck.clientWidth+1,
+   labelsInside:[...el.querySelectorAll('button')].every(button=>{
+    const bounds=button.getBoundingClientRect();
+    return bounds.left>=rect.left&&bounds.right<=rect.right;
+   })};
+ });
+ assert.match(phoneLayout.asset,/command-district-portrait\.webp$/);
+ assert.equal(phoneLayout.fullHeight,true);
+ assert.equal(phoneLayout.noHorizontalOverflow,true);
+ assert.equal(phoneLayout.labelsInside,true);
+
  assert.match(await district.locator('[data-ac-value="territory"]').textContent(),/Command HQ/);
  await page.evaluate(()=>{
   const state=save.allianceCommand,g=state.guilds[state.id],end=Date.now()+60000;
