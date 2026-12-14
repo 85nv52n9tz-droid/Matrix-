@@ -59,6 +59,7 @@ await p.evaluate(()=>{
  const strong=central.find(t=>t.worldKind==='stronghold');
  const strongStart=Date.UTC(2026,0,1);
  check(w.eventClock(strong,strongStart).open&&!w.eventClock(strong,strongStart+3*3600000).open,'stronghold shield schedule');
+ changeMapLayer('warzone');
  const initialBeacons=n.beacons.slice();
  n.beacons=Array.from({length:4},(_,i)=>({id:200+i,kind:'beacon',x:point.x-250,y:point.y,hp:240,level:1,buildEnd:now+60000}));
  check(w.issue('beacon',{x:point.x+280,y:point.y}).includes('capacity'),'pending beacons count against capacity');

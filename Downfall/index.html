@@ -3778,8 +3778,8 @@ body:has(#world:not([hidden])) #toast{bottom:calc(var(--map-nav) + 14px + env(sa
 </style>
 <link rel="stylesheet" href="neon-theme.css?v=blackglass-archives-1">
 <link rel="stylesheet" href="alliance-command.css?v=2.0.0">
-<script src="alliance-world.js?v=2.0.0"></script>
-<script src="alliance-command.js?v=2.0.0"></script>
+<script src="alliance-world.js?v=2.0.1"></script>
+<script src="alliance-command.js?v=2.0.1"></script>
 <script src="cyberverse-hq.js?v=continuous-orbits-8"></script>
 </head>
 <body class="world-open">
@@ -5040,6 +5040,7 @@ function showSectorBrief(index,layer=mapLayer){
 function changeMapLayer(next){
  if(next!=='city'&&next!=='warzone')return false;
  if(next===mapLayer)return true;
+ if(next==='city'){allianceCommand.cancelPlacement();allianceWorld.cancelPlacement();}
  const cameras=allianceWorld.state().cameras;
  cameras[mapLayer]={x:view.x,y:view.y,z:view.z,selected:selected?.id||null};
  save[layerKey(mapLayer)]={...player};
@@ -5454,7 +5455,7 @@ function release(e){
  const p=mapPoint(relative(e)),sector=sectorIndex(p.x,p.y);
  const tapPoint=relative(e);
  if(mapLayer==='warzone'){allianceWorld.tap(tapPoint);return;}
- if(allianceCommand.inspectAt(tapPoint))return;
+
  if(mapLayer==='alliance'){openTerritoryDistrict(territoryDistrictAt(p.x,p.y),tapPoint);return;}
  const available=visibleNodes();
  const node=[realmHome(mapLayer),...available].filter(n=>mapSiteHit(n,tapPoint))
@@ -5646,7 +5647,7 @@ function setDestination(node){
 }
 function updateMapStatus(){
  $('warzoneMenu').hidden=mapLayer!=='warzone';
- $('alliancePlace').hidden=$('allianceCancel').hidden=!allianceCommand.hasPlacement()||mapLayer==='warzone';
+ $('alliancePlace').hidden=$('allianceCancel').hidden=!allianceCommand.hasPlacement()||mapLayer!=='warzone';
  if(mapLayer==='warzone'){
   $('world').dataset.realm=mapLayer;$('cityMap').setAttribute('aria-pressed','false');$('allianceMap').setAttribute('aria-pressed','true');
   $('scanButton').hidden=true;$('soloTerminalButton').hidden=true;panelTitle(allianceWorld.name,'Territorial warfare');allianceWorld.status();return;
@@ -5654,7 +5655,7 @@ function updateMapStatus(){
  const center=mapLayer==='alliance'?territoryDistrictAt(view.x,view.y):sectorIndex(view.x,view.y),district=mapLayer==='alliance'?territorySites[center].name:sectorLabel(center),gate=sectorLock(center);
  const meridian=mapLayer==='city'&&!prestigeMapReady;
  const siteName=selected&&(mapLayer==='city'?mapLandmarkName(selected):selected.name);
- const text=allianceCommand.placementHint()||(gate?(meridian?'District locked':gate)+' · Tap for intel':selected?(route?'En route to '+siteName:(near(selected)?'At ':'Target: ')+siteName):route?'Traveling · Tap to change route':'Drag to pan · Tap a node');
+ const text=(gate?(meridian?'District locked':gate)+' · Tap for intel':selected?(route?'En route to '+siteName:(near(selected)?'At ':'Target: ')+siteName):route?'Traveling · Tap to change route':'Drag to pan · Tap a node');
  $('world').dataset.realm=mapLayer;
  $('cityMap').setAttribute('aria-pressed',mapLayer==='city');$('allianceMap').setAttribute('aria-pressed',mapLayer==='alliance');$('pvpMap').setAttribute('aria-pressed',mapLayer==='pvp');
  $('frontierTools').hidden=mapLayer!=='pvp';
@@ -5669,7 +5670,7 @@ function updateMapStatus(){
   const caption=operation?operation.label+' · '+queueClock(operation):(gate?'District locked':'')||'Tap a district to manage its relay';
   $('mapStatus').hidden=false;$('mapStatus').textContent=caption;$('mapAction').hidden=true;return;
  }
- const status=$('mapStatus');status.hidden=!allianceCommand.hasPlacement()&&!gate&&!selected&&!route;
+ const status=$('mapStatus');status.hidden=!gate&&!selected&&!route;
  if(status.textContent!==text)status.textContent=text;
  $('mapAction').hidden=!selected||!!route;
  const action=selected?.ally||selected?.id===allianceBase.id?'Reinforce':selected?.scout?'Intercept signal':selected?.base?'Enter HQ':selected?.facility?'Facility':selected?.stock?'Mine Crypto':'Open target';
@@ -6078,7 +6079,7 @@ function renderMap(now){
   if(mapLayer==='alliance'){drawDistrictTerritory(now,wallTime);updateMapStatus();requestAnimationFrame(renderMap);return;}
   const sites=[realmHome(mapLayer),...visibleNodes()];
   drawTerrain(origin,sites,now);
-  allianceCommand.draw(now);
+
   ctx.save();
   if(illustratedCity)clipMeridianHq();
   if(route){
@@ -9896,7 +9897,7 @@ function dispatchAttack(node,automatic=false){
   const displayed={...roster};applyBriefFormation(node,briefFormation);
   if(bots.some(b=>displayed[b.id]!==roster[b.id])){renderBattle(node);return;}
  }
- if(dispatchingStage&&(layerOf(node)!=='city'||node.ally||node.base||node.facility&&holdStatus(node)))return;
+ if(dispatchingStage&&(layerOf(node)!=='warzone'||node.ally||node.base||node.facility&&holdStatus(node)))return;
  if(node&&(node.ally||node.id===allianceBase.id||node.id===pvpBase.id)){sendReinforcement(node);return;}
  if(node?.facility&&holdStatus(node)){if(claimHold(node))renderBattle(node);return;}
  if(!node||soloPatrolCleared(node)||!node.stock&&(!usableHero(briefHero)||heroById(briefHero)?.type!==packetType)||!node.stock&&(!soloToolsReady(node)||!targetScan(nodeScanKey(node)))||save.fieldAssembly?.target===node.id||locked(node)||node.rally&&(!rallyStaging()?.intel||!selectedRallyPlan()||rallyStaging().readyAt>Date.now())||marchPoolFull(marchPool(node))||save.marches.some(m=>m.id===node.id)||gatherSiteDepleted(node)||!rosterSize())return;
@@ -14368,7 +14369,7 @@ const previousStamp=save.stamp;
 const firstCompletion=progressTo(Date.now());
 if(firstCompletion.length){notice(firstCompletion.join(' · '));incoming('HQ report',firstCompletion.join(' · '));}
 else if(Date.now()-previousStamp>120000&&facilities.some(f=>production(f)>0))notice('Your crew kept producing resources while you were away.');
-persist();resize();frameMapHome();
+allianceCommand.migrateTerritory(Date.now());persist();resize();frameMapHome();
 const initialCamera=allianceWorld.state().cameras.city;
 if(initialCamera){Object.assign(view,{x:initialCamera.x,y:initialCamera.y,z:initialCamera.z});selected=initialCamera.selected?siteById(initialCamera.selected):null;homeFraming=false;constrainView();}
 updateMapStatus();if((prestigeTest&&!existing)||save.prestigeArrival){delete save.prestigeArrival;persist();openMainTab('hideout');}if(save.classId)$('gameNavigation').hidden=screen==='map';resize();maybeShowScanBrief();sync();

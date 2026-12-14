@@ -1,6 +1,6 @@
 /* VICE Alliance Command. The campaign stores one local world per player. */
 const allianceCommand = (() => {
- const version='2.0.0', playerId='operator', hour=3600000, day=24*hour;
+ const version='2.0.1', playerId='operator', hour=3600000, day=24*hour;
  const ranks=['Recruit','Runner','Specialist','Executor','Director'];
  const defaults={invite:3,review:3,manage:4,announce:3,research:3,build:3,war:3};
  const colours=['#67e8f9','#b9a1ff','#8ef4b3','#ffd187'];
@@ -11,7 +11,7 @@ const allianceCommand = (() => {
   extractor:['Extraction Facility',7,160,165,54,6,0,6],relay:['Network Relay',8,165,190,64,7,310,7]
  };
  const buildingPurpose={
-  nexus:'Anchors your territory. Other structures must connect to this network to work.',
+  nexus:'Anchors your Alliance World territory. Other structures must connect to this network to work.',
   beacon:'Extends territory into new ground so you can place other structures farther from the Nexus. It grants no direct resource or combat boost.',
   vault:'Adds 3.5% to HQ resource production.',
   grid:'Adds 10% virus defence and strengthens alliance structures against raids.',
@@ -72,16 +72,36 @@ const allianceCommand = (() => {
  const researched=(g,metric)=>technology.reduce((value,[id,,,key,amount])=>value+(key===metric?(g.tech[id]||0)*amount:0),0);
  function capacity(g){return 5+Math.floor(rankOf(g).n/2)+researched(g,'capacity');}
  function connectivity(g){
-  const online=g.structures.filter(b=>b.ready&&b.hp>0),root=online.find(b=>b.type==='nexus');
-  const connected=new Set(root?[root.id]:[]);
-  const range=b=>buildings[b.type][6]*(1+researched(g,'range'));
-  for(let grew=true;grew;){
-   grew=false;
-   for(const b of online)if(!connected.has(b.id)&&online.some(a=>connected.has(a.id)&&range(a)>0&&Math.hypot(a.x-b.x,a.y-b.y)<=range(a))){
-    connected.add(b.id);grew=true;
+  const id=Object.keys(state().guilds).find(key=>state().guilds[key]===g);
+  return new Set(g.structures.filter(b=>b.layer==='warzone'&&!b.stored&&b.ready&&b.hp>0&&allianceWorld.coversPoint(b,id)).map(b=>b.id));
+ }
+ function migrateTerritory(now){
+  const s=state();if(s.worldOnlyTerritory)return;
+  s.worldOnlyTerritory=true;
+  let moved=0;
+  for(const [id,g] of Object.entries(s.guilds)){
+   for(const b of [...g.structures]){
+    if(b.layer==='warzone')continue;
+    if(id===s.id)for(const stage of stages().filter(x=>x.building===b.id)){
+     if(stage.status==='engaged')stage.recall=true;
+     else if(stage.status!=='returning')recallStage(stage.id,now);
+    }
+    const remaining=b.ready?0:Math.max(0,b.end-now);
+    if(b.type==='nexus'||b.type==='beacon'){
+     if(id===s.id)returnUnits(b);
+     for(const [agentId,count] of Object.entries(g.npcDefenders||{}))if(s.agents?.[agentId])s.agents[agentId].units+=count;
+     g.npcDefenders={};
+     allianceWorld.storeLegacy(id,b,remaining);
+     g.structures=g.structures.filter(x=>x!==b);
+     delete g.help['structure:'+b.id];
+    }else{
+     b.stored=true;b.remaining=remaining;delete b.x;delete b.y;
+     delete g.help['structure:'+b.id];
+    }
+    if(id===s.id)moved++;
    }
   }
-  return connected;
+  if(moved)notify('Alliance buildings ready to redeploy','Open Alliance → Territory to place your recovered structures in Alliance World. Construction resumes when a structure is placed.');
  }
  const online=(g,type)=>g.structures.some(b=>b.type===type&&connectivity(g).has(b.id));
  function bonus(metric){
@@ -225,29 +245,25 @@ const allianceCommand = (() => {
   if(who===playerId)state().credits+=4;
   gain(g,who,3,'activity',at);return true;
  }
- function placementIssue(g,type,p){
-  if(!g||!buildings[type])return 'Choose a structure in Alliance Territory.';
-  if(!p||!Number.isFinite(p.x)||!Number.isFinite(p.y)||p.x<70||p.y<70||p.x>worldW-70||p.y>worldH-70)return 'Move away from the map edge.';
-  if(sectorLock(sectorIndex(p.x,p.y),'city'))return 'Choose a district you have unlocked.';
-  if(rankOf(g).n<buildings[type][1])return 'Requires alliance level '+buildings[type][1]+'.';
-  if(g.funds<buildings[type][3]||g.materials<buildings[type][4])return 'Requires '+buildings[type][3]+' Funds and '+buildings[type][4]+' Network Materials.';
-  if([hideout,...nodes.filter(n=>layerOf(n)==='city')].some(site=>Math.hypot(site.x-p.x,site.y-p.y)<65))return 'Move farther from HQ or the nearby map target.';
-  if(Object.values(state().guilds).some(other=>other.structures.some(b=>b.hp>0&&Math.hypot(b.x-p.x,b.y-p.y)<
-   (other===g?100:Math.max(100,buildings[b.type][6]+buildings[type][6]+40)))))return 'Too close to another alliance structure or its territory.';
-  if(type==='nexus')return g.structures.some(b=>b.type==='nexus'&&b.hp>0)?'Your alliance already has a Command Nexus.':'';
-  const connected=connectivity(g);
-  if(!connected.size)return 'Your Command Nexus must finish construction first.';
-  if(g.structures.length>=3+rankOf(g).n)return 'Structure limit reached. Raise your alliance level.';
-  return g.structures.some(b=>connected.has(b.id)&&Math.hypot(b.x-p.x,b.y-p.y)<=buildings[b.type][6]*(1+researched(g,'range')))?'':'Move the crosshair inside the coverage of a connected structure.';
+ const storedSupport=(g,type)=>g?.structures.find(b=>b.stored&&b.type===type);
+ function placementIssue(g,type,p,who=playerId){
+  if(mapLayer!=='warzone')return 'Alliance construction is available only in Alliance World.';
+  if(!g||!buildings[type]||['nexus','beacon'].includes(type)||!has(g,'build',who))return 'Choose an eligible support building in Alliance Territory.';
+  if(rankOf(g).n<buildings[type][1]&&!storedSupport(g,type))return 'Requires alliance level '+buildings[type][1]+'.';
+  if(!storedSupport(g,type)&&(g.funds<buildings[type][3]||g.materials<buildings[type][4]))return 'Requires '+buildings[type][3]+' Funds and '+buildings[type][4]+' Network Materials.';
+  if(g.structures.filter(b=>!b.stored).length>=3+rankOf(g).n)return 'Support building limit reached. Raise your alliance level.';
+  return allianceWorld.supportPlacementIssue(p);
  }
  function place(g,type,p,who,at){
-  if(!has(g,'build',who)||placementIssue(g,type,p))return false;
-  const [label,,hp,funds,materials,minutes]=buildings[type];
-  if(g.funds<funds||g.materials<materials)return false;
-  g.funds-=funds;g.materials-=materials;
-  const id=++state().seq,end=at+minutes*60000;
-  g.structures.push({id,type,x:p.x,y:p.y,hp,ready:false,end,garrison:[],builder:who});
-  g.help['structure:'+id]={owner:'structure',target:id,key:'structure:'+id,label,expires:end,helpers:{},count:0};
+  if(placementIssue(g,type,p,who))return false;
+  const [label,,hp,funds,materials,minutes]=buildings[type],stored=storedSupport(g,type);
+  if(!stored){g.funds-=funds;g.materials-=materials;}
+  const b=stored||{id:++state().seq,type,hp,ready:false,garrison:[],builder:who};
+  const remaining=stored?b.remaining:minutes*60000;
+  Object.assign(b,{x:p.x,y:p.y,layer:'warzone',stored:false,end:at+remaining,ready:remaining===0});
+  delete b.remaining;
+  if(!stored)g.structures.push(b);
+  if(!b.ready)g.help['structure:'+b.id]={owner:'structure',target:b.id,key:'structure:'+b.id,label,expires:b.end,helpers:{},count:0};
   return true;
  }
  function reinforce(g,b,take){
@@ -326,17 +342,6 @@ const allianceCommand = (() => {
  }
  function simulate(g,agent,at){
   const m=member(g,agent.id);
-  const anchor=g.structures.find(b=>b.ready&&b.hp>0&&b.type==='nexus');
-  if(anchor&&agent.units>=4&&!g.npcDefenders?.[agent.id]&&agent.hq>=3){
-   g.npcDefenders??={};g.npcDefenders[agent.id]=2;agent.units-=2;
-   agent.home={x:anchor.x,y:anchor.y};
-  }
-  if(anchor&&agent.hq>=4&&has(g,'build',agent.id)&&!g.structures.some(b=>b.type==='beacon'&&b.hp>0)){
-   for(let j=0;j<8;j++){
-    const theta=j*Math.PI/4;
-    if(place(g,'beacon',{x:anchor.x+240*Math.cos(theta),y:anchor.y+240*Math.sin(theta)},agent.id,at))break;
-   }
-  }
   if(agent.job&&agent.job.end<=at){
    const job=agent.job;agent.job=null;
    if(job.type==='train'){agent.units++;gain(g,agent.id,3,'activity',job.end);}
@@ -370,6 +375,7 @@ const allianceCommand = (() => {
  }
  function tick(now){
   initialize();
+  migrateTerritory(now);
   const s=state();
   if(advanceStages(now)){persist();if(screen==='marches')render();}
   if(now-s.last<15000)return;
@@ -393,10 +399,10 @@ const allianceCommand = (() => {
      else if(!g.requests[agent.id]){g.requests[agent.id]=at;if(Object.keys(g.requests).length===1)notify('Alliance application',agent.name+' applied.');}
     }
    }
-   for(const b of g.structures)if(!b.ready&&b.end<=now){b.ready=true;gain(g,b.builder||playerId,24,'territory',b.end);report(g,buildings[b.type][0]+' online',b.end);}
+   for(const b of g.structures)if(!b.stored&&!b.ready&&b.end<=now){b.ready=true;gain(g,b.builder||playerId,24,'territory',b.end);report(g,buildings[b.type][0]+' online',b.end);}
    if(g.research?.end<=now){const job=g.research;g.tech[job.id]=job.rank;g.research=null;gain(g,playerId,30,'activity',job.end);notify('Alliance research complete',technology.find(t=>t[0]===job.id)[1]);}
    if(g.rally?.end<=now)completeRally(g,g.rally.end);
-   const target=g.structures.find(b=>b.ready&&b.hp>0);
+   const target=g.structures.find(b=>connectivity(g).has(b.id));
    if(target&&g.nextRaid<=now){fight(g,target,now);g.nextRaid=now+hour*(online(g,'grid')?8:5);}
    const active=new Set(personalJobs().map(([kind,job])=>jobKey(kind,job)));
    for(const [key,request] of Object.entries(g.help))if(request.expires<now-day||request.owner===playerId&&!active.has(key))delete g.help[key];
@@ -469,13 +475,13 @@ const allianceCommand = (() => {
      case 'research-node':if(technology.some(row=>row[0]===v))treeNode=v;break;
      case 'priority':if(has(g,'research')&&technology.some(row=>row[0]===v))g.priority=v;break;
      case 'research':if(!startResearch(g,v,playerId,now))notice('Research requirements are unmet.');break;
-     case 'place':if(has(g,'build')&&buildings[v]&&rankOf(g).n>=buildings[v][1]){placement=v;switchScreen('map');}break;
+     case 'place':if(has(g,'build')&&buildings[v]){switchScreen('map');changeMapLayer('warzone');if(v==='nexus'||v==='beacon')allianceWorld.beginPlacement(v==='nexus'?'hq':'beacon');else{allianceWorld.cancelPlacement();placement=v;}}break;
      case 'inspect':{
-      const b=g.structures.find(x=>String(x.id)===v);if(b)inspect(b);break;
+      const b=g.structures.find(x=>String(x.id)===v);if(b&&!b.stored){switchScreen('map');changeMapLayer('warzone');inspect(b);}break;
      }
      case 'focus':case 'repair':case 'garrison':case 'recall':{
       const b=g.structures.find(x=>String(x.id)===v);if(!b)break;
-      if(d.ac==='focus'){switchScreen('map');follow=false;view.x=b.x;view.y=b.y;}
+      if(d.ac==='focus'&&!b.stored){switchScreen('map');changeMapLayer('warzone');follow=false;view.x=b.x;view.y=b.y;}
       if(d.ac==='repair'&&has(g,'build')&&b.hp<buildings[b.type][2]&&g.funds>=30){g.funds-=30;b.hp=Math.min(buildings[b.type][2],b.hp+100);}
       if(d.ac==='garrison'){const virus=bots.find(a=>readyVirusTiers(a).some(Boolean));if(virus)reinforce(g,b,virus.id);}
       if(d.ac==='recall')returnUnits(b);
@@ -545,6 +551,7 @@ const allianceCommand = (() => {
  function commandDistrict(g,now){
   const level=rankOf(g).n;
   const work=g.structures.filter(b=>!b.ready).map(b=>({id:constructionLandmarks[b.type],name:buildings[b.type][0],end:b.end}));
+  for(const job of allianceWorld.buildingJobs())work.push({id:'territory',...job});
   if(g.research)work.push({id:'research',name:technology.find(t=>t[0]===g.research.id)?.[1]||'Research',end:g.research.end});
   if(g.rally)work.push({id:'war',name:'Rally to '+rallyTarget(g.rally),end:g.rally.end});
   work.sort((a,b)=>a.end-b.end);
@@ -573,7 +580,7 @@ const allianceCommand = (() => {
    const summary=line(s.credits+' Credits · '+g.funds+' Funds · '+g.materials+' Network Materials');
    const researchName=g.research?technology.find(t=>t[0]===g.research.id)?.[1]||'Alliance research':'';
    const rallyStatus=g.rally?line('<b>'+hex(g.rally.event?events[g.rally.event][0]:'Rally')+'</b> · '+hex(rallyTarget(g.rally))+' · '+countdown(g.rally.end,now)):'';
-   const buildingStatus=g.structures.filter(b=>!b.ready).map(b=>line('<b>'+buildings[b.type][0]+'</b> · Building · '+countdown(b.end,now))).join('');
+   const buildingStatus=g.structures.filter(b=>!b.stored&&!b.ready).map(b=>line('<b>'+buildings[b.type][0]+'</b> · Building · '+countdown(b.end,now))).join('')+allianceWorld.buildingJobs().map(job=>line('<b>'+job.name+'</b> · '+countdown(job.end,now))).join('');
    const researchStatus=g.research?line('<b>'+hex(researchName)+'</b> · Rank '+g.research.rank+' · '+countdown(g.research.end,now)):'';
    if(page==='home')body=commandDistrict(g,now)+card('Active operations',(buildingStatus+researchStatus+rallyStatus)||line('No alliance construction, research, or deployments underway.'))+card('Network progress',summary+line(levelInfo.n===30?'Maximum level':levelInfo.remaining+' / '+threshold(levelInfo.n)+' XP')+'<progress value="'+levelInfo.remaining+'" max="'+threshold(levelInfo.n)+'"></progress>'+line(hex(g.announcement||'No announcement posted.')));
    if(page==='members'){
@@ -592,12 +599,12 @@ const allianceCommand = (() => {
    if(page==='research')body=renderTechTree(g,levelInfo,researchStatus,summary);
    if(page==='territory'){
     const connected=connectivity(g);
-    body=card('Territory network',summary+line('Build a Nexus, extend its coverage with Beacons, then add connected buildings for production, research, mining, and defence bonuses.'),7);
-     body+=g.structures.map(b=>card(buildings[b.type][0],line(b.hp+' integrity · '+(!b.ready?'Building · '+countdown(b.end,now):connected.has(b.id)?'Connected and active':b.hp?'Disconnected · Bonuses inactive':'Destroyed'))+line(buildingPurpose[b.type])+
-     button('focus','Show on map',b.id)+button('inspect','Inspect / stage squad',b.id)+button('repair','Repair',b.id,!has(g,'build')||b.hp>=buildings[b.type][2])+
+    body=card('Territory network',summary+line('Establish your Alliance HQ and Supply Beacons in Alliance World, then add support buildings within their connected coverage.')+allianceWorld.buildOverview(),7);
+     body+=g.structures.map(b=>card(buildings[b.type][0],line(b.hp+' integrity · '+(b.stored?'Recovered · Ready to redeploy':!b.ready?'Building · '+countdown(b.end,now):connected.has(b.id)?'Connected and active':b.hp?'Disconnected · Bonuses inactive':'Destroyed'))+line(buildingPurpose[b.type])+
+     (b.stored?'':button('focus','Show on map',b.id)+button('inspect','Inspect / stage squad',b.id)+button('repair','Repair',b.id,!has(g,'build')||b.hp>=buildings[b.type][2]))+
      (b.garrison.length?button('recall','Recall units',b.id):button('garrison','Reinforce',b.id,!connected.has(b.id))),buildings[b.type][7])).join('');
-    body+=Object.entries(buildings).map(([id,[label,unlock,,funds,materials,,,i]])=>card(label,line(buildingPurpose[id])+
-     (levelInfo.n<unlock?line('Unlocks at alliance level '+unlock):line(funds+' Funds · '+materials+' Materials')+
+    body+=Object.entries(buildings).map(([id,[label,unlock,,funds,materials,,,i]])=>card(id==='nexus'?'Alliance HQ':id==='beacon'?'Supply Beacon':label,line(buildingPurpose[id])+
+     (id==='nexus'||id==='beacon'?button('place','Place in Alliance World',id,!has(g,'build')):levelInfo.n<unlock&&!storedSupport(g,id)?line('Unlocks at alliance level '+unlock):line(storedSupport(g,id)?'Recovered · No placement cost':funds+' Funds · '+materials+' Materials')+
       (has(g,'build')?button('place','Place on map',id):'')),i)).join('');
    }
    if(page==='shop')body=card('Alliance credits',summary+line('Stock refreshes in '+timer(ends('day',now),now)))+stock.filter(([, ,l])=>levelInfo.n>=l).map(([id,label,,cost,items,max])=>{
@@ -652,8 +659,8 @@ const allianceCommand = (() => {
   return true;
  }
  function stages(){return state().stages??=[];}
- function stageBuilding(stage){return guild()?.structures.find(b=>b.id===stage.building);}
- function canStage(b){const g=guild();return Boolean(g&&member(g)&&b&&connectivity(g).has(b.id));}
+ function stageBuilding(stage){return guild()?.structures.find(b=>b.id===stage.building&&!b.stored);}
+ function canStage(b){const g=guild();return Boolean(g&&member(g)&&b&&allianceWorld.deployed()&&connectivity(g).has(b.id));}
  function selectStage(id){return stages().find(x=>String(x.id)===id&&x.status==='ready'&&canStage(stageBuilding(x))&&x.garrison.length);}
  function sendStage(b,fields,now){
   if(!canStage(b)||stages().length>=3){notice('A connected building and an open staging slot are required.');return false;}
@@ -664,9 +671,9 @@ const allianceCommand = (() => {
   }
   const garrison=virusTierSquad(Object.fromEntries(bots.map((v,i)=>[v.id,counts[i]])));
   for(const row of garrison)changeReadyVirusTier(bots.find(v=>v.id===row.id),row.tier,-row.count);
-  const path=itinerary({x:b.x,y:b.y,layer:'city'});
+  const path=itinerary({x:b.x,y:b.y,layer:'warzone'});
   const end=now+heroTravel(fields.hero,marchTravelTime(path.length));
-  stages().push({id:++state().seq,building:b.id,hero:fields.hero,garrison,status:'outbound',start:now,end,...path});
+  stages().push({id:++state().seq,building:b.id,layer:'warzone',hero:fields.hero,garrison,status:'outbound',start:now,end,...path});
   notice('Forward squad dispatched to '+buildings[b.type][0]+'.');
   return true;
  }
@@ -675,7 +682,7 @@ const allianceCommand = (() => {
   if(!stage||stage.status==='returning')return false;
   if(stage.status==='engaged'){stage.recall=true;notice('Squad will return to HQ after its operation.');return true;}
   const point=stagePoint(stage,now)||stage.stops.at(-1);
-  const path=itinerary(realmHome('city'),point);
+  const path=itinerary(realmHome(stage.layer||'city'),point);
   Object.assign(stage,path,{status:'returning',start:now,end:now+heroTravel(stage.hero,marchTravelTime(path.length))});
   notice('Forward station cleared. Squad returning to HQ.');
   return true;
@@ -711,7 +718,7 @@ const allianceCommand = (() => {
   return true;
  }
  function stageOptions(node){
-  if(layerOf(node)!=='city')return '';
+  if(layerOf(node)!=='warzone')return '';
   const options=stages().filter(x=>selectStage(String(x.id))&&heroById(x.hero)?.type===(node.stock?'mining':'attack'));
   return options.length?'<section class="ac-card"><h3>Deploy forward squad</h3>'+options.map(x=>'<button data-forward-deploy="'+x.id+'">'+hex(heroById(x.hero).name)+' · '+buildings[stageBuilding(x).type][0]+'</button>').join('')+'</section>':'';
  }
@@ -756,9 +763,9 @@ const allianceCommand = (() => {
   if(form)form.onsubmit=e=>{e.preventDefault();if(sendStage(b,Object.fromEntries(new FormData(form)),Date.now())){persist();dialog.close();if(screen!=='map')render();}};
  }
  function inspectAt(point){
-  if(placement||mapLayer!=='city')return false;
+  if(placement||mapLayer!=='warzone')return false;
   const g=guild();
-  const hit=g?.structures.map(b=>{
+  const hit=g?.structures.filter(b=>!b.stored&&b.layer==='warzone').map(b=>{
    const p=screenPoint(b),size=structureSize();
    return {b,distance:Math.hypot(point.x-p.x,point.y-(p.y-size*.20))};
   }).sort((a,b)=>a.distance-b.distance)[0];
@@ -766,30 +773,23 @@ const allianceCommand = (() => {
   inspect(hit.b);return true;
  }
  function structureSize(){return Math.max(28,Math.min(96,109*mapScale()));}
- function confirmPlacement(){
+ function confirmPlacement(point=view){
   const g=guild();if(!g||!placement)return;
   if(!has(g,'build')){notice('Your alliance rank cannot place structures.');return;}
-  const issue=placementIssue(g,placement,view);
+  const issue=placementIssue(g,placement,point);
   if(issue){notice(issue);return;}
-  if(!place(g,placement,view,playerId,Date.now()))return;
+  if(!place(g,placement,point,playerId,Date.now()))return;
   const label=buildings[placement][0];placement='';persist();render();notice(label+' construction started. Track it in Alliance Overview.');
  }
  const sprites={};
  function draw(now){
-  if(mapLayer!=='city')return;
+  if(mapLayer!=='warzone')return;
   const g=guild();if(!g&&!placement)return;
   const scale=mapScale();
   ctx.save();
   if(g){
    const connected=connectivity(g);
-   for(const b of g.structures){
-    const p=screenPoint(b),radius=buildings[b.type][6]*(1+researched(g,'range'))*scale;
-    if(radius&&connected.has(b.id)){
-     ctx.beginPath();ctx.ellipse(p.x,p.y,radius,radius*mapVerticalRatio(),0,0,Math.PI*2);ctx.fillStyle=g.colour+'16';ctx.fill();
-     ctx.setLineDash([6,7]);ctx.lineDashOffset=-now/125;ctx.strokeStyle=g.colour+'98';ctx.stroke();ctx.setLineDash([]);
-    }
-   }
-   for(const b of g.structures){
+   for(const b of g.structures.filter(b=>!b.stored&&b.layer==='warzone')){
     const {x,y}=screenPoint(b),key=buildings[b.type][7],size=structureSize();
     if(!sprites[key]){sprites[key]=new Image();sprites[key].src='assets/alliance-command/'+key+'.webp';}
     ctx.globalAlpha=!b.hp?.25:!b.ready?.50:connected.has(b.id)?1:.42;
@@ -804,7 +804,7 @@ const allianceCommand = (() => {
    }
   }
   ctx.globalAlpha=1;
-  for(const stage of stages()){
+  for(const stage of stages().filter(s=>s.layer==='warzone')){
    const current=stagePoint(stage,Date.now());
    if(!current)continue;
    const p=screenPoint(current);
@@ -817,6 +817,6 @@ const allianceCommand = (() => {
   }
   ctx.restore();
  }
- return {worldAccess:()=>({id:state().id,guilds:state().guilds,agents:state().agents,donate,gainFor:gain,level:g=>rankOf(g).n,rewardCredits:n=>{state().credits+=n;},gain:(amount,kind,at)=>{const g=guild();if(g)gain(g,playerId,amount,kind,at);}}),useTestCache,canMaxTestAlliance,maxTestAlliance,joined:()=>Boolean(guild()),open,back,action,renderHub,tick,bonus,activity,reserved,stages,stageBuilding,sendStage,stageOptions,stageRows,selectStage,launchStage,finishStage,recallStage,inspectAt,draw,hasPlacement:()=>Boolean(placement),confirmPlacement,placementHint:()=>placement?(placementIssue(guild(),placement,view)||'Ready to place '+buildings[placement][0]+'.'):'',
+ return {worldAccess:()=>({id:state().id,guilds:state().guilds,agents:state().agents,supports:g=>g?.structures.filter(b=>!b.stored&&b.layer==='warzone')||[],donate,gainFor:gain,level:g=>rankOf(g).n,rewardCredits:n=>{state().credits+=n;},gain:(amount,kind,at)=>{const g=guild();if(g)gain(g,playerId,amount,kind,at);}}),useTestCache,canMaxTestAlliance,maxTestAlliance,joined:()=>Boolean(guild()),open,back,action,renderHub,tick,bonus,activity,reserved,stages,stageBuilding,sendStage,stageOptions,stageRows,selectStage,launchStage,finishStage,recallStage,inspectAt,draw,migrateTerritory,hasPlacement:()=>Boolean(placement),confirmPlacement,placementHint:()=>placement?(placementIssue(guild(),placement,view)||'Ready to place '+buildings[placement][0]+'.'):'',
   cancelPlacement:()=>{placement='';}};
 })();

@@ -1,5 +1,9 @@
 # VICE changelog
 
+## Alliance World 2.0.1
+
+- Moved all alliance construction and forward stations to Alliance World. Existing solo structures can be redeployed with their paid work preserved.
+
 ## Alliance World 2.0.0
 
 - Added a persistent Alliance World map beside the campaign map, with independent camera and zoom.

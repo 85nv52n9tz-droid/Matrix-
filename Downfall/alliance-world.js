@@ -36,8 +36,52 @@ const allianceWorld=(()=>{
  const capacity=n=>n?.hq?capacities[n.hq.level-1]:0;
  const used=n=>n.beacons.filter(b=>b.hp>0).length;
  const occupied=(n,p,kind)=>all(n).some(b=>b.hp>0&&distance(b,p)<(kind==='hq'?580:95));
+ function storeLegacy(id,b,remaining){
+  const n=network(id),kind=b.type==='nexus'?'hq':'beacon',g=team(id);
+  if(kind==='hq'&&(n.hq||n.recovered?.hq?.length)){g.funds+=120;g.materials+=40;return;}
+  n.recovered??={hq:[],beacon:[]};
+  n.recovered[kind].push({remaining,hp:b.hp});
+ }
+ function supportPlacementIssue(p){
+  if(mapLayer!==layer)return 'Alliance construction is available only in Alliance World.';
+  const n=network();
+  if(!p||!Number.isFinite(p.x)||!Number.isFinite(p.y)||p.x<80||p.x>worldW-80||p.y<80||p.y>worldH-80||protectedAt(p))return 'Choose an eligible district outside the protected objectives.';
+  if(!covers(n,p))return 'Place the building inside connected Alliance HQ or Supply Beacon coverage.';
+  return overlap(p,own())?'Clear more space around nearby structures, HQs or objectives.':'';
+ }
+ function overlap(p,id){
+  return targets().some(t=>distance(p,t)<95)||
+   Object.entries(commands().guilds).some(([key,g])=>commands().supports(g).some(b=>b.hp>0&&distance(b,p)<(key===id?95:150)))||
+   all(network(id)).some(b=>b.hp>0&&distance(b,p)<95)||
+   (state().relocation?.id===id&&distance(state().relocation.position,p)<85);
+ }
+ let chosenConstruction=null;
+ function beginPlacement(kind){
+  if(mapLayer!==layer)return;
+  chosenConstruction=kind;
+  allianceCommand.cancelPlacement();
+  notice('Tap an eligible location in Alliance World to preview placement.');
+ }
+ function buildingJobs(){
+  const n=network();
+  return all(n).flatMap(b=>{
+   const label=b.kind==='hq'?'Alliance HQ':'Supply Beacon';
+   return [b.buildEnd&&{name:label,end:b.buildEnd},b.upgradeEnd&&{name:label+' upgrade',end:b.upgradeEnd}].filter(Boolean);
+  });
+ }
+ function buildOverview(){
+  const n=network();if(!n)return '';
+  const rows=[];
+  for(const kind of ['hq','beacon']){
+   const count=n.recovered?.[kind]?.length||0;
+   if(count)rows.push('<p>'+count+' recovered '+(kind==='hq'?'Alliance HQ':'Supply Beacon'+(count===1?'':'s'))+' available at no build cost.</p>');
+  }
+  if(n.hq)rows.push('<p>Alliance HQ Lv. '+n.hq.level+' · '+(n.hq.buildEnd?'Construction '+clock(n.hq.buildEnd):n.hq.upgradeEnd?'Upgrade '+clock(n.hq.upgradeEnd):'Established')+' · Beacons '+used(n)+'/'+capacity(n)+'</p>');
+  return rows.join('');
+ }
  function quote(kind,n,p,id=own()){
   const g=team(id),count=n?used(n):0,level=n?.hq?.level||1;
+  const recovered=n?.recovered?.[kind]?.[0];if(recovered)return {cost:[0,0],duration:recovered.remaining};
   const depth=p?Math.max(0,4-district(p.x,p.y)):0;
   const reduction=Math.min(.25,(g?.tech.crew||0)*.025+(kind==='beacon'&&id===own()?bonuses('beaconBuild'):0));
   const cost=kind==='hq'?[180,75]:kind==='upgrade'?[Math.round(180*level**1.2),90+35*level]:
@@ -46,6 +90,7 @@ const allianceWorld=(()=>{
  }
  function issue(kind,p,id=own(),actor='operator'){
   const g=team(id),n=network(id);
+  if(actor==='operator'&&mapLayer!==layer)return 'Alliance construction is available only in Alliance World.';
   if(!g)return 'Join an alliance to build.';
   if((g.members[actor]?.rank||0)<g.permissions.build)return 'An officer with construction permission is required.';
   if(kind==='upgrade'){
@@ -61,7 +106,7 @@ const allianceWorld=(()=>{
    if(kind==='beacon'&&!covers(n,p))return 'Connect this point to a completed HQ or Supply Beacon.';
    if(kind==='beacon'&&used(n)>=capacity(n))return 'Supply Beacon capacity reached.';
    if(kind==='beacon'&&n.beacons.filter(b=>b.hp>0&&b.buildEnd).length>=1+Number((g.tech.crew||0)>=5))return 'All beacon construction queues are occupied.';
-   if(occupied(n,p,kind)||targets().some(t=>distance(t,p)<95))return 'Clear more space around nearby structures.';
+   if(occupied(n,p,kind)||overlap(p,id))return 'Clear more space around nearby structures.';
    if(Object.entries(state().networks).some(([other,net])=>other!==id&&all(net).some(b=>b.hp>0&&distance(b,p)<radius(b)+(kind==='hq'?440:350))))return 'Proposed coverage overlaps a rival structure.';
   }
   const {cost}=quote(kind,n,p,id);
@@ -73,7 +118,9 @@ const allianceWorld=(()=>{
   g.funds-=cost[0];g.materials-=cost[1];
   if(kind==='upgrade')n.hq.upgradeEnd=at+duration;
   else{
-   const b={x:p.x,y:p.y,kind,id:(state().sequence||0)+1,hp:kind==='hq'?480:240,level:1,buildEnd:at+duration};
+   const recovered=n.recovered?.[kind]?.shift();
+   const hp=recovered?Math.max(1,recovered.hp):kind==='hq'?480:240;
+   const b={x:p.x,y:p.y,kind,id:(state().sequence||0)+1,hp,level:1,buildEnd:duration?at+duration:0};
    state().sequence=b.id;
    if(kind==='hq')n.hq=b;else n.beacons.push(b);
   }
@@ -450,7 +497,7 @@ const allianceWorld=(()=>{
  function show(p,building=null){
   const box=$('warzoneIntel'),n=network(),g=team(own());
   const point=Object.freeze({x:Math.round(p.x),y:Math.round(p.y)});
-  const op=building?.kind==='hq'?'upgrade':n?.hq?'beacon':'hq';
+  const op=building?.kind==='hq'?'upgrade':chosenConstruction||(n?.hq?'beacon':'hq');
   const permission=Boolean(g&&(g.members.operator?.rank||0)>=g.permissions.build);
   const invalid=issue(op,point),q=quote(op,n,point);
   preview=building?null:{point,kind:op,valid:!invalid};
@@ -466,7 +513,7 @@ const allianceWorld=(()=>{
    (building&&building.owner===own()&&permission?'<button data-world-repair>Repair · 30 Funds / 10 Materials</button>':'')+
    assistance(point,building);
   box.onclick=e=>{
-   if(e.target.closest('[data-world-build]')){const reason=construct(op,point);if(reason)notice(reason);else{notice('Alliance construction started.');persist();box.close();}}
+   if(e.target.closest('[data-world-build]')){const reason=construct(op,point);if(reason)notice(reason);else{notice(q.duration?'Alliance construction started.':'Recovered building deployed.');chosenConstruction=null;persist();box.close();}}
    if(e.target.closest('[data-world-dev-build]')&&localDev()){for(const b of all(n)){if(b.buildEnd)b.buildEnd=Date.now();if(b.upgradeEnd)b.upgradeEnd=Date.now();}tick(Date.now());persist();show(point,building);}
    if(e.target.closest('[data-world-dev-event]')&&localDev()){const now=Date.now();state().devOffset=schedule(targets().at(-1),now).next-now;persist();intel(targets().at(-1));}
    if(e.target.closest('[data-world-relocate]')){const error=relocate(point);if(error)notice(error);else{persist();notice('Personal HQ relocated.');box.close();}}
@@ -554,7 +601,7 @@ const allianceWorld=(()=>{
      ctx.strokeStyle='#6c9bc114';ctx.beginPath();ctx.moveTo(p.x+w*.10,p.y+h*.34);ctx.lineTo(p.x+w*.44,p.y+h*.34);ctx.lineTo(p.x+w*.63,p.y+h*.58);ctx.lineTo(p.x+w*.88,p.y+h*.58);ctx.stroke();
     }
    }
-  drawTerritory(now);
+  drawTerritory(now);allianceCommand.draw(now);
   for(const t of targets()){
    const p=screenPoint(t),large=t.worldKind==='nexus'||t.worldKind==='stronghold',size=Math.max(large?44:23,(large?185:105)*m);
    if(p.x+size<0||p.y+size<0||p.x-size>view.width||p.y-size>view.height)continue;
@@ -572,7 +619,7 @@ const allianceWorld=(()=>{
  function status(){
   $('mapStatus').hidden=false;
   const n=network(),nexus=targets().at(-1),c=eventClock(nexus,Date.now());
-  const text=info(view)+' · '+(n?.hq?'Beacons '+used(n)+'/'+capacity(n)+' · ':'')+(c.open?'Nexus contested · ':'Nexus in ')+clockText((c.open?c.end:c.next)-eventTime(Date.now()));
+  const text=allianceCommand.placementHint()||info(view)+' · '+(n?.hq?'Beacons '+used(n)+'/'+capacity(n)+' · ':'')+(c.open?'Nexus contested · ':'Nexus in ')+clockText((c.open?c.end:c.next)-eventTime(Date.now()));
   if($('mapStatus').textContent!==text)$('mapStatus').textContent=text;
   $('mapAction').hidden=true;
   $('warzoneMenu').hidden=false;
@@ -611,11 +658,13 @@ const allianceWorld=(()=>{
  }
  function tap(point){
   const p=mapPoint(point);
+  if(allianceCommand.hasPlacement()){allianceCommand.confirmPlacement(p);return;}
+  if(allianceCommand.inspectAt(point))return;
   const building=structures().filter(b=>distance(screenPoint(b),point)<25).sort((a,b)=>distance(a,p)-distance(b,p))[0];
   const found=targets().filter(t=>distance(screenPoint(t),point)<25).sort((a,b)=>distance(a,p)-distance(b,p))[0];
   if(!building&&found){selected=found;intel(found);return;}
   if(!building&&!found&&deployed()&&distance(screenPoint(home()),point)<24){openMainTab('hideout');return;}
   show(p,building);
  }
- return {layer,name,state,home,draw,status,tap,show,localDev,district,protectedAt,middle,distance,network,connectivity,construct,relocate,deployed,gate,target,supportTarget,recall,defence,bonuses,collectReward,startMarch,returnRally,processArrivals,targets,eventClock,intel,completeConstruction,issue,capacity,used,repair,tick};
+ return {layer,name,state,home,draw,status,tap,show,localDev,district,protectedAt,middle,distance,network,connectivity,construct,beginPlacement,cancelPlacement:()=>{chosenConstruction=null;},buildOverview,buildingJobs,storeLegacy,supportPlacementIssue,coversPoint:(p,id)=>covers(network(id),p),relocate,deployed,gate,target,supportTarget,recall,defence,bonuses,collectReward,startMarch,returnRally,processArrivals,targets,eventClock,intel,completeConstruction,issue,capacity,used,repair,tick};
 })();
