@@ -34,7 +34,9 @@ const { chromium }=require('playwright');
   g.funds=1000;g.materials=1000;
   act('research','drills');check('research prerequisites',!g.research);
   act('research','crew');check('research started',g.research?.id==='crew');
-  check('research countdown is visible in overview',/Construction crews<\/b>.*data-clock/.test(allianceCommand.renderHub()));
+  act('page','territory');
+  check('research countdown is visible within Command HQ',/Construction crews<\/b>.*data-clock/.test(allianceCommand.renderHub()));
+  act('page','home');
   g.research.end=now-1;s.last=now-17000;allianceCommand.tick(now);
   check('research bonus applied',allianceCommand.bonus('build')===.025);
   save.research={id:'test',start:now,end:now+90000};
@@ -136,7 +138,7 @@ const { chromium }=require('playwright');
   return [g.xp,Object.keys(g.tech).length,Object.values(g.tech).every(rank=>rank===5),level('core')];
  }),[xp,15,true,hqBefore]);
  await page.evaluate(()=>openMainTab('alliance'));
- assert.match(await page.locator('.ac-hero').textContent(),/Alliance level 30/);
+ assert.equal(await page.locator('.ac-overview > .ac-hero').count(),0);
  const district=page.locator('.ac-district');
  assert.equal(await district.locator('button').count(),11);
  assert.equal((await page.request.get(new URL('assets/alliance-command/command-district.webp',page.url()).href)).ok(),true);
@@ -171,7 +173,12 @@ const { chromium }=require('playwright');
   g.structures.push({id:-1,type:'vault',ready:false,hp:1,end});
   render();
  });
- assert.equal(await page.locator('.ac-card').filter({hasText:'Active operations'}).locator('time[data-clock]').count(),3);
+ await district.locator('[data-ac-value=territory]').click();
+ assert.match(await page.locator('.aw-hq .ac-hero').textContent(),/Alliance level 30/);
+ assert.equal(await page.locator('.aw-hq-operations time[data-clock]').count(),3);
+ await page.locator('[data-ac=hq-tab][data-ac-value=network]').click();
+ assert.equal(await page.locator('#aw-hq-structure').count(),1);
+ await page.locator('button[data-ac=page][data-ac-value=home]').click();
  await page.screenshot({path:'/tmp/vice-alliance-labels-mobile.png'});
  await page.evaluate(()=>{
   const state=save.allianceCommand,g=state.guilds[state.id];
@@ -185,6 +192,18 @@ const { chromium }=require('playwright');
  assert.match(await page.locator('.ac-research').textContent(),/Resource routing/);
 
  console.log('Max Alliance unlocks level 30 and all 15 technologies without affecting HQ or granting duplicate XP');
+ await page.evaluate(()=>openMainTab('hideout'));
+ assert.equal(await page.locator('.solo-campus-pin').count(),7);
+ await page.locator('[data-solo-lot=core]').click();
+ assert.equal(await page.locator('.hq-facility-detail').count(),1);
+ await page.evaluate(()=>{
+  facilitySelected=null;openMainTab('hideout');
+  const ids=['core','salvage','server','cells','lab','bunks','yard'];
+  for(let rank=1;rank<=10;rank++){
+   ids.forEach(id=>save.levels[id]=rank);render();
+   if([...document.querySelectorAll('.solo-campus-signal')].some(building=>building.dataset.level!==String(rank)||building.querySelectorAll('i').length!==rank))throw Error('Campus upgrade art at level '+rank);
+  }
+ });
  assert.deepEqual(errors,[]);
  console.log([...report,'save restored after reload','no uncaught browser errors'].join('\n'));
 }finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});

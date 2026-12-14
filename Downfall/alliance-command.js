@@ -1,6 +1,6 @@
 /* VICE Alliance Command. The campaign stores one local world per player. */
 const allianceCommand = (() => {
- const version='2.1.1', playerId='operator', hour=3600000, day=24*hour;
+ const version='2.2.0', playerId='operator', hour=3600000, day=24*hour;
  const ranks=['Recruit','Runner','Specialist','Executor','Director'];
  const defaults={invite:3,review:3,manage:4,announce:3,research:3,build:3,war:3};
  const colours=['#67e8f9','#b9a1ff','#8ef4b3','#ffd187'];
@@ -458,6 +458,7 @@ const allianceCommand = (() => {
      case 'research-node':if(technology.some(row=>row[0]===v))treeNode=v;break;
      case 'priority':if(has(g,'research')&&technology.some(row=>row[0]===v))g.priority=v;break;
      case 'research':if(!startResearch(g,v,playerId,now))notice('Research requirements are unmet.');break;
+     case 'hq-tab':if(['brief','network','support'].includes(v)){territoryTab=v;territoryPick='';}break;
      case 'beacon-menu':allianceWorld.beaconPlanner();break;
      case 'world-structure':allianceWorld.inspectNetwork(v);break;
      case 'support-manage':{const b=g.structures.find(x=>String(x.id)===v&&!x.stored);if(b)allianceWorld.showStructure(Object.assign(b,{owner:s.id}));break;}
@@ -539,7 +540,7 @@ const allianceCommand = (() => {
  }
  function commandDistrict(g){
   const level=rankOf(g).n;
-  return '<div class="ac-district" aria-label="Alliance Command district"><picture class="ac-district-picture"><source media="(max-width: 720px) and (orientation: portrait)" srcset="assets/alliance-command/command-district-portrait.webp"><img class="ac-district-art" src="assets/alliance-command/command-district.webp" alt=""></picture><div class="ac-district-effects" aria-hidden="true"><i class="ac-water-glints"></i><i class="ac-city-lights"></i><i class="ac-tower-light"></i></div>'+
+  return '<div class="ac-district" aria-label="Alliance Command district"><h2 class="ac-scene-title">'+hex(g.name)+'</h2><picture class="ac-district-picture"><source media="(max-width: 720px) and (orientation: portrait)" srcset="assets/alliance-command/command-district-portrait.webp"><img class="ac-district-art" src="assets/alliance-command/command-district.webp" alt=""></picture><div class="ac-district-effects" aria-hidden="true"><i class="ac-water-glints"></i><i class="ac-city-lights"></i><i class="ac-tower-light"></i></div>'+
    districtLandmarks.map(([id,label,x,y,angle,phoneX,phoneY])=>{
     const [,destination,unlock]=pages.find(row=>row[0]===id),locked=level<unlock;
     return '<button class="ac-landmark" data-ac="page" data-ac-value="'+id+'" aria-label="'+hex(label+' · '+destination+(locked?' · Alliance level '+unlock:''))+
@@ -554,21 +555,45 @@ const allianceCommand = (() => {
   if(!b.hp&&g.structures.some(item=>item!==b&&!item.stored&&item.type===b.type&&item.hp>0))return false;
   g.funds-=30;b.hp=Math.min(max,b.hp+100);return true;
  }
- function territoryHub(g,summary,levelInfo){
-  const connected=connectivity(g),native=allianceWorld.networkBuildings();
-  const row=(title,subtitle,image,control)=>'<article class="aw-directory-row">'+image+'<div><strong>'+title+'</strong><small>'+subtitle+'</small></div>'+control+'</article>';
-  return '<section class="aw-directory"><header class="aw-directory-head"><small>ALLIANCE WORLD</small><h2>Territory Command</h2>'+summary+
+ let territoryTab='brief',territoryPick='';
+ function territoryHub(g,summary,levelInfo,header,operations){
+  const native=allianceWorld.networkBuildings(),connected=connectivity(g);
+  const tabs=[['brief','Overview'],['network','Network'],['support','Support']];
+  const tabbar='<nav class="aw-hq-tabs" aria-label="Command HQ sections">'+tabs.map(([id,label])=>
+   '<button data-ac="hq-tab" data-ac-value="'+id+'" aria-pressed="'+(territoryTab===id)+'">'+label+'</button>').join('')+'</nav>';
+  const picker=(entries)=>{
+   if(!entries.length)return '';
+   const selected=entries.find(e=>e.key===territoryPick)||entries[0];
+   return '<label>Structure<select id="aw-hq-structure">'+entries.map(e=>'<option value="'+e.key+'" '+(e===selected?'selected':'')+'>'+e.name+'</option>').join('')+'</select></label>'+
+    '<article class="aw-hq-selected">'+selected.art+'<div><h3>'+selected.name+'</h3><p>'+selected.status+'</p>'+selected.action+'</div></article>';
+  };
+  let body='';
+  if(territoryTab==='brief')body=header+'<section class="ac-network-banner"><strong>NETWORK PROGRESS</strong><span>LEVEL '+levelInfo.n+' · '+
+   (levelInfo.n===30?'MAXIMUM':levelInfo.remaining+' / '+threshold(levelInfo.n)+' XP')+'</span><progress value="'+(levelInfo.n===30?1:levelInfo.remaining)+'" max="'+(levelInfo.n===30?1:threshold(levelInfo.n))+'"></progress>'+
+   summary+line(hex(g.announcement||'No announcement posted.'))+'</section>'+
+   '<details class="aw-hq-operations" '+(operations?'open':'')+'><summary>Active operations</summary><div>'+(operations||line('No active operations.'))+'</div></details>';
+  if(territoryTab==='network')body=picker(native.map(b=>({
+   key:'network-'+b.id,name:b.kind==='hq'?'Alliance HQ':'Supply Beacon '+b.id,
+   status:b.buildEnd?'Building · '+countdown(b.buildEnd,Date.now()):b.hp+' integrity · '+(allianceWorld.connectivity(allianceWorld.network()).includes(b)?'Online':'Offline'),
+   art:'<img src="assets/alliance-world/'+(b.kind==='hq'?0:1)+'.webp" alt="">',action:button('world-structure','Manage',b.id)
+  })))||line('Establish an Alliance HQ to start your network.');
+  if(territoryTab==='support'){
+   const existing=g.structures.map(b=>({key:'support-'+b.id,name:buildings[b.type][0],
+    status:b.stored?'Recovered · Place again':!b.ready?'Building · '+countdown(b.end,Date.now()):connected.has(b.id)?'Online · '+b.hp+' integrity':b.hp?'Disconnected':'Destroyed',
+    art:art(buildings[b.type][7]),action:b.stored?button('place','Redeploy',b.type,!has(g,'build')):button('support-manage','Manage',b.id)}));
+   const available=Object.entries(buildings).filter(([id])=>id!=='nexus'&&id!=='beacon'&&!g.structures.some(b=>b.type===id&&b.hp>0)).map(([id,[label,unlock,,funds,materials,,,i]])=>({
+    key:'build-'+id,name:label+' · Build',status:levelInfo.n<unlock?'Alliance level '+unlock:funds+' Funds · '+materials+' Materials',
+    art:art(i),action:button('place','Place',id,!has(g,'build')||levelInfo.n<unlock)
+   }));
+   body=picker([...existing,...available]);
+  }
+  return '<section class="aw-directory aw-hq"><header class="aw-directory-head"><small>ALLIANCE WORLD</small><h2>Territory Command</h2>'+
    allianceWorld.buildOverview()+'<div class="aw-actions">'+button('beacon-menu','Plan a beacon','',!has(g,'build'))+
-   (!native.some(b=>b.kind==='hq')?button('place','Establish HQ','nexus',!has(g,'build')):'')+'</div></header>'+
-   '<section class="aw-section"><h3>Network</h3>'+
-   (native.map(b=>row((b.kind==='hq'?'Alliance HQ':'Supply Beacon '+b.id),
-    b.buildEnd?'Building · '+countdown(b.buildEnd,Date.now()):b.hp+' integrity · '+(allianceWorld.connectivity(allianceWorld.network()).includes(b)?'Online':'Offline'),
-    '<img src="assets/alliance-world/'+(b.kind==='hq'?0:1)+'.webp" alt="">',button('world-structure','Manage',b.id))).join('')||line('Establish an Alliance HQ to start your network.'))+'</section>'+
-   '<section class="aw-section"><h3>Support facilities <small>One per type · '+g.structures.filter(b=>!b.stored&&b.hp>0).length+'/6 active or building</small></h3>'+
-   g.structures.map(b=>row(buildings[b.type][0],b.stored?'Recovered · Place again':!b.ready?'Building · '+countdown(b.end,Date.now()):connected.has(b.id)?'Online · '+b.hp+' integrity':b.hp?'Disconnected':'Destroyed',
-    art(buildings[b.type][7]),b.stored?button('place','Redeploy',b.type,!has(g,'build')):button('support-manage','Manage',b.id))).join('')+
-   '<details class="aw-shop"><summary>Build support facility</summary>'+Object.entries(buildings).filter(([id])=>id!=='nexus'&&id!=='beacon'&&!g.structures.some(b=>b.type===id&&b.hp>0)).map(([id,[label,unlock,,funds,materials,,,i]])=>
-    row(label,levelInfo.n<unlock?'Alliance level '+unlock:funds+' Funds · '+materials+' Materials',art(i),button('place','Place',id,!has(g,'build')||levelInfo.n<unlock))).join('')+'</details></section></section>';
+   (!native.some(b=>b.kind==='hq')?button('place','Establish HQ','nexus',!has(g,'build')):'')+'</div></header>'+tabbar+body+'</section>';
+ }
+ function changeHubField(element){
+  if(element.id!=='aw-hq-structure')return false;
+  territoryPick=element.value;render();$('aw-hq-structure')?.focus();return true;
  }
  function renderHub(){
   lastPaint=Date.now();
@@ -586,7 +611,7 @@ const allianceCommand = (() => {
    const rallyStatus=g.rally?line('<b>'+hex(g.rally.event?events[g.rally.event][0]:'Rally')+'</b> · '+hex(rallyTarget(g.rally))+' · '+countdown(g.rally.end,now)):'';
    const buildingStatus=g.structures.filter(b=>!b.stored&&!b.ready).map(b=>line('<b>'+buildings[b.type][0]+'</b> · Building · '+countdown(b.end,now))).join('')+allianceWorld.buildingJobs().map(job=>line('<b>'+job.name+'</b> · '+countdown(job.end,now))).join('');
    const researchStatus=g.research?line('<b>'+hex(researchName)+'</b> · Rank '+g.research.rank+' · '+countdown(g.research.end,now)):'';
-   if(page==='home')body=commandDistrict(g)+header+'<section class="ac-network-banner"><strong>NETWORK PROGRESS</strong><span>LEVEL '+levelInfo.n+' · '+(levelInfo.n===30?'MAXIMUM':levelInfo.remaining+' / '+threshold(levelInfo.n)+' XP')+'</span><progress value="'+levelInfo.remaining+'" max="'+threshold(levelInfo.n)+'"></progress>'+summary+line(hex(g.announcement||'No announcement posted.'))+'</section>'+card('Active operations',(buildingStatus+researchStatus+rallyStatus)||line('No alliance construction, research, or deployments underway.'));
+   if(page==='home')body=commandDistrict(g);
    if(page==='members'){
     body=card('Roster · '+Object.keys(g.members).length+'/'+capacity(g),Object.entries(g.members).sort((a,b)=>b[1].rank-a[1].rank).map(([id,m])=>
      '<div class="ac-row"><b>'+hex(actorName(id))+'</b>'+line('R'+m.rank+' '+ranks[m.rank-1]+' · '+m.points+' contribution'+(now-m.last>day*2?' · Inactive':' · Active'))+
@@ -601,7 +626,7 @@ const allianceCommand = (() => {
     Object.values(g.help).filter(r=>r.owner!==playerId&&r.expires>now&&!r.helpers[playerId]&&r.count<5).map(r=>line(hex(r.label)+' · '+r.count+'/5')).join('')+
     personalJobs().filter(([,j])=>j.end>now).map(([kind,j,label])=>button('help','Request '+label+' help',jobKey(kind,j),Boolean(g.help[jobKey(kind,j)]))).join(''),5);
    if(page==='research')body=renderTechTree(g,levelInfo,researchStatus,summary);
-   if(page==='territory')body=territoryHub(g,summary,levelInfo);
+   if(page==='territory')body=territoryHub(g,summary,levelInfo,header,buildingStatus+researchStatus+rallyStatus);
    if(page==='shop')body=card('Alliance credits',summary+line('Stock refreshes in '+timer(ends('day',now),now)))+stock.filter(([, ,l])=>levelInfo.n>=l).map(([id,label,,cost,items,max])=>{
     const remaining=max-(s.shop[epoch('day',now)+':'+id]||0);
     return card(label,line(items[0]+' Parts · '+items[1]+' Data · '+items[2]+' Cells · '+remaining+' left')+button('buy','Buy · '+cost+' Credits',id,!remaining||s.credits<cost),2);
@@ -629,7 +654,7 @@ const allianceCommand = (() => {
    if(page==='rankings')body=card('Member contributions',Object.entries(g.members).sort((a,b)=>b[1].points-a[1].points).map(([id,m],i)=>line((i+1)+'. '+hex(actorName(id))+' · '+m.points)).join(''),11);
    if(page==='chat')body=card('Alliance chat',g.chat.map(row=>line('<b>'+hex(actorName(row.actor))+'</b> · '+hex(row.message))).join('')+data('message','Message')+button('chat','Send'),9);
   }
-  return '<section class="ac'+(g&&page==='home'?' ac-overview':'')+'">'+(g&&page==='home'?'':header)+(page!=='home'?button('page','‹ Overview','home'):'')+body+'</section>';
+  return '<section class="ac'+(g&&page==='home'?' ac-overview':'')+'">'+(g&&['home','territory'].includes(page)?'':header)+(page!=='home'?button('page','‹ Overview','home'):'')+body+'</section>';
  }
  function canMaxTestAlliance(){
   const g=guild();
@@ -812,6 +837,6 @@ const allianceCommand = (() => {
   }
   ctx.restore();
  }
- return {operationJobs,worldAccess:()=>({id:state().id,guilds:state().guilds,agents:state().agents,supports:g=>g?.structures.filter(b=>!b.stored&&b.layer==='warzone')||[],supportName:b=>buildings[b.type][0],supportArt:b=>buildings[b.type][7],supportPurpose:b=>buildingPurpose[b.type],supportMax:b=>buildings[b.type][2],repairSupport,recallSupport:returnUnits,loseSupport:(b,at)=>returnUnits(b,Math.floor(b.garrison.reduce((n,row)=>n+row.count,0)/2),at),inspectSupport:inspect,donate,gainFor:gain,level:g=>rankOf(g).n,rewardCredits:n=>{state().credits+=n;},gain:(amount,kind,at)=>{const g=guild();if(g)gain(g,playerId,amount,kind,at);}}),useTestCache,canMaxTestAlliance,maxTestAlliance,joined:()=>Boolean(guild()),open,back,action,renderHub,tick,bonus,activity,reserved,stages,stageBuilding,sendStage,stageOptions,stageRows,selectStage,launchStage,finishStage,recallStage,inspectAt,draw,migrateTerritory,hasPlacement:()=>Boolean(placement),confirmPlacement,placementHint:()=>placement?(placementIssue(guild(),placement,view)||'Ready to place '+buildings[placement][0]+'.'):'',
+ return {operationJobs,worldAccess:()=>({id:state().id,guilds:state().guilds,agents:state().agents,supports:g=>g?.structures.filter(b=>!b.stored&&b.layer==='warzone')||[],supportName:b=>buildings[b.type][0],supportArt:b=>buildings[b.type][7],supportPurpose:b=>buildingPurpose[b.type],supportMax:b=>buildings[b.type][2],repairSupport,recallSupport:returnUnits,loseSupport:(b,at)=>returnUnits(b,Math.floor(b.garrison.reduce((n,row)=>n+row.count,0)/2),at),inspectSupport:inspect,donate,gainFor:gain,level:g=>rankOf(g).n,rewardCredits:n=>{state().credits+=n;},gain:(amount,kind,at)=>{const g=guild();if(g)gain(g,playerId,amount,kind,at);}}),useTestCache,canMaxTestAlliance,maxTestAlliance,joined:()=>Boolean(guild()),open,back,action,renderHub,tick,bonus,activity,reserved,stages,stageBuilding,sendStage,stageOptions,stageRows,selectStage,launchStage,finishStage,recallStage,inspectAt,draw,changeHubField,migrateTerritory,hasPlacement:()=>Boolean(placement),confirmPlacement,placementHint:()=>placement?(placementIssue(guild(),placement,view)||'Ready to place '+buildings[placement][0]+'.'):'',
   cancelPlacement:()=>{placement='';}};
 })();

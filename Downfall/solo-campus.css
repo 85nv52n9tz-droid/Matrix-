@@ -1,0 +1,16 @@
+#deck:has(.solo-campus) {overflow:hidden;padding:0;background:#080e21}
+#deck #content:has(.solo-campus) {width:100%;max-width:none;height:100%;padding:0;display:block;margin:0}
+.solo-campus {position:relative;height:100%;width:min(100%,820px);margin:auto;overflow:hidden;isolation:isolate;background:#080e21}
+.solo-campus > img {position:absolute;inset:0;width:100%;height:100%;object-fit:fill;z-index:-2}
+.solo-campus::before {content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#03091335,transparent 35%,transparent 79%,#030913bb);pointer-events:none}
+#deck .solo-campus-pin {position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);min-height:36px;padding:4px 6px;display:grid;justify-items:center;gap:2px;color:#f4faff;border:1px solid var(--ink);border-radius:6px;background:#09192af0;box-shadow:0 0 9px #6ce6ff3b;white-space:nowrap;font-size:clamp(10px,2.65vw,14px)}
+.solo-campus-pin small {color:var(--ink);font-size:10px;font-variant-numeric:tabular-nums}
+.solo-campus-signal {position:absolute;left:var(--x);top:var(--y);width:var(--w);height:var(--h);transform:translate(-50%,-50%);pointer-events:none}
+.solo-campus-signal::before {content:"";position:absolute;inset:0;opacity:calc(var(--strength)*.60);background:radial-gradient(ellipse at 50% 55%,var(--ink),transparent 68%);mix-blend-mode:screen}
+.solo-campus-signal i {position:absolute;left:var(--window-x);top:var(--window-y);width:9%;height:4%;background:var(--ink);border-radius:2px;box-shadow:0 0 5px var(--ink);transform:rotate(-15deg);animation:solo-window 3s var(--window-delay) ease-in-out infinite alternate}
+@keyframes solo-window {from{opacity:.48}to{opacity:.98}}
+@media(prefers-reduced-motion:reduce){.solo-campus-signal i{animation:none}}
+.solo-campus-controls {position:absolute;bottom:max(10px,env(safe-area-inset-bottom));left:8px;right:8px;display:flex;justify-content:center;flex-wrap:wrap;gap:4px}
+#deck .solo-campus-controls button,.solo-campus-prestige summary {font-size:11px;min-height:32px;padding:5px 8px;background:#0e1e35ec;border:1px solid #5da8c6;color:#e7f9ff;border-radius:6px}
+.solo-campus-prestige {position:absolute;bottom:52px;right:12px;left:12px;max-height:55%;overflow:auto;color:#eef9ff}
+.solo-campus-prestige summary {width:max-content;margin-left:auto;cursor:pointer}

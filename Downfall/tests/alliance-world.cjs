@@ -106,7 +106,7 @@ await p.reload();
 assert.equal(await p.evaluate(()=>Boolean(allianceWorld.network()?.hq)),true);
 await p.evaluate(()=>{document.querySelectorAll('dialog[open]').forEach(d=>d.close());openMainTab('alliance');});
 await p.locator('.ac-district [data-ac-value=territory]').click();
-assert.equal(await p.locator('.aw-directory h2').textContent(),'Territory Command');
+assert.equal(await p.locator('.aw-directory-head h2').textContent(),'Territory Command');
 await p.locator('.aw-directory [data-ac=beacon-menu]').click();
 const before=await p.evaluate(()=>allianceWorld.used(allianceWorld.network()));
 await p.locator('[data-plan-point]').first().click();

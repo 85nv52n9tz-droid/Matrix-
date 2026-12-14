@@ -1,5 +1,10 @@
 # VICE changelog
 
+## HQ Campus 2.2.0
+
+- Made the Alliance district a static overview and moved alliance identity, progress, and active operations into a tabbed Command HQ menu.
+- Added a portrait Breakwater campus with clickable buildings and individual lighting changes for each completed level through HQ 10.
+
 ## Alliance World 2.1.1
 
 - Matched the portrait Alliance overview to the full-screen district composition. Added understated animated water reflections and city lights with reduced-motion support.

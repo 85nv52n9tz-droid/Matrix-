@@ -145,3 +145,21 @@
  .ac-water-glints::after,.ac-city-lights,.ac-tower-light {animation:none;opacity:.32}
 
 }
+.alliance-screen #deck:has(.ac-overview) {overflow:hidden;overscroll-behavior:none}
+.alliance-screen #deck #content:has(.ac-overview) {height:100%;padding:0}
+.ac-overview {width:100%;max-width:none;height:100%;padding:0;display:block}
+.ac-overview .ac-district {width:100%;height:100%;min-height:0;aspect-ratio:auto;border:0;border-radius:0}
+.aw-hq .aw-directory-head {display:block;min-width:0}
+.aw-hq .aw-directory-head > small,.aw-hq .aw-directory-head > h2,.aw-hq .aw-directory-head > p {display:block;width:auto;overflow-wrap:normal}
+.aw-hq .aw-directory-head > p {margin:3px 0}
+.aw-hq-tabs {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.aw-hq-tabs button {margin:0;padding:4px}
+.aw-hq-tabs [aria-pressed=true] {border-color:#79e6f9;background:#22455c}
+.aw-hq label {margin:0}
+.aw-hq select {display:block;min-height:42px;width:100%;margin-top:4px;background:#0c1b30;color:#f0f7ff;border:1px solid #5a839c;border-radius:7px;padding:6px}
+.aw-hq-selected {display:grid;grid-template-columns:minmax(80px,35%) minmax(0,1fr);align-items:center;gap:8px;padding:8px;border:1px solid #47748b8f;border-radius:10px;background:#101f34ee}
+.aw-hq-selected img {width:100%;height:94px;object-fit:contain}
+.aw-hq-operations {padding:7px 10px;border:1px solid #47748b8f;border-radius:8px;background:#101f34ee}
+.aw-hq-operations > div {max-height:126px;overflow:auto}
+.ac-scene-title {position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.aw-hq .aw-directory-head,.aw-hq .ac-hero {height:auto;position:relative;z-index:auto}

@@ -3777,9 +3777,10 @@ body:has(#world:not([hidden])) #toast{bottom:calc(var(--map-nav) + 14px + env(sa
 
 </style>
 <link rel="stylesheet" href="neon-theme.css?v=blackglass-archives-1">
-<link rel="stylesheet" href="alliance-command.css?v=2.1.1">
+<link rel="stylesheet" href="alliance-command.css?v=2.2.0">
 <script src="alliance-world.js?v=2.1.1"></script>
-<script src="alliance-command.js?v=2.1.1"></script>
+<link rel="stylesheet" href="solo-campus.css?v=2.2.0">
+<script src="alliance-command.js?v=2.2.0"></script>
 <script src="cyberverse-hq.js?v=continuous-orbits-8"></script>
 </head>
 <body class="world-open">
@@ -4598,7 +4599,7 @@ function render(){
  if(screen==='hideout'){
   panelTitle(save.prestige?'Obsidian HQ':hideout.name,'Lv. '+level('core')+' · '+powerUsed()+'/'+powerCap()+' power · '+troopCount()+'/'+troopCap()+' bots');
   const f=facilities.find(item=>item.id===facilitySelected);
-  content.innerHTML=f?activeBoosts('defense','construction')+renderFacilityInterior(f):'<section class="hq-overview hq-control-room">'+prestigeBanner()+activeBoosts('defense','construction','training','march')+hqQuickStatus()+equippedHqCard()+facilityButtons()+'</section>';
+  content.innerHTML=f?activeBoosts('defense','construction')+renderFacilityInterior(f):!save.prestige?soloCampus():'<section class="hq-overview hq-control-room">'+prestigeBanner()+activeBoosts('defense','construction','training','march')+hqQuickStatus()+equippedHqCard()+facilityButtons()+'</section>';
   if($('hqStatusDialog').open)renderHqStatus();
   enteringFacility=false;
  }
@@ -4908,7 +4909,7 @@ $('content').oninput=e=>{
  }
  updateFormationDraft(e.target);
 };
-$('content').onchange=e=>{if(e.target.dataset.fieldSquad){fieldSquads[e.target.dataset.fieldSquad]=e.target.value;return;}if(e.target.matches('[data-contract-band]')){contractBand=Number(e.target.value);listPage=0;render();}else if(e.target.matches('[data-sector]')){districtIndex=Number(e.target.value);listPage=0;render();}};
+$('content').onchange=e=>{if(screen==='alliance'&&allianceCommand.changeHubField(e.target))return;if(e.target.dataset.fieldSquad){fieldSquads[e.target.dataset.fieldSquad]=e.target.value;return;}if(e.target.matches('[data-contract-band]')){contractBand=Number(e.target.value);listPage=0;render();}else if(e.target.matches('[data-sector]')){districtIndex=Number(e.target.value);listPage=0;render();}};
 $('content').onclick=e=>{
  const button=e.target.closest('button');
  if(!button||button.disabled)return;
@@ -6843,6 +6844,30 @@ const campusBuildings=[
  ['synapse','Virus production',1,3],['yard','Virus training',2,3],['loom','Resource output',3,3],
  ['aegis','Combat upgrades',1,4],['dynamo','Power capacity',3,4]
 ];
+const soloCampusLots=[
+ {id:'core',label:'Kernel Tower',x:50,y:23,markX:50,markY:35,ink:'#ffd078',width:19,height:19},
+ {id:'salvage',label:'ASIC Rack',x:21,y:19,markX:19,markY:26,ink:'#87ffc0',width:19,height:10},
+ {id:'server',label:'SSD Array',x:50,y:9,markX:49,markY:16,ink:'#bca0ff',width:19,height:10},
+ {id:'cells',label:'Power Supply',x:79,y:19,markX:80,markY:27,ink:'#78eaff',width:19,height:10},
+ {id:'lab',label:'Compiler Lab',x:21,y:43,markX:19,markY:50,ink:'#e299ff',width:19,height:10},
+ {id:'bunks',label:'LAN Switch',x:78,y:43,markX:81,markY:51,ink:'#8affc8',width:19,height:10},
+ {id:'yard',label:'Payload Sandbox',x:50,y:56,markX:50,markY:63,ink:'#ffc68b',width:23,height:10}
+];
+function soloCampus(){
+ const lots=soloCampusLots.map(lot=>{
+  const f=facilities.find(item=>item.id===lot.id),rank=Math.min(10,level(lot.id)),job=constructionProject(lot.id);
+  const lights=Array.from({length:rank},(_,i)=>{
+   const col=i%5,row=Math.floor(i/5),x=24+col*13,y=66-row*22-col*2;
+   return '<i style="--window-x:'+x+'%;--window-y:'+y+'%;--window-delay:'+(-i*.28)+'s"></i>';
+  }).join('');
+  return '<span aria-hidden="true" class="solo-campus-signal" data-level="'+rank+'" style="--x:'+lot.markX+'%;--y:'+lot.markY+'%;--w:'+lot.width+'%;--h:'+lot.height+'%;--ink:'+lot.ink+';--strength:'+(rank/10)+'">'+lights+'</span>'+
+   '<button class="solo-campus-pin" aria-label="'+htmlText(f.name+' · '+(rank?'Level '+rank:'Unbuilt'))+'" data-facility="'+lot.id+'" data-solo-lot="'+lot.id+'" style="--x:'+lot.x+'%;--y:'+lot.y+'%;--ink:'+lot.ink+'">'+
+    '<strong>'+lot.label+'</strong><small>'+(job?'<time data-clock="'+job.end+'">'+queueClock(job)+'</time>':rank?'Lv. '+rank:'Build')+'</small></button>';
+ }).join('');
+ return '<section class="solo-campus" aria-label="Breakwater HQ campus"><img src="assets/cyberverse-ui/solo-hq-campus.webp" alt="">'+lots+
+  '<div class="solo-campus-controls"><button data-hq-status="construction">Construction</button><button data-hq-status="gear">Equipment</button><button data-hq-status="clearance">Clearance</button><button data-open-cosmetics="hq">HQ Skins</button></div>'+
+  (level('core')>=10?'<details class="solo-campus-prestige"><summary>Prestige requirements</summary>'+prestigeBanner()+'</details>':'')+'</section>';
+}
 function equippedHqCard(){
  const skin=hqActive();
  return '<section class="hq-equipped" aria-label="Equipped HQ skin"><canvas class="hq-live-model" width="360" height="240" aria-hidden="true"></canvas>'+
