@@ -1,0 +1,1862 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+:root {
+  --graphite: #0b1118;
+  --surface: #111b25;
+  --rule: #304354;
+  --type: #e0f1f8;
+  --muted: #a1b7c7;
+  --active-screen: #a5ff69;
+  --terminal: 'IBM Plex Mono', ui-monospace, monospace;
+  --display: 'Space Grotesk', system-ui, sans-serif;
+}
+body {
+  color: var(--type);
+  background: var(--graphite);
+  font-family: var(--terminal);
+  font-size: 13px;
+}
+body::before { display: none; }
+body > header, #nav {
+  background: #081019;
+  border-color: var(--rule);
+  box-shadow: none;
+}
+body > header { padding: 9px 12px 7px; }
+#res { gap: 5px; }
+#res small {
+  min-width: 0;
+  background: #111d27;
+  color: #b3c8d6;
+  border: 1px solid #29404e;
+  border-top: 2px solid var(--resource);
+  border-radius: 3px;
+  font: 500 clamp(9px, 2.7vw, 12px) var(--terminal);
+}
+#res small:nth-child(1) { --resource: #a5ff69; }
+#res small:nth-child(2) { --resource: #6ef7ff; }
+#res small:nth-child(3) { --resource: #ffe189; }
+#res small:nth-child(4) { --resource: #ceacff; }
+#res b { color: var(--resource); font: 600 15px var(--terminal); text-shadow: none; }
+#utilityBar { gap: 7px; }
+#utilityBar #notificationBell, #utilityBar #operationToggle {
+  background: #13202a;
+  border-color: #40586a;
+  border-radius: 4px;
+  color: #b9e6f2;
+  min-height: 34px;
+  box-shadow: none;
+}
+#app {
+  --page: #a5ff69;
+  --screen-pattern: radial-gradient(circle, #90b6cc32 1px, transparent 1px);
+  --pattern-size: 19px 19px;
+  position: relative;
+  isolation: isolate;
+  gap: 10px;
+  padding: 12px;
+  background: #0a111a;
+}
+#app::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  opacity: .42;
+  pointer-events: none;
+  background-image: var(--screen-pattern);
+  background-size: var(--pattern-size);
+  background-position: center;
+}
+#app[data-motif="circuit"] {
+  --screen-pattern: repeating-linear-gradient(45deg, transparent 0 20px, #68a7953b 21px 22px, transparent 23px 42px);
+  --pattern-size: auto;
+}
+#app[data-motif="grid"] {
+  --screen-pattern: linear-gradient(#557e9b40 1px, transparent 1px), linear-gradient(90deg, #557e9b40 1px, transparent 1px);
+  --pattern-size: 27px 27px;
+}
+#app[data-motif="factory"] {
+  --screen-pattern: repeating-linear-gradient(135deg, transparent 0 17px, #9cbac426 18px 20px, transparent 21px 39px);
+  --pattern-size: auto;
+}
+#app[data-motif="hex"] {
+  --screen-pattern: radial-gradient(circle, #b3a1fa78 1px, transparent 1.8px), radial-gradient(circle, #b3a1fa44 1px, transparent 1.8px);
+  --pattern-size: 24px 42px;
+  background-position: 0 0, 12px 21px;
+}
+#app[data-motif="radar"] {
+  --screen-pattern: repeating-radial-gradient(circle at 79% 34%, transparent 0 27px, #62d7ce44 28px, transparent 29px 46px);
+  --pattern-size: auto;
+}
+#app[data-motif="alert"] {
+  --screen-pattern: repeating-linear-gradient(117deg, transparent 0 80px, #ff827d30 81px 83px, transparent 84px 108px);
+  --pattern-size: auto;
+}
+#app[data-motif="terminal"] {
+  --screen-pattern: repeating-linear-gradient(0deg, transparent 0 15px, #81b8ca2e 16px, transparent 17px 24px);
+  --pattern-size: auto;
+}
+
+#app .screenTitle {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 60px;
+  padding: 9px 13px;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(100deg, #172733, #0e1721 65%);
+  border: 1px solid #314759;
+  border-left: 3px solid var(--page);
+  border-radius: 5px;
+}
+#app .screenTitle::after {
+  content: var(--signature);
+  position: absolute;
+  right: 2px;
+  top: 50%;
+  color: var(--page);
+  opacity: .13;
+  font: 600 80px/1 var(--display);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+#app .screenTitle i {
+  display: grid;
+  place-items: center;
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
+  margin: 0;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  background: #07141b;
+  color: var(--page);
+  font: 500 20px/1 var(--terminal);
+  transform: none;
+}
+#app h1 {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  color: var(--page);
+  text-shadow: none;
+  font: 700 clamp(22px, 5.6vw, 30px)/1.05 var(--display);
+}
+#app .screenPower, #app small { color: var(--muted); font-family: var(--terminal); }
+#app .screenPower { padding-left: 4px; letter-spacing: .045em; }
+#app section, #app .allianceCard, #app .allianceMenu button,
+#upgradeOverlay section, #notificationDrawer, #operationDrawer {
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: linear-gradient(146deg, #182531, #101923 62%);
+  color: var(--type);
+  box-shadow: 0 6px 16px #0004;
+  clip-path: none;
+}
+#app section { overflow-wrap: anywhere; }
+#app section::before {
+  width: 22px;
+  left: 13px;
+  background: var(--page);
+  box-shadow: none;
+}
+#app[data-motif="terminal"] section { border-radius: 2px; border-left: 2px solid var(--page); }
+#app[data-motif="radar"] section { background: radial-gradient(circle at 100% 0, #19353c, #101923 58%); }
+#app[data-motif="factory"] section { border-top: 2px solid var(--page); }
+#app[data-motif="alert"] section { border-right: 2px solid var(--page); }
+#app[data-motif="hex"] section { background: linear-gradient(150deg, #26243c, #101923 58%); }
+#app[data-motif="grid"] section { background: linear-gradient(90deg, #1b2b37, #101923 75%); }
+#app h2, #app h3, #upgradeOverlay h2, #operationDrawer h2 {
+  color: var(--page, #a5ff69);
+  font-family: var(--display);
+  letter-spacing: .025em;
+  text-shadow: none;
+}
+#app h3 { text-transform: none; }
+#app input, #app select, #app textarea {
+  border-radius: 4px;
+  border-color: #517183;
+  background: #09131d;
+  color: var(--type);
+  font-family: var(--terminal);
+}
+#app progress { accent-color: var(--page); }
+#app .resourceStrip {
+  background: #121e29;
+  border-color: #324957;
+  color: var(--type);
+}
+button, #app button:not(.allianceCard), #upgradeOverlay button {
+  min-height: 38px;
+  border-radius: 4px;
+  font-family: var(--terminal);
+  letter-spacing: 0;
+  text-shadow: none;
+}
+button:not(:disabled):not(.primary):not(.active) { animation: none; }
+#app button:not(.motherboardLabel):not(.allianceCard),
+#upgradeOverlay button {
+  background-color: #12212d;
+  color: #d5eafa;
+  border-color: #3e596a;
+  box-shadow: none;
+}
+#app button.primary:not(.motherboardLabel), #upgradeOverlay button.primary {
+  background: var(--page, var(--active-screen));
+  border-color: transparent;
+  color: #07121b;
+  animation: none;
+  box-shadow: none;
+}
+#app button:disabled, #upgradeOverlay button:disabled { opacity: .55; }
+button:focus-visible, input:focus-visible, #cityViewport:focus-visible {
+  outline: 2px solid var(--active-screen);
+  outline-offset: 2px;
+}
+#nav button {
+  min-width: 0;
+  min-height: 50px;
+  padding-inline: 2px;
+  background: #111c26;
+  border: 1px solid #263d4c;
+  border-radius: 4px;
+  color: #d3e6ef;
+  font: 600 clamp(9px, 2.4vw, 12px) var(--terminal);
+  box-shadow: none;
+}
+#nav button span { color: var(--nav-color, #a5ff69); }
+#nav button.active {
+  color: var(--nav-color, #a5ff69);
+  border-color: var(--nav-color, #a5ff69);
+  background: #1a2832;
+  box-shadow: inset 0 2px 0 var(--nav-color, #a5ff69);
+  animation: none;
+}
+#nav button[data-page="Ops"] { --nav-color: #6ef7ff; }
+#nav button[data-page="Crew"] { --nav-color: #b0a3ff; }
+#nav button[data-page="Alliance"] { --nav-color: #90ffb3; }
+#nav button[data-page="Events"] { --nav-color: #ff9acb; }
+#nav button[data-page="More"] { --nav-color: #a3d1ec; }
+#app.hqView { background: #090e14; }
+#app.hqView::before { content: none; }
+#app.hqView .cityPanel { border: 0; }
+#app #cityViewport .motherboardLabel { min-height: 29px; }
+#app #cityViewport.motherboardReady .motherboardLabel { min-height: 29px; }
+#app #cityViewport .cityRecenter { color: #a5ff69; border-color: #527946; }
+#app .allianceCard { border-left: 3px solid var(--ac); }
+#app .allianceCard strong { color: var(--ac); font-family: var(--display); text-shadow: none; }
+#app .mainHubCards { gap: 9px; }
+#app .allianceMenu button { border-left: 2px solid var(--page); }
+#app[data-screen="Network"] #worldGrid { border-color: #3b867c; background-color: #071c21; }
+
+#app .botConsole { border-top: 2px solid #6ef7ff; }
+.botSummary > div { border-color: #355467; background: #0b1822; }
+#app .botUnit {
+  display: grid;
+  grid-template-columns: minmax(108px, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+  min-height: 160px;
+  padding: 8px;
+  background: radial-gradient(ellipse at 26% 50%, #1a4551, #0b1520 58%);
+  border: 1px solid #375666;
+  border-radius: 5px;
+}
+#app .chassis {
+  width: min(100%, 164px);
+  height: auto;
+  max-height: none;
+  aspect-ratio: 4/5;
+  margin-inline: auto;
+  background: none;
+  border: 0;
+  color: var(--glow);
+}
+.chassis svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.chassisBody, .chassisRig, .chassisCore, .chassisRole { transform-box: fill-box; transform-origin: center; }
+.chassisShadow { fill: #03060aaa; }
+.chassisShell { fill: #1f3443; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; }
+.chassisEtching { stroke: currentColor; stroke-width: 1.6; fill: none; opacity: .9; }
+.chassisRole { stroke-width: 1.7; stroke-linejoin: round; fill: #0b1823; }
+.chassisRole.role0 { stroke: #efa1ff; }
+.chassisRole.role1 { stroke: #64f5ff; }
+.chassisRole.role2 { stroke: #98ffbd; }
+.chassisRig { fill: #142431; stroke: currentColor; stroke-width: 1; opacity: .76; }
+.chassisCore { fill: currentColor; }
+.chassis [class] { animation-delay: var(--phase); }
+.chassis[data-tier="1"] .chassisBody { animation: tread 2s steps(5) infinite; animation-delay: var(--phase); }
+.chassis[data-tier="2"] .chassisBody { animation: recon 3s ease-in-out infinite; animation-delay: var(--phase); }
+.chassis[data-tier="3"] .chassisBody { animation: recoil 2.8s ease-out infinite; animation-delay: var(--phase); }
+.chassis[data-tier="4"] .chassisRole { animation: brace 3.3s ease-in-out infinite; animation-delay: var(--phase); }
+.chassis[data-tier="5"] .chassisRig { animation: fold 3s ease-in-out infinite; animation-delay: var(--phase); }
+.chassis[data-tier="6"] .chassisRig { animation: hydraulics 3.5s ease-in-out infinite; animation-delay: var(--phase); }
+.chassis[data-tier="7"] .chassisBody { animation: phase 3.2s ease-in-out infinite; animation-delay: var(--phase); }
+.chassis[data-tier="8"] .chassisRig { animation: crown 2.7s ease-in-out infinite; animation-delay: var(--phase); }
+.chassis[data-tier="9"] .chassisRig { animation: quantumDrift 4.6s ease-in-out infinite; animation-delay: var(--phase); }
+.chassis[data-tier="10"] .chassisRig { animation: eclipse 4s ease-in-out infinite; animation-delay: var(--phase); }
+.chassis[data-tier="11"] .chassisRig { animation: orbit 8s linear infinite; animation-delay: var(--phase); }
+.chassis[data-tier="12"] .chassisBody { animation: ascend 4.5s ease-in-out infinite; animation-delay: var(--phase); }
+@keyframes tread { 0%, 100% { transform: translateX(-2px); } 50% { transform: translateX(2px); } }
+@keyframes recon { 0%, 100% { transform: translateY(2px) rotate(-4deg); } 50% { transform: translateY(-7px) rotate(4deg); } }
+@keyframes recoil { 0%, 53%, 100% { transform: none; } 60% { transform: translate(-5px, 2px) rotate(-7deg); } 72% { transform: translate(2px, -1px); } }
+@keyframes brace { 0%, 100% { transform: translateX(-2px); } 48%, 69% { transform: translateX(3px) rotate(-9deg); } }
+@keyframes fold { 0%, 100% { transform: scaleX(.87); } 50% { transform: scaleX(1.06); } }
+@keyframes hydraulics { 0%, 100% { transform: translateY(3px); } 45%, 65% { transform: translateY(-4px); } }
+@keyframes phase { 0%, 100% { transform: translateY(4px); opacity: 1; } 48% { transform: translateY(-7px); opacity: .46; } }
+@keyframes crown { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px) scale(1.06); } }
+@keyframes quantumDrift { 0%, 100% { transform: rotate(-16deg); } 50% { transform: rotate(16deg) scale(.95); } }
+@keyframes eclipse { 0%, 100% { transform: scaleX(.98); opacity: .58; } 50% { transform: scaleX(.65); opacity: 1; } }
+@keyframes orbit { to { transform: rotate(360deg); } }
+@keyframes ascend { 0%, 100% { transform: translateY(1px) scale(.97); } 50% { transform: translateY(-10px) scale(1.04); } }
+
+@media (min-width: 760px) {
+  #app:not(.hqView) { padding-inline: max(18px, calc((100vw - 1080px) / 2)); }
+  #app .mainHubCards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .chassis *, #app *, #nav * { animation: none !important; transition: none !important; }
+}
+
+#app .botConsole .classTabs:nth-of-type(3) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(42px, 1fr));
+  gap: 5px;
+}
+#app .botConsole .classTabs:nth-of-type(3) button {
+  min-width: 0;
+  padding-inline: 2px;
+  white-space: nowrap;
+}
+#app .botConsole .classTabs:nth-of-type(1) button:disabled,
+#app .botConsole .classTabs:nth-of-type(3) button:disabled {
+  background: #18333e;
+  color: #acfaff;
+  border-color: #6ef7ff;
+  opacity: 1;
+}
+
+/* Compact mobile command interface */
+body{font-size:12px;line-height:1.25}body>header{padding:max(3px,env(safe-area-inset-top)) 5px 3px!important}#res{gap:3px!important}#res small{padding:2px!important;line-height:1.1}#res b{font-size:12px!important}#utilityBar{margin-top:3px;gap:4px}#utilityBar #notificationBell,#utilityBar #operationToggle{height:27px;min-height:27px;font-size:10px;padding:2px 6px}
+#app:not(.hqView){padding:5px!important;gap:5px!important;align-content:start;align-items:start}#app::before{opacity:.18}#app .screenTitle{min-height:30px;padding:3px 6px;gap:6px;border-radius:3px}#app .screenTitle i{width:22px;height:22px;flex-basis:22px;font-size:13px}#app h1{font-size:17px;letter-spacing:.3px}#app .screenTitle::after{font-size:36px}#app .screenPower{font-size:9px;padding:0 3px;line-height:1.15}#app section{padding:6px!important;border-radius:3px;box-shadow:none}#app h2{font-size:14px;margin:0 0 3px}#app h3{font-size:12px;margin:0 0 3px}#app p{margin:3px 0;line-height:1.25}#app small{font-size:10px;line-height:1.2}#app button:not(.motherboardLabel):not(.allianceCard),#upgradeOverlay button{min-height:34px;padding:4px 6px;font-size:11px;line-height:1.15;box-shadow:none}#app .resourceStrip{padding:3px 5px;gap:4px 8px;font-size:10px}
+#app .allianceCards,#app .mainHubCards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}#app .allianceCard,#app .allianceCard:last-child{display:grid;grid-template-columns:26px minmax(0,1fr);grid-template-rows:auto auto;align-items:center;text-align:left;gap:2px 6px;min-height:54px;height:auto;padding:6px;grid-column:auto;box-shadow:none}#app .allianceCard .allianceIcon{grid-row:1/3;font-size:22px;line-height:1}#app .allianceCard strong{font-size:13px;line-height:1.1;letter-spacing:0}#app .allianceCard small{grid-column:2;font-size:9px;line-height:1.2}#app .allianceCard .hubCount{top:2px;right:3px}#app .allianceMenu{gap:4px}#app .allianceMenu button{min-height:38px;padding:5px 8px;font-size:12px}#app .allianceBack{gap:4px;margin:0;padding:0}#app .allianceHero{padding:5px!important;gap:6px}#app .guildBadge{font-size:30px}#app .allianceQuick{gap:4px}#app .allianceCategoryHead{display:flex;align-items:center;gap:6px}
+#app .heroRosterGrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}#app .heroCard{padding:5px;gap:2px}#app .heroCard svg{height:76px}#app .heroCard small{font-size:9px}#app .heroIdentity{grid-template-columns:72px 1fr;gap:5px}#app .heroIdentity svg{width:72px;height:82px}#app .heroGearGrid{gap:4px}#app .heroGearGrid section{padding:5px!important}#app .heroGearGrid button{min-height:32px;margin:1px 0}#app .heroProfile{gap:4px}#app .unitArt svg{max-height:90px}#app .botUnit{min-height:105px;grid-template-columns:90px 1fr;gap:6px;padding:4px}#app .botUnit .chassis{max-width:85px}#app .botSummary{padding:3px 0}#app .botSummary b{font-size:14px}#app .classTabs{margin:4px 0;gap:3px}#app .contestScore{font-size:23px}#app .shopIcon{font-size:24px}#app .skinCard .hqSkinArt{height:90px}#app .rankRow{gap:5px}#app .rankRow strong{font-size:15px}
+#nav{gap:3px;padding:3px 5px max(3px,env(safe-area-inset-bottom))}#nav button{min-height:43px;padding:3px 1px;font-size:10px}#nav button span{font-size:16px;line-height:1.15}#upgradeOverlay{padding:8px}#upgradeOverlay>section{padding:8px;max-height:85dvh}.operationRow{padding:5px 0}
+
+/* Compact terminal shell */
+:root {
+  --graphite: #080c0e;
+  --surface: #101719;
+  --rule: #283638;
+  --type: #e1eee9;
+  --muted: #a5bab1;
+  --terminal-accent: #b6ff73;
+}
+
+body > header {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 0;
+  background: #090f11;
+  border-color: #344542;
+  padding: env(safe-area-inset-top) 8px 0 !important;
+}
+#utilityBar {
+  justify-content: flex-start;
+  margin: 0;
+  gap: 4px;
+}
+.gameWordmark {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-right: auto;
+  color: #e1f3e9;
+  font: 700 16px/.95 var(--display);
+  font-style: italic;
+  letter-spacing: .14em;
+}
+.gameWordmark span {
+  width: 12px;
+  height: 12px;
+  background: var(--terminal-accent);
+  clip-path: polygon(0 0, 100% 0, 100% 27%, 43% 27%, 43% 53%, 76% 53%, 76% 78%, 28% 78%, 28% 100%, 0 100%);
+}
+#utilityBar #notificationBell, #utilityBar #operationToggle {
+  height: 32px;
+  min-height: 32px;
+  min-width: 34px;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  background: transparent;
+  color: #c4dcd0;
+  font: 500 10px var(--terminal);
+}
+#utilityBar #notificationBell svg { width: 15px; height: 15px; }
+#utilityBar button[aria-expanded="true"] { background: #182523; border-color: #526451; }
+#res {
+  min-width: 0;
+  gap: 0 !important;
+  border-top: 1px solid #243432;
+}
+#res small {
+  display: grid;
+  justify-content: start;
+  align-content: center;
+  gap: 2px;
+  padding: 3px 5px !important;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #afc4b8;
+  text-align: left;
+  font-size: 9px !important;
+  line-height: 1;
+  box-shadow: none;
+}
+#res small + small { border-left: 1px solid #243432; }
+#res b { font-size: 10px !important; line-height: 1; }
+
+#app {
+  background: radial-gradient(ellipse at 90% 0%, #13201c, #090e11 65%);
+}
+#app::before { opacity: .13; }
+#app.hqView { background: #070c0e; }
+#app .screenTitle {
+  min-height: 32px;
+  gap: 6px;
+  padding: 3px 6px;
+  background: linear-gradient(100deg, #13211e, #0b1315 78%);
+  border: 0;
+  border-bottom: 1px solid #384b45;
+  border-radius: 0;
+}
+#app .screenTitle::after { content: none; }
+#app .screenTitle i {
+  border: 0;
+  border-radius: 0;
+  color: var(--page);
+  background: transparent;
+  box-shadow: none;
+  animation: none;
+}
+#app h1 {
+  min-width: 0;
+  font: 700 clamp(14px, 3.7vw, 21px)/1.05 var(--display);
+  text-transform: uppercase;
+  letter-spacing: .045em;
+}
+#app .screenTitle .screenPower {
+  flex: 0 0 auto;
+  margin-left: auto;
+  padding: 0;
+  color: #a9c2b6;
+  font-size: 9px;
+}
+#app section, #app .allianceCard, #app .allianceMenu button,
+#upgradeOverlay section, #operationDrawer, #notificationDrawer {
+  border-color: #2b3d3b;
+  border-radius: 2px;
+  color: var(--type);
+  background: linear-gradient(125deg, #141e20, #0d1417 74%);
+  box-shadow: none;
+}
+#app section::before {
+  width: 13px;
+  left: 6px;
+}
+#app[data-motif] section { border-radius: 2px; }
+#app button:not(.motherboardLabel):not(.allianceCard):not(.primary), #upgradeOverlay button:not(.primary) {
+  border-color: #344942;
+  border-radius: 2px;
+  background-color: #111d1d;
+}
+#app button.primary, #upgradeOverlay button.primary { border-radius: 2px; }
+#app .allianceCard, #app .allianceCard:last-child {
+  min-height: 48px;
+  border-left: 2px solid var(--ac);
+}
+#app .allianceMenu button { border-left: 2px solid var(--page); }
+#app #cityViewport .motherboardLabel {
+  min-height: 24px;
+  border-radius: 1px;
+  border-color: #496251;
+  background: #081410ec;
+  font: 500 10px var(--terminal);
+}
+#app #cityViewport .motherboardLabel[data-building="0"] { border-color: #6affdf; color: #aaffeb; }
+
+#nav {
+  gap: 0;
+  padding: 0 5px env(safe-area-inset-bottom);
+  border-color: #354844;
+  background: #090f11;
+}
+#nav > button[data-page] {
+  position: relative;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1px;
+  min-height: 44px;
+  padding: 3px 0;
+  border: 0;
+  border-radius: 0;
+  color: #acc2b8;
+  background: transparent;
+}
+#nav > button[data-page] + button[data-page] { border-left: 1px solid #1c2a2a; }
+#nav > button[data-page] span {
+  color: inherit;
+  font: 500 9px/1.15 var(--terminal);
+  letter-spacing: .025em;
+}
+.navigationMark { width: 20px; height: 20px; color: var(--nav-color, var(--terminal-accent)); }
+#nav > button[data-page].active {
+  background: linear-gradient(180deg, #172721, transparent);
+  color: var(--nav-color, var(--terminal-accent));
+  box-shadow: none;
+}
+#nav > button[data-page].active::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto auto 50%;
+  width: 18px;
+  height: 2px;
+  background: currentColor;
+  transform: translateX(-50%);
+}
+#nav > button[data-page] .navigationMark { transition: transform 150ms ease; }
+#nav > button[data-page]:active .navigationMark { transform: scale(.85); }
+
+@media (min-width: 490px) {
+  body > header { flex-direction: row-reverse; gap: 12px; align-items: stretch; }
+  #res { flex: 1; max-width: 620px; margin: 0 auto; border-top: 0; }
+  #res small { padding: 4px 8px !important; font-size: 10px !important; }
+  #res b { font-size: 11px !important; }
+  #utilityBar { flex: 1; max-width: 330px; }
+}
+
+/* Interactive Network map */
+#app[data-screen="Network"] { grid-auto-rows: max-content; }
+#app .networkMap, #app .networkTarget { grid-column: 1 / -1; width: 100%; }
+#app .networkMap { padding: 0 !important; overflow: hidden; }
+#app .networkMap::before { display: none; }
+#app .networkMap .worldTools {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 6px;
+  border-bottom: 1px solid #315450;
+  background: #0b171c;
+}
+#app .worldDeployments { margin-right: auto; }
+#app .worldTools button { flex: 0 0 auto; }
+#app .worldTools .worldZoom { min-width: 34px; font-size: 15px; }
+#app #worldGrid {
+  position: relative;
+  height: clamp(284px, 53dvh, 560px);
+  overflow: auto;
+  width: 100%;
+  border: 0;
+  border-radius: 0;
+  background: #081019;
+  overscroll-behavior: contain;
+}
+#worldGrid.networkReady { touch-action: none; overflow: hidden !important; }
+#worldGrid .networkCanvas {
+  display: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+#worldGrid.networkReady .networkCanvas { display: block; }
+#worldGrid .worldStatus { padding: 5px 8px; }
+#worldGrid.networkReady .worldStatus { display: none; }
+#worldGrid .worldLabels {
+  display: grid;
+  padding: 6px;
+  grid-template-columns: repeat(auto-fit, minmax(94px, 1fr));
+  gap: 4px;
+}
+#worldGrid.networkReady .worldLabels {
+  position: absolute;
+  inset: 0;
+  display: block;
+  padding: 0;
+  pointer-events: none;
+}
+#app #worldGrid .worldLabel {
+  min-height: 24px;
+  padding: 3px 5px;
+  background: #09181ef2;
+  border: 1px solid #426675;
+  border-radius: 2px;
+  color: #c8ebef;
+  font: 500 10px/1.2 var(--terminal);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+#app #worldGrid .worldLabel small { color: inherit; font-size: 9px; opacity: .85; }
+#app #worldGrid .worldLabel.worldHostile { border-color: #bd6f65; color: #ffada4; }
+#app #worldGrid .worldHomeLabel { border-color: #66d9b6; color: #9cffe0; }
+#app #worldGrid .worldLabel[aria-pressed="true"] { border-color: #dfff8f; color: #dfff8f; z-index: 2; }
+#worldGrid.networkReady .worldLabel {
+  position: absolute;
+  inset: 0 auto auto 0;
+  pointer-events: auto;
+  touch-action: none;
+}
+#worldGrid .worldLabel[hidden] { display: none; }
+#app #worldGrid .worldOverviewButton {
+  position: absolute;
+  right: 7px;
+  bottom: 7px;
+  display: none;
+  padding: 0;
+  border: 1px solid #4f8882;
+  background: #091720;
+  line-height: 0;
+  z-index: 3;
+}
+#app #worldGrid.networkReady .worldOverviewButton { display: block; }
+.worldOverview { display: block; width: 72px; height: 72px; }
+#app .networkMap:not(:has(.networkReady)) .worldZoomControls { display: none; }
+@media (max-width: 355px) {
+  #app .networkMap .worldTools { flex-wrap: wrap; }
+}
+
+/* Spatial console */
+:root {
+  --screen-edge: color-mix(in srgb, var(--page, var(--active-screen)) 27%, #273944);
+}
+body {
+  background: #050c11;
+  color: #e6f6f5;
+}
+body > header {
+  background: linear-gradient(155deg, #273a45 0%, #14252e 30%, #0c171e 72%);
+  border-bottom: 1px solid #50717a;
+  box-shadow: inset 0 1px #7aa0aa50, 0 4px 0 #050b10, 0 8px 20px #0008;
+}
+.gameWordmark {
+  color: #f2fffd;
+  text-shadow: 0 1px #263a3b, 0 2px #081717;
+}
+.gameWordmark span { filter: drop-shadow(0 0 5px #a2ff5e9f); }
+#res { border-top-color: #8393983b; }
+#res small { background: linear-gradient(180deg, #060f15c9, #14232a67); }
+#res small + small { border-left-color: #647e8438; }
+#utilityBar #notificationBell, #utilityBar #operationToggle {
+  color: #d0ebe6;
+  text-shadow: 0 1px #000;
+}
+
+#app:not(.hqView) {
+  --spatial-grid: #86b8bc1d;
+  grid-auto-rows: max-content;
+  background:
+    radial-gradient(ellipse at 72% 0%, color-mix(in srgb, var(--page) 14%, #09121b), transparent 52%),
+    linear-gradient(165deg, #122232, #080f16 74%);
+}
+#app:not(.hqView)::before {
+  position: fixed;
+  inset: 38% -45vw -60vh;
+  opacity: .38;
+  background: repeating-linear-gradient(90deg, var(--spatial-grid) 0 1px, transparent 1px 38px),
+    repeating-linear-gradient(0deg, var(--spatial-grid) 0 1px, transparent 1px 38px);
+  transform: perspective(370px) rotateX(58deg);
+  transform-origin: center top;
+  mask-image: linear-gradient(transparent, black 25%, transparent 88%);
+}
+#app .screenTitle {
+  min-height: 126px;
+  position: relative;
+  padding: 11px 12px 10px;
+  isolation: isolate;
+  border: 1px solid var(--screen-edge);
+  border-radius: 10px 3px 10px 3px;
+  background:
+    radial-gradient(ellipse at 77% 78%, color-mix(in srgb, var(--page) 21%, #122230), transparent 63%),
+    linear-gradient(155deg, #263942, #102028 43%, #0a141d 84%);
+  box-shadow: inset 0 1px #c3f3ff33, inset 0 -4px #03080cab, 0 3px 0 #050b10;
+  overflow: hidden;
+}
+#app .screenTitle::before {
+  content: '';
+  position: absolute;
+  right: -12%;
+  bottom: -45%;
+  width: 80%;
+  height: 112%;
+  background:
+    repeating-linear-gradient(0deg, var(--screen-edge) 0 1px, transparent 1px 17px),
+    repeating-linear-gradient(90deg, var(--screen-edge) 0 1px, transparent 1px 17px);
+  transform: perspective(160px) rotateX(54deg) rotateZ(-12deg);
+  mask-image: radial-gradient(ellipse, black, transparent 64%);
+  opacity: .75;
+  pointer-events: none;
+  z-index: -1;
+}
+.screenHeading {
+  display: grid;
+  grid-template-columns: 23px minmax(0, 1fr);
+  align-content: center;
+  align-items: center;
+  gap: 6px 4px;
+  width: min(71%, 510px);
+  z-index: 2;
+}
+#app .screenHeading i { filter: drop-shadow(0 0 5px currentColor); }
+#app .screenHeading h1 {
+  font-size: clamp(17px, 5.1vw, 28px);
+  letter-spacing: .075em;
+  text-shadow: 0 2px #030809, 0 0 16px color-mix(in srgb, var(--page) 24%, transparent);
+}
+#app .screenHeading .screenPower {
+  grid-column: 2;
+  justify-self: start;
+  margin: 0;
+  color: #bdd6d7;
+  font-size: 9px;
+}
+.screenSculpture {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: min(44%, 260px);
+  pointer-events: none;
+}
+.sculptureFallback {
+  position: absolute;
+  inset: 28% 35%;
+  opacity: .58;
+  border: 1px solid var(--page);
+  transform: rotate(-25deg) skew(17deg) scale(.82);
+  box-shadow: 7px 7px 0 var(--screen-edge), 14px 14px 0 #071115;
+  background: linear-gradient(160deg, var(--screen-edge), #07121c);
+}
+.spatialReady > .sculptureFallback, .spatialReady.chassis > svg { visibility: hidden; }
+.spatialCanvas {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+#app[data-screen="Bots"] .screenTitle,
+#app[data-screen="Network"] .screenTitle { min-height: 62px; }
+#app[data-screen="Bots"] .screenSculpture,
+#app[data-screen="Network"] .screenSculpture { display: none; }
+#app[data-screen="Bots"] .screenHeading,
+#app[data-screen="Network"] .screenHeading { width: 100%; }
+
+#app section:not(.cityPanel), #app .allianceCard, #app .allianceMenu button,
+#upgradeOverlay section, #operationDrawer, #notificationDrawer {
+  border: 1px solid #38515b;
+  border-top-color: #617d85;
+  border-bottom-color: #0b171e;
+  border-radius: 7px 2px 7px 2px;
+  background: linear-gradient(148deg, #263944 0%, #1a2b35 20%, #14212a 66%, #101c24);
+  box-shadow: inset 0 1px #d1f6ff16, inset 0 -3px #070f16bc, 0 2px 0 #040a0e;
+}
+#app section:not(.cityPanel)::before {
+  width: 26px;
+  left: 7px;
+  height: 2px;
+  box-shadow: 0 0 7px color-mix(in srgb, var(--page) 56%, transparent);
+}
+#app .allianceCard, #app .allianceCard:last-child {
+  border-left: 2px solid var(--ac);
+  background: radial-gradient(ellipse at 0% 0%, color-mix(in srgb, var(--ac) 23%, #1a2832), transparent 72%),
+    linear-gradient(150deg, #243743, #101d26);
+}
+#app .mainHubCards .allianceCard { min-height: 61px; }
+#app .allianceCard .allianceIcon {
+  text-shadow: 0 2px #060b10, 0 0 10px var(--ac);
+}
+#app .allianceMenu button { border-left: 2px solid var(--page); }
+#app button:not(.motherboardLabel):not(.worldLabel):not(.allianceCard):not(.primary),
+#upgradeOverlay button:not(.primary) {
+  border-color: #526d77 #334954 #263744;
+  background-image: linear-gradient(150deg, #40586458, #121e27 91%);
+  box-shadow: inset 0 1px #c0edf719, inset 0 -2px #080d12a8;
+}
+#app button.primary, #upgradeOverlay button.primary {
+  background: linear-gradient(159deg, #e3ffed, var(--page, var(--active-screen)) 54%,
+    color-mix(in srgb, var(--page, var(--active-screen)) 74%, #213c38));
+  box-shadow: inset 0 -3px #143a3f5e, 0 2px 0 #071218;
+}
+#app .resourceStrip { border-color: #3a555f; background: linear-gradient(150deg, #203440, #101c23); }
+#app input, #app select, #app textarea { box-shadow: inset 0 2px 5px #03070ca8; }
+
+#app .botUnit {
+  position: relative;
+  min-height: 142px;
+  grid-template-columns: minmax(119px, .93fr) minmax(0, 1fr);
+  background: radial-gradient(ellipse at 26% 61%, #2a6566 0%, #172e39 45%, #0b1720 79%);
+  border-color: #426875;
+  border-radius: 8px 3px 8px 3px;
+  box-shadow: inset 0 3px 9px #06131d, 0 2px 0 #091018;
+}
+#app .botUnit .chassis {
+  position: relative;
+  width: 100%;
+  height: 134px;
+  max-width: 198px;
+  aspect-ratio: auto;
+}
+#app .botUnit .chassis > svg { margin: 14px auto 0; max-height: 106px; }
+#app .botUnit:has(.spatialReady) .chassis > svg { animation: none; }
+#app.hqView #cityViewport, #app #worldGrid { box-shadow: inset 0 0 0 2px #40636c6b; }
+#app .networkMap .worldTools { background: linear-gradient(145deg, #21353f, #0c1920); }
+
+#nav {
+  background: linear-gradient(170deg, #263b46, #101c24 67%);
+  border-top-color: #5d7a83;
+  border-bottom-color: #050b12;
+  box-shadow: 0 -4px 0 #04090d, 0 -8px 18px #0006, inset 0 1px #badde426;
+}
+#nav > button[data-page] {
+  min-height: 46px;
+  color: #c9d8dc;
+}
+#nav > button[data-page] + button[data-page] { border-left-color: #51707b34; }
+#nav > button[data-page] .navigationMark {
+  filter: drop-shadow(0 1px 0 #000) drop-shadow(0 0 5px color-mix(in srgb, currentColor 45%, transparent));
+}
+#nav > button[data-page].active {
+  color: var(--nav-color, var(--terminal-accent));
+  background: radial-gradient(ellipse at 50% 0%, color-mix(in srgb, currentColor 29%, #27404a), #0a1821 76%);
+  box-shadow: inset 0 -2px #060d12;
+}
+
+
+/* Compact mobile interface: preserve spatial art and map geometry */
+#app:not(.hqView){padding:5px!important;gap:5px!important;align-content:start!important}
+#app .screenTitle,#app[data-screen="Bots"] .screenTitle,#app[data-screen="Network"] .screenTitle{min-height:38px!important;height:auto!important;padding:5px 8px!important;border-radius:5px!important}
+#app .screenHeading{width:100%!important;grid-template-columns:19px minmax(0,1fr) auto!important;gap:4px!important;align-items:center!important}
+#app .screenHeading h1{font-size:15px!important;line-height:1.15!important;margin:0!important;letter-spacing:.035em!important}
+#app .screenHeading i{width:18px!important;height:18px!important;font-size:16px!important}
+#app .screenHeading .screenPower{grid-column:3!important;font-size:9px!important;white-space:nowrap!important}
+#app .screenSculpture{display:none!important}
+#app section:not(.cityPanel):not(.networkMap){padding:6px 7px!important;min-height:0!important;margin:0!important}
+#app h2,#upgradeOverlay h2{font-size:14px!important;line-height:1.2!important;margin:2px 0 4px!important}
+#app h3,#upgradeOverlay h3{font-size:12px!important;line-height:1.2!important;margin:2px 0 3px!important}
+#app p,#upgradeOverlay p{font-size:11px!important;line-height:1.3!important;margin:3px 0!important}
+#app small{font-size:10px!important;line-height:1.2!important}
+#app button:not(.motherboardLabel):not(.worldLabel):not(.worldNode):not(.cityBuilding):not(.allianceCard),#upgradeOverlay button{min-height:32px!important;padding:5px 7px!important;font-size:11px!important;line-height:1.2!important}
+#app .mainHubCards,#app .allianceMenu,#app .heroGearGrid,#app .heroRosterGrid{gap:5px!important}
+#app .mainHubCards .allianceCard,#app .allianceCard{min-height:45px!important;padding:5px 7px!important;gap:5px!important}
+#app .allianceCard .allianceIcon{width:25px!important;height:25px!important;font-size:18px!important}
+#app .allianceCard strong,#app .allianceMenu strong{font-size:12px!important}
+#app .allianceBack{gap:5px!important;margin:0!important}
+#app .resourceStrip{padding:3px 5px!important;margin:0!important;gap:4px!important}
+#app .rankRow{min-height:36px!important;gap:5px!important}
+#app .botUnit{min-height:108px!important;grid-template-columns:minmax(85px,.8fr) minmax(0,1fr)!important}
+#app .botUnit .chassis{height:98px!important}
+#app .botUnit .chassis>svg{max-height:82px!important;margin:4px auto 0!important}
+#nav>button[data-page]{min-height:43px!important;padding:3px 1px!important}
+#nav>button[data-page] .navigationMark{width:21px!important;height:21px!important}
+@media(max-width:360px){#app .screenHeading{grid-template-columns:18px minmax(0,1fr)!important}#app .screenHeading .screenPower{grid-column:2!important}}
+
+/* Keep the world surface inside the visible Network panel. */
+#app[data-screen="Network"] {
+  --map-reserve: 170px;
+  container-type: size;
+  grid-template-columns: minmax(0, 1fr);
+}
+#app .networkMap {
+  min-width: 0;
+  max-width: 100%;
+}
+#app .networkMap .worldTools { flex-wrap: wrap; }
+#app .networkMap .worldTools button { min-height: 32px; }
+.worldZoomControls { display: flex; gap: 3px; }
+#app .networkMap .worldTools .worldZoom { min-width: 27px; }
+#app #worldGrid {
+  --plan-size: 3240px;
+  height: clamp(116px, 40dvh, 460px);
+  height: clamp(68px, min(40dvh, calc(100cqh - var(--map-reserve))), 460px);
+  max-width: 100%;
+  min-width: 0;
+  contain: layout paint;
+}
+#worldGrid .networkCanvas {
+  display: block;
+  visibility: hidden;
+  max-width: 100%;
+  max-height: 100%;
+  pointer-events: none;
+}
+#worldGrid.networkReady .networkCanvas { visibility: visible; pointer-events: auto; }
+#worldGrid .worldStatus {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+#worldGrid:not(.networkReady) .worldLabels {
+  display: block;
+  position: relative;
+  width: var(--plan-size);
+  height: var(--plan-size);
+  padding: 0;
+  background:
+    radial-gradient(circle at center, #1d745340 0, transparent 43%),
+    repeating-linear-gradient(90deg, #41677246 0 1px, transparent 1px 25px),
+    repeating-linear-gradient(0deg, #41677246 0 1px, transparent 1px 25px),
+    #0b1f2a;
+}
+#app #worldGrid:not(.networkReady) .worldLabel {
+  position: absolute;
+  top: var(--plan-z);
+  left: var(--plan-x);
+  transform: translate(-50%, -50%) !important;
+}
+#app #worldGrid:not(.networkReady) .worldLabel::before {
+  content: '';
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin-right: 4px;
+  vertical-align: 1px;
+  background: currentColor;
+  transform: rotate(45deg);
+}
+#worldGrid.networkReady .worldLabels { width: auto; height: auto; }
+#app #worldGrid.networkReady .worldOverviewButton .worldOverview {
+  width: clamp(44px, 10dvh, 64px);
+  height: clamp(44px, 10dvh, 64px);
+}
+
+@media (max-width: 355px) {
+  #app[data-screen="Network"] { --map-reserve: 216px; }
+}
+@media (max-height: 400px) {
+  #app[data-screen="Network"] { --map-reserve: 128px; }
+  #app[data-screen="Network"] .screenTitle { min-height: 39px; padding-block: 4px; }
+}
+
+/* Dimensional cosmetic previews and profile frame effects */
+.cosmeticPreview {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  overflow: hidden;
+  isolation: isolate;
+  background: radial-gradient(ellipse at 50% 58%, #22404c, #111c28 66%, #08121b);
+  border: 1px solid #364f5d;
+  border-radius: 5px;
+}
+.cosmeticPreviewCanvas {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  object-fit: contain;
+  visibility: hidden;
+  pointer-events: none;
+}
+.cosmeticPreviewReady .cosmeticPreviewCanvas { visibility: visible; }
+.cosmeticPreviewReady > svg, .cosmeticPreviewReady > .marchPreviewFallback { visibility: hidden; }
+#app .buildingPreview { height: 106px; margin: 0 auto 5px; width: 100%; }
+#app .buildingPreview > svg { height: 90px; max-width: 80%; }
+#app .portraitPreview {
+  width: min(100%, 206px);
+  height: 150px;
+  margin: 0 auto 5px;
+  border-color: var(--cos);
+}
+#app .portraitPreview > svg { max-height: 130px; width: auto; max-width: 95%; }
+#app .heroGearGrid .portraitPreview, #app .heroRosterGrid .portraitPreview {
+  height: 96px;
+  width: 100%;
+}
+#app .heroGearGrid .portraitPreview > svg, #app .heroRosterGrid .portraitPreview > svg { max-height: 84px; }
+#app .heroGearGrid .marchPreview { height: 92px; width: 100%; margin-bottom: 5px; }
+#app .marchPreviewFallback { color: var(--cos); font-size: 23px; }
+#app .marchSignal .marchPreview { width: 65px; height: 43px; }
+#app .heroCard .specialistPreview, #app .heroIdentity .specialistPreview {
+  width: 100%;
+  height: 86px;
+}
+#app .heroCard .specialistPreview > svg { max-width: 80%; }
+.operatorAvatar.avatarSmall {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  border: 1px solid var(--cos);
+}
+.operatorAvatar.avatarSmall.frameStyle1 { box-shadow: 0 0 6px var(--cos), inset 0 0 4px var(--cos); }
+.operatorAvatar.avatarSmall.frameStyle2 { outline: 1px dashed var(--cos); outline-offset: 1px; }
+.operatorAvatar.avatarSmall.frameStyle3 { border-radius: 38%; box-shadow: 0 0 8px var(--cos); }
+
+/* Inventory dock and item collection */
+#nav { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+#nav button[data-page="Inventory"] { --nav-color: #90e9f5; }
+#nav > button[data-page] span { font-size: clamp(7px, 2.18vw, 9px); }
+#app[data-screen="Inventory"], #app[data-screen="Material Database"] { grid-auto-rows: max-content; }
+#app .inventoryFilters {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+}
+#app .inventoryFilters button {
+  min-width: 0;
+  padding-inline: 2px !important;
+  font-size: clamp(8px, 2.6vw, 11px) !important;
+}
+#app .inventoryFilters button[aria-pressed="true"] {
+  color: #b8fcff;
+  border-color: #70ddea;
+  background: #17353e;
+  box-shadow: inset 0 -2px #70ddea;
+}
+#app .inventoryGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 6px;
+}
+#app .inventoryCard { min-width: 0; }
+#app .inventoryCardTitle {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px;
+}
+#app .inventoryCardTitle h3 { color: #e4f4fb; }
+#app .inventoryCardTitle > b {
+  flex: 0 0 auto;
+  color: var(--item-color);
+  font-size: 11px;
+}
+#app .inventoryPreview {
+  height: clamp(84px, 26vw, 138px);
+  margin-bottom: 5px;
+  border-color: color-mix(in srgb, var(--item-color) 40%, #304653);
+  background: radial-gradient(ellipse at 50% 60%, color-mix(in srgb, var(--item-color) 15%, #172531), #0b151e 69%);
+}
+.inventoryGlyph { color: var(--item-color); font-size: 37px; text-shadow: 0 0 10px currentColor; }
+.cosmeticPreviewReady > .inventoryGlyph { visibility: hidden; }
+#app .inventoryActions { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
+#app .inventoryJobs, #app .inventoryEmpty { grid-column: 1 / -1; }
+#app .inventoryJobs > div { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+#app .inventoryJobs > div + div { margin-top: 4px; }
+#app .inventoryGuide { display: flex; justify-content: flex-end; }
+@media (min-width: 680px) {
+  #app .inventoryGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+#app .inventorySubheading { grid-column: 1 / -1; padding: 4px 2px 0; border-top: 1px solid #36535c; }
+
+/* Alliance cache rack and event reveals */
+#app[data-screen="Alliance"], #app[data-screen="Alliance Gifts"], #app.eventRewardScreen { grid-auto-rows: max-content; }
+#app .allianceGiftPanel {
+  grid-column: 1 / -1;
+  position: relative;
+  display: grid;
+  gap: 6px;
+  background: radial-gradient(ellipse at 30% 0%, #223b42, #14232b 59%, #0d1821);
+}
+.rewardPanelHeading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+}
+#app .rewardPanelHeading h2, #app .rewardPanelHeading h3 { margin: 0 !important; }
+.giftSupplyRow {
+  display: grid;
+  grid-template-columns: 53px minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  padding: 4px;
+  border: 1px solid #3b5963;
+  background: #0b1a24;
+  border-radius: 3px;
+}
+.giftSupplyRow > div:nth-child(2) { display: grid; gap: 2px; min-width: 0; }
+.giftSupplyRow > .rewardClaim:only-of-type { grid-column: 4; }
+.rewardChestGrid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; }
+#app .rewardCache {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: 3px 2px !important;
+  min-width: 0;
+  border: 1px solid color-mix(in srgb, var(--reward-accent) 42%, #334954);
+  background: #101d28;
+  text-transform: none;
+  line-height: 1.1;
+}
+#app .rewardCache:disabled { opacity: .73; }
+#app .rewardCache strong { font-size: 10px; white-space: nowrap; }
+#app .rewardCache small { color: var(--reward-accent); font-size: 9px !important; }
+.rewardChest {
+  width: 100%;
+  height: 43px;
+  border: 0;
+  background: radial-gradient(ellipse at 50% 62%, color-mix(in srgb, var(--reward-accent) 13%, #1b3340), transparent 71%);
+}
+.rewardCache .rewardChest { height: clamp(37px, 11vw, 83px); }
+.chestFallback {
+  position: relative;
+  display: block;
+  width: 23px;
+  height: 15px;
+  border: 1px solid var(--reward-accent);
+  border-radius: 2px;
+  background: linear-gradient(135deg, #3d5463, #132733);
+  box-shadow: 2px 3px #06111c;
+}
+.chestFallback i {
+  position: absolute;
+  inset: -5px -2px auto;
+  height: 7px;
+  background: #506b78;
+  border: 1px solid var(--reward-accent);
+  border-radius: 3px 3px 1px 1px;
+  transform-origin: top;
+}
+.chestFallback b { position: absolute; left: 8px; top: 1px; width: 5px; height: 5px; background: var(--reward-accent); }
+.cosmeticPreviewReady > .chestFallback { visibility: hidden; }
+.rewardReady .rewardChest {
+  animation: chestSignal 2.8s ease-in-out infinite;
+}
+@keyframes chestSignal {
+  0%, 100% { filter: drop-shadow(0 0 1px transparent); }
+  58% { filter: drop-shadow(0 1px 5px var(--reward-accent)); }
+}
+#app .giftDetail {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 55px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+}
+#app.eventRewardScreen .screenTitle {
+  border-color: color-mix(in srgb, var(--reward-accent) 57%, #263d4c);
+  background: linear-gradient(115deg, color-mix(in srgb, var(--reward-accent) 20%, #162631), #0b1720 78%);
+}
+#app.eventRewardScreen section:has(.rewardClaim) { border-left: 2px solid var(--reward-accent); }
+#app .rewardClaim:not(:disabled) {
+  width: fit-content;
+  min-height: 32px !important;
+  padding: 4px 7px !important;
+  color: var(--reward-accent, #adfcd6);
+  border: 1px solid color-mix(in srgb, var(--reward-accent, #adfcd6) 68%, #305158);
+  background: linear-gradient(145deg, #2b434c, #101e2a);
+  box-shadow: inset 0 -2px #09131e;
+  animation: none;
+}
+#app .rewardClaim:not(:disabled)::before { content: var(--reward-icon, '◇'); margin-right: 4px; }
+#rewardReveal {
+  width: min(88vw, 365px);
+  max-height: 88dvh;
+  overflow: auto;
+  padding: 12px;
+  color: #e0f2f3;
+  border: 1px solid var(--reward-accent);
+  border-radius: 7px;
+  background: radial-gradient(ellipse at 50% 24%, color-mix(in srgb, var(--reward-accent) 23%, #192a36), #0c1821 66%);
+  box-shadow: 0 0 22px #080f16, inset 0 1px #ddfaff25;
+}
+#rewardReveal::backdrop { background: #030a13c9; }
+#rewardReveal header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+}
+#rewardReveal h2 { margin: 0; color: var(--reward-accent); font: 700 18px var(--display); }
+#rewardReveal button { min-height: 32px; padding: 4px 9px; border-color: var(--reward-accent); }
+#rewardReveal .rewardChest { height: clamp(105px, 28vh, 174px); }
+#rewardReveal .chestFallback { scale: 2.35; }
+#rewardReveal .chestFallback i { animation: fallbackLid 740ms ease-out forwards; }
+@keyframes fallbackLid { to { transform: perspective(100px) rotateX(115deg); box-shadow: 0 7px 13px var(--reward-accent); } }
+#rewardReveal ul { display: grid; padding: 0; margin: 4px 0 10px; list-style: none; }
+#rewardReveal li { display: flex; justify-content: space-between; gap: 8px; padding: 5px 4px; border-top: 1px solid #344e59; }
+#rewardReveal li strong { color: var(--reward-accent); }
+#rewardReveal > form { text-align: right; }
+@media (max-width: 355px) {
+  .rewardChestGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .rewardCache .rewardChest { height: 38px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rewardReady .rewardChest, #rewardReveal .chestFallback i { animation: none; }
+  #rewardReveal .chestFallback i { transform: perspective(100px) rotateX(115deg); }
+}
+
+/* Subsection navigation */
+#app .allianceMenu button.submenuRow:not(.allianceCard):not(.primary) {
+  --menu-line: color-mix(in srgb, var(--ac) 43%, #263945);
+  --menu-tint: color-mix(in srgb, var(--ac) 14%, #152734);
+  position: relative;
+  display: grid;
+  grid-template-columns: 31px minmax(0, 1fr) auto 10px;
+  align-items: center;
+  gap: 7px;
+  width: 100%;
+  min-height: 43px !important;
+  margin: 0;
+  padding: 4px 7px !important;
+  border: 1px solid var(--menu-line);
+  border-left: 2px solid var(--menu-line);
+  border-radius: 5px 2px 5px 2px;
+  background: linear-gradient(105deg, var(--menu-tint), #0d1a24 67%);
+  text-align: left;
+  color: #e4f2f7;
+  overflow: hidden;
+}
+#app .submenuRow::after, #app .submenuCategory::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 30%;
+  background: var(--menu-trace, none);
+  opacity: .25;
+  mask-image: linear-gradient(90deg, transparent, black);
+  pointer-events: none;
+}
+[data-menu-motif="alert"] { --menu-trace: repeating-linear-gradient(136deg, transparent 0 6px, var(--ac) 6px 7px, transparent 7px 12px); }
+[data-menu-motif="radar"] { --menu-trace: repeating-radial-gradient(circle at 100% 50%, transparent 0 8px, var(--ac) 9px, transparent 10px 15px); }
+[data-menu-motif="grid"] { --menu-trace: repeating-linear-gradient(0deg, transparent 0 8px, var(--ac) 9px, transparent 10px), repeating-linear-gradient(90deg, transparent 0 8px, var(--ac) 9px, transparent 10px); }
+[data-menu-motif="hex"] { --menu-trace: repeating-linear-gradient(60deg, transparent 0 11px, var(--ac) 12px, transparent 13px 20px), repeating-linear-gradient(-60deg, transparent 0 11px, var(--ac) 12px, transparent 13px 20px); }
+[data-menu-motif="factory"] { --menu-trace: repeating-linear-gradient(90deg, transparent 0 3px, var(--ac) 4px 5px, transparent 6px 12px); }
+[data-menu-motif="terminal"] { --menu-trace: repeating-linear-gradient(0deg, transparent 0 5px, var(--ac) 6px, transparent 7px 11px); }
+[data-menu-motif="circuit"] { --menu-trace: repeating-linear-gradient(16deg, transparent 0 9px, var(--ac) 10px, transparent 11px 18px); }
+.submenuIcon {
+  display: inline-grid;
+  width: 27px;
+  height: 27px;
+  flex: none;
+  place-items: center;
+  color: var(--ac, var(--page, #8debd3));
+  background: #0b1825;
+  border: 1px solid color-mix(in srgb, currentColor 35%, #162635);
+  border-radius: 4px 8px 4px 4px;
+}
+.submenuIcon > svg { display: block; width: 17px; height: 17px; }
+#app .submenuLabel, #app .submenuArrow, #app .submenuRow .hubCount { z-index: 1; }
+#app .submenuRow .submenuArrow { grid-column: 4; color: var(--ac); }
+#app .submenuRow .hubCount { position: static; align-self: center; }
+#app .submenuRow .hubCount:empty { display: none; }
+#app .submenuCategory { position: relative; overflow: hidden; }
+#app .submenuCategory .submenuIcon { grid-row: 1 / 3; }
+#app .submenuCategory strong, #app .submenuCategory small { z-index: 1; }
+#app .screenHeading .submenuIcon { width: 19px; height: 19px; border: 0; background: transparent; }
+#app .inventoryFilters button { display: grid; place-items: center; gap: 2px; }
+#app .inventoryFilters .submenuIcon { width: 21px; height: 21px; border: 0; background: transparent; }
+#app .inventoryFilters .submenuIcon svg { width: 15px; height: 15px; }
+#flyout button[data-target] { display: flex; align-items: center; justify-content: center; gap: 4px; }
+#flyout .submenuIcon { width: 19px; height: 19px; }
+#flyout .submenuIcon svg { width: 13px; height: 13px; }
+
+#app .profileSubmenu { margin-block: 6px; }
+#app .inventoryFilters button > span:not(.submenuIcon) {
+  max-width: 100%;
+  font-size: clamp(8px, 2.6vw, 11px);
+  overflow-wrap: anywhere;
+}
+
+/* Text-free network targets: 3D models are directly selectable; flat map uses symbols. */
+#app #worldGrid.networkReady .worldLabel{display:none!important;pointer-events:none!important}
+#app #worldGrid:not(.networkReady) .worldLabel{width:25px;height:25px;min-height:25px;padding:0;background:#152e39;border:1px solid currentColor;box-shadow:0 0 9px currentColor;border-radius:5px;color:#65e9f2}
+#app #worldGrid:not(.networkReady) .worldLabel::before{width:12px;height:12px;margin:0;vertical-align:middle;background:currentColor;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);transform:none}
+#app #worldGrid:not(.networkReady) .worldHostile{color:#ff796d;border-radius:3px}
+#app #worldGrid:not(.networkReady) .worldHostile::before{clip-path:polygon(0 100%,0 30%,25% 30%,25% 0,75% 0,75% 30%,100% 30%,100% 100%)}
+#app #worldGrid:not(.networkReady) .worldHomeLabel{color:#76ffdf;width:32px;height:32px}
+#app #worldGrid:not(.networkReady) .worldHomeLabel::before{clip-path:polygon(50% 0,100% 40%,85% 40%,85% 100%,15% 100%,15% 40%,0 40%)}
+#app #worldGrid:not(.networkReady) .worldCache[data-resource="0"]{color:#a8ed72}
+#app #worldGrid:not(.networkReady) .worldCache[data-resource="1"]{color:#64e9f2}
+#app #worldGrid:not(.networkReady) .worldCache[data-resource="2"]{color:#ffd66b}
+#app #worldGrid:not(.networkReady) .worldCache[data-resource="3"]{color:#b59aff}
+
+/* Full-screen Network and text-free site markings */
+body.networkFullscreen > header, body.networkFullscreen > #nav { display: none; }
+body.networkFullscreen #app[data-screen="Network"] {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  margin: 0;
+  padding: 0 !important;
+  overflow: hidden;
+  container-type: normal;
+}
+body.networkFullscreen #app::before { display: none; }
+#app[data-screen="Network"] .networkMap {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+}
+body.networkFullscreen #app #worldGrid {
+  flex: 1 1 0;
+  height: auto;
+  min-height: 0;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+#app[data-screen="Network"] .worldTools {
+  flex: none;
+  padding: max(5px, env(safe-area-inset-top)) max(5px, env(safe-area-inset-right)) 5px max(5px, env(safe-area-inset-left));
+}
+#app[data-screen="Network"] .worldTools button:not(.worldBack) { min-width: 27px; font-size: 15px !important; }
+#app[data-screen="Network"] .worldTools .worldBack { margin-right: auto; }
+#app[data-screen="Network"] .worldDeployments {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+#app[data-screen="Network"] #worldGrid .worldOverviewButton {
+  bottom: max(7px, env(safe-area-inset-bottom));
+  right: max(7px, env(safe-area-inset-right));
+}
+body.networkFullscreen #rallyInvite:not([hidden]) { bottom: max(8px, env(safe-area-inset-bottom)); }
+
+#app #worldGrid:not(.networkReady) .worldLabel[data-tier] {
+  border-width: calc(1px + var(--site-tier, 0) * .2px);
+}
+.worldLabel[data-tier="1"] { --site-tier: 1; }
+.worldLabel[data-tier="2"] { --site-tier: 2; }
+.worldLabel[data-tier="3"] { --site-tier: 3; }
+.worldLabel[data-tier="4"] { --site-tier: 4; }
+#app #worldGrid:not(.networkReady) .worldLabel[data-form="0"]::before { clip-path: polygon(20% 0,80% 0,80% 100%,20% 100%); }
+#app #worldGrid:not(.networkReady) .worldLabel[data-form="1"]::before { clip-path: polygon(0 10%,30% 10%,30% 55%,70% 55%,70% 10%,100% 10%,100% 100%,0 100%); }
+#app #worldGrid:not(.networkReady) .worldLabel[data-form="2"]::before { clip-path: polygon(0 100%,0 60%,34% 60%,34% 30%,67% 30%,67% 0,100% 0,100% 100%); }
+#app #worldGrid:not(.networkReady) .worldLabel[data-form="3"]::before { clip-path: polygon(20% 0,80% 0,100% 50%,80% 100%,20% 100%,0 50%); }
+#app #worldGrid:not(.networkReady) .worldLabel[data-form="4"]::before { clip-path: polygon(0 15%,100% 15%,100% 100%,70% 100%,70% 53%,30% 53%,30% 100%,0 100%); }
+#app #worldGrid:not(.networkReady) .worldLabel[data-form="5"]::before { clip-path: polygon(50% 0,100% 50%,50% 100%,0 50%); }
+.worldRankLights {
+  position: absolute;
+  bottom: 2px;
+  left: 1px;
+  right: 1px;
+  display: flex;
+  justify-content: center;
+  gap: 1px;
+}
+.worldRankLights i { width: 2px; height: 2px; background: currentColor; }
+#app #worldGrid:not(.networkReady) .worldLabel[data-annex]::after {
+  content: '';
+  position: absolute;
+  width: var(--site-module, 3px);
+  height: 3px;
+  border-radius: 1px;
+  top: var(--site-module-y, 1px);
+  left: var(--site-module-x, 1px);
+  background: currentColor;
+}
+.worldLabel:is([data-annex="1"],[data-annex="5"],[data-annex="9"],[data-annex="13"],[data-annex="17"]) { --site-module-x: 17px; }
+.worldLabel:is([data-annex="2"],[data-annex="6"],[data-annex="10"],[data-annex="14"],[data-annex="18"]) { --site-module-y: 14px; }
+.worldLabel:is([data-annex="3"],[data-annex="7"],[data-annex="11"],[data-annex="15"],[data-annex="19"]) { --site-module-x: 17px; --site-module-y: 14px; }
+.worldLabel:is([data-annex="4"],[data-annex="5"],[data-annex="6"],[data-annex="7"]) { --site-module: 4px; }
+.worldLabel:is([data-annex="8"],[data-annex="9"],[data-annex="10"],[data-annex="11"]) { --site-module: 5px; }
+.worldLabel:is([data-annex="12"],[data-annex="13"],[data-annex="14"],[data-annex="15"]) { --site-module: 6px; }
+.worldLabel:is([data-annex="16"],[data-annex="17"],[data-annex="18"],[data-annex="19"]) { --site-module: 7px; }
+
+/* Faction silhouettes on the flat Network map */
+#app #worldGrid:not(.networkReady) .worldHostile { color: #ffbd62; border-color: currentColor; }
+#app #worldGrid:not(.networkReady) .worldHostile:is([data-tier="1"],[data-tier="3"]) { color: #c997ff; }
+#app #worldGrid:not(.networkReady) .worldHostile[data-tier="4"] { color: #ffe388; }
+#app #worldGrid:not(.networkReady) .worldAlliance { color: #6bffac; border-color: currentColor; }
+#app #worldGrid:not(.networkReady) .worldMember { color: #a6eaff; border-radius: 50%; border-color: currentColor; }
+#app #worldGrid:not(.networkReady) .worldMember::before { clip-path: polygon(50% 0,100% 45%,75% 100%,25% 100%,0 45%); }
+.allianceSiteDialog {
+  width: min(90vw, 360px);
+  background: #101d28;
+  color: #e4f5ff;
+  border: 1px solid #67caad;
+  border-radius: 12px;
+  padding: 16px;
+}
+.allianceSiteDialog form { display: inline; margin-left: 5px; }
+.allianceSiteDialog::backdrop { background: #030a13ba; }
+
+/* Network city atlas and faction key */
+#app #worldGrid { --plan-size: 3950px; }
+.cityPlanCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.networkReady .cityPlanCanvas { display: none; }
+.cityParcel {
+  position: absolute;
+  pointer-events: none;
+  width: 1.68%;
+  height: 1.68%;
+  transform: translate(-50%, -50%);
+  border: 1px solid var(--parcel-color);
+  background: color-mix(in srgb, var(--parcel-color) 20%, transparent);
+}
+.networkReady .cityParcel { display: none; }
+#app .networkMap:not(:has(.networkReady)) .worldZoomControls { display: flex; }
+#app .networkMap:not(:has(.networkReady)) .worldRotate { display: none; }
+#app .worldFollow[aria-pressed="true"] { color: #a6fff0; border-color: #77f5d0; }
+#app .cityMapLegend {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  flex: none;
+  gap: 4px 9px;
+  padding: 5px 5px max(5px, env(safe-area-inset-bottom));
+  background: #0e1d29;
+  border-top: 1px solid #325368;
+  font-size: 9px;
+  color: #dbeef4;
+}
+.cityMapLegend span { display: inline-flex; align-items: center; gap: 3px; }
+.cityMapLegend span::before {
+  content: '';
+  background: linear-gradient(135deg, var(--key) 50%, var(--key-alt, var(--key)) 50%);
+  width: 7px;
+  height: 7px;
+  border-radius: 1px;
+}
+#app[data-screen="Network"] .worldTools button.worldMode { font-size: 11px !important; }
+
+/* Network navigation atlas */
+#app .gpsMap { background: #101f32; }
+#app .gpsMap .worldTools { background: #122438; }
+#app .gpsMap .worldTools button.gpsTerrain { font-size: 10px !important; }
+#app .gpsMap .gpsTerrain[aria-pressed="true"] { color: #a7f4bd; border-color: #6baa87; }
+#app .gpsMap #worldGrid { background: #101f32; padding-bottom: 0; cursor: grab; }
+#app .gpsMap #worldGrid:active { cursor: grabbing; }
+#app [data-gps-type="hq"] { --pin-color: #35f2ef; }
+#app [data-gps-type="member"] { --pin-color: #a6eaff; }
+#app [data-gps-type="alliance"] { --pin-color: #6bffac; }
+#app [data-gps-type="target"] { --pin-color: #ffb775; }
+#app [data-gps-type="resource"] { --pin-color: #d1b3ff; }
+#app #worldGrid:not(.networkReady) button.gpsPin.worldLabel {
+  width: 27px;
+  height: 27px;
+  min-height: 27px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--pin-color);
+  border-radius: 50% 50% 50% 3px;
+  color: var(--pin-color);
+  background: #142338;
+  box-shadow: 0 2px 4px #020a15;
+  transform: translate(-50%, -62%) rotate(-45deg) !important;
+  font: 700 15px/1 var(--terminal);
+}
+#app #worldGrid:not(.networkReady) button.gpsPin.worldLabel::before { display: none; }
+#app #worldGrid button.gpsPin span { transform: rotate(45deg); }
+#app #worldGrid:not(.networkReady) button.gpsPin[aria-pressed="true"] {
+  color: #092332;
+  background: var(--pin-color);
+  outline: 2px solid #f2fbff;
+  z-index: 3;
+}
+#app .gpsMap .cityMapLegend { padding-bottom: 5px; }
+#app .gpsSheet {
+  flex: 0 0 auto;
+  width: 100%;
+  max-height: min(43dvh, 310px);
+  overflow-y: auto;
+  padding: 8px 12px max(8px, env(safe-area-inset-bottom)) !important;
+  border: 0;
+  border-top: 1px solid color-mix(in srgb, var(--pin-color, #8bd8ef) 60%, #20364b);
+  border-radius: 0;
+  background: #13253a;
+  box-shadow: none;
+}
+#app .gpsSheet::before { display: none; }
+#app .gpsSheet > header {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+#app .gpsSheet h2 { color: var(--pin-color); margin-block: 2px !important; }
+#app .gpsSheet header button { width: 33px; padding: 0 !important; font-size: 16px !important; }
+#app .gpsRouteFacts {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 5px 10px;
+  padding: 7px 0;
+}
+#app .gpsRouteFacts > div { display: grid; gap: 2px; }
+#app .gpsRouteFacts strong { color: #ecf8ff; font-size: 12px; }
+#app .gpsScout { padding: 4px 0; border-top: 1px solid #354d69; }
+#app .gpsScout summary { color: #a9edff; cursor: pointer; }
+#app .gpsScout table { margin-block: 4px; width: 100%; }
+#app .gpsActions { display: flex; flex-wrap: wrap; gap: 4px; padding-top: 5px; }
+#app .gpsActions button { flex: 0 0 auto; }
+#app .gpsEmpty p { text-align: center; color: #c4d8ea; }
+@media (max-width: 355px) {
+  #app .gpsRouteFacts { gap: 4px; }
+  #app .gpsRouteFacts strong { font-size: 10px; }
+}
+
+/* Digital civilisation map */
+#app .gpsMap{position:relative;background:#09151b}
+#app .gpsMap #worldGrid{--plan-size:7200px;background:#09151b;scrollbar-width:none;touch-action:pan-x pan-y}
+#app .gpsMap .worldTools{position:absolute;z-index:5;top:max(8px,env(safe-area-inset-top));left:8px;right:8px;background:transparent;padding:0;gap:5px;pointer-events:none}
+#app .gpsMap .worldTools button{pointer-events:auto;background:#10232de8;border:1px solid #38545c;min-height:36px!important;border-radius:8px;box-shadow:0 3px 9px #0006}
+#app .gpsMap .cityMapLegend{position:absolute;bottom:max(8px,env(safe-area-inset-bottom));left:8px;right:8px;background:#10232dbb;border:0;border-radius:8px;pointer-events:none}
+#app #worldGrid:not(.networkReady) button.gpsPin.worldLabel{width:34px;height:34px;min-height:34px;background:transparent;border:0;box-shadow:none;overflow:visible;transform:translate(-50%,-50%)!important;border-radius:0}
+#app #worldGrid button.gpsPin .siteModel{display:block;position:relative;width:25px;height:23px;transform:none;filter:drop-shadow(3px 5px 2px #0009)}
+.siteModel i,.siteModel b,.siteModel em{position:absolute;display:block;box-sizing:border-box}
+.siteModel i{inset:5px 0 0;background:#1c343c;border:1px solid var(--pin-color);transform:skewY(-12deg);box-shadow:inset 0 -5px #09161e}
+.siteModel b{width:17px;height:15px;left:4px;top:0;background:linear-gradient(145deg,#526b70,#20363f);border:1px solid var(--pin-color);transform:skewY(-12deg)}
+.siteModel em{width:9px;height:3px;left:8px;top:6px;background:var(--pin-color);box-shadow:0 0 5px var(--pin-color)}
+[data-gps-type="resource"] .siteModel b{height:10px;top:7px;border-radius:50%;background:#4b3d60}
+[data-gps-type="target"] .siteModel b{height:20px;top:-5px}
+[data-gps-type="hq"] .siteModel{scale:1.4}
+#app .gpsPin .siteCaption{position:absolute;top:100%;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:9px;color:#d3e6e8;text-shadow:0 1px 3px black}
+#app .gpsPin[aria-pressed="true"] .siteModel{outline:1px solid #e0ffff;outline-offset:4px}
+#app .gpsSheet.gpsEmpty{display:none!important}
+#app .gpsSheet:not(.gpsEmpty){position:absolute;z-index:6;bottom:0;left:0;right:0;max-height:36dvh;background:#10232df5;border-radius:16px 16px 0 0;box-shadow:0 -8px 25px #0007}
+
+/* Full-screen Network basemap */
+#app .atlasMap { background: #e6ebea; }
+#app .atlasMap #worldGrid { --plan-size: 1350px; background: #e6ebea; }
+#app .atlasMap #worldGrid .worldLabels { background: none; }
+.cityAtlas { display: block; width: 100%; height: 100%; pointer-events: none; }
+.atlasLand { fill: #eef1ef; }
+.atlasDistricts path { fill: #e2e8e6; }
+.atlasDistricts path:nth-child(even) { fill: #e9e6de; }
+.atlasGreen { fill: #c6debf; stroke: #b6cfaa; stroke-width: .5; }
+.atlasWater { fill: #a5d3e3; }
+.atlasRiver { fill: none; stroke: #a5d3e3; stroke-width: 15; }
+.atlasLocalRoads { fill: none; stroke: #fff; stroke-width: 1.25; }
+.atlasParkTrail { fill: none; stroke: #f3f7e9; stroke-width: .6; stroke-dasharray: 1.2 1; }
+.atlasAvenues, .atlasExpress { fill: none; stroke-linejoin: round; }
+.atlasAvenues path:first-child { stroke: #bfc8c4; stroke-width: 3.3; }
+.atlasAvenues path:last-child { stroke: #fff; stroke-width: 2.6; }
+.atlasExpress path:first-child { stroke: #b6a88b; stroke-width: 4.5; }
+.atlasExpress path:last-child { stroke: #f4dba5; stroke-width: 3.7; }
+.atlasLabel text {
+  font-family: system-ui, sans-serif; text-anchor: middle; font-size: 4px;
+  fill: #3d5357; stroke: #f1f4ef; stroke-width: .65; paint-order: stroke;
+}
+.atlas-district text { font-weight: 750; letter-spacing: .32px; }
+.atlas-water text { fill: #255b71; stroke: #a5d3e3; font-style: italic; }
+.atlas-park text { fill: #3a6347; stroke: #c6debf; font-weight: 650; }
+.atlas-street text { font-size: 3px; }
+.atlas-shield rect { fill: #36565a; stroke: #fff; stroke-width: .4; }
+.atlas-shield text { fill: white; stroke: none; font-size: 3.3px; font-weight: 700; }
+.atlasOverview .atlas-street, .atlasOverview .atlas-shield { display: none; }
+.atlasOverview .atlas-district text { font-size: 6px; }
+.atlasContours { visibility: hidden; }
+#atlasContours path { stroke: #738b62; stroke-width: .3; opacity: .46; }
+[data-layer="terrain"] .atlasContours { visibility: visible; }
+[data-layer="terrain"] .atlasLand { fill: #e2ebd9; }
+[data-layer="terrain"] .atlasDistricts path { fill: #d7e2cd; }
+[data-layer="terrain"] .atlasGreen { fill: #b4d1a5; }
+#app .atlasMap .worldTools { justify-content: space-between; }
+#app .atlasMap .worldTools button, #app .atlasMap .atlasControls button, .atlasNorth {
+  background: #fbfcfa; color: #253c43; border: 1px solid #c5cfcc;
+  border-radius: 8px; box-shadow: 0 2px 8px #1c373625;
+}
+#app .atlasMap .gpsTerrain[aria-pressed="true"] { background: #d8e8d0; color: #254d39; border-color: #7a9a77; }
+.atlasControls { position: absolute; right: 10px; bottom: max(12px, env(safe-area-inset-bottom)); z-index: 5; display: grid; gap: 6px; }
+#app .atlasMap .atlasControls button { width: 44px; height: 44px; font-size: 20px; padding: 0; }
+.atlasNorth { position: absolute; bottom: max(12px, env(safe-area-inset-bottom)); left: 10px; padding: 6px 9px; pointer-events: none; }
+body.networkFullscreen #app .atlasMap .worldTools { border: 0; box-shadow: none; }
+body.networkFullscreen #app .atlasMap .worldTools button,
+body.networkFullscreen #app .atlasMap .atlasControls button {
+  background: #fbfcfa !important; color: #253c43 !important;
+  border: 1px solid #c5cfcc !important; border-radius: 8px !important;
+  box-shadow: 0 2px 8px #1c373625 !important; text-shadow: none !important;
+}
+body.networkFullscreen #app .atlasMap .gpsTerrain[aria-pressed="true"] { background: #d8e8d0 !important; }
+
+.atlasLayers { display: flex; gap: 3px; pointer-events: auto; }
+body.networkFullscreen #app .atlasMap .atlasLayers button { padding-inline: 6px; font-size: 10px; letter-spacing: 0; }
+body.networkFullscreen #app .atlasMap .atlasLayers button[aria-pressed="true"] {
+  background: #cde9e1 !important; color: #12483c !important; border-color: #70a995 !important;
+}
+.atlasSatelliteTexture, .atlasRiverDetail { display: none; }
+[data-layer="satellite"] .atlasSatelliteTexture, [data-layer="satellite"] .atlasRiverDetail { display: block; }
+[data-layer="satellite"] .atlasLand { fill: #747467; }
+[data-layer="satellite"] .atlasDistricts path { fill: #666c58; }
+[data-layer="satellite"] .atlasDistricts path:nth-child(even) { fill: #817c65; }
+[data-layer="satellite"] .atlasGreen { fill: url(#atlasCanopy); stroke: #374d34; }
+[data-layer="satellite"] .atlasWater { fill: #274c58; }
+[data-layer="satellite"] .atlasRiver { stroke: #4c716b; }
+[data-layer="satellite"] .atlasRiverDetail { stroke: #315564; stroke-width: 11; }
+[data-layer="satellite"] .atlasLocalRoads { stroke: #aaa793; stroke-width: .95; }
+[data-layer="satellite"] .atlasAvenues path:first-child { stroke: #484b42; }
+[data-layer="satellite"] .atlasAvenues path:last-child { stroke: #c9c3a9; }
+[data-layer="satellite"] .atlasExpress path:first-child { stroke: #605742; }
+[data-layer="satellite"] .atlasExpress path:last-child { stroke: #d5bb84; }
+[data-layer="satellite"] .atlasLabel text { fill: #f9f9ef; stroke: #293a36; }
+[data-layer="satellite"] .atlas-water text { fill: #d7f4ff; stroke: #315564; }
+.atlasMembers { position: absolute; inset: 0; pointer-events: none; }
+body.networkFullscreen #app .atlasMembers .atlasMember {
+  position: absolute; translate: -50% -50%; pointer-events: auto;
+  display: grid; place-items: center; width: 42px; height: 42px; min-height: 0 !important;
+  padding: 0; border: 0 !important; border-radius: 50%; background: none !important;
+  box-shadow: none !important; color: #fff !important;
+}
+.atlasMember span { display: grid; place-items: center; width: 26px; height: 26px; background: #117464; border: 2px solid #fff; border-radius: 50%; box-shadow: 0 2px 5px #102a3c72; }
+.atlasMember[aria-pressed="true"] span { background: #174aac; outline: 2px solid #a7ccff; }
+.atlasMemberInfo {
+  position: absolute; z-index: 6; left: 10px; bottom: 51px; right: 64px;
+  display: flex; gap: 10px; justify-content: space-between; align-items: center;
+  padding: 9px 10px; background: #fbfcfa; color: #253c43; border-radius: 9px;
+  border: 1px solid #c5cfcc; box-shadow: 0 2px 8px #1c373625;
+}
+.atlasMemberInfo[hidden] { display: none; }
+.atlasMemberInfo strong, .atlasMemberInfo small { display: block; }
+#app .atlasMemberInfo small { color: #3b6058; }
+body.networkFullscreen #app .atlasMemberInfo button { padding: 0 9px; color: #253c43 !important; background: #e3eeeb !important; }
+
+#app .atlasMap #worldGrid { --plan-size: 6750px; }
+.atlasHive {
+  position: absolute; translate: -50% -50%; width: 16%; height: 16%;
+  border: 2px dashed #526c77; border-radius: 22%; background: #475b6714;
+  display: grid; place-items: start center; color: #23434d;
+}
+.atlasHive b {
+  translate: 0 -45%; padding: 5px 8px; background: #f4f7f6;
+  border-radius: 6px; white-space: nowrap; font: 750 12px system-ui, sans-serif;
+}
+.atlasHomeHive { border-color: #168273; background: #1e917327; color: #075446; }
+.atlasOverview .atlasMembers .atlasMember { display: none !important; }
+.atlasHiveGround { fill: #e1e9e4; }
+.atlasHiveRoad { fill: none; stroke: #fbfcfa; stroke-width: 3; }
+[data-layer="terrain"] .atlasHiveGround { fill: #c5d6be; }
+[data-layer="satellite"] .atlasHiveGround { fill: #686a5e; }
+[data-layer="satellite"] .atlasHiveRoad { stroke: #ada793; }
+
+.atlasCaches { position:absolute; inset:0; pointer-events:none; }
+body.networkFullscreen #app .atlasCaches .atlasCache {
+  position:absolute; translate:-50% -50%; pointer-events:auto;
+  display:grid; place-items:center; width:43px; height:43px; min-height:0 !important;
+  padding:0; border:0 !important; border-radius:50%; background:none !important;
+  box-shadow:none !important; color:#fff !important;
+}
+.atlasCache span {
+  display:grid; place-items:center; width:27px; height:27px; font-size:14px;
+  background:#32674a; border:2px solid #fff; border-radius:8px; box-shadow:0 2px 4px #1328327a;
+}
+.atlasCache[data-resource="1"] span { background:#156180; }
+.atlasCache[data-resource="2"] span { background:#856020; }
+.atlasCache[data-resource="3"] span { background:#69468f; }
+.atlasCache[data-busy="true"] span { border-color:#ffbe61; }
+.atlasOverview .atlasCaches .atlasCache { display:none !important; }
+.atlasCacheInfo button[data-gather-action]:disabled { opacity:.5; }
+.atlasMember[data-hive] span { background: var(--member-color); font: 750 9px system-ui,sans-serif; }
+.atlasMember[data-hive][aria-pressed="true"] span { outline: 2px solid #a7ccff; }
+.atlasDominion { position: absolute; inset: 0; pointer-events: none; }
+body.networkFullscreen #app .atlasMap :is(.atlasHQ,.atlasObjective) {
+  position:absolute; translate:-50% -50%; pointer-events:auto; display:grid; place-items:center;
+  min-height: 0 !important; width:44px; height:44px; padding:0; border:0 !important;
+  background:none !important; box-shadow:none !important; color:#fff !important;
+}
+.atlasHQ { z-index:2; }
+.atlasHQ span,.atlasObjective span { display:grid; place-items:center; border:2px solid #fff; box-shadow:0 2px 6px #1523348f; }
+.atlasHQ span { width:33px; height:33px; border-radius:9px; background:#174ca8; font-size:23px; }
+.atlasHQ b { position:absolute; top:42px; white-space:nowrap; background:#174ca8; color:#fff; padding:4px 6px; border-radius:4px; font:700 9px system-ui,sans-serif; }
+.atlasObjective span { width:30px; height:30px; border-radius:7px; background:#803446; font:750 12px system-ui,sans-serif; }
+.atlasObjective[data-core=true] span { width:36px; height:36px; background:#623588; font-size:21px; }
+.atlasObjective[data-owned=true] span { background:#13735a; }
+.atlasObjective[aria-pressed=true] span { outline:3px solid #eab963; }
+.atlasOverview .atlasObjective[data-core=false] { display:none !important; }
+.atlasDominionInfo button[data-dom-attack]:disabled { opacity:.5; }
+
+.regionalParks ellipse { fill:#b9d2b1; opacity:.58; }
+.regionalRoads path { fill:none; stroke-linecap:round; stroke-linejoin:round; }
+.regionalLocal { stroke:#fcfcf6; stroke-width:2.2; }
+.regionalMainEdge { stroke:#b5aea0; stroke-width:5; }
+.regionalMain { stroke:#f1d7a4; stroke-width:3.9; }
+[data-layer="satellite"] .regionalParks ellipse { fill:url(#atlasCanopy); opacity:.86; }
+[data-layer="satellite"] .regionalLocal { stroke:#a8a994; }
+[data-layer="satellite"] .regionalMainEdge { stroke:#514b3e; }
+[data-layer="satellite"] .regionalMain { stroke:#cdba91; }
+.atlasOverview .regionalLocal, .atlasOverview .regionalParks { display:none; }
+.atlasRouteLayer { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+.atlasRoutePreview,.atlasTrail path { fill:none; stroke-linecap:round; stroke-linejoin:round; vector-effect:non-scaling-stroke; }
+.atlasRoutePreview { stroke:#316ecd; stroke-width:3; stroke-dasharray:6 5; }
+.atlasTrailCasing { stroke:#142d3c; stroke-width:6; opacity:.6; }
+.atlasTrailBase { stroke:var(--march-color); stroke-width:3; }
+.atlasTrailEffect { stroke:#fff; stroke-width:1.8; stroke-dasharray:3 13; animation:atlasTraffic 1.1s linear infinite; }
+.atlasTrailHalo { fill:var(--march-color); fill-opacity:.35; }
+.atlasTrailHead { fill:var(--march-color); stroke:#fff; stroke-width:2; vector-effect:non-scaling-stroke; }
+.atlasTrail[data-skin="1"] .atlasTrailCasing { stroke-dasharray:2 7; opacity:.43; }
+.atlasTrail[data-skin="1"] .atlasTrailEffect { stroke-dasharray:2 7; animation-duration:1.8s; }
+.atlasTrail[data-skin="2"] .atlasTrailBase { stroke-width:4; }
+.atlasTrail[data-skin="2"] .atlasTrailEffect { stroke:#ffe69a; stroke-width:2.8; stroke-dasharray:9 17; animation-duration:.7s; }
+.atlasTrail[data-skin="2"] .atlasTrailHalo { fill:#ffbc5c; r:10px; }
+.atlasTrail[data-skin="3"] .atlasTrailCasing { stroke-width:8; }
+.atlasTrail[data-skin="3"] .atlasTrailEffect { stroke:#d0efff; stroke-width:3; stroke-dasharray:8 3 2 12; animation-duration:.72s; }
+.atlasTrail[data-skin="fleet"] .atlasTrailEffect { opacity:.3; }
+.atlasTrailPreview { width:100%; height:auto; }
+.atlasMarchArt { background:#0e2432; border-radius:8px; }
+@keyframes atlasTraffic { to { stroke-dashoffset:-50; } }
+@media(prefers-reduced-motion:reduce) { .atlasTrailEffect { animation:none; } }
+.atlasOperatorInfo,.atlasFacilityInfo { flex-wrap:wrap; max-height:42dvh; overflow:auto; }
+.atlasOperatorInfo>div,.atlasFacilityInfo>div { flex:1 0 100%; }
+.atlasOperatorInfo button[hidden],.atlasMap [data-atlas-facilities][hidden] { display:none !important; }
+
+/* Territory boundaries sit behind the interactive map pins. */
+.atlasHive { background: transparent; border: 1px dashed #647681; }
+.atlasHomeHive { background: transparent; border-color: #168273; }
+.atlasHive b { padding: 3px 6px; background: #f4f7f6ed; font-size: 10px; }
+.atlasClaimOutline { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+.atlasClaimOutline path {
+  fill:none; stroke:#087863; stroke-width:2; stroke-linejoin:round;
+  vector-effect:non-scaling-stroke; paint-order:stroke;
+}
+[data-layer="satellite"] .atlasClaimOutline path { stroke:#86e8bd; }
+.atlasOverview .atlasClaimOutline { display:none; }
+.atlasFacilityInfo select {
+  flex:1 1 100%; min-width:0; max-width:100%; min-height:40px;
+  background:#edf4f2; color:#253c43; border:1px solid #a9bcb6; border-radius:6px; padding:5px;
+}
+
+/* Bot chassis share the roster artwork while the march owns their movement. */
+.atlasMarchBot :is(.chassisBody,.chassisCore,.chassisShadow,.chassisRole,.chassisRig) {
+  animation:none !important;
+}
+.atlasMarchBot { color:var(--glow); }
+.atlasMarchBot .chassisShell { fill:#172c3e; }
+.atlasMarchBot .chassisShadow { opacity:.35; }
+.atlasMarchTier {
+  text-anchor:middle; fill:#effaff; stroke:#101f2c; stroke-width:2px; paint-order:stroke;
+  font:700 8px system-ui,sans-serif;
+}
+.atlasOverview .atlasMarchBot { display:none; }
+
+.atlasMarchMarkers { position:absolute; inset:0; pointer-events:none; }
+.atlasMarchMarker { position:absolute; top:0; left:0; width:0; height:0; will-change:transform; }
+.atlasMarchMarker > svg { position:absolute; left:-40px; top:-44px; overflow:visible; }
+.atlasRouteLayer .atlasTrailEffect { animation:none; }
+
+/* Compact level badges and a different silhouette for each map category. */
+.atlasMapBase[data-category="home"] { --badge:#38834d; }
+.atlasMapBase[data-category="ally"] { --badge:#24698c; }
+.atlasMapBase[data-category="rival"] { --badge:#a64a36; }
+.atlasMapBase[data-category="independent"] { --badge:#796133; }
+.atlasCache[data-category="hostile"] { --badge:#a03658; }
+.atlasLevelBadge {
+  position:absolute; bottom:0; left:50%; transform:translateX(-50%); width:auto; height:auto;
+  min-width:17px; padding:1px 3px; border:1px solid #e0ebf0; border-radius:5px;
+  color:#fff; background:var(--badge,#38495f); line-height:13px;
+  font:750 10px/13px system-ui,sans-serif; box-shadow:0 1px 3px #0008;
+}
+#app .atlasMap .atlasMember .atlasLevelBadge,
+#app .atlasMap .atlasCache .atlasLevelBadge { width:auto;height:auto;display:block;background:var(--badge,#38495f);border-width:1px;border-radius:5px;font-size:10px; }
+.atlasBaseName {
+  display:none; position:absolute; top:calc(100% + 2px); left:50%; translate:-50% 0;
+  max-width:82px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+  color:#edf8fb !important; background:#132533dd; padding:1px 4px; border-radius:3px;
+  font:650 9px system-ui,sans-serif;
+}
+.atlasShowNames .atlasBaseName,.atlasMember[aria-pressed="true"] .atlasBaseName { display:block; }
+.atlasHiveLabel {
+  pointer-events:none; position:absolute; translate:-50% -62px; color:#d1e9f0;
+  background:#182d39db; padding:2px 5px; border-radius:4px; white-space:nowrap;
+  font:700 10px system-ui,sans-serif;
+}
+.atlasOverview .atlasHiveLabel { translate:-50% -5px; }
+.atlasHQ.atlasMapBase b { top:calc(100% + 3px); }
+
+/* Isometric city plane. Interactive markers stay upright on the projected map. */
+#app .atlasMap,#app .atlasMap #worldGrid { background:#070f19; }
+#app .atlasMap .cityAtlas { background:#070f19; }
+#app .atlasMap .cityAtlas .regionalRoads { display:inline !important; }
+#app .atlasMap .regionalLocal { stroke:#213e53; stroke-width:1.2; opacity:.75; }
+#app .atlasMap .regionalMainEdge { stroke:#0a1723; }
+#app .atlasMap .regionalMain { stroke:#2c6170; stroke-width:2.4; }
+#app .atlasMap .atlasLabel { opacity:.58; }
+#app .atlasMap .atlasLabel text { fill:#8eb9ca; stroke:#0d1923; }
+.isoSkyline path { stroke:#244354; stroke-width:.65; }
+.isoFace0 { fill:#0a1727; }
+.isoFace1 { fill:#142b40; }
+.isoFace2 { fill:#1a354b; }
+.isoFace3 { fill:#1f6272; }
+.atlasOverview .isoSkyline { opacity:.28; }
+[data-layer="satellite"] .isoSkyline { opacity:.55; }
+[data-layer="terrain"] .isoFace2 { fill:#29504e; }
+#app .atlasMap .atlasRoutePreview { stroke:#34e6d0; }
+body.networkFullscreen #app .atlasMap :is(.worldTools,.atlasControls) button {
+  background:#101f2e !important; color:#cbe9f6 !important; border-color:#294558 !important;
+}
+body.networkFullscreen #app .atlasMap .atlasLayers button[aria-pressed="true"] {
+  background:#173944 !important; color:#74f4e3 !important; border-color:#316675 !important;
+}
+.isoMapKey {
+  position:absolute; bottom:max(12px,env(safe-area-inset-bottom)); left:10px; display:flex; gap:9px;
+  background:#101e2ce8; color:#b6cddc; border:1px solid #274151; border-radius:6px;
+  padding:6px; pointer-events:none; font:600 10px system-ui,sans-serif;
+}
+.isoMapKey span::before { content:''; display:inline-block; width:6px;height:6px;border-radius:50%;background:#63d7ff;margin-right:4px; }
+.isoMapKey span:nth-child(2)::before { background:#ff6688; }
+.isoMapKey span:nth-child(3)::before { background:#ffe0a0; }
+#app .atlasMap .atlasObjective span {
+  position:relative; isolation:isolate; background:transparent; border:0; border-radius:0; box-shadow:none;
+}
+#app .atlasMap .atlasObjective span::before {
+  content:''; position:absolute; inset:3px; z-index:-1; transform:rotate(45deg) skew(-11deg,-11deg);
+  background:#402136; border:2px solid #f46e9a; box-shadow:0 0 9px #f46e9a80;
+}
+#app .atlasMap .atlasObjective[data-owned="true"] span::before {
+  background:#12484c; border-color:#51f5df; box-shadow:0 0 12px #51f5df90;
+}
+
+/* Packet topology */
+#app .atlasMap #worldGrid { --plan-size:3900px; }
+#app .atlasMap .packetTopology .regionalParks { display:none; }
+#app .atlasMap .packetTopology .regionalLocal { stroke:#243d59;stroke-width:1.1;opacity:.65; }
+#app .atlasMap .packetTopology .regionalMain { stroke:#315d76;stroke-width:1.8; }
+.topologyTitle { color:#87eaf1; font:750 10px system-ui,sans-serif; letter-spacing:.13em; align-self:center; background:#101d2c;padding:8px;border-radius:6px; }
+.atlasAllianceLinks { position:absolute; inset:0; width:100%;height:100%;pointer-events:none; }
+.atlasAllianceLinks path { fill:none;stroke:#53f2ce;stroke-opacity:.65;stroke-width:2;stroke-dasharray:3 5;vector-effect:non-scaling-stroke; }
+#app .atlasMap .atlasUplink { z-index:3; }
+#app .atlasMap .atlasUplink small { position:absolute; top:100%; left:50%; translate:-50% 0; white-space:nowrap; color:#8af8ef; background:#102735; padding:3px; border-radius:3px; }
+.atlasPacketStream { position:absolute; inset:0; pointer-events:none; }
+.atlasPacket {
+  position:absolute;top:0;left:0;width:7px;height:5px;border-radius:2px;
+  background:var(--march-color);box-shadow:0 0 7px var(--march-color);will-change:transform;
+}
+.atlasPacket:first-child { width:10px;height:7px;border:1px solid #eefaff; }
+.atlasPacket:nth-child(3) { filter:brightness(.8); }
+.atlasPacket:nth-child(4) { filter:brightness(.55); }
+.atlasPacketStream[data-skin="1"] .atlasPacket { border-radius:50%; }
+.atlasPacketStream[data-skin="2"] .atlasPacket { background:#ffd48e; }
+.atlasPacketStream[data-skin="3"] .atlasPacket { border:1px solid #c4f6ff; }
+.atlasRouteLayer .atlasTrail[data-skin="uplink"] { display:none; }
+.atlasPacketStream[data-skin="uplink"] .atlasPacket { width:5px;height:4px;border:0; }
+
+#app .atlasMap, #app .atlasMap #worldGrid, #app .atlasMap .whiteglassTerrain {
+  background: #a9c5d9;
+}
+#app .atlasMap .whiteglassSettlement {
+  filter: drop-shadow(0 2px 2px #29465c80);
+}

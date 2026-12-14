@@ -1,0 +1,427 @@
+:root {
+  --bg: #090d20;
+  --panel: #121b37;
+  --line: #344568;
+  --ink: #edf4ff;
+  --muted: #afc3e0;
+  --aqua: #80efff;
+  --amber: #ffd18c;
+  --neon-violet: #d99aff;
+  --neon-surface: linear-gradient(145deg,#192545,#0c1126 76%);
+}
+body { font-family: "Barlow",system-ui,sans-serif; }
+body :is(button,input,select,textarea) { font-family: inherit; }
+body :is(h1,h2,h3,.area-title) { font-family: "Space Grotesk",system-ui,sans-serif; letter-spacing: -.025em; }
+body :is(.eyebrow,.area-caption,.tag) { color: var(--aqua); }
+body :is(.hud-unit b,time) { font-variant-numeric: tabular-nums; }
+body :focus-visible { outline: 2px solid var(--aqua); outline-offset: 2px; }
+
+#world[data-realm=city]::after { background: none; }
+#topHud.section-heading {
+  border-bottom-color: #76deff99;
+  box-shadow: 0 2px 14px #529dff43;
+  background: linear-gradient(105deg,#17294d,#121634 65%,#301d43);
+}
+#topHud.section-heading::before {
+  background: linear-gradient(95deg,#4de4ff36,transparent 52%,#ce66ff32);
+}
+#topHud .area-title { font-family: "Space Grotesk",system-ui,sans-serif; letter-spacing: -.025em; color: var(--ink); text-shadow: 0 0 13px #81d8ff80; }
+#topHud .area-caption { font-family: "Barlow",system-ui,sans-serif; color: #baddf5; }
+#topHud .hud > :is(div,button) {
+  border-color: #657fc58f;
+  background: var(--neon-surface);
+}
+#topHud .hud > :is(div,button) b { color: #cbf8ff; }
+#topHud .hud #premiumHud { border-color: var(--neon-violet); }
+#topHud .hud #packExchangeShortcut { border-color: var(--amber); }
+
+#homeLauncher #nav, #navSubmenu, #gameNavigation button {
+  background-color: #0a1025f5;
+  border-color: #6db6e694;
+}
+#homeLauncher #nav button, #navSubmenu button {
+  background: linear-gradient(155deg,color-mix(in srgb,var(--nav-ink,var(--accent,var(--aqua))) 20%,#161d38),#0c1126 78%);
+  border-color: color-mix(in srgb,var(--nav-ink,var(--accent,var(--aqua))) 55%,#262c49);
+  color: var(--ink);
+  box-shadow: inset 0 1px 0 #b3bbff24;
+}
+#homeLauncher #nav button[aria-current], #navSubmenu button[aria-current] {
+  background: linear-gradient(155deg,#244b68,#172446 75%);
+  border-color: var(--aqua);
+  color: #d8fcff;
+  box-shadow: inset 0 0 10px #6defff35,0 0 9px #6defff50;
+}
+#gameNavigation button, #world .map-overlay :is(button,.map-box,.map-status) {
+  color: var(--ink);
+  background: #101930f2;
+  border-color: #76dfff8c;
+  box-shadow: inset 0 0 8px #79aeff20;
+}
+#world .map-overlay button[aria-pressed=true] { color: var(--aqua); border-color: var(--aqua); }
+#deck { background-color: var(--bg); }
+#deck :is(.card,.hq-campus,.hq-quick-status button,.queue,.metric,.crew), body dialog {
+  background-color: var(--panel);
+  border-color: #638bc28a;
+  color: var(--ink);
+}
+#deck :is(.card,.hq-quick-status button), body dialog { background-image: var(--neon-surface); }
+#deck .hq-campus > header { background: linear-gradient(110deg,#173453,#232047); }
+#deck .hq-campus h2, body dialog h2 { color: #ebf9ff; text-shadow: 0 0 12px #6dbeff66; }
+#deck :is(.hero,.base-hero,.field-banner,.future-banner,.field-region-banner,.event-cover,.alliance-panel-banner,.dispatch-banner,.prestige-banner,.hero-dossier-banner) {
+  background-color: #171b37;
+  border-color: #9da0ebaa;
+  box-shadow: inset 0 1px 0 #a6ceff2b,0 0 14px #8679ff30;
+}
+#navSubmenu .nav-menu-head, #deck :is(.hero,.base-hero,.dispatch-banner,.prestige-banner) {
+  background-image: linear-gradient(110deg,#173453,#171c39 60%,#35204c);
+}
+#deck button.primary, body dialog button.primary { background: #173b59; border-color: #77e9ff; color: #e6fbff; }
+#toast { background-color: #131932f5; border-color: var(--neon-violet); color: var(--ink); }
+
+/* Match the viewport preview to the segmented alloy routes drawn on the map. */
+.route-preview[data-route-shape] {
+  background: radial-gradient(ellipse at center,#233157,#10172e 76%);
+  border-color: color-mix(in srgb,currentColor 55%,#494268);
+}
+.route-preview[data-route-shape]::before {
+  height: 5px;
+  border: 0;
+  border-radius: 5px;
+  opacity: .9;
+  background: repeating-linear-gradient(90deg,currentColor 0 11px,#394462 11px 17px);
+  box-shadow: 0 0 7px color-mix(in srgb,currentColor 42%,transparent);
+}
+.route-preview[data-route-shape] span {
+  min-width: 27px;
+  padding: 2px 5px;
+  text-align: center;
+  font-size: 16px;
+  line-height: 1.2;
+  background: linear-gradient(155deg,#4f5574,#20253c 46%,#2d294f);
+  border: 1px solid currentColor;
+  clip-path: polygon(13% 0,85% 0,100% 50%,85% 100%,13% 100%,0 50%);
+  box-shadow: inset 0 -2px 0 color-mix(in srgb,currentColor 60%,transparent);
+}
+.march-cosmetic-preview .cosmetic-model { mix-blend-mode: screen; }
+
+/* Shared Cyberverse surfaces and artwork for the game's navigation and panels. */
+:root {
+  --cyber-scene: url("assets/cyberverse-ui/deck.webp");
+  --cyber-edge: #948af3;
+  --cyber-plate: linear-gradient(135deg,#283456ed,#141c38f5 52%,#2b2044ed);
+  --cyber-glass: linear-gradient(106deg,#101a37fa 8%,#141c39db 61%,#331e4cb0);
+}
+body #deck {
+  background-image: var(--cyber-glass),var(--cyber-scene);
+  background-position: center;
+  background-size: cover;
+}
+body.vip-screen #deck {
+  background-image: linear-gradient(118deg,#171529f7,#251b37c2 65%,#42264999),var(--cyber-scene);
+}
+body #deck:has(.premium-wallet), body #deck:has(.prism-wallet) {
+  background-image: linear-gradient(115deg,#11192bf0,#311c4faa),var(--cyber-scene);
+}
+body #topHud.section-heading, #navSubmenu .nav-menu-head {
+  background: var(--cyber-glass),var(--cyber-scene) right 42% / cover;
+}
+#deck :is(.hero,.field-banner,.future-banner,.field-region-banner,.alliance-panel-banner,.dispatch-banner,.prestige-banner,.vip-lounge-head,.vip-collection-title) {
+  background: var(--cyber-glass),var(--cyber-scene) right 45% / cover;
+  border: 1px solid var(--cyber-edge);
+  border-radius: 12px;
+  box-shadow: inset 0 1px 0 #b9e3ff38,0 4px 22px #21174d52;
+}
+#deck .vip-collection-title { padding: 9px; }
+body dialog {
+  background: linear-gradient(128deg,#111c38f4,#171b36e8 68%,#362653d9),var(--cyber-scene) right top / cover;
+  border-color: #a18de9;
+  box-shadow: inset 0 2px 0 #b9ddff3f,inset 0 0 34px #8b68df25,0 16px 60px #050816c9,0 0 18px #785fe95c;
+}
+body dialog::backdrop { background: #070923c4; backdrop-filter: blur(4px); }
+#deck :is(.card,.cosmetic-card,.vip-product,.vip-tier,.vip-featured-product,.compact-row,.hq-equipped,.hq-quick-status button) {
+  background-image: var(--cyber-plate);
+  border-color: #8675bf9c;
+  box-shadow: inset 0 1px 0 #a6caff30;
+}
+body #navSubmenu, #deck :is(.vip-shop-nav,.segmented,.shop-sections) {
+  background: var(--cyber-plate);
+  border-color: #756cae;
+}
+body :is(#deck,dialog) button:not(:disabled):is([aria-pressed=true],[aria-current],.primary) {
+  border-color: #95dfff;
+  box-shadow: inset 0 0 11px #78bffb3e,0 0 6px #a484fb45;
+}
+body :is(#deck,dialog) :is(h1,h2) { color: #f2f5ff; text-shadow: 0 0 12px #92baff45; }
+
+#homeLauncher #nav { background: linear-gradient(95deg,#141c38,#211938,#101b32); }
+#homeLauncher #nav > button[data-screen="map"] { --cyber-icon: url("assets/cyberverse-ui/nav-map.webp"); }
+#homeLauncher #nav > button[data-nav-group="hq"] { --cyber-icon: url("assets/cyberverse-ui/nav-hq.webp"); }
+#homeLauncher #nav > button[data-nav-group="command"] { --cyber-icon: url("assets/cyberverse-ui/nav-ops.webp"); }
+#homeLauncher #nav > button[data-screen="operator"] { --cyber-icon: url("assets/cyberverse-ui/nav-profile.webp"); }
+#homeLauncher #nav > button[data-screen="heroes"] { --cyber-icon: url("assets/cyberverse-ui/nav-units.webp"); }
+#homeLauncher #nav > button[data-screen="vip"] { --cyber-icon: url("assets/cyberverse-ui/nav-vip.webp"); }
+#homeLauncher #nav > button[data-screen="infection"] { --cyber-icon: url("assets/cyberverse-ui/nav-nano.webp"); }
+#homeLauncher #nav > button[data-screen="championship"] { --cyber-icon: url("assets/cyberverse-ui/nav-champ.webp"); }
+#homeLauncher #nav > button[data-screen="sectors"] { --cyber-icon: url("assets/cyberverse-ui/nav-sectors.webp"); }
+#homeLauncher #nav > button[data-screen="events"] { --cyber-icon: url("assets/cyberverse-ui/nav-events.webp"); }
+#homeLauncher #nav > button:not([data-screen="alliance"]) > :first-child { visibility: hidden; }
+#homeLauncher #nav > button:not([data-screen="alliance"])::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  inset: 2px 3px 17px;
+  background: var(--cyber-icon) center / contain no-repeat;
+  mix-blend-mode: screen;
+}
+#homeLauncher #nav > button:not([data-screen="alliance"]) .nav-count { z-index: 2; }
+.cyber-gear-icon {
+  display: inline-block;
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+  flex: none;
+  mix-blend-mode: screen;
+}
+#topHud .heading-emblem,.bot-portrait img,#premiumHudIcon,#packExchangeShortcut img { mix-blend-mode: screen; }
+#deck :is(.vip-lounge-head,.vip-collection-title) {
+  background: var(--cyber-glass),url("assets/cyberverse-ui/vip-banner.webp") right 10px center / auto 105% no-repeat,var(--cyber-scene) right center / cover;
+}
+#deck :is(.premium-balance,.vip-rank-feature,.vip-unlocks,.vip-lounge-progress,.event-cover:not(.event-featured)) {
+  background: var(--cyber-glass),var(--cyber-scene) right 40% / cover;
+  border: 1px solid #a48ad7;
+  border-radius: 13px;
+  box-shadow: inset 0 1px 0 #b4dfff40,0 7px 20px #100a2a70;
+}
+#deck :is(.premium-product,.vip-perk-grid>div,.vip-rank-track>button) {
+  background: var(--cyber-plate);
+  border-color: #7b70b8b0;
+}
+#deck :is(.premium-art,.hardware-model,.cyber-gear-icon) { mix-blend-mode: screen; }
+#deck .vip-crest-stage {
+  background: radial-gradient(ellipse at center,#74529a48,transparent 70%);
+}
+#homeLauncher #nav .vip-nav-emblem i:not([hidden]) { visibility: visible; z-index: 3; }
+body :is(#navSubmenu,#gameNavigation button) {
+  border-color: #9d92e9;
+  box-shadow: inset 0 1px 0 #99cfff44,0 0 12px #6e54c952;
+}
+
+/* The black matte in older sprites should let the panel behind it show through. */
+body img:is([src*="/hq-globes/"],[src*="/meridian-marches/"],[src*="/cyberverse-ui/"]:not([src$="/deck.webp"])) {
+  mix-blend-mode: screen;
+}
+body img[src$="/cyberverse.jpg"] { mix-blend-mode: screen; }
+#deck .data-unit-guide {
+  padding: clamp(12px,3vw,20px);
+  border: 1px solid #8c76cb;
+  border-radius: 13px;
+  background: var(--cyber-glass),var(--cyber-scene) right 45% / cover;
+}
+.data-unit-guide h2 { margin: 0 0 6px; font-size: clamp(17px,4.7vw,24px); }
+.data-unit-guide p { margin: 6px 0 0; color: #d5e0f7; line-height: 1.4; }
+.data-unit-guide dl { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 7px; margin: 9px 0; }
+.data-unit-guide dl div { padding: 8px; border: 1px solid #8b75b56e; border-radius: 8px; background: #10192edc; }
+.data-unit-guide dt { color: #f9b0ea; font-weight: 700; }
+.data-unit-guide dl div + div dt { color: #90edff; }
+.data-unit-guide dd { margin: 3px 0 0; color: #d5e0f7; font-size: 12px; }
+#deck .packet-roster .packet-group { background: var(--cyber-plate); border-color: #8b75b585; }
+#deck .packet-group .hero-directory > button {
+  aspect-ratio: auto;
+  grid-template-rows: clamp(74px,24vw,145px) 1fr;
+  background: radial-gradient(ellipse at 50% 30%,color-mix(in srgb,var(--hero-ink) 23%,#1b2140),#10182f 76%);
+}
+#deck .packet-group .hero-directory > button::before { background: none; }
+#deck .packet-group .hero-directory-label {
+  background: #10172de8;
+  min-height: 72px;
+  gap: 4px;
+}
+#deck .packet-group .hero-directory-label small { font-size: 10px; line-height: 1.2; }
+#deck .packet-group .hero-directory-rank { font-size: 9px; }
+#deck .packet-group .hero-directory .hero-art { height: clamp(74px,24vw,145px); }
+#deck .hero-dossier-banner {
+  background: linear-gradient(110deg,color-mix(in srgb,var(--hero-ink) 28%,#1b2040),#111830 75%),var(--cyber-scene) right center / cover;
+}
+
+/* Research uses the full game area, with the selected upgrade always in view. */
+#deck:has(.research-console) #content { width:100%; max-width:none; height:100%; padding:8px 9px 44px 42px; }
+.research-console {
+  height:100%; min-height:380px; display:grid; grid-template-rows:auto auto minmax(150px,1fr) auto;
+  gap:8px; color:#f0f3ff;
+}
+.research-overview,.research-details {
+  display:flex; align-items:center; gap:9px; border:1px solid #8781c1;
+  border-radius:12px; padding:8px 12px; background:var(--cyber-glass),var(--cyber-scene) right center / cover;
+}
+.research-overview { justify-content:space-between; }
+.research-overview h2,.research-details h2 { margin:0; font-size:clamp(16px,4vw,23px); }
+.research-overview p,.research-details p { margin:3px 0; }
+.research-overview p,.research-details small { color:#b8c9e8; }
+.research-queue { display:grid; text-align:right; color:#c5f5ff; }
+.research-tabs {
+  position:static; inset:auto; padding:0; height:auto; display:grid; gap:4px;
+  grid-template-columns:repeat(5,minmax(0,1fr)); background:none; border:0; z-index:auto;
+}
+.research-tabs button {
+  min-width:0; min-height:31px; padding:2px; font:700 clamp(9px,2.4vw,13px)/1.1 "Space Grotesk",system-ui;
+  color:var(--tree-ink); border:1px solid color-mix(in srgb,var(--tree-ink) 48%,#142044);
+  background:#141c3a; border-radius:7px;
+}
+.research-tabs button[aria-pressed=true] {
+  background:color-mix(in srgb,var(--tree-ink) 25%,#141c3a); color:#fff; border-color:var(--tree-ink);
+}
+.research-world {
+  min-height:0; overflow:auto; overscroll-behavior:contain;
+  border:1px solid #655b93; border-radius:12px;
+  background:radial-gradient(ellipse at 50% 3%,#403274ab,transparent 65%),#0d142bdb;
+}
+.research-grid { min-width:690px; display:grid; grid-template-columns:repeat(5,minmax(128px,1fr)); gap:7px; padding:10px; }
+.research-branch { position:relative; display:flex; flex-direction:column; align-items:stretch; gap:9px; }
+.research-branch::before {
+  content:""; position:absolute; top:36px; bottom:22px; left:23px;
+  border-left:2px solid var(--tree-ink); box-shadow:0 0 10px var(--tree-ink);
+  opacity:.6; pointer-events:none;
+}
+.research-branch header {
+  display:flex; gap:4px; align-items:center; position:relative; height:auto; background:none; border:0; padding:0 4px;
+}
+.research-branch header img { width:42px; height:42px; object-fit:contain; }
+.research-branch h3 { margin:0; font-size:14px; color:var(--tree-ink); }
+#deck .research-branch .research-node {
+  position:relative; display:flex; align-items:center; min-height:52px; padding:4px; gap:4px; text-align:left;
+  border:1px solid color-mix(in srgb,var(--tree-ink) 52%,#17203c);
+  border-radius:8px 13px 13px 8px; background:linear-gradient(140deg,#212c50,#141a34);
+  font-size:12px; color:#f0f5ff;
+}
+#deck .research-node img { width:42px; height:42px; object-fit:contain; flex:none; }
+.research-node small { display:block; color:#b3c5e6; font-size:10px; }
+#deck .research-node[data-state=locked] img { filter:saturate(.45) brightness(.7); }
+#deck .research-node[data-state=complete] small { color:var(--tree-ink); }
+#deck .research-node[data-state=running] { box-shadow:inset 0 0 12px var(--tree-ink); }
+#deck .research-node[aria-pressed=true] { border-color:var(--tree-ink); box-shadow:0 0 8px color-mix(in srgb,var(--tree-ink) 45%,transparent); }
+.research-details { align-items:flex-start; border-color:var(--tree-ink); }
+.research-details>img { width:clamp(56px,16vw,95px); height:clamp(56px,16vw,95px); object-fit:contain; flex:none; }
+.research-details small { display:block; font-size:11px; }
+.research-details .research-gate { color:#ffceaa; }
+.research-details .actions { margin-top:5px; display:flex; gap:5px; }
+#deck .research-details button { min-height:34px; padding:4px 8px; }
+@media(max-width:470px) {
+  #deck:has(.research-console) #content { padding-left:8px; }
+  body:has(.research-console) #gameNavigation { top:auto; bottom:5px; transform:none; }
+  .research-details { padding:7px; font-size:12px; }
+}
+
+#homeLauncher #nav { grid-template-columns: repeat(7,minmax(0,1fr)); }
+#homeLauncher #nav > button { font-size:clamp(8px,2.35vw,12px); }
+#topHud #hudProfile {
+  position:relative; display:grid; place-items:center; flex:none; width:48px; height:48px;
+  min-height:0; padding:1px; border:1px solid #a3b6ff; border-radius:14px 5px 14px 5px;
+  background:radial-gradient(ellipse at 55% 32%,#443a83,#12233e 73%);
+  box-shadow:inset 0 0 8px #776cdb7d,0 0 9px #85baff55;
+}
+#topHud #hudProfile img { width:35px; height:34px; object-fit:contain; pointer-events:none; }
+#topHud #hudProfile span { font-size:8px; line-height:1; color:#e0edff; }
+#topHud .hud-wordmark {
+  display:block; font:700 8px/1.05 "Space Grotesk",system-ui;
+  color:#afd8ff; text-transform:uppercase; letter-spacing:.16em;
+}
+#topHud #hudVip {
+  position:relative; min-width:33px; min-height:37px; display:grid; place-items:center;
+  flex:none; padding:2px 3px; border:1px solid #e5b681; border-radius:8px;
+  background:linear-gradient(150deg,#49315a,#17192e); color:#ffdcaa;
+  font-size:8px; line-height:1;
+}
+#topHud #hudVip .vip-nav-emblem { width:24px; height:24px; position:relative; display:grid; place-items:center; }
+#topHud #hudVip img { width:23px; height:23px; object-fit:contain; mix-blend-mode:screen; }
+#topHud #hudVip i { position:absolute; width:6px; height:6px; right:0; top:0; border-radius:50%; background:#ffe498; box-shadow:0 0 5px #fff5aa; }
+#topHud :is(#hudProfile,#hudVip)[aria-current=page] { border-color:#98eeff; box-shadow:0 0 10px #80e5ff77; }
+.vip-screen #topHud, .nano-screen #topHud { display:flex; }
+body.vip-screen #deck,body.nano-screen #deck { top:var(--head); }
+#topHud[data-section=mail] .hud { display:flex; }
+#topHud[data-section=mail] .hud > :not(#hudVip) { display:none; }
+@media(max-width:630px) {
+  #topHud .area-identity > #areaEmblem { display:none; }
+  #topHud.section-heading { gap:3px; }
+  #topHud .area-type { flex:1 1 auto; min-width:0; }
+  #topHud .area-title,#topHud .area-caption { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  #topHud #hudProfile { width:clamp(36px,11vw,48px); height:44px; }
+  #topHud #hudProfile img { width:31px; height:30px; }
+}
+@media(max-width:355px) {
+  #topHud #hudVip { min-width:26px; }
+  #topHud .hud { gap:1px; }
+  #topHud .hud > div { padding-inline:2px; }
+}
+
+/* Compact research nodes share one continuously connected diagram. */
+.research-world { background:radial-gradient(ellipse at 50% 8%,#273956,#0c1428 65%); }
+.research-network { width:100%; height:100%; min-height:430px; position:relative; isolation:isolate; }
+.research-wires { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+.research-wires path { fill:none; stroke-width:2.2px; vector-effect:non-scaling-stroke; opacity:.8; filter:drop-shadow(0 0 4px currentColor); }
+.research-wires .line-locked { opacity:.43; }
+.research-root {
+  position:absolute; left:50%; top:6.2%; transform:translate(-50%,-50%);
+  display:flex; gap:5px; align-items:center; padding:3px 9px 3px 4px;
+  border:1px solid #a8c6fa; border-radius:8px; background:#1c2d4b; color:#edf6ff; white-space:nowrap;
+}
+.research-root img { width:34px; height:34px; object-fit:contain; mix-blend-mode:screen; }
+#deck .research-network .research-node {
+  position:absolute; left:var(--node-x); top:var(--node-y); transform:translate(-50%,-50%);
+  width:17.5%; max-width:180px; min-height:48px; padding:4px; gap:4px;
+  display:flex; align-items:center; text-align:left; line-height:1.13;
+  border:1px solid color-mix(in srgb,var(--tree-ink) 58%,#101d38); border-radius:8px;
+  background:linear-gradient(155deg,#263d58,#0c162d 80%); color:#edf6ff;
+}
+#deck .research-network .research-node[aria-pressed=true] { border-color:var(--tree-ink); box-shadow:0 0 11px color-mix(in srgb,var(--tree-ink) 43%,transparent); }
+#deck .research-network .research-node>img { width:clamp(23px,4.8vw,42px); height:clamp(23px,4.8vw,42px); object-fit:contain; flex:none; }
+.research-network .research-node strong { display:block; font-size:clamp(9px,1.35vw,13px); }
+.research-network .research-node small { display:block; margin-top:2px; font-size:clamp(8px,1vw,10px); }
+@media(max-width:600px) {
+  #deck .research-network .research-node { flex-direction:column; gap:1px; text-align:center; padding:3px 1px; }
+  #deck .research-network .research-node>img { width:26px; height:26px; }
+}
+
+#deck .research-art {
+  position:relative; display:inline-grid; place-items:center; flex:none; isolation:isolate;
+  width:clamp(26px,4.8vw,48px); height:clamp(26px,4.8vw,48px);
+}
+#deck .research-details > .research-art { width:clamp(60px,17vw,100px); height:clamp(60px,17vw,100px); }
+#deck .research-art img { width:95%; height:95%; object-fit:contain; }
+#deck .research-art[data-grade]:not([data-grade="0"]) img {
+  filter:hue-rotate(var(--rank-hue)) saturate(1.27) brightness(1.1) drop-shadow(0 0 4px var(--tree-ink));
+}
+.research-art[data-grade]:not([data-grade="0"])::before {
+  content:""; position:absolute; z-index:-1; inset:2px; border:1px solid var(--tree-ink);
+  border-radius:8px; background:radial-gradient(ellipse,color-mix(in srgb,var(--tree-ink) 28%,#253047),transparent 72%);
+}
+.research-art[data-grade="2"]::before { border-style:double; border-width:3px; }
+.research-art[data-grade="3"]::before { box-shadow:inset 0 0 6px var(--tree-ink); transform:rotate(8deg); }
+.research-art[data-grade="4"]::before { box-shadow:0 0 7px var(--tree-ink),inset 0 0 8px var(--tree-ink); border-color:#ffe3a1; transform:rotate(13deg); }
+.research-rank-current { color:#a5f7d7; }
+.research-rank-next { color:#d3e7ff; }
+#deck .operator-loadout-stage {
+  height:auto;
+  min-height:clamp(310px,55dvh,500px);
+  grid-template-rows:repeat(3,minmax(min-content,1fr));
+}
+#deck .operator-loadout-stage .hero-loadout-slot {
+  align-self:center; width:100%; min-width:0; min-height:0; padding:6px 4px;
+  grid-template-columns:minmax(0,1fr); gap:3px;
+}
+#deck .operator-loadout-stage .hero-loadout-slot .chassis-art {
+  display:block; position:relative; width:100%; height:clamp(36px,12vw,60px);
+}
+#deck .operator-loadout-stage .hero-loadout-slot .chassis-art img {
+  position:absolute; inset:4px 6px; width:calc(100% - 12px); height:calc(100% - 8px);
+  object-fit:contain; object-position:center; transform:none;
+}
+#deck .operator-loadout-stage .hero-loadout-slot strong,
+#deck .operator-loadout-stage .hero-loadout-slot small { max-width:100%; overflow-wrap:anywhere; }
+#deck.operator-deck .operator-loadout-stage .visual-stage { align-self:stretch; height:auto; min-height:0; }
+#deck .operator-loadout-stage .visual-stage > .full-class {
+  position:absolute; inset:0; width:100%; height:100%; object-fit:contain;
+}
+
+/* These renderings use black as the matte for their light and reflections. */
+#deck .vip-skin-showcase :is(.preview-skin-stage,.march-cosmetic-preview) { isolation:auto; }
+#deck .vip-skin-showcase .luminous-model { mix-blend-mode:screen; filter:none; }
