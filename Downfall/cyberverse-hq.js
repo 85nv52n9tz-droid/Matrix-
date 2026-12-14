@@ -22,80 +22,94 @@ cyberverseSilhouette.lineTo(42, 688);
 cyberverseSilhouette.lineTo(109, 554);
 cyberverseSilhouette.closePath();
 
-const cyberverseCollectionSilhouette=new Path2D();
-cyberverseCollectionSilhouette.ellipse(450,360,347,340,0,0,Math.PI*2);
-cyberverseCollectionSilhouette.moveTo(177,535);
-cyberverseCollectionSilhouette.lineTo(723,535);
-cyberverseCollectionSilhouette.lineTo(795,684);
-cyberverseCollectionSilhouette.lineTo(748,776);
-cyberverseCollectionSilhouette.lineTo(625,850);
-cyberverseCollectionSilhouette.lineTo(450,883);
-cyberverseCollectionSilhouette.lineTo(275,850);
-cyberverseCollectionSilhouette.lineTo(152,776);
-cyberverseCollectionSilhouette.lineTo(105,684);
-cyberverseCollectionSilhouette.closePath();
 
-// Keep the stationary HQ's local orbit visible with a gentler pace in reduced-motion mode.
-function hqOrbitTime(seconds){return seconds*(reducedEffects.matches?1.55:3.15);}
+// Visible with reduced motion at a slower pace. The HQ sprite stays anchored.
+function hqOrbitTime(seconds){return seconds*(reducedEffects.matches?1.42:2.7);}
 
-function cyberverseOrbitPoint(angle) {
+const hqOrbits={
+ standard:{count:18,rx:425,ry:126,tilt:48,rate:.84,width:13,gap:.20,lamp:'bar',metal:'#bd8f55',rail:1},
+ cyberverse:{count:24,rx:414,ry:147,tilt:65,rate:.78,width:11,gap:.22,lamp:'fin',metal:'#9271bd',rail:0},
+ jade:{count:28,rx:412,ry:102,tilt:-48,rate:-.78,width:15,gap:.32,lamp:'grid',metal:'#45825a',rail:1},
+ aurora:{count:15,rx:423,ry:168,tilt:-67,rate:.93,width:10,gap:.42,lamp:'crystal',metal:'#54a3bc',rail:1},
+ rift:{count:12,rx:430,ry:139,tilt:79,rate:-.92,width:16,gap:.49,lamp:'prism',metal:'#8858aa',rail:0},
+ 'solar-throne':{count:16,rx:420,ry:120,tilt:35,rate:.64,width:18,gap:.27,lamp:'crown',metal:'#c79440',rail:2},
+ 'exchange-aurora':{count:22,rx:402,ry:174,tilt:42,rate:-.83,width:13,gap:.23,lamp:'double',metal:'#83a5a9',rail:1},
+ 'exchange-forge':{count:14,rx:416,ry:108,tilt:-10,rate:.64,width:18,gap:.19,lamp:'bolts',metal:'#a16644',rail:2},
+ 'exchange-lens':{count:32,rx:422,ry:130,tilt:-79,rate:.77,width:9,gap:.35,lamp:'lens',metal:'#6379b3',rail:2},
+ 'exchange-ember':{count:11,rx:417,ry:143,tilt:30,rate:-.73,width:18,gap:.38,lamp:'vent',metal:'#b47954',rail:1}
+};
+function cyberverseOrbitPoint(angle,orbit,offset=0){
  const x=Math.cos(angle);
- return [450+405*x,320+145*Math.sin(angle)+65*x];
+ return [450+(orbit.rx+offset)*x,337+(orbit.ry+offset*.27)*Math.sin(angle)+orbit.tilt*x];
 }
-
-function drawCyberverseRing(g,seconds,front,highlight,color) {
- const half=Math.PI/12;
- for(let i=0;i<24;i++){
-  const angle=seconds*.72+i*half;
-  if((Math.sin(angle+.095)>=0)!==front)continue;
-  const [x,y]=cyberverseOrbitPoint(angle);
-  const [nextX,nextY]=cyberverseOrbitPoint(angle+.19);
-  const length=Math.hypot(nextX-x,nextY-y);
-  g.save();g.translate(x,y);g.rotate(Math.atan2(nextY-y,nextX-x));
-  const metal=g.createLinearGradient(0,-12,0,12);
-  metal.addColorStop(0,'#b6a2db');
-  metal.addColorStop(.25,'#55446e');
-  metal.addColorStop(.65,'#211b35');
-  metal.addColorStop(1,'#78628f');
-  g.beginPath();
-  g.moveTo(-3,-8);g.lineTo(length-3,-12);g.lineTo(length+2,0);
-  g.lineTo(length-4,12);g.lineTo(0,9);g.closePath();
-  g.fillStyle=metal;g.fill();g.strokeStyle=color?color+'ba':'#dcaaff';g.lineWidth=1;g.stroke();
-  g.shadowColor=color||'#ed35ff';g.shadowBlur=5;
-  g.strokeStyle=i===0||i===1?'#fff6ff':color||'#f27bff';g.lineWidth=highlight*(i<=1?1.65:1);
-  g.beginPath();g.moveTo(3,5);g.lineTo(length-5,5);g.stroke();
-  g.shadowBlur=0;
-  if(i%3===0){
-   g.beginPath();g.moveTo(length*.25,-9);g.lineTo(length*.5,-24);g.lineTo(length*.8,-9);g.closePath();
-   g.fillStyle='#77618f';g.fill();g.strokeStyle=color||'#e8aaff';g.lineWidth=1;g.stroke();
+function drawHqRingDetail(g,length,orbit,ink){
+ const x=length*.50,w=orbit.width;
+ g.fillStyle=ink;g.strokeStyle=ink;
+ switch(orbit.lamp){
+  case 'bar':g.fillRect(length*.14,-3,length*.64,5);g.fillRect(length*.21,5,length*.45,2);break;
+  case 'fin':
+  case 'crown':
+   g.beginPath();g.moveTo(x-length*.23,-w);g.lineTo(x,-w*(orbit.lamp==='crown'?2.4:1.9));g.lineTo(x+length*.24,-w);g.fill();break;
+  case 'grid':for(let j=0;j<4;j++)g.fillRect(length*(.14+j*.18),-6,length*.10,11);break;
+  case 'crystal':
+  case 'prism':
+   g.beginPath();g.moveTo(length*.19,0);g.lineTo(x,-w*1.7);g.lineTo(length*.82,0);g.lineTo(x,w*.95);g.closePath();g.fill();
+   g.fillStyle='#f4efff';g.fillRect(x-2,-w*.64,4,w*.97);break;
+  case 'double':g.fillRect(length*.13,-7,length*.69,3);g.fillRect(length*.21,4,length*.60,3);break;
+  case 'bolts':for(const at of [.19,.5,.81]){g.beginPath();g.arc(length*at,0,w*.24,0,Math.PI*2);g.fill();}break;
+  case 'lens':g.beginPath();g.ellipse(x,0,length*.28,w*.74,0,0,Math.PI*2);g.lineWidth=3;g.stroke();break;
+  case 'vent':
+   for(let i=0;i<4;i++)g.fillRect(length*(.16+i*.17),-w*.45,length*.074,w*.9);
+   break;
+ }
+}
+function drawCyberverseRing(g,seconds,front,highlight,ink,orbit){
+ const step=Math.PI*2/orbit.count,leader=seconds*orbit.rate;
+ g.save();
+ if(orbit.rail){
+  for(let rail=1;rail<=orbit.rail;rail++){
+   const offset=rail===1?19:-20;
+   g.beginPath();
+   for(let i=0;i<=38;i++){
+    const a=(front?0:Math.PI)+i*Math.PI/38,[x,y]=cyberverseOrbitPoint(a,orbit,offset);
+    if(i)g.lineTo(x,y);else g.moveTo(x,y);
+   }
+   g.strokeStyle=ink+(rail===1?'73':'48');g.lineWidth=highlight*.62;g.stroke();
   }
+ }
+ for(let i=0;i<orbit.count;i++){
+  const angle=leader+i*step,end=angle+step*(1-orbit.gap);
+  if((Math.sin((angle+end)/2)>=0)!==front)continue;
+  const [x,y]=cyberverseOrbitPoint(angle,orbit),[u,v]=cyberverseOrbitPoint(end,orbit);
+  const length=Math.hypot(u-x,v-y),w=orbit.width;
+  g.save();g.translate(x,y);g.rotate(Math.atan2(v-y,u-x));
+  const plate=g.createLinearGradient(0,-w,0,w);
+  plate.addColorStop(0,orbit.metal);plate.addColorStop(.48,'#211d32');plate.addColorStop(1,orbit.metal);
+  g.beginPath();g.moveTo(0,-w*.72);g.lineTo(length*.87,-w);g.lineTo(length,0);
+  g.lineTo(length*.88,w*.78);g.lineTo(0,w*.74);g.closePath();
+  g.fillStyle=plate;g.fill();g.strokeStyle=ink+'b0';g.lineWidth=highlight*.46;g.stroke();
+  drawHqRingDetail(g,length,orbit,i<2?'#fff4ff':ink);
   g.restore();
  }
- // One asymmetric running light gives the moving ring a clear point of reference.
- const leader=seconds*.72;
- for(let i=0;i<7;i++){
-  const angle=leader-i*.083;
-  if((Math.sin(angle)>=0)!==front)continue;
-  const [x,y]=cyberverseOrbitPoint(angle);
-  g.save();g.globalAlpha*=1-i*.11;
-  g.shadowColor=color||'#ed9cff';g.shadowBlur=9;
-  g.fillStyle=i===0?'#fff7e8':color||'#e7a4ff';
-  g.beginPath();g.arc(x,y,i===0?12:8-i*.65,0,Math.PI*2);g.fill();g.restore();
+ for(let i=0;i<6;i++){
+  const a=leader-i*.10*Math.sign(orbit.rate);
+  if((Math.sin(a)>=0)!==front)continue;
+  const [x,y]=cyberverseOrbitPoint(a,orbit);
+  g.fillStyle=i===0?'#fff9ec':ink+Math.round((1-i*.14)*230).toString(16).padStart(2,'0');
+  g.beginPath();g.arc(x,y,Math.max(6,highlight*1.75)+8-i,0,Math.PI*2);g.fill();
  }
+ g.restore();
 }
 
-function drawCyberverseHq(g,sprite,x,y,size,seconds,color=null) {
+function drawCyberverseHq(g,sprite,x,y,size,seconds,skin){
+ const orbit=hqOrbits[skin.id]||hqOrbits.standard,ink=skin.color;
  g.save();g.translate(x-size*.5,y-size*.5);g.scale(size/900,size/900);
- const highlight=Math.max(3,720/size);
- const silhouette=color?cyberverseCollectionSilhouette:cyberverseSilhouette;
- // Occlude the rear arc even when the glass art is composited additively.
- g.save();g.globalAlpha=.58;
- drawCyberverseRing(g,seconds,false,highlight,color);g.restore();
+ const highlight=Math.max(3,550/size);
+ g.save();g.globalAlpha=.68;drawCyberverseRing(g,seconds,false,highlight,ink,orbit);g.restore();
  g.save();
- g.clip(silhouette);
- if(color){g.fillStyle='#111526';g.fill(silhouette);g.globalCompositeOperation='screen';}
+ if(skin.id==='cyberverse')g.clip(cyberverseSilhouette);
  g.drawImage(sprite,0,0,900,900);
  g.restore();
- drawCyberverseRing(g,seconds,true,highlight,color);
+ drawCyberverseRing(g,seconds,true,highlight,ink,orbit);
  g.restore();
 }

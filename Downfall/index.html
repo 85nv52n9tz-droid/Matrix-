@@ -3777,7 +3777,7 @@ body:has(#world:not([hidden])) #toast{bottom:calc(var(--map-nav) + 14px + env(sa
 
 </style>
 <link rel="stylesheet" href="neon-theme.css?v=matrix-command-3">
-<script src="cyberverse-hq.js?v=orbit-5"></script>
+<script src="cyberverse-hq.js?v=signature-6"></script>
 </head>
 <body class="world-open">
 <div id="gameNavigation" aria-label="Game navigation" hidden><button id="gameBack" aria-label="Back">Back</button></div>
@@ -4680,13 +4680,13 @@ function updateHqDisplays(now){
  const g=canvas.getContext('2d'),{width:w,height:h}=canvas;
  g.clearRect(0,0,w,h);
  if(skin.globe&&skinSprites.has(skin.id)){
-  drawCyberverseHq(g,sprite,w/2,h*.49,Math.min(h*.95,w*.87),hqOrbitTime(now/1000),skin.id==='cyberverse'?null:skin.color);
+  drawCyberverseHq(g,sprite,w/2,h*.49,Math.min(h*.95,w*.87),hqOrbitTime(now/1000),skin);
  }else drawHqDeployment(g,sprite,w/2,h*.56,Math.min(h*.73,w*.64),hqMotionPhase(now),(skin.art??-1)+1,skin.color);
 }
 function drawActionScene(g,w,h,t,m){
  if(m.type==='march'){drawMarchSkinPreview(g,w,h,t,m.entry);return;}
  if(m.entry?.globe&&skinSprites.has(m.entry.id)){
-  drawCyberverseHq(g,skinSprites.get(m.entry.id),w/2,h*.49,Math.min(w*.92,h*.94),hqOrbitTime(t*7.6),m.entry.id==='cyberverse'?null:m.entry.color);
+  drawCyberverseHq(g,skinSprites.get(m.entry.id),w/2,h*.49,Math.min(w*.92,h*.94),hqOrbitTime(t*7.6),m.entry);
   return;
  }
  if(m.type==='bot'){
@@ -5791,7 +5791,7 @@ function meridianLandmarkArt(site,type){
 }
 function structureSize(site){
  if(mapLayer==='city'&&!prestigeMapReady){
-  if(site.base)return Math.min(view.z*234,236);
+  if(site.base)return Math.min(view.z*257,263);
   const type=meridianLandmark(site);
   if(type==='boss')return Math.min(view.z*265,270);
   if(type==='income')return Math.min(view.z*177,182);
@@ -5925,36 +5925,56 @@ function drawBuildingMotion(site,p,size,type,color,now,dimmed=false){
    drawEnergyPulse(ctx,u,v,-Math.PI/2,color,radius*1.65,radius*.65,(1-phase)*.75);
   }
  }else if(type==='income'){
-  const active=(t*.64)%1,accent=holdStatus(site)?'#8ffcf2':color;
-  // A signal travels upward through the vault's core and its window banks.
-  for(let level=0;level<4;level++){
-   const light=Math.max(0,1-Math.abs(active*4-level)*1.2);
-   const row=y+size*(.25-level*.15),width=size*(.18-level*.025);
-   drawEnergyPulse(ctx,x,row,0,accent,width,Math.max(1,size*.026),.28+.64*light);
-   for(const side of [-1,1]){
-    const offset=side*size*(.27-level*.036);
-    drawEnergyPulse(ctx,x+offset,row,-Math.PI/2,accent,radius*2,radius*.56,.16+.72*light);
+  const main=facilityMapArt(site)===vaultMapArt,accent=holdStatus(site)?'#79ffff':color;
+  const cycle=t*(main?.48:.68)%1;
+  ctx.save();
+  ctx.shadowColor=accent;ctx.shadowBlur=Math.min(13,size*.14);
+  for(let i=0;i<5;i++){
+   const power=Math.max(.09,1-Math.abs(cycle*5-i)*.95);
+   ctx.globalAlpha=(dimmed?.58:.97)*power;
+   if(main){
+    const row=y+size*(.29-i*.139),width=size*(.31-i*.046);
+    path(ctx,[[x-width,row],[x-width*.47,row+size*.052],[x+width*.47,row+size*.052],[x+width,row]],accent,false,Math.max(1.5,size*.031));
+   }else{
+    const col=x+size*(-.34+i*.16),base=y+size*(.28-i*.047);
+    path(ctx,[[col,base],[col+size*.035,base-size*.19],[col+size*.106,base-size*.23]],accent,false,Math.max(2,size*.034));
    }
   }
-  const rise=(t*.48)%1;
-  drawEnergyPulse(ctx,x,y+size*(.24-rise*.64),-Math.PI/2,accent,size*.23,radius*1.22,Math.sin(Math.PI*rise)*.60);
- }else if(type==='boss'){
-  const charge=(t*(.43+(site.level||1)%3*.085))%1;
-  const originY=y-size*.18,flash=Math.pow(Math.sin(charge*Math.PI),4);
-  drawEnergyPulse(ctx,x,originY,0,color,size*.23,size*.17,.40+flash*.55);
+  ctx.restore();
+  const beamY=y+size*(.32-cycle*.80);
+  if(main){
+   drawEnergyPulse(ctx,x,beamY,-Math.PI/2,accent,size*.31,size*.067,.93);
+   drawEnergyPulse(ctx,x,beamY,0,'#c2ffff',size*.13,size*.036,.98);
+  }else{
+   drawEnergyPulse(ctx,x+size*(-.28+cycle*.58),y-size*.12,0,'#ffbb5a',size*.26,size*.092,.96);
+  }
+ }else if(type==='boss'&&!dimmed){
+  const rank=site.level||1,charge=t*(.40+rank%4*.065)%1,core=y-size*.21;
+  const surge=Math.pow(Math.sin(charge*Math.PI),2),style=rank%3;
+  drawEnergyPulse(ctx,x,core,0,color,size*.33,size*.23,.53+surge*.45);
+  ctx.save();
+  ctx.shadowColor=color;ctx.shadowBlur=Math.min(16,size*.17);
   for(const side of [-1,1]){
-   const reach=size*(.13+.30*charge),spread=side*reach;
-   const sparks=[[x,originY],[x+spread*.39,originY-size*.15],[x+spread*.64,originY-size*.10],[x+spread,originY-size*.29]];
-   const style=(site.level||1)%3;
-   if(style===1)path(ctx,sparks,color+Math.round(195*flash).toString(16).padStart(2,'0'),false,1.9);
-   if(style===2)drawEnergyPulse(ctx,x+spread*.62,originY-size*.16,side*charge,color,size*.22,radius*.82,flash*.84);
-   if(style===0)for(let i=0;i<3;i++){
-    const drift=(charge+i/3)%1,u=x+side*size*(.20+drift*.18),v=originY-size*(.12+drift*.34);
-    drawCyberverseLink(ctx,u,v,drift*Math.PI,radius*1.7,{shape:'prism',color});
+   const reach=size*(.19+.36*charge),tip=x+side*reach;
+   if(style===1){
+    const jag=size*(.07+.045*Math.sin(t*13+side));
+    const bolt=[[x,core],[x+side*reach*.33,core-jag],[x+side*reach*.58,core+jag*.43],[tip,core-size*.34*charge]];
+    ctx.globalAlpha=.33+.64*surge;
+    path(ctx,bolt,color,false,Math.max(4,size*.057));
+    path(ctx,bolt,'#fff1ff',false,Math.max(1,size*.019));
+   }else if(style===2){
+    ctx.globalAlpha=.44+.50*surge;
+    path(ctx,[[x+side*size*.12,core],[tip,core-size*(.45-.36*charge)]],color,false,Math.max(3,size*.042));
+    drawEnergyPulse(ctx,tip,core-size*(.45-.36*charge),0,color,size*.14,size*.09,.94);
+   }else{
+    for(let i=0;i<4;i++){
+     const drift=(charge+i/4)%1,u=x+side*size*(.18+drift*.32),v=core-size*(.05+drift*.46),r=size*(.055-drift*.028);
+     ctx.globalAlpha=.96-drift*.71;
+     path(ctx,[[u,v-r],[u+r*.62,v],[u,v+r],[u-r*.62,v]],color,true);
+    }
    }
-   drawEnergyPulse(ctx,x+spread,originY-size*(.10+.28*charge),side*.77,color,radius*(2.3+flash*1.3),radius*.81,1-charge);
   }
- }else{
+  ctx.restore(); }else if(type!=='boss'){
   const phase=t*.50%1,angle=t*(1.25+(site.kind||0)*.25);
   const u=x+Math.cos(angle)*size*.18,v=y-size*.17+Math.sin(angle)*size*.077;
   drawEnergyPulse(ctx,u,v,angle,color,radius*2.8,radius*.68,.35+.52*Math.sin(phase*Math.PI));
@@ -5984,7 +6004,7 @@ function drawSiteMarker(site,p,kind,color,now,active){
  if(site.base||site.facility||site.boss||site.ally||site.pvpEnemy){
   const size=structureSize(site);
   if(skin?.globe&&skinSprites.has(skin.id)){
-   drawCyberverseHq(ctx,skinSprites.get(skin.id),p.x,p.y-size*.43,size,hqOrbitTime(now/1000),skin.id==='cyberverse'?null:skin.color);
+   drawCyberverseHq(ctx,skinSprites.get(skin.id),p.x,p.y-size*.43,size,hqOrbitTime(now/1000),skin);
    ctx.restore();
    return;
   }
@@ -7658,18 +7678,18 @@ const shopGoods=[
  }))
 ];
 const hqSkins=[
- {id:'standard',name:'Breakwater Mainframe',globe:true,min:0,art:null,fx:0,color:'#ffd189',desc:'The standard Breakwater processor stack.'},
- {id:'cyberverse',name:'Cyberverse',globe:true,min:0,art:null,fx:0,color:'#ed9cff',desc:'A globe-enclosed city with a live, segmented orbital ring.'},
- {id:'jade',name:'Greenstack Server',globe:true,min:1,price:18,art:0,fx:0,color:'#97f794',desc:'Emerald boards and stacked memory banks.'},
- {id:'aurora',name:'Neural Glass',globe:true,min:3,price:42,art:1,fx:1,color:'#77f6ff',desc:'A glass neural core with a pulsing readout.'},
- {id:'rift',name:'Violet Hypervisor',globe:true,min:6,price:68,art:2,fx:2,color:'#e096ff',desc:'Virtual memory fragments orbit a suspended server.'},
- {id:'solar-throne',name:'Gold Kernel Array',globe:true,min:10,price:110,art:3,fx:3,color:'#ffd074',desc:'Gold wafer rings rotate around the command kernel.'}
+ {id:'standard',name:'Breakwater Mainframe',globe:true,min:0,art:null,fx:0,color:'#ffd189',desc:'A copper coastal citadel with a plated amber orbit and a running signal rail.'},
+ {id:'cyberverse',name:'Cyberverse',globe:true,min:0,art:null,fx:0,color:'#ed9cff',desc:'A violet city enclosed in glass with a segmented orbit and raised signal fins.'},
+ {id:'jade',name:'Greenstack Server',globe:true,min:1,price:18,art:0,fx:0,color:'#97f794',desc:'Stacked emerald server racks with a reverse-spinning circuit grid.'},
+ {id:'aurora',name:'Neural Glass',globe:true,min:3,price:42,art:1,fx:1,color:'#77f6ff',desc:'A branching neural crystal with a steep blue orbit and luminous crystal segments.'},
+ {id:'rift',name:'Violet Hypervisor',globe:true,min:6,price:68,art:2,fx:2,color:'#e096ff',desc:'Suspended amethyst towers with wide prism segments on a steep reverse orbit.'},
+ {id:'solar-throne',name:'Gold Kernel Array',globe:true,min:10,price:110,art:3,fx:3,color:'#ffd074',desc:'A solar wafer throne with crown-shaped segments and twin conductor rails.'}
 ];
 hqSkins.push(
- {id:'exchange-aurora',artId:'aurora',name:'Aurora Citadel',exchange:true,globe:true,min:0,price:145,cores:5,art:1,color:'#82ffed',desc:'A glass spire wrapped in a luminous conductor ring.'},
- {id:'exchange-forge',artId:'forge',name:'Twin Gantry Works',exchange:true,globe:true,min:0,price:160,cores:4,art:2,color:'#ffa374',desc:'Copper assembly gantries surround a furnace-lit fabrication tower.'},
- {id:'exchange-lens',artId:'lens',name:'Parallax Observatory',exchange:true,globe:true,min:0,price:180,cores:5,art:1,color:'#aaaaff',desc:'A suspended optical core calibrates newly fitted gear.'},
- {id:'exchange-ember',artId:'ember',name:'Ember Refinery',exchange:true,globe:true,min:0,price:170,cores:7,art:3,color:'#ff885f',desc:'A furnace-red foundry crowned by a radiant shard.'}
+ {id:'exchange-aurora',artId:'aurora',name:'Aurora Citadel',exchange:true,globe:true,min:0,price:145,cores:5,art:1,color:'#82ffed',desc:'An aurora spire surrounded by double-strip conductor plates.'},
+ {id:'exchange-forge',artId:'forge',name:'Twin Gantry Works',exchange:true,globe:true,min:0,price:160,cores:4,art:2,color:'#ffa374',desc:'Twin crane gantries and a low, heavy orbit with illuminated rivets.'},
+ {id:'exchange-lens',artId:'lens',name:'Parallax Observatory',exchange:true,globe:true,min:0,price:180,cores:5,art:1,color:'#aaaaff',desc:'A floating optical assembly with a steep, twin-rail lens orbit.'},
+ {id:'exchange-ember',artId:'ember',name:'Ember Refinery',exchange:true,globe:true,min:0,price:170,cores:7,art:3,color:'#ff885f',desc:'A molten reactor inside its globe, surrounded by broad copper vent plates.'}
 );
 const extraTrails=[
  {craft:true,id:'jade-wing',name:'FPGA Skimmer',min:2,price:20,art:4,fx:1,color:'#a5ff79',returning:'#c8ffc4',desc:'A scanning pulse follows the march.'},
@@ -8036,13 +8056,13 @@ const texturedMarchArt={crown:'wafer-courier',mint:'disk-reader',arc:'pulse-rout
 function cosmeticPath(item){
  if(item.craft&&texturedMarchArt[item.id])return 'assets/meridian-marches/'+texturedMarchArt[item.id]+'.webp?v=opaque-1';
  if(item.id==='cyberverse')return 'assets/vip-skins/cyberverse.jpg';
- if(item.globe)return 'assets/hq-globes/'+item.id+'.webp';
+ if(item.globe)return 'assets/hq-signatures/'+item.id+'.webp';
  if(item.craft)return 'assets/meridian-marches/'+item.id+'.webp?v=opaque-1';
  if(item.exchange)return 'assets/exchange/'+item.artId+'.webp';
  return 'assets/vip-skins/'+item.id+'.webp';
 }
 function cosmeticArt(item){
- return '<img class="cosmetic-model'+(item.globe?' luminous-model':'')+'" alt="" src="'+cosmeticPath(item)+'">';
+ return '<img class="cosmetic-model'+(item.id==='cyberverse'?' luminous-model':'')+'" alt="" src="'+cosmeticPath(item)+'">';
 }
 function marchSkinPreview(item){
  const glyphs={packet:'□',bolt:'ϟ',diamond:'◇',hex:'⬡',chevron:'»',prism:'✦'};
@@ -8139,7 +8159,7 @@ function skinPreviewArt(item,kind){
  const shield=kind==='shields';
  return '<div class="preview-skin-stage" data-preview-stage>'+cosmeticArt(item)+
   (shield?'<span class="shield-schematic" aria-hidden="true" data-pattern="'+item.pattern+'" style="--shield-ink:'+item.color+'"></span>':'')+
-  stageActionArt(shield?'Run firewall':'Boot command array')+'</div>';
+  (shield?stageActionArt('Run firewall'):'<canvas class="action-canvas" aria-hidden="true"></canvas>')+'</div>';
 }
 function playCosmeticPreview(button){
  const entry=[...hqSkins,...shieldSkins,...vipTrails].find(s=>s.id===button.dataset.cosmeticPreview);
@@ -8198,40 +8218,46 @@ function leadBot(march){
  const counts=march.bots||{};
  return bots.reduce((lead,bot,i)=>(counts[bot.id]||0)>(counts[bots[lead].id]||0)?i:lead,0);
 }
-function drawMarchSkin(g,p,angle,t,skin,animate=true,tint=skin.color,traveling=true,turn=0){
- const sprite=skinSprites.get(skin.id);
- const size=64+skin.fx*5,phase=animate?t:t*.55;
- const bank=Math.sin(phase*3.7)*(animate?.19:.09)+Math.sin(turn)*(animate?.31:.13);
- const hover=animate?6+2.8*Math.sin(phase*3.2):4;
- g.save();g.translate(p.x,p.y);
+const marchEngines={
+ classic:{ports:[0],shape:'packet',rate:2.1,span:.56,wave:.07,core:.09},
+ mint:{ports:[-.19,.19],shape:'hex',rate:1.9,span:.72,wave:.15,core:.075},
+ arc:{ports:[-.23,0,.23],shape:'bolt',rate:3.4,span:.89,wave:.12,core:.060},
+ violet:{ports:[0],shape:'diamond',rate:2.65,span:.79,wave:.22,core:.12},
+ crown:{ports:[-.17,.17],shape:'hex',rate:2.7,span:1.00,wave:.035,core:.085},
+ 'jade-wing':{ports:[-.26,.26],shape:'chevron',rate:3.15,span:.66,wave:.21,core:.058},
+ stormbyte:{ports:[-.13,0,.13],shape:'bolt',rate:4.3,span:.74,wave:.26,core:.056},
+ 'rift-wake':{ports:[-.20,.20],shape:'prism',rate:1.8,span:1.09,wave:.30,core:.076},
+ 'solar-comet':{ports:[0],shape:'prism',rate:4.5,span:1.20,wave:.055,core:.149},
+ 'exchange-comet':{ports:[-.21,.21],shape:'diamond',rate:3.8,span:1.12,wave:.085,core:.093},
+ 'exchange-boreal':{ports:[-.27,0,.27],shape:'packet',rate:1.55,span:.63,wave:.045,core:.095},
+ 'exchange-phantom':{ports:[-.31,.31],shape:'chevron',rate:3.55,span:.84,wave:.31,core:.052},
+ 'exchange-spectral':{ports:[0],shape:'hex',rate:1.35,span:1.11,wave:.40,core:.103}
+};
+function drawMarchSkin(g,p,angle,t,skin,animate=true,tint=skin.color,traveling=true){
+ const sprite=skinSprites.get(skin.id),engine=marchEngines[skin.id]||marchEngines.classic;
+ const size=64+skin.fx*5,phase=animate?t:t*.56;
+ g.save();
+ g.translate(p.x,p.y);
  drawEnergyPulse(g,2,3,0,'#0d1a2a',size*.49,size*.14,.82);
- g.translate(0,-hover);g.rotate(angle);
-
- // Clocked data blocks peel away from paired output ports behind the packet.
- if(traveling)for(const lane of [-1,1]){
-  const y=lane*size*.16;
-  drawEnergyPulse(g,-size*.42,y,0,tint,size*.37,size*.062,.85);
+ g.translate(0,-5);g.rotate(angle);
+ if(traveling)engine.ports.forEach((lane,index)=>{
+  const y=lane*size,throttle=.81+.19*Math.sin(phase*engine.rate*8+index*1.4);
+  drawEnergyPulse(g,-size*.44,y,0,tint,size*engine.span*.48*throttle,size*engine.core,.95);
+  drawEnergyPulse(g,-size*.38,y,0,'#f4faff',size*engine.span*.14,size*engine.core*.44,.97);
   for(let i=0;i<4;i++){
-   const age=(phase*2.8+i*.25+(lane<0?.15:0))%1;
-   const px=-size*(.34+.68*age),py=y*(1+age*.42);
-   g.save();g.globalAlpha*=.98*(1-age*.88);
-   drawCyberverseLink(g,px,py,age*.35,size*(.062-age*.026),{shape:skinTrails[skin.id]?.[0]||'packet',color:tint});
+   const age=(phase*engine.rate+i*.25+index*.13)%1;
+   const px=-size*(.34+engine.span*age);
+   const py=y+Math.sin(i*2.2+age*Math.PI*2+index)*age*size*engine.wave;
+   g.save();g.globalAlpha*=.99*(1-age*.89);
+   drawCyberverseLink(g,px,py,age*.42,size*(engine.core*.94-age*engine.core*.41),{shape:engine.shape,color:tint});
    g.restore();
   }
- }
- g.save();
- g.transform(1,bank*.42,bank,.88+Math.abs(bank)*.36,0,0);
- if(sprite){
-  const edge=Math.min(sprite.naturalWidth,sprite.naturalHeight), artScale=edge?size/edge:0;
-  const w=sprite.naturalWidth*artScale,h=sprite.naturalHeight*artScale;
+ });
+ if(sprite?.naturalWidth){
+  const scale=size/Math.min(sprite.naturalWidth,sprite.naturalHeight);
+  const w=sprite.naturalWidth*scale,h=sprite.naturalHeight*scale;
   g.drawImage(sprite,-w/2,-h/2,w,h);
-  // A narrow scanner reflection crosses the hardware, leaving its texture legible.
-  const scan=(phase*.80)%1;
-  drawEnergyPulse(g,size*(scan-.5)*.72,0,Math.PI/2,tint,size*.29,size*.028,.48);
- }else{
-  drawEnergyPulse(g,0,0,0,tint,size*.38,size*.18,.68);
- }
- g.restore();
+ }else drawEnergyPulse(g,0,0,0,tint,size*.38,size*.18,.68);
  g.restore();
 }
 function drawMarchSkinPreview(g,w,h,t,skin){
@@ -8246,12 +8272,7 @@ function drawMarchSkinPreview(g,w,h,t,skin){
   drawCyberverseLink(g,x0+(x1-x0)*u,curve(u),0,5,{shape:skinTrails[skin.id]?.[0]||'chevron',color:skin.color});
  }
  const heading=Math.atan2(curve(progress+.012)-curve(progress),.012*(x1-x0));
- if(!reducedEffects.matches){
-  const wake=Array.from({length:7},(_,i)=>{const u=Math.max(0,progress-(6-i)*.035);return [x0+(x1-x0)*u,curve(u)];});
-  drawSkinWake(g,wake,skin);
- }
- const upcoming=Math.atan2(curve(progress+.12)-curve(progress+.05),.07*(x1-x0));
- drawMarchSkin(g,{x,y},heading,t*3.8,skin,!reducedEffects.matches,skin.color,true,upcoming-heading);
+ drawMarchSkin(g,{x,y},heading,t*3.8,skin,!reducedEffects.matches,skin.color);
 }
 
 function drawMarchEffect(p,tint,trail,now,march,current=Date.now()){
@@ -8264,17 +8285,8 @@ function drawMarchEffect(p,tint,trail,now,march,current=Date.now()){
  const animate=!reducedEffects.matches,t=now/1000;
  if(trail.id!=='classic'||skinSprites.has(trail.id)){
   const traveling=!marchIsHolding(march,current);
-  if(traveling&&animate&&current<=end){
-   const wake=Array.from({length:7},(_,i)=>{
-    const point=screenPoint(locate(march,Math.max(start,sample-(6-i)*125)));
-    return [point.x,point.y];
-   });
-   drawSkinWake(ctx,wake,trail);
-  }
   const skinTime=Math.max(0,(current-march.start)/1000);
-  const ahead=screenPoint(locate(march,Math.min(end,sample+350)));
-  const turn=traveling?Math.atan2(ahead.y-from.y,ahead.x-from.x)-angle:0;
-  drawMarchSkin(ctx,p,angle,skinTime,trail,animate,tint,traveling,turn);return;
+  drawMarchSkin(ctx,p,angle,skinTime,trail,animate,tint,traveling);return;
  }
  const kind=march.reinforce?'escort':march.haul?'gather':'attack';
  const unit=marchBotAssets[model],vehicle=marchVehicles.get(kind);
@@ -9979,22 +9991,6 @@ function marchTravelWindow(m,now){
  if(m.raidMotion)return [m.start,m.end];
  return now>=m.depart?[m.depart,m.end]:[m.start,m.arrive];
 }
-function drawSkinWake(g,points,skin){
- if(points.length<2)return;
- const paint=g.createLinearGradient(points[0][0],points[0][1],points.at(-1)[0]+.01,points.at(-1)[1]);
- paint.addColorStop(0,skin.color+'00');paint.addColorStop(.45,skin.color+'55');paint.addColorStop(1,skin.color+'e0');
- g.save();g.lineCap='round';g.lineJoin='round';g.shadowColor=skin.color;g.shadowBlur=9;
- path(g,points,paint,false,4.8);
- path(g,points,'#252d49',false,2.7);
- path(g,points,paint,false,1.25);
- for(let i=2;i<points.length-1;i+=2){
-  const [x,y]=points[i],next=points[i+1];
-  if(Math.hypot(next[0]-x,next[1]-y)>3)
-   drawCyberverseLink(g,x,y,Math.atan2(next[1]-y,next[0]-x),2.8,{color:skin.color,shape:skinTrails[skin.id]?.[0]||'chevron'});
- }
- g.restore();
-}
-
 function marchPhase(m){
  const now=Date.now(),stage=marchStage(m,now);
  return m.haul&&stage.id==='hold'?miningProgressText(m,now):stage.name;
