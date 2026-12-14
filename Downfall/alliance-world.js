@@ -69,6 +69,7 @@ const allianceWorld=(()=>{
    return [b.buildEnd&&{name:label,end:b.buildEnd},b.upgradeEnd&&{name:label+' upgrade',end:b.upgradeEnd}].filter(Boolean);
   });
  }
+ function networkBuildings(){return structures().filter(b=>b.owner===own()&&!b.dismantled);}
  function buildOverview(){
   const n=network();if(!n)return '';
   const rows=[];
@@ -88,9 +89,65 @@ const allianceWorld=(()=>{
    [Math.ceil((75+count*14+depth*30+distance(n?.hq||p,p)*.018)* (1-reduction)/(1+(level-1)*.025)),30+count*6+depth*12];
   return {cost,duration:Math.round((kind==='hq'?180:kind==='upgrade'?180+level*90:100+count*14+depth*35)*1000*(1-reduction))};
  }
- function issue(kind,p,id=own(),actor='operator'){
+ function canBuild(id,actor='operator'){
+  const g=team(id);return Boolean(g&&(g.members[actor]?.rank||0)>=g.permissions.build);
+ }
+ function frontierIssue(id,target){
+  if(!id||id===target.owner)return 'Choose a rival structure.';
+  if(!target.hp||target.dismantled)return 'This structure has been destroyed.';
+  const attackers=connectivity(network(id)).filter(b=>b.kind==='beacon');
+  const defenders=connectivity(network(target.owner)).filter(b=>b.kind==='beacon'&&distance(b,target)<=radius(b));
+  if(target.kind==='beacon'&&!defenders.includes(target))defenders.push(target);
+  return defenders.some(b=>attackers.some(a=>distance(a,b)<radius(a)+radius(b)))?'':'Extend a connected Supply Beacon until it overlaps the rival beacon defending this site.';
+ }
+ function abandon(id,confirmed){
+  const owner=own(),n=network(owner),b=n?.beacons.find(b=>b.id===Number(id)&&!b.dismantled);
+  if(!b||!canBuild(owner)||!confirmed)return false;
+  const before=connectivity(n).length;
+  b.hp=0;b.buildEnd=0;b.dismantled=true;networksRevision++;
+  const disconnected=Math.max(0,before-connectivity(n).length-1);
+  notice(disconnected?'Beacon dismantled · '+disconnected+' downstream links disconnected.':'Beacon dismantled · One slot is now free.');
+  return true;
+ }
+ function structureTarget(b){
+  const support=Boolean(b.type),title=support?commands().supportName(b):b.kind==='hq'?'Alliance HQ':'Supply Beacon';
+  return {id:'aw-front-'+(support?'support':'network')+'-'+b.id,x:b.x,y:b.y,layer,worldKind:'infrastructure',owner:b.owner,
+   name:(team(b.owner)?.tag||'Alliance')+' · '+title,level:1,core:1,kind:1,structure:b,reward:[0,0,0,0]};
+ }
+ function guard(b,at=Date.now()){
+  const reinforcement=save.marches.filter(m=>m.worldSupport==='structure'&&m.worldBuild===structureTarget(b).id&&m.arrive<=at&&m.depart>at)
+   .reduce((sum,m)=>sum+m.power*.6,0);
+  const garrison=(b.garrison||[]).reduce((sum,row)=>sum+virusFieldStat(bots.find(v=>v.id===row.id),'guard',row.tier)*row.count,0);
+  const ai=Object.values(network(b.owner)?.defenders||{}).filter(post=>post.target===structureTarget(b).id&&post.arrive<=at&&post.end>at).reduce((sum,post)=>sum+post.units*bots[0].guard,0);
+  return Math.round((b.kind==='hq'?125:b.type?80:52)+reinforcement+garrison+ai*12);
+ }
+ function infrastructureHit(id,b,power,at){
+  if(frontierIssue(id,b))return false;
+  const defence=guard(b,at);
+  if(power<defence)return false;
+  const previous=connectivity(network(b.owner)).length;
+  b.hp=Math.max(0,b.hp-Math.min(150,Math.max(24,Math.floor((power-defence)*.47+32))));
+  networksRevision++;
+  if(!b.hp&&b.type)commands().loseSupport(b,at);
+  if(b.owner===own()||id===own()){
+   const name=structureTarget(b).name;
+   const links=Math.max(0,previous-connectivity(network(b.owner)).length);
+   incoming(b.hp?'Structure hit · '+name:'Structure destroyed · '+name,b.hp?'Integrity remaining: '+b.hp+'. Send reinforcements or repair the site.':links+' connected network links lost.',null,'Alliance World');
+  }
+  return true;
+ }
+ function expansionOptions(){
+  const n=network();if(!n?.hq)return [];
+  const frontier=connectivity(n).filter(b=>operational(b));
+  const directions=['E','SE','S','SW','W','NW','N','NE'];
+  return frontier.slice().reverse().flatMap((b,index)=>directions.map((label,i)=>{
+   const angle=i*Math.PI/4,step=radius(b)*.82;
+   return {label:label+' · '+(b.kind==='hq'?'HQ':'Beacon '+b.id),x:Math.round(b.x+step*Math.cos(angle)),y:Math.round(b.y+step*Math.sin(angle)),index};
+  })).filter(p=>!issue('beacon',p,own(),'operator',true)).slice(0,8);
+ }
+ function issue(kind,p,id=own(),actor='operator',fromMenu=false){
   const g=team(id),n=network(id);
-  if(actor==='operator'&&mapLayer!==layer)return 'Alliance construction is available only in Alliance World.';
+  if(!fromMenu&&actor==='operator'&&mapLayer!==layer)return 'Alliance construction is available only in Alliance World.';
   if(!g)return 'Join an alliance to build.';
   if((g.members[actor]?.rank||0)<g.permissions.build)return 'An officer with construction permission is required.';
   if(kind==='upgrade'){
@@ -112,8 +169,8 @@ const allianceWorld=(()=>{
   const {cost}=quote(kind,n,p,id);
   return g.funds<cost[0]||g.materials<cost[1]?'Insufficient Alliance Funds or Network Materials.':'';
  }
- function construct(kind,p,at=Date.now(),id=own(),actor='operator'){
-  const invalid=issue(kind,p,id,actor);if(invalid)return invalid;
+ function construct(kind,p,at=Date.now(),id=own(),actor='operator',fromMenu=false){
+  const invalid=issue(kind,p,id,actor,fromMenu);if(invalid)return invalid;
   const n=network(id),g=team(id),{cost,duration}=quote(kind,n,p,id);
   g.funds-=cost[0];g.materials-=cost[1];
   if(kind==='upgrade')n.hq.upgradeEnd=at+duration;
@@ -157,6 +214,8 @@ const allianceWorld=(()=>{
   ['Southern Stronghold',0,1,'guard',.08],['Western Stronghold',-1,0,'production',.08],
   ['Central Nexus',0,0,'production',.10]
  ];
+ const bonusLocations=[[-3,-4],[1,-4],[3,-2],[5,1],[3,4],[-3,4],[-5,1],[-2,2]];
+ const extraPatrols=[[-5,-4],[-3,-3],[-2,-4],[0,-4],[3,-4],[5,-2],[5,2],[3,3],[0,4],[-3,3],[-5,-1],[-2,1]];
  const locations=[[-4,-4],[-1,-4],[2,-4],[4,-3],[4,0],[4,3],[1,4],[-2,4],[-4,3],[-4,0],[-2,-2],[2,2]];
  let sites;
  function targets(){
@@ -169,11 +228,17 @@ const allianceWorld=(()=>{
   sites=[
    ...locations.map(([x,y],i)=>make('facility',i,facilities[i][0],x,y,2+i,45+18*(5-Math.max(Math.abs(x),Math.abs(y))),facilities[i][1],facilities[i][2])),
    ...locations.map(([x,y],i)=>{const t=make('pve',i,enemyNames[i%6],x,y,19+i%6,24+20*(5-Math.max(Math.abs(x),Math.abs(y))));t.x+=185;t.y-=128;return t;}),
+   ...bonusLocations.map(([x,y],i)=>{const [name,metric,amount]=facilities[(i+3)%facilities.length];return make('facility',locations.length+i,name+' Annex',x,y,2+(i+3)%facilities.length,65+15*(5-Math.max(Math.abs(x),Math.abs(y))),metric,amount*.7);}),
+   ...extraPatrols.map(([x,y],i)=>make('pve',locations.length+i,enemyNames[i%6]+' · Reserve',x,y,19+i%6,30+16*(5-Math.max(Math.abs(x),Math.abs(y))))),
    ...major.map(([label,x,y,metric,bonus],i)=>make(i===4?'nexus':'stronghold',i,label,x,y,14+i,150+i*22,metric,bonus))
   ];
   return sites;
  }
- function target(id){return typeof id==='string'&&id.startsWith('aw-')?targets().find(t=>t.id===id):null;}
+ function target(id){
+  if(typeof id!=='string'||!id.startsWith('aw-'))return null;
+  if(id.startsWith('aw-front-'))return [...structures(),...supportStructures()].map(structureTarget).find(t=>t.id===id)||null;
+  return targets().find(t=>t.id===id)||null;
+ }
  const record=t=>state().sites[t.id]??={owner:null,respawn:0};
  const localDev=()=>['localhost','127.0.0.1','[::1]'].includes(location.hostname)&&new URLSearchParams(location.search).get('allianceDev')==='1';
  const schedule=(t,at)=>{
@@ -196,6 +261,7 @@ const allianceWorld=(()=>{
   if(!g||!operational(n?.hq))return 'Complete your Alliance HQ first.';
   if(protectedAt(p)||!covers(n,p))return 'Choose open ground within connected territory outside protected districts.';
   if(structures().some(b=>b.hp>0&&distance(b,p)<85)||targets().some(t=>distance(t,p)<100))return 'This position is too close to a structure.';
+  if(Object.entries(state().networks).some(([other,net])=>other!==id&&covers(net,p)))return 'Choose a position outside contested overlap.';
   if(id===own()&&save.marches.some(m=>m.layer===layer))return 'Recall or finish Alliance World marches before relocating.';
   if(s.relocation?.id===id&&(s.relocation.until>at||g.funds<35))return s.relocation.until>at?'Relocation on cooldown.':'Requires 35 Alliance Funds.';
   return '';
@@ -211,6 +277,7 @@ const allianceWorld=(()=>{
  const deployed=()=>state().relocation?.id===own()&&Boolean(own())&&covers(network(),state().relocation.position);
  function gate(t,at=Date.now()){
   if(!deployed())return 'Relocate your HQ into connected alliance territory first.';
+  if(t.worldKind==='infrastructure')return frontierIssue(own(),t.structure);
   const r=record(t),n=network();
   if(t.worldKind==='pve')return r.respawn>at?'Patrol is rebuilding.':'';
   if(!access(t,n))return 'Extend connected Supply Beacon coverage to this objective.';
@@ -246,6 +313,7 @@ const allianceWorld=(()=>{
   if(t.worldKind==='nexus'||t.worldKind==='stronghold')m.worldCycle=eventClock(t,m.arrive).begin;
  }
  function defence(t){
+  if(t.worldKind==='infrastructure')return guard(t.structure);
   const r=record(t);
   return t.defense+(r.occupier&&r.cycle===eventClock(t,Date.now()).begin?(r.guard||0):0);
  }
@@ -316,15 +384,25 @@ const allianceWorld=(()=>{
   notice('Weekly Nexus reward collected.');
  }
  function arrive(m,t){
-  const at=m.arrive,id=m.worldAlliance,g=team(id),r=record(t);
+  const at=m.arrive,id=m.worldAlliance,g=team(id);
   if(!g)return;
+  if(t?.worldKind==='infrastructure'){
+   if(!m.worldSupport){
+    const eligible=!frontierIssue(id,t.structure);
+    m.win=eligible&&infrastructureHit(id,t.structure,m.power,at);
+    m.losses=eligible?regularAssaultLosses(botTotals(m.bots),m.win,m.worldProtection||0,false):0;
+    m.tierSurvivors=tierVirusLosses(m.tierSent,m.losses,[]);
+    m.survivors=Object.fromEntries(bots.map(v=>[v.id,m.tierSurvivors.filter(row=>row.id===v.id).reduce((n,row)=>n+row.count,0)]));
+   }
+   return;
+  }
   if(m.worldSupport){
    const strength=botTotals(m.bots),n=network(id);
    if(m.worldSupport==='assist'){
     const b=all(n).find(x=>x.id===m.worldBuild);
     if(b?.buildEnd>at)b.buildEnd-=Math.min(b.buildEnd-at,90000,Math.ceil(strength*4500));
    }else{
-    const c=eventClock(t,at);
+    const r=record(t),c=eventClock(t,at);
     if(c.open&&r.won!==c.begin&&r.cycle===c.begin&&r.occupier===id&&access(t,n)){
      r.guard=Math.min(t.defense,r.guard+Math.round(m.power*.45));
      stats(r,id).reinf+=strength;stats(r,'operator:'+id).reinf+=strength;
@@ -332,7 +410,7 @@ const allianceWorld=(()=>{
    }
    return;
   }
-  const n=network(id),valid=t.worldKind==='pve'?r.respawn<=at:access(t,n);
+  const r=record(t),n=network(id),valid=t.worldKind==='pve'?r.respawn<=at:access(t,n);
   if(t.worldKind==='pve'||t.worldKind==='facility'){
    if(!valid||!m.win||t.worldKind==='facility'&&r.owner===id)return;
    if(t.worldKind==='pve'){
@@ -408,19 +486,35 @@ const allianceWorld=(()=>{
   if(g&&s.depotCycle!==cycle){
    s.depotCycle=cycle;g.materials+=bonuses('materials');
   }
-  if(g&&s.nextTerritoryRaid<=at){
-   const n=network(id),b=connectivity(n).filter(x=>x.kind==='beacon').at(-1);
-   if(b){const previous=connectivity(n).length;
-    b.hp=Math.max(0,b.hp-Math.max(10,65-Math.round(bonuses('guard')*350)));
-    networksRevision++;
-    const lost=previous-connectivity(n).length;
-    incoming(lost?'Alliance territory disrupted':'Supply Beacon damaged',lost?lost+' network structures lost their connection. Repair the damaged beacon.':'A patrol damaged a frontier beacon. Repair it to protect your network.',null,'Alliance World');
-   }
-   s.nextTerritoryRaid=at+6*hour;
-  }
-  s.nextTerritoryRaid??=at+6*hour;
+  stageMembers(at);
  }
 
+ function stageMembers(at){
+  for(const [id,g] of Object.entries(commands().guilds)){
+   const n=network(id);if(!operational(n?.hq))continue;
+   n.posts??={};n.defenders??={};
+   for(const [agentId,job] of Object.entries(n.defenders))if(job.end<=at){
+    const agent=commands().agents?.[agentId];if(agent)agent.units+=job.units;delete n.defenders[agentId];
+   }
+   const threat=Object.values(state().networks).map(net=>net.raid).find(raid=>raid?.arrive>at&&target(raid.target)?.owner===id);
+   if(threat){
+    const defend=target(threat.target),candidate=Object.keys(n.posts).find(key=>!n.defenders[key]&&commands().agents?.[key]?.units>=2);
+    if(candidate){
+     const agent=commands().agents[candidate],arrive=at+marchTravelTime(distance(n.posts[candidate],defend),true);
+     agent.units-=2;n.defenders[candidate]={target:threat.target,units:2,arrive,end:Math.max(threat.arrive,arrive)+2*60000};
+    }
+   }
+   const beacons=connectivity(n).filter(b=>b.kind==='beacon');
+   for(const [agentId,post] of Object.entries(n.posts))if(!g.members[agentId]||!covers(n,post))delete n.posts[agentId];
+   const candidate=Object.keys(g.members).filter(k=>k!=='operator'&&commands().agents?.[k]?.units>0&&!n.posts[k])[0];
+   if(!candidate||!beacons.length||(n.nextPost||0)>at)continue;
+   const beacon=beacons.at(-1),i=Object.keys(n.posts).length;
+   if(i>=8)continue;
+   const angle=i*2.39996,point={x:beacon.x+Math.cos(angle)*125,y:beacon.y+Math.sin(angle)*125};
+   if(protectedAt(point)||overlap(point,id)||Object.values(n.posts).some(p=>distance(p,point)<48))continue;
+   n.posts[candidate]=point;n.nextPost=at+4*60000;
+  }
+ }
  function simulateWorld(at){
   const s=state();if((s.nextAI||0)>at)return;
   s.nextAI=at+60000;
@@ -430,13 +524,17 @@ const allianceWorld=(()=>{
    const actor=Object.keys(g.members).find(key=>g.members[key].rank===5),agent=access.agents?.[actor];
    if(!agent)continue;
    const n=network(id),index=Number(id.slice(-1));
+   if(n.raid?.arrive<=at){
+    const raid=n.raid,t=target(raid.target),win=t&&infrastructureHit(id,t.structure,raid.power,raid.arrive);
+    agent.units+=Math.max(0,raid.units-(win?1:2));n.raid=null;
+   }
    if(n.operation?.end<=at){
     const mission=n.operation,t=target(mission.site);
     const win=t&&covers(n,t)&&mission.power>=defence(t);
     if(win){record(t).owner=id;access.gainFor(g,actor,24,'territory',mission.end);}
     agent.units+=Math.max(0,mission.units-(win?0:1));n.operation=null;
    }
-   if(!n.operation&&!n.warMarch&&agent.units<Math.min(12,agent.hq+5)&&agent.resources[0]>=30&&agent.resources[1]>=20){
+   if(!n.operation&&!n.warMarch&&!n.raid&&agent.units<Math.min(12,agent.hq+5)&&agent.resources[0]>=30&&agent.resources[1]>=20){
     agent.resources[0]-=30;agent.resources[1]-=20;agent.units++;
    }
    const now=at-(index*7000);
@@ -448,17 +546,28 @@ const allianceWorld=(()=>{
     if(!n.worldBudgetAt||n.worldBudgetAt<=at){
      const donation=[55,35,4];
      if(donation.every((cost,i)=>agent.resources[i]>=cost)){
-      agent.resources=agent.resources.map((value,i)=>value-donation[i]);g.funds+=40;g.materials+=18;n.worldBudgetAt=at+2*hour;
+      agent.resources=agent.resources.map((value,i)=>value-donation[i]);g.funds+=40;g.materials+=18;n.worldBudgetAt=at+(used(n)<4?18*60000:2*hour);
      }
     }
    }
    if(!n.hq){
+    const seed=[135,90,12];
+    if(!n.launchFunded&&seed.every((amount,i)=>agent.resources[i]>=amount)){
+     agent.resources=agent.resources.map((amount,i)=>amount-seed[i]);g.funds+=125;g.materials+=60;n.launchFunded=true;
+    }
     const point={x:(index===0?1.5:index===1?worldCols-1.5:centerCol+.5)*W,y:(index===2?1.5:centerRow+.5)*H};
     construct('hq',point,now,id,actor);continue;
    }
    if(!operational(n.hq))continue;
    if(n.hq.hp<240&&g.funds>=30&&g.materials>=10){repair(n.hq,id,actor);continue;}
    if(!n.hq.upgradeEnd&&used(n)>=capacity(n)&&!construct('upgrade',n.hq,now,id,actor))continue;
+   const rival=[...structures(),...supportStructures()].filter(b=>b.owner!==id&&!frontierIssue(id,b)).sort((a,b)=>Number(b.kind==='beacon')-Number(a.kind==='beacon')||distance(n.hq,a)-distance(n.hq,b))[0];
+   if(rival&&!n.operation&&!n.warMarch&&!n.raid&&agent.units>=5&&(n.nextRaid||0)<=at){
+    const units=agent.units,from=agent.worldPosition||n.hq;
+    n.raid={target:structureTarget(rival).id,units,power:units*bots[0].power,start:at,from,arrive:at+marchTravelTime(distance(from,rival))};
+    n.nextRaid=at+9*60000;agent.units=0;
+    if(rival.owner===own())incoming('Rival beacon raid',g.name+' is sending a squad to '+structureTarget(rival).name+'.',null,'Alliance World');
+   }
    const goals=targets().filter(t=>t.worldKind==='facility'&&record(t).owner!==id);
    const desired=(index===2&&used(n)>=3?targets().at(-1):null)||goals.slice().sort((a,b)=>{
     const point=connectivity(n).at(-1)||n.hq;
@@ -472,7 +581,7 @@ const allianceWorld=(()=>{
    const objective=targets().filter(t=>['stronghold','nexus'].includes(t.worldKind)&&access(t,n))
     .filter(t=>{const c=eventClock(t,at),r=record(t);return c.open&&r.won!==c.begin&&!(r.cycle===c.begin&&r.occupier===id)&&
      (t.worldKind!=='nexus'||commands().level(g)>=8);}).sort((a,b)=>index===2?(b.worldKind==='nexus')-(a.worldKind==='nexus'):distance(a,point||n.hq)-distance(b,point||n.hq))[0];
-   if(objective&&!n.operation&&!n.warMarch&&agent.worldPosition&&agent.units>=5&&g.funds>=20&&(n.nextWar||0)<=at){
+   if(objective&&!n.operation&&!n.warMarch&&!n.raid&&agent.worldPosition&&agent.units>=5&&g.funds>=20&&(n.nextWar||0)<=at){
     const cycle=eventClock(objective,at).begin,units=agent.units,power=units*bots[0].power*(1+(g.tech.strike||0)*.025);
     g.funds-=20;agent.units=0;n.nextWar=at+12*60000;
     n.warMarch={id:objective.id,cycle,actor,units,power,start:at,arrive:at+marchTravelTime(distance(agent.worldPosition,objective))};
@@ -481,7 +590,7 @@ const allianceWorld=(()=>{
    if(desired.worldKind==='facility'&&covers(n,desired)&&agent.units>0&&agent.worldPosition){
     const power=agent.units*bots[0].power*(1+(g.tech.strike||0)*.025);
     const r=record(desired);
-    if(!n.operation){n.operation={site:desired.id,end:at+marchTravelTime(distance(agent.worldPosition,desired)),units:agent.units,power};agent.units=0;}
+    if(!n.operation&&!n.raid&&!n.warMarch){n.operation={site:desired.id,end:at+marchTravelTime(distance(agent.worldPosition,desired)),units:agent.units,power};agent.units=0;}
    }
    const tip=connectivity(n).at(-1);
    if(!tip||covers(n,desired)||desired.worldKind!=='facility'&&access(desired,n))continue;
@@ -523,6 +632,74 @@ const allianceWorld=(()=>{
   box.onclose=()=>{preview=null;};
   if(!box.open)box.showModal();
  }
+ function openDialog(box){if(!box.open)box.showModal();}
+ function modalTitle(title,caption){
+  return '<form method="dialog" class="aw-panel-title"><div><small>'+caption+'</small><h2>'+htmlText(title)+'</h2></div><button aria-label="Close">×</button></form>';
+ }
+ function locate(b){
+  switchScreen('map');changeMapLayer(layer);homeFraming=false;follow=false;
+  Object.assign(view,{x:b.x,y:b.y});constrainView();
+ }
+ function beaconPlanner(pick=null){
+  const box=$('warzoneIntel'),n=network(),options=expansionOptions();
+  const why=issue('beacon',n?.hq||home(),own(),'operator',true);
+  const choice=pick&&options.find(p=>p.x===pick.x&&p.y===pick.y),q=choice&&quote('beacon',n,choice);
+  box.innerHTML=modalTitle('Supply Beacon Planner',n?.hq?'CAPACITY '+used(n)+' / '+capacity(n):'ALLIANCE NETWORK')+
+   '<p>Pick a direction from the edge of your connected network.</p>'+
+   (options.length?'<div class="aw-planner">'+options.map((p,i)=>'<button data-plan-point="'+i+'" aria-pressed="'+(p===choice)+'">'+p.label+'<small>'+p.x+' / '+p.y+'</small></button>').join('')+'</div>':'<p>'+htmlText(why||'No clear sites nearby. Try manual placement on the map.')+'</p>')+
+   (choice?'<div class="aw-actions"><b>'+q.cost[0]+' Funds · '+q.cost[1]+' Materials · '+clockText(q.duration)+'</b><button data-plan-build>Place Beacon</button></div>':'')+
+   '<button data-plan-manual>Manual map placement</button>';
+  box.onclick=e=>{
+   const button=e.target.closest('button');if(!button)return;
+   if(button.dataset.planPoint!==undefined){beaconPlanner(options[Number(button.dataset.planPoint)]);return;}
+   if(button.hasAttribute('data-plan-manual')){box.close();switchScreen('map');changeMapLayer(layer);beginPlacement('beacon');return;}
+   if(button.hasAttribute('data-plan-build')&&choice){
+    const error=construct('beacon',choice,Date.now(),own(),'operator',true);
+    if(error){notice(error);beaconPlanner();return;}
+    persist();notice('Supply Beacon placement confirmed.');box.close();if(screen==='alliance')render();
+   }
+  };
+  openDialog(box);
+ }
+ function showStructure(b,confirm=false){
+  const box=$('warzoneIntel'),ownSite=b.owner===own(),t=structureTarget(b);
+  const on=b.type?covers(network(b.owner),b)&&b.ready&&b.hp>0:connectivity(network(b.owner)).includes(b);
+  const allowed=ownSite&&canBuild(own()),status=b.buildEnd?'Building':b.type&&!b.ready?'Building':b.hp<=0?'Destroyed':on?'Online':'Disconnected';
+  const timer=b.buildEnd||(b.type&&!b.ready?b.end:b.upgradeEnd);
+  const source=b.type?'assets/alliance-command/'+commands().supportArt(b)+'.webp':'assets/alliance-world/'+(b.kind==='hq'?0:1)+'.webp';
+  const attackIssue=ownSite?'':gate(t);
+  box.innerHTML=modalTitle(t.name,t.structure.kind==='beacon'?'FRONTIER STRUCTURE':'ALLIANCE STRUCTURE')+
+   '<div class="aw-structure-hero"><img src="'+source+'" alt=""><div><span class="aw-status">'+status+'</span><strong>'+b.hp+' integrity</strong><span>'+guard(b)+' defence</span>'+
+    (timer?' <span>'+clock(timer)+'</span>':'')+'</div></div>'+
+   (b.type?'<p>'+commands().supportPurpose(b)+'</p>':'')+
+   (!ownSite?attackIssue?'<p>'+htmlText(attackIssue)+'</p>':'<button data-aw-hit>Scout / attack</button>':'')+
+   '<div class="aw-actions"><button data-aw-locate>Show on map</button>'+
+    (ownSite&&deployed()&&b.hp>0&&status!=='Building'?'<button data-aw-reinforce>Reinforce</button>':'')+
+    (ownSite&&deployed()&&b.buildEnd?'<button data-aw-assist>Assist</button>':'')+
+    (ownSite&&b.type?'<button data-aw-stage>Forward staging</button>':'')+
+    (allowed&&b.hp<(b.type?commands().supportMax(b):b.kind==='hq'?480+35*(b.level-1):240)?'<button data-aw-repair>Repair</button>':'')+
+    (allowed&&b.kind==='hq'&&b.hp>0?'<button data-aw-upgrade>Upgrade</button>':'')+
+    (allowed&&b.kind==='beacon'?'<button class="aw-danger" data-aw-remove>'+(confirm?'Confirm dismantle':'Dismantle')+'</button>':'')+
+    (ownSite&&b.garrison?.length?'<button data-aw-recall>Recall garrison</button>':'')+'</div>'+
+   (confirm?'<p class="aw-warning">This releases the slot and can disconnect downstream territory. Construction costs are spent.</p>':'');
+  box.onclick=e=>{
+   const btn=e.target.closest('button');if(!btn)return;
+   if(btn.hasAttribute('data-aw-locate')){box.close();locate(b);}
+   if(btn.hasAttribute('data-aw-hit')&&!gate(t)){box.close();openLocation(t);}
+   if(btn.hasAttribute('data-aw-reinforce')&&ownSite)supportForm(box,t,'structure');
+   if(btn.hasAttribute('data-aw-assist')&&ownSite)supportForm(box,b,'assist');
+   if(btn.hasAttribute('data-aw-stage')&&ownSite){box.close();commands().inspectSupport(b);}
+   if(btn.hasAttribute('data-aw-upgrade')&&allowed){locate(b);show(b,b);}
+   if(btn.hasAttribute('data-aw-repair')&&allowed){const repaired=b.type?commands().repairSupport(b):repair(b);if(!repaired)notice('Repair needs available treasury supplies.');persist();showStructure(b);}
+   if(btn.hasAttribute('data-aw-remove')&&allowed){if(!confirm){showStructure(b,true);return;}if(abandon(b.id,true)){box.close();persist();if(screen==='alliance')render();}}
+   if(btn.hasAttribute('data-aw-recall')&&ownSite){commands().recallSupport(b);persist();showStructure(b);}
+  };
+  openDialog(box);
+ }
+ function inspectNetwork(id){
+  const building=structures().find(b=>b.owner===own()&&String(b.id)===String(id)&&!b.dismantled);
+  if(building)showStructure(building);
+ }
  function supportForm(box,t,mode){
   if(!deployed()){notice('Relocate your HQ before sending support.');return;}
   box.innerHTML='<form method="dialog" class="split"><h2>Send support</h2><button>×</button></form><form id="worldSupport"><label>Data unit<select name="hero" required><option value="">Select</option>'+
@@ -536,9 +713,9 @@ const allianceWorld=(()=>{
    if(!usableHero(values.hero)||marchPoolFull()||!count||count>squadLimit()||bots.some(v=>!Number.isInteger(squad[v.id])||squad[v.id]<0||squad[v.id]>(save.bots[v.id]||0)))return notice('Choose an available data unit and viruses within your march limit.');
    const tierSent=virusTierSquad(squad),power=bots.reduce((sum,v)=>sum+virusSquadStat(v,squad[v.id],'guard'),0)+heroSkill(values.hero,'defense');
    for(const row of tierSent)changeReadyVirusTier(bots.find(v=>v.id===row.id),row.tier,-row.count);
-   const now=Date.now(),path=itinerary({...t,layer}),leg=heroTravel(values.hero,marchTravelTime(path.length,true));
+   const now=Date.now(),path=itinerary({...t,layer}),leg=heroTravel(values.hero,marchTravelTime(path.length,true)),stay=mode==='structure'?5*60000:8000;
    save.marches.push({...path,id:mode==='assist'?'aw-build-'+t.id:t.id,worldBuild:t.id,worldSupport:mode,worldAlliance:own(),layer,hero:values.hero,
-    skin:nextMarchSkin(),reinforce:true,bots:squad,survivors:squad,tierSent,tierSurvivors:tierSent,power,start:now,arrive:now+leg,depart:now+leg+8000,end:now+2*leg+8000});
+    skin:nextMarchSkin(),reinforce:true,bots:squad,survivors:squad,tierSent,tierSurvivors:tierSent,power,start:now,arrive:now+leg,depart:now+leg+stay,end:now+2*leg+stay});
    persist();box.close();notice('Alliance support squad dispatched.');
   };
  }
@@ -568,9 +745,10 @@ const allianceWorld=(()=>{
    .sort((a,b)=>distance(a,t)-distance(b,t))[0]:null;
   const standings=Object.entries(r.scores||{}).sort((a,b)=>score(b[1])-score(a[1])||a[0].localeCompare(b[0]));
   const rankList=rows=>rows.slice(0,8).map(([id,v],i)=>'<li>'+htmlText(team(id)?.name||(id==='operator:'+own()?save.name:commands().agents?.[id.slice(10)]?.name||'Field operator'))+' · '+score(v)+' pts · '+Math.floor(v.hold/60000)+'m held</li>').join('');
-  box.innerHTML='<form method="dialog" class="split"><h2>'+htmlText(t.name)+'</h2><button aria-label="Close">×</button></form>'+
-   '<img class="ac-art" src="assets/alliance-world/'+t.art+'.webp" alt=""><p>Level '+t.level+' · '+defence(t)+' defence</p>'+
-   (r.owner?'<p>Owner: '+htmlText(team(r.owner)?.name||'Unknown')+(access(t,network(r.owner))?' · Connected':' · Disconnected')+'</p>':'')+
+  const owner=r.owner?htmlText(team(r.owner)?.name||'Unknown'):'Unclaimed';
+  box.innerHTML=modalTitle(t.name,t.worldKind==='facility'?'STRATEGIC FACILITY':objective?'WARFARE OBJECTIVE':'HOSTILE SIGNAL')+
+   '<div class="aw-structure-hero"><img src="assets/alliance-world/'+t.art+'.webp" alt=""><div><span class="aw-status">'+owner+
+    (r.owner?(access(t,network(r.owner))?' · Connected':' · Disconnected'):'')+'</span><strong>Level '+t.level+'</strong><span>'+defence(t)+' defence</span></div></div>'+
    (t.metric?'<p>Connected benefit: '+(t.metric==='protect'||t.metric==='materials'?t.amount:Math.round(t.amount*100)+'%')+' '+t.metric+'</p>':'')+
    (near?'<p>Nearest connected staging point: '+Math.round(near.x)+' / '+Math.round(near.y)+'</p><button data-world-stage-point>Show relocation point</button>':'')+
    (c?'<p>'+(live?'Contested · '+clock(now+(c.end-at)):'Shielded · Opens in '+clock(now+(c.next-at)))+'</p>':'')+
@@ -603,11 +781,28 @@ const allianceWorld=(()=>{
    }
   drawTerritory(now);allianceCommand.draw(now);
   for(const t of targets()){
-   const p=screenPoint(t),large=t.worldKind==='nexus'||t.worldKind==='stronghold',size=Math.max(large?44:23,(large?185:105)*m);
+   const p=screenPoint(t),large=t.worldKind==='nexus'||t.worldKind==='stronghold',facility=t.worldKind==='facility',size=Math.min(190,Math.max(large?48:facility?42:23,(large?205:facility?163:105)*m));
    if(p.x+size<0||p.y+size<0||p.x-size>view.width||p.y-size>view.height)continue;
    const r=state().sites[t.id],c=large?eventClock(t,at):null,shield=c&&(!c.open||r?.won===c.begin);
    if(c||r?.owner){const color=r?.owner===own()?'#6cf8ee':shield?'#a994ff':'#ff9b69';circle(ctx,p.x,p.y,size*(.38+.035*Math.sin(now/330)),color+'32');}
+   if(facility&&!reducedEffects.matches&&m>.19){
+    const phase=(now/2200+t.art*.13)%1;
+    ctx.strokeStyle=r?.owner===own()?'#76ffd2':'#bd97ff';ctx.globalAlpha=(1-phase)*.55;
+    ctx.beginPath();ctx.ellipse(p.x,p.y-size*.09,size*(.30+phase*.21),size*(.08+phase*.08),0,0,Math.PI*2);ctx.stroke();ctx.globalAlpha=1;
+    const beam=ctx.createLinearGradient(p.x,p.y-size*.74,p.x,p.y);beam.addColorStop(0,'#8ef0ff00');beam.addColorStop(1,'#8ef0ff53');
+    ctx.fillStyle=beam;ctx.fillRect(p.x+Math.sin(now/680)*size*.15,p.y-size*.74,Math.max(1,size*.018),size*.68);
+   }
    sprite(t.art,p,size,r?.respawn>at?.30:1);
+  }
+  for(const [owner,n] of Object.entries(state().networks)){
+   for(const post of Object.values(n.posts||{})){
+    const p=screenPoint(post);if(p.x<0||p.y<0||p.x>view.width||p.y>view.height||m<.18)continue;
+    circle(ctx,p.x,p.y,4,owner===own()?'#82ffcc':'#bf98ff');circle(ctx,p.x,p.y,8,owner===own()?'#82ffcc25':'#bf98ff25');
+   }
+   if(n.raid?.arrive>at){
+    const targetPoint=target(n.raid.target),f=clamp((at-n.raid.start)/(n.raid.arrive-n.raid.start),0,1);
+    if(targetPoint){const {from}=n.raid,p=screenPoint({x:from.x+(targetPoint.x-from.x)*f,y:from.y+(targetPoint.y-from.y)*f});circle(ctx,p.x,p.y,5,'#ff839c');}
+   }
   }
   if(deployed()){const p=screenPoint(home());drawSiteMarker(hideout,p,'home',hqActive().color,now,false);}
   for(const march of save.marches.filter(m=>m.layer===layer)){
@@ -624,6 +819,7 @@ const allianceWorld=(()=>{
   $('mapAction').hidden=true;
   $('warzoneMenu').hidden=false;
  }
+ function supportStructures(){return Object.entries(commands().guilds).flatMap(([owner,g])=>commands().supports(g).map(b=>Object.assign(b,{owner})));}
  function structures(){
   return Object.entries(state().networks).flatMap(([owner,n])=>all(n).map(b=>Object.assign(b,{owner})));
  }
@@ -632,6 +828,7 @@ const allianceWorld=(()=>{
   for(const [id,n] of Object.entries(state().networks)){
    const connected=connectivity(n),ink=id===own()?'#67ddff':'#bf7eff';
    for(const b of all(n)){
+    if(b.dismantled)continue;
     const p=screenPoint(b),r=radius(b)*m;
     if(p.x+r<0||p.y+r<0||p.x-r>view.width||p.y-r>view.height)continue;
     if(connected.includes(b)){
@@ -659,12 +856,14 @@ const allianceWorld=(()=>{
  function tap(point){
   const p=mapPoint(point);
   if(allianceCommand.hasPlacement()){allianceCommand.confirmPlacement(p);return;}
-  if(allianceCommand.inspectAt(point))return;
-  const building=structures().filter(b=>distance(screenPoint(b),point)<25).sort((a,b)=>distance(a,p)-distance(b,p))[0];
+  const support=supportStructures().find(b=>distance(screenPoint(b),point)<25);
+  if(support){showStructure(support);return;}
+  const building=structures().filter(b=>!b.dismantled&&distance(screenPoint(b),point)<25).sort((a,b)=>distance(a,p)-distance(b,p))[0];
   const found=targets().filter(t=>distance(screenPoint(t),point)<25).sort((a,b)=>distance(a,p)-distance(b,p))[0];
   if(!building&&found){selected=found;intel(found);return;}
   if(!building&&!found&&deployed()&&distance(screenPoint(home()),point)<24){openMainTab('hideout');return;}
-  show(p,building);
+  if(building){showStructure(building);return;}
+  show(p);
  }
- return {layer,name,state,home,draw,status,tap,show,localDev,district,protectedAt,middle,distance,network,connectivity,construct,beginPlacement,cancelPlacement:()=>{chosenConstruction=null;},buildOverview,buildingJobs,storeLegacy,supportPlacementIssue,coversPoint:(p,id)=>covers(network(id),p),relocate,deployed,gate,target,supportTarget,recall,defence,bonuses,collectReward,startMarch,returnRally,processArrivals,targets,eventClock,intel,completeConstruction,issue,capacity,used,repair,tick};
+ return {layer,name,state,home,draw,status,tap,show,localDev,district,protectedAt,middle,distance,network,connectivity,construct,beaconPlanner,inspectNetwork,showStructure,frontierIssue,infrastructureHit,abandon,beginPlacement,cancelPlacement:()=>{chosenConstruction=null;},buildOverview,buildingJobs,networkBuildings,storeLegacy,supportPlacementIssue,coversPoint:(p,id)=>covers(network(id),p),relocate,deployed,gate,target,supportTarget,recall,defence,bonuses,collectReward,startMarch,returnRally,processArrivals,targets,eventClock,intel,completeConstruction,issue,capacity,used,repair,tick};
 })();

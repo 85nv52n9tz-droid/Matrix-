@@ -1,5 +1,11 @@
 # VICE changelog
 
+## Alliance World 2.1.0
+
+- Redesigned the territory directory and structure panels, with direct beacon planning and confirmed dismantling.
+- Added overlap-gated structure attacks, timed reinforcements, simulated frontier raids and member outposts, and support building limits.
+- Expanded the map with eight capturable facilities and twelve patrols, and enlarged and animated strategic facilities.
+
 ## Alliance World 2.0.1
 
 - Moved all alliance construction and forward stations to Alliance World. Existing solo structures can be redeployed with their paid work preserved.

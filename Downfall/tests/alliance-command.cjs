@@ -71,6 +71,11 @@ const { chromium }=require('playwright');
   check('recovered support resumes its original timer',!lab.stored&&lab.layer==='warzone'&&lab.end>Date.now()+80000&&g.funds===fundsBefore&&lab.hp===140);
   lab.end=now+47000;allianceCommand.tick(now+48000);
   check('support building completes in alliance world',lab.ready&&allianceCommand.bonus('research')>=.045);
+  act('place','lab');
+  allianceCommand.confirmPlacement({x:origin.x-190,y:origin.y+95});
+  check('second Research Station is blocked',g.structures.filter(b=>b.type==='lab'&&!b.stored).length===1&&g.funds===fundsBefore);
+  allianceCommand.cancelPlacement();
+
   const stationPoint=screenPoint(lab);
   check('alliance world structures are inspectable',allianceCommand.inspectAt(stationPoint)&&$('allianceSite').open);
   $('allianceSite').close();

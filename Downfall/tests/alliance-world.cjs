@@ -84,11 +84,36 @@ await p.evaluate(()=>{
  w.collectReward(saturday);const claimed=save.allianceCommand.credits;w.collectReward(saturday);
  check(claimed>credits&&save.allianceCommand.credits===claimed,'Nexus reward idempotence');
  save.marches=save.marches.filter(m=>m!==victory);
+ const rivalId='network-0',rival=w.network(rivalId);
+ const overlapHQ={id:9001,kind:'hq',level:1,x:2000,y:3500,hp:480,buildEnd:0,owner:id};
+ const friendlyBeacon={id:9002,kind:'beacon',level:1,x:2300,y:3500,hp:240,buildEnd:0,owner:id};
+ const rivalHQ={id:9003,kind:'hq',level:1,x:3130,y:3500,hp:480,buildEnd:0,owner:rivalId};
+ const rivalBeacon={id:9004,kind:'beacon',level:1,x:2800,y:3500,hp:240,buildEnd:0,owner:rivalId};
+ n.hq=overlapHQ;n.beacons=[friendlyBeacon];rival.hq=rivalHQ;rival.beacons=[rivalBeacon];
+ overlapHQ.hp=400;w.repair(overlapHQ);
+ const homeHP=overlapHQ.hp;
+ check(w.frontierIssue(rivalId,overlapHQ).includes('overlap')===false,'overlapping connected beacons authorize a relevant structure attack');
+ check(w.infrastructureHit(rivalId,overlapHQ,160,now)&&overlapHQ.hp<homeHP,'valid rival attack damages alliance HQ');
+ check(w.infrastructureHit(id,rivalBeacon,800,now)&&w.infrastructureHit(id,rivalBeacon,800,now)&&rivalBeacon.hp===0,'rival beacon can be destroyed');
+ const safeHP=overlapHQ.hp;
+ check(!w.infrastructureHit(rivalId,overlapHQ,1000,now)&&overlapHQ.hp===safeHP,'destroying the attacking beacon blocks attacks beyond overlap');
+ const count=w.used(n);check(!w.abandon(friendlyBeacon.id,false)&&w.abandon(friendlyBeacon.id,true)&&w.used(n)===count-1,'confirmed dismantle frees a beacon slot');
+ check(sites.filter(t=>t.worldKind==='facility').length===20&&sites.filter(t=>t.worldKind==='pve').length===24,'expanded map contains additional facilities and patrols');
  persist();
 
 });
 await p.reload();
 assert.equal(await p.evaluate(()=>Boolean(allianceWorld.network()?.hq)),true);
+await p.evaluate(()=>{document.querySelectorAll('dialog[open]').forEach(d=>d.close());openMainTab('alliance');});
+await p.locator('.ac-district [data-ac-value=territory]').click();
+assert.equal(await p.locator('.aw-directory h2').textContent(),'Territory Command');
+await p.locator('.aw-directory [data-ac=beacon-menu]').click();
+const before=await p.evaluate(()=>allianceWorld.used(allianceWorld.network()));
+await p.locator('[data-plan-point]').first().click();
+await p.locator('[data-plan-build]').click();
+assert.equal(await p.evaluate(()=>allianceWorld.used(allianceWorld.network())),before+1);
+assert.equal(await p.evaluate(()=>mapLayer),'city');
+
 assert.deepEqual(errors,[]);
-console.log('Map switching, HQ, beacon connectivity, relocation, shared PvE dispatch, facility bonuses, Nexus occupation, reward idempotence and reload passed');
+console.log('Map switching, HQ, beacon connectivity, relocation, shared PvE dispatch, facility bonuses, Nexus occupation, reward idempotence, contested beacon raids, dismantling, and reload passed');
 }finally{await b.close()}})().catch(e=>{console.error(e);process.exitCode=1});

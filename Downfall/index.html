@@ -3777,9 +3777,9 @@ body:has(#world:not([hidden])) #toast{bottom:calc(var(--map-nav) + 14px + env(sa
 
 </style>
 <link rel="stylesheet" href="neon-theme.css?v=blackglass-archives-1">
-<link rel="stylesheet" href="alliance-command.css?v=2.0.0">
-<script src="alliance-world.js?v=2.0.1"></script>
-<script src="alliance-command.js?v=2.0.1"></script>
+<link rel="stylesheet" href="alliance-command.css?v=2.1.0">
+<script src="alliance-world.js?v=2.1.0"></script>
+<script src="alliance-command.js?v=2.1.0"></script>
 <script src="cyberverse-hq.js?v=continuous-orbits-8"></script>
 </head>
 <body class="world-open">
@@ -9393,7 +9393,7 @@ function manageExtra(d){
 function enterCommand(next){switchScreen(next);}
 let roster={},battleNode=null;
 const targetKinds=['Relay firewall','Cache guardians','Sentinel cluster'];
-const siteById=id=>allianceWorld.target(id)||allianceWorld.supportTarget(id)||id===allianceBase.id?allianceBase:id===pvpBase.id?pvpBase:nodes.find(n=>n.id===id);
+const siteById=id=>allianceWorld.target(id)||allianceWorld.supportTarget(id)||(id===allianceBase.id?allianceBase:id===pvpBase.id?pvpBase:nodes.find(n=>n.id===id));
 function payout(node,bonus=0){
  if(node.pvpEnemy)return rivalLoot(node,bonus);
  return node.reward.map((n,i)=>Math.max(1,Math.floor(n*(save.cleared[node.id]&&!node.npc&&!save.soloRefreshes?.[node.id] ? .35 : 1)*(i===3?1:(1+bonus)*(prismPatrolActive(node)?prismResourceMultiplier:1)*(soloNetwork(node)?.yield||1)))));
