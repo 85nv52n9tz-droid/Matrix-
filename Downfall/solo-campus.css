@@ -31,8 +31,8 @@
 
 .solo-campus-story {position:absolute;left:12%;right:12%;bottom:max(18px,env(safe-area-inset-bottom));margin:0;text-align:center;color:#d8f1ff;font:italic clamp(13px,3.4vw,19px)/1.5 "Instrument Serif",Georgia,serif;text-shadow:0 2px 4px #020912,0 0 16px #427baa}
 .solo-room {gap:10px;--room-surface:#0b1728}
-.solo-room-art {position:relative;isolation:isolate;display:grid;place-items:center;width:100%;height:clamp(180px,38dvh,375px);margin:0;overflow:hidden;background:transparent;border-radius:12px}
-.solo-room-art img {display:block;width:94%;height:95%;object-fit:contain;filter:drop-shadow(0 15px 22px #01040acc)}
+.solo-room-art {position:relative;isolation:isolate;width:100%;height:clamp(185px,36dvh,340px);margin:0;background:transparent}
+.solo-room-art img {position:absolute;inset:11% 19%;display:block;width:62%;height:78%;object-fit:contain;filter:drop-shadow(0 8px 10px #01040aaa)}
 .solo-room-controls {background:linear-gradient(145deg,#142438f7,var(--room-surface));border:1px solid color-mix(in srgb,var(--room-ink) 35%,#2d425c);padding:10px}
 .solo-room-caption {display:grid;align-items:center;grid-template-columns:42px minmax(0,1fr) auto;gap:8px;margin-bottom:6px}
 .solo-room-caption .art,.solo-room-caption img {width:38px;height:38px;object-fit:contain}
@@ -41,4 +41,7 @@
 .solo-room-caption > b {font-size:11px;color:var(--room-ink);padding:3px 6px;border-radius:5px;background:#081728}
 .solo-room-requirements summary {color:var(--room-ink)}
 #deck .solo-room-requirements li button {min-height:30px;padding:2px 6px;font-size:11px}
-#deck:has(.solo-room) {background:#080f20}
+#deck:has(.solo-room) {
+ background:linear-gradient(180deg,#07112238 0%,#09172c19 34%,#080f20bc 100%),
+  url("assets/alliance-command/command-horizon.webp") center / cover no-repeat #080f20;
+}

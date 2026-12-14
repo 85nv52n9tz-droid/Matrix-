@@ -1,5 +1,9 @@
 # VICE changelog
 
+## HQ Campus 2.2.4
+
+- Added a full-page harbour skyline to all solo facility interiors and gave the seven building images consistent sizing and clearance on phones.
+
 ## Alliance World 2.2.3
 
 - Allowed rival beacon coverage to overlap while keeping clear space around structures. Added an Alliance War muster, joined ally squads, and a ten-minute beacon occupation that simulated defenders can break.

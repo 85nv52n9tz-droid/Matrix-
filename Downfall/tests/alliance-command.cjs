@@ -205,6 +205,15 @@ const { chromium }=require('playwright');
   assert.equal(await page.locator('.solo-room [data-base-map]').count(),0);
   const image=page.locator('.solo-room-art img');
   await image.evaluate(img=>img.decode());
+  const fit=await image.evaluate(img=>{
+   const art=img.parentElement.getBoundingClientRect(),sprite=img.getBoundingClientRect();
+   return {inside:sprite.top>art.top&&sprite.bottom<art.bottom&&sprite.left>art.left&&sprite.right<art.right,
+    fit:getComputedStyle(img).objectFit, wall:getComputedStyle(document.getElementById('deck')).backgroundImage};
+  });
+  assert.equal(fit.inside,true);
+  assert.equal(fit.fit,'contain');
+  assert.match(fit.wall,/command-horizon[.]webp/);
+
   assert.match(await image.getAttribute('src'),new RegExp('/'+id+'\\.webp(?:[?]|$)'));
   await page.locator('#gameBack').click();
  }
