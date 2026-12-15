@@ -1,5 +1,9 @@
 # VICE changelog
 
+## District roads
+
+- District roads use varied curves and aligned border crossings. The permanent network and new march itineraries share the same geometry.
+
 ## Map travel
 
 - March trails round road junctions and spread into distinct lanes, with thinner glows and independent pulse timing. Vehicles follow their curved routes on both maps.

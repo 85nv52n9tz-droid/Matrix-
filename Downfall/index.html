@@ -5306,7 +5306,7 @@ function drawMeridianMap(origin,left,top,right,bottom,sites,now){
   for(const lane of lanes)roads.push({line:lane.map(point),locked});
   for(const site of visibleSites.get(index)||[]){
    const end=[site.x-col*W,site.y-row*H];
-   access.push(meridianSpur(anchor,end,site.base).map(point));
+   access.push(meridianSpur(anchor,end,site.x===hideout.x&&site.y===hideout.y).map(point));
   }
  }
  // The data lines trace the same geometry the simulation uses for marches.
@@ -5509,10 +5509,15 @@ function districtLayout(index,layer){
   [W,sideY(col+1)],[sideX(row+worldCols*2+1),H],
   [0,sideY(col)],[sideX(row+worldCols*2),0]
  ];
- const lanes=ports.map(([x,y],i)=>{
-  const horizontal=i%2===0,bend=.36+rng(key*13+i*112)*.37;
-  const elbows=horizontal?[[x+(anchor[0]-x)*bend,y],[x+(anchor[0]-x)*bend+(anchor[0]-x)*.18,anchor[1]]]:[[x,y+(anchor[1]-y)*bend],[anchor[0],y+(anchor[1]-y)*bend+(anchor[1]-y)*.18]];
-  return [anchor,...elbows.reverse(),[x,y]];
+ const lanes=ports.map((port,i)=>{
+  const [x,y]=port,[ax,ay]=anchor,dx=x-ax,dy=y-ay;
+  const span=Math.hypot(dx,dy),horizontal=i%2===0;
+  const drift=(rng(key*41+i*137+27)-.5)*Math.min(span*.69,240);
+  const lead=.28+rng(key*19+i*97+9)*.28;
+  const approach=.18+rng(key*13+i*112)*.28;
+  const first=[clamp(ax+dx*lead-dy/span*drift,12,W-12),clamp(ay+dy*lead+dx/span*drift,12,H-12)];
+  const last=horizontal?[x-dx*approach,y]:[x,y-dy*approach];
+  return roadCurve(anchor,first,last,port);
  });
  const style=Math.floor(rng(key*29+61)*6),color=layer==='city'?(prestigeMapReady?prestigePalettes:soloTierPalettes)[sectorRequirement(index,'city')-1-(prestigeMapReady?10:0)]:layer==='pvp'?pvpPalettes[(index+style)%pvpPalettes.length]:districtPalettes[(Math.floor(rng(key*47+7)*4)+(layer==='alliance'?3:0)+(index%3))%8];
  const result={anchor,lanes,style,color};
@@ -5605,15 +5610,28 @@ function districtTerrain(g,sector,layer){
  g.fillStyle=metal+'d0';g.font='bold 10px ui-monospace, monospace';
  g.fillText(['GATE ARRAY','RING EXCHANGE','DATA ARCHIVE','PULSE FIELD','SECURE SWITCH','POWER BANK'][style]+' / '+String(sector+1).padStart(3,'0'),24,27);
 }
+function roadCurve(start,first,last,end){
+ const count=clamp(Math.ceil(Math.hypot(end[0]-start[0],end[1]-start[1])/65),5,15);
+ const points=[start];
+ for(let i=1;i<count;i++){
+  const t=i/count,u=1-t;
+  points.push([0,1].map(axis=>u**3*start[axis]+3*u*u*t*first[axis]+3*u*t*t*last[axis]+t**3*end[axis]));
+ }
+ points.push(end);
+ return points;
+}
 function districtSpur(a,b){
- const dx=b[0]-a[0],dy=b[1]-a[1];
- const diagonal=Math.min(Math.abs(dx),Math.abs(dy))*.65;
- return [a,[b[0]-Math.sign(dx)*diagonal,a[1]+Math.sign(dy)*diagonal],b];
+ const dx=b[0]-a[0],dy=b[1]-a[1],length=Math.hypot(dx,dy);
+ if(length<1)return [a,b];
+ const seed=(Math.imul(Math.round(b[0]*19),73856093)^Math.imul(Math.round(b[1]*31),19349663))>>>0;
+ const bend=(seed/4294967295-.5)*Math.min(length*.9,210);
+ const point=(t,offset)=>[clamp(a[0]+dx*t-dy/length*offset,0,W),clamp(a[1]+dy*t+dx/length*offset,0,H)];
+ return roadCurve(a,point(.25,bend),point(.72,bend*.75),b);
 }
 function meridianSpur(anchor,end,isHq){
  if(!isHq)return districtSpur(anchor,end);
- const [x,y]=end,entrance=x+126;
- return [anchor,[entrance,anchor[1]],[entrance,y],end];
+ const [x,y]=end,entrance=Math.min(W-8,x+126);
+ return roadCurve(anchor,[entrance,anchor[1]],[entrance,y],end);
 }
 function streetRoute(end,origin=player,layer=mapLayer,roadOptions={}){
  const a=sectorIndex(origin.x,origin.y),b=sectorIndex(end.x,end.y);
@@ -8080,8 +8098,8 @@ function marchCurve(march){
   const a=stops[i-1],b=stops[i],u=tangents[i-1],v=tangents[i];
   const dx=b.x-a.x,dy=b.y-a.y,span=Math.hypot(dx,dy);
   const lane=((seed>>>0)%17-8)/8;
-  const bend=Math.min(span*.23,310)*(lane*.8+.2*Math.sin(i*1.7+seed%23));
-  const samples=clamp(Math.ceil(span/100),8,32);
+  const bend=Math.min(span*.23,march.districtRoad?8:310)*(lane*.8+.2*Math.sin(i*1.7+seed%23));
+  const samples=clamp(Math.ceil(span/100),march.districtRoad?3:8,32);
   for(let j=1;j<=samples;j++){
    const t=j/samples,k=1-t,mix=t*t*(3-2*t);
    const arc=Math.sin(Math.PI*t)**2*bend/span;
@@ -9867,7 +9885,7 @@ function itinerary(node,origin=realmHome(layerOf(node))){
  const points=[{x:origin.x,y:origin.y},...streetRoute(node,origin,layerOf(node))];
  let length=0;
  const stops=points.map((p,i)=>{if(i)length+=Math.hypot(p.x-points[i-1].x,p.y-points[i-1].y);return {...p,length};});
- return {length,stops};
+ return {length,stops,districtRoad:true};
 }
 const marchBoostPrice=4;
 function marchTravelTime(distance,reinforcing=false){

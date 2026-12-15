@@ -23,6 +23,15 @@ await p.evaluate(()=>{
  check(marchPosition(first,now).x===100&&marchPosition(first,now+1000).y===650&&marchPosition(first,now+3000).x===100,'outbound, holding and returning paths preserve their endpoints');
  check(marchPosition(first,now+500).x===marchCurvePoint(first,.5).x,'vehicle follows the same curve as its trail');
  }
+ {
+  const first=districtLayout(0,'city'),east=districtLayout(1,'city'),south=districtLayout(worldCols,'city');
+  check(first.lanes[0].at(-1)[1]===east.lanes[2].at(-1)[1],'east and west roads meet at the same border crossing');
+  check(first.lanes[1].at(-1)[0]===south.lanes[3].at(-1)[0],'north and south roads meet at the same border crossing');
+  check(first.lanes.every(road=>road[0]===first.anchor&&road.length>5),'varied district curves connect to the junction');
+  const destination={x:W+220,y:190};
+  const road=streetRoute(destination,{x:150,y:140},'city',{ignoreLocks:true});
+  check(road.some(p=>p.x===W)&&road.at(-1).x===destination.x&&road.at(-1).y===destination.y,'march road crosses the district boundary and reaches the exact destination');
+ }
  g.funds=5000;g.materials=5000;
  const point={x:5.23*W,y:1.5*H};
  check(w.issue('hq',w.middle()).includes('reserved'),'protected placement');
