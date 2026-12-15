@@ -1,0 +1,11 @@
+#topHud [data-hud-resource]{cursor:pointer;touch-action:manipulation}
+#topHud [data-hud-resource]:focus-visible{outline:2px solid #88f2ff;outline-offset:-2px}
+#hudResourceDialog{width:min(320px,calc(100vw - 26px));box-sizing:border-box;border:1px solid #9776cf;border-radius:0;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);background:linear-gradient(125deg,#231a38,#111b30);color:#f0effb;padding:12px}
+#hudResourceDialog::backdrop{background:#080b16a6}
+#hudResourceDialog form{display:block}
+#hudResourceDialog h2{font:400 clamp(16px,5vw,21px) ViceEventDisplay,'Russo One',system-ui;margin:0}
+#hudResourceDialog button{min-height:44px;border-radius:0}
+#hudResourceDialog dl{display:grid;gap:5px;margin:9px 0 0}
+#hudResourceDialog dl div{display:flex;justify-content:space-between;align-items:baseline;gap:8px;border-top:1px solid #635384;padding:7px 1px;min-width:0}
+#hudResourceDialog dt{color:#d0c1e8}
+#hudResourceDialog dd{margin:0;font-family:ViceEventMeta,monospace;color:#94f6fa;text-align:right;overflow-wrap:anywhere;min-width:0}

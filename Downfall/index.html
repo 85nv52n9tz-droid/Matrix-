@@ -6,11 +6,19 @@
 <meta name="theme-color" content="#0a1318">
 <title>Vice Current | Signal City</title>
 <link rel="stylesheet" href="first-signal.css?v=5">
-<link rel="stylesheet" href="map-controls.css?v=1">
+<link rel="stylesheet" href="map-controls.css?v=operator-settings-4">
+<script src="vice-fleet-vip.js?v=4"></script>
+<script src="vice-fleet-elite.js?v=9"></script>
+<script src="vice-fleet-exchange.js?v=4"></script>
+<script src="vice-mesh-order.js?v=1"></script>
+<script src="vice-cipher-surface.js?v=3"></script>
+<script src="vice-signature-ship.js?v=11"></script>
+<link rel="stylesheet" href="vice-cipher-inspector.css?v=3">
+<script src="vice-cipher-inspector.js?v=4" defer></script>
 <link rel="stylesheet" href="nav-shortcuts.css?v=2">
 <script src="first-signal.js?v=6"></script>
 <link rel="stylesheet" href="blackout-vault.css?v=13">
-<script src="blackout-vault.js?v=vice-live-calendar-1"></script>
+<script src="blackout-vault.js?v=vice-live-bd68345"></script>
 <!-- Bundled font licenses
 Orbitron
 Copyright 2018 The Orbitron Project Authors (https://github.com/theleagueof/orbitron), with Reserved Font Name: "Orbitron"
@@ -3784,25 +3792,58 @@ body:has(#world:not([hidden])) #toast{bottom:calc(var(--map-nav) + 14px + env(sa
 </style>
 <link rel="stylesheet" href="neon-theme.css?v=blackglass-archives-1">
 <link rel="stylesheet" href="alliance-command.css?v=alliance-hub-refresh-3">
-<script src="alliance-world.js?v=vice-live-rift-1"></script>
+<script src="alliance-world.js?v=vice-live-bd68345"></script>
 <link rel="stylesheet" href="solo-campus.css?v=2.2.5">
-<script src="alliance-command.js?v=vice-live-rift-1"></script>
-<script src="cyberverse-hq.js?v=continuous-orbits-8"></script>
+<script src="alliance-command.js?v=vice-live-bd68345"></script>
+<script src="vice-breakwater-hq.js?v=1"></script>
+<script src="cyberverse-hq.js?v=continuous-orbits-9"></script>
+<link rel="stylesheet" href="vice-events-redesign.css?v=5">
+<link rel="stylesheet" href="vice-achievements.css?v=5">
+<link rel="stylesheet" href="vice-building-headers.css?v=5">
+<link rel="stylesheet" href="vice-virus-headers.css?v=3">
+<link rel="stylesheet" href="vice-virus-controls.css?v=6">
+<link rel="stylesheet" href="vice-formations.css?v=2">
+<link rel="stylesheet" href="vice-refinery.css?v=1">
+<link rel="stylesheet" href="vice-future.css?v=2">
+<script src="vice-achievements.js?v=vice-live-bd68345"></script>
+<link rel="stylesheet" href="vice-operator-hardware.css?v=3">
+<link rel="stylesheet" href="vice-operator-shell.css?v=1">
+<link rel="stylesheet" href="vice-operator-subtabs.css?v=2">
+<style>html,body{touch-action:manipulation}</style>
+<link rel="stylesheet" href="vice-nav-popups.css?v=1">
+<link rel="stylesheet" href="vice-hud-single.css?v=3">
+<link rel="stylesheet" href="vice-hud-totals.css?v=1">
+<link rel="stylesheet" href="vice-avatar-picker.css?v=operator-settings-6">
+<link rel="stylesheet" href="vice-research-detail.css?v=8">
+<script src="vice-avatar-picker.js?v=avatar-hud-3"></script>
 </head>
 <body class="world-open">
 <div id="gameNavigation" aria-label="Game navigation" hidden><button id="gameBack" aria-label="Back">Back</button></div>
-<header id="topHud" class="section-heading" data-section="map"><div class="area-identity"><button id="hudProfile" class="hud-profile" data-screen="operator" aria-label="Operator profile" title="Operator profile"><img src="assets/cyberverse-ui/profile-command.webp" alt=""><span>Profile</span></button><img id="areaEmblem" class="heading-emblem" alt=""><div class="area-type"><small class="hud-wordmark">Downfall</small><h1 id="areaTitle" class="area-title">Central Meridian</h1><small id="areaCaption" class="area-caption">Port Meridian</small></div></div><div class="hud" aria-label="Resources"><div><div class="hud-unit"><span aria-hidden="true" class="art illustrated system-art material-art" style="--art-x:100.0%;--art-y:0.0%"></span><b id="parts"></b></div><span>Parts</span></div><div><div class="hud-unit"><span aria-hidden="true" class="art illustrated system-art material-art" style="--art-x:0.0%;--art-y:33.333333333333336%"></span><b id="data"></b></div><span>Data</span></div><div><div class="hud-unit"><span aria-hidden="true" class="art illustrated system-art material-art" style="--art-x:33.333333333333336%;--art-y:33.333333333333336%"></span><b id="cells"></b></div><span>Cells</span></div><div><div class="hud-unit"><span aria-hidden="true" class="art illustrated nav-art material-art" style="--art-x:33.333333333333336%;--art-y:66.66666666666667%"></span><b id="rank"></b></div><span>Rep</span></div><button id="premiumHud" aria-label="Open Prism Cores and Premium Shop" title="Premium Shop"><span class="premium-hud-line"><img id="premiumHudIcon" class="premium-art" alt=""><b id="prismBalance">0</b></span><span class="prism-label">Cores</span><span id="prismAlert" class="prism-alert" hidden></span></button><button id="packExchangeShortcut" aria-label="Open Meridian Exchange"><img src="assets/cyberverse-ui/packs.webp" alt=""><span>Packs</span></button><button id="hudVip" class="hud-vip" data-screen="vip" title="VIP" ><span class="vip-nav-emblem"><img id="vipNavCrest" alt=""><i aria-hidden="true" hidden></i></span><span>VIP</span></button></div></header>
+<header id="topHud" class="section-heading" data-section="map"><div class="area-identity"><button id="hudProfile" class="hud-profile" data-screen="operator" aria-label="Operator profile" title="Operator profile"><img src="assets/vice-hud/profile.webp" alt=""><span>Profile</span></button><img id="areaEmblem" class="heading-emblem" alt=""><div class="area-type"><small class="hud-wordmark">Downfall</small><h1 id="areaTitle" class="area-title">Central Meridian</h1><small id="areaCaption" class="area-caption">Port Meridian</small></div></div><div class="hud" aria-label="Resources"><button type="button" id="hudAvatar" data-vice-avatar-open aria-label="Change avatar" title="Change avatar" aria-haspopup="dialog"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M8 2h16l6 6v16l-6 6H8l-6-6V8z" fill="#201b39" stroke="#ae89ff" stroke-width="1.5"/><path d="M6 11V8l3-3h4m6 0h4l3 3v3M6 21v3l3 3h4m6 0h4l3-3v-3" fill="none" stroke="#70e8f4" stroke-width="1.3"/><path d="M12 13a4 4 0 1 1 8 0 4 4 0 0 1-8 0Zm-3 10c1-5 13-5 14 0" fill="none" stroke="#f0e6ff" stroke-width="1.7" stroke-linecap="round"/><path d="M25 14v6m-3-3h6" stroke="#70e8f4" stroke-width="1.6" stroke-linecap="round"/></svg></button><button type="button" id="hudFormations" aria-label="Formations" title="Formations"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M8 2h16l6 6v16l-6 6H8l-6-6V8z" fill="#201b39" stroke="#ae89ff" stroke-width="1.5"/><path d="M6 11V8l3-3h4m6 0h4l3 3v3M6 21v3l3 3h4m6 0h4l3-3v-3" fill="none" stroke="#70e8f4" stroke-width="1.3"/><path d="M16 13v3m-5 3 5-3 5 3" fill="none" stroke="#70e8f4" stroke-width="1.6" stroke-linejoin="round"/><path d="M13 9h6v5h-6zM7 19h7v5H7zm11 0h7v5h-7z" fill="#302453" stroke="#f0e6ff" stroke-width="1.5" stroke-linejoin="round"/></svg></button><button type="button" id="hudSettings" aria-label="Settings" title="Settings" aria-haspopup="dialog" aria-controls="gameSettingsDialog"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M8 2h16l6 6v16l-6 6H8l-6-6V8z" fill="#201b39" stroke="#ae89ff" stroke-width="1.5"/><path d="M6 11V8l3-3h4m6 0h4l3 3v3M6 21v3l3 3h4m6 0h4l3-3v-3" fill="none" stroke="#70e8f4" stroke-width="1.3"/><path d="M10 10h12l3 6-3 6H10l-3-6z" fill="#302453" stroke="#f0e6ff" stroke-width="1.05"/><path d="M10.5 13h11m-11 3h11m-11 3h11" fill="none" stroke="#f0e6ff" stroke-width="1" stroke-linecap="round"/><path d="M14 11.5v3m5 0v3m-6 0v3" stroke="#70e8f4" stroke-width="2" stroke-linecap="round"/></svg></button><div role="button" tabindex="0" data-hud-resource="parts" aria-haspopup="dialog" aria-controls="hudResourceDialog" aria-label="Parts: show exact totals"><div class="hud-unit"><span aria-hidden="true" class="art illustrated system-art material-art" style="--art-x:100.0%;--art-y:0.0%"></span><b id="parts"></b></div><span>Parts</span></div><div role="button" tabindex="0" data-hud-resource="data" aria-haspopup="dialog" aria-controls="hudResourceDialog" aria-label="Data: show exact totals"><div class="hud-unit"><span aria-hidden="true" class="art illustrated system-art material-art" style="--art-x:0.0%;--art-y:33.333333333333336%"></span><b id="data"></b></div><span>Data</span></div><div role="button" tabindex="0" data-hud-resource="cells" aria-haspopup="dialog" aria-controls="hudResourceDialog" aria-label="Cells: show exact totals"><div class="hud-unit"><span aria-hidden="true" class="art illustrated system-art material-art" style="--art-x:33.333333333333336%;--art-y:33.333333333333336%"></span><b id="cells"></b></div><span>Cells</span></div><div role="button" tabindex="0" data-hud-resource="rank" aria-haspopup="dialog" aria-controls="hudResourceDialog" aria-label="Reputation: show exact totals"><div class="hud-unit"><span aria-hidden="true" class="art illustrated nav-art material-art" style="--art-x:33.333333333333336%;--art-y:66.66666666666667%"></span><b id="rank"></b></div><span>Rep</span></div><button id="premiumHud" aria-label="Open Prism Cores and Premium Shop" title="Premium Shop"><span class="premium-hud-line"><img id="premiumHudIcon" class="premium-art" alt=""><b id="prismBalance">0</b></span><span class="prism-label">Cores</span><span id="prismAlert" class="prism-alert" hidden></span></button><button id="packExchangeShortcut" aria-label="Open Meridian Exchange"><img src="assets/cyberverse-ui/packs.webp" alt=""><span>Packs</span></button><button id="hudVip" class="hud-vip" data-screen="vip" title="VIP" ><span class="vip-nav-emblem"><img id="vipNavCrest" alt=""><i aria-hidden="true" hidden></i></span><span>VIP</span></button></div></header>
+<dialog id="virusFinishDialog" aria-labelledby="virusFinishTitle"><div class="vice-virus-finish-panel"><div class="vice-virus-finish-heading"><span aria-hidden="true" class="vice-virus-prism"></span><div><small>Prism Core speed-up</small><h2 id="virusFinishTitle">Finish batch?</h2></div></div><p id="virusFinishSummary"></p><p id="virusFinishCost"></p><p id="virusFinishBalance"></p><div class="vice-virus-finish-actions"><button type="button" data-virus-finish-cancel autofocus>Cancel</button><button type="button" data-virus-finish-confirm>Confirm finish</button></div></div></dialog>
+<dialog id="researchDetailDialog" aria-labelledby="researchDetailTitle"><button type="button" data-research-close aria-label="Close research details" autofocus>×</button><div id="researchDetailBody"></div></dialog>
+<dialog id="hudResourceDialog" aria-labelledby="hudResourceTitle"><form method="dialog"><div class="split"><h2 id="hudResourceTitle">Resource totals</h2><button autofocus aria-label="Close totals">Close</button></div><dl><div><dt>Parts</dt><dd id="partsExact">0</dd></div><div><dt>Data</dt><dd id="dataExact">0</dd></div><div><dt>Cells</dt><dd id="cellsExact">0</dd></div><div><dt>Reputation</dt><dd id="rankExact">0</dd></div></dl></form></dialog>
 <main id="world" data-realm="city" aria-labelledby="areaTitle">
 
-<canvas id="map" tabindex="0" aria-label="Port Meridian map. Drag to pan, tap to travel, or open a named location from the Signals screen. Arrow keys pan."></canvas>
+<canvas id="map" tabindex="0" aria-label="Port Meridian map. Drag to pan, tap to select or travel. Pinch to zoom. Arrow keys pan."></canvas>
 <div class="map-overlay"><div class="map-top"><div class="map-info"><div class="realm-switch" aria-label="Map area"><button id="cityMap" aria-pressed="true">World Map</button><button id="allianceMap" aria-pressed="false">Alliance Map</button><button hidden id="pvpMap" aria-pressed="false">PvP</button></div><small id="mapAutoScan" class="map-status" hidden></small><small id="mapMining" class="map-status" hidden></small><small id="mapAttackTimer" class="map-status" hidden></small><small id="mapDownloadTimer" class="map-status" hidden></small><small id="mapStatus" class="map-status" hidden></small></div><div class="map-tools"><button id="gridFieldShortcut" hidden aria-label="Alliance Field Command" title="Alliance Field Command">⇄</button><button id="territoryMapTools" hidden aria-label="Show entire Alliance map">◎</button><button id="zoomIn" aria-label="Zoom in" data-vice-map-control="zoomin" title="Zoom in"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><button id="zoomOut" aria-label="Zoom out" data-vice-map-control="zoomout" title="Zoom out"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M5 12h14"/></svg></button><button id="recenter" aria-label="Center on your operator" title="Center on your operator" data-vice-map-control="center"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><circle cx="12" cy="12" r="6"/><path d="M12 2v5m0 10v5M2 12h5m10 0h5"/></svg></button><button id="campaignBossButton" aria-label="Locate campaign boss" title="Locate campaign boss" data-vice-map-control="boss"></button><button id="soloTerminalButton" aria-label="Open hacking terminal" title="Hacking terminal" data-vice-map-control="terminal"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="m5 6 6 6-6 6m9 0h5"/></svg></button><button id="vaultMapEntry" type="button" aria-label="Blackout Vault event" title="Blackout Vault event"><img src="assets/blackout-vault/event.webp" width="36" height="36" alt="" aria-hidden="true"></button><button id="firstSignalMapEntry" type="button" aria-label="First Signal" title="First Signal" hidden><img src="assets/first-signal/map-beacon.webp" width="36" height="36" alt="" aria-hidden="true"></button></div></div><div id="frontierTools" class="frontier-tools" hidden><button id="nanoToggle">Nano shield</button><button id="frontierWarn" hidden>Incoming · view</button><button id="allianceClock" hidden>Raid timer</button><button id="fieldCommandButton" hidden>◇ Field Command</button><div id="marchRail" class="march-rail" aria-label="March timers" hidden></div></div><div class="map-bottom"><div class="map-box map-marker-legend"><span class="legend-entry"><span aria-hidden="true" class="art illustrated world-art " style="--art-x:0.0%;--art-y:66.66666666666667%"></span>HQ</span><span class="legend-entry"><span aria-hidden="true" class="art illustrated world-art " style="--art-x:33.333333333333336%;--art-y:66.66666666666667%"></span>Mine</span><span class="legend-entry"><span aria-hidden="true" class="art illustrated world-art " style="--art-x:66.66666666666667%;--art-y:66.66666666666667%"></span>Infiltrate</span><span class="legend-entry"><span aria-hidden="true" class="art illustrated world-art " style="--art-x:100.0%;--art-y:66.66666666666667%"></span>Hostile</span><span id="mapBuildTimer" class="map-meta" hidden></span><span id="mapBuildTimer2" class="map-meta" hidden></span><span id="mapResearchTimer" class="map-meta" hidden></span><span id="mapVirusTimer" class="map-meta" hidden></span><span id="mapMeta" class="map-meta"></span></div><small id="mapFacilityIncome" class="map-status" hidden></small><div class="map-action"><button id="warzoneMenu" hidden>Orders</button><button id="allianceCancel" hidden>Cancel</button><button id="alliancePlace" hidden>Place</button><button id="mapAction" hidden></button><button id="marchButton" aria-label="Open marches"><span aria-hidden="true" class="art illustrated nav-art map-tool-icon" style="--art-x:33.333333333333336%;--art-y:33.333333333333336%"></span></button><button id="scanButton" class="radar-button"><span aria-hidden="true" class="art illustrated nav-art map-tool-icon" style="--art-x:100.0%;--art-y:100.0%"></span><span id="scanLabel">Scan</span></button></div></div></div>
 </main>
+<dialog id="gameSettingsDialog" aria-labelledby="gameSettingsTitle">
+ <form method="dialog" class="vice-map-settings">
+  <header><div><small>VICE / PREFERENCES</small><h2 id="gameSettingsTitle">Settings</h2></div><button value="close" autofocus aria-label="Close settings">×</button></header>
+  <section aria-labelledby="mapDisplayTitle"><h3 id="mapDisplayTitle">World Map</h3>
+   <div class="vice-map-setting"><div><strong id="meridianMotionLabel">Map Motion</strong><p id="meridianMotionHelp">Animate blue road pulses in unlocked districts and the red border around them. March trails are unchanged.</p></div>
+    <button type="button" id="meridianMotion" role="switch" aria-checked="false" aria-labelledby="meridianMotionLabel" aria-describedby="meridianMotionHelp"><span aria-hidden="true">Off</span></button>
+   </div>
+  </section>
+ </form>
+</dialog>
 <dialog id="firstSignalDialog" aria-labelledby="firstSignalTitle"></dialog>
 <dialog id="firstSignalRecap" aria-labelledby="firstSignalRecapTitle"></dialog>
 <dialog id="vaultDialog" aria-labelledby="vaultTitle"></dialog>
 <dialog id="refineryDialog" aria-labelledby="refineryDialogTitle"></dialog>
 <main id="deck" class="deck" aria-labelledby="areaTitle" hidden><div id="content"></div></main>
-<section id="homeLauncher" aria-label="Map navigation"><nav id="nav" aria-label="Game areas"><button data-screen="map" title="Map" aria-current="page"><span aria-hidden="true" class="art illustrated nav-art " style="--art-x:0.0%;--art-y:0.0%"></span><span>Map</span></button><button data-nav-group="hq" aria-controls="navSubmenu" aria-expanded="false" title="HQ menu" ><span aria-hidden="true" class="art illustrated nav-art " style="--art-x:33.333333333333336%;--art-y:0.0%"></span><span>HQ</span></button><button data-nav-group="command" aria-controls="navSubmenu" aria-expanded="false" title="Ops menu"><span aria-hidden="true" class="art illustrated facility-art" style="--art-x:50%;--art-y:100%"></span><span>Ops</span><i id="navOpsBadge" hidden></i></button><button data-screen="heroes" title="Data units"><span aria-hidden="true">✦</span><span>Data units</span></button><button data-screen="infection" title="Nano Infection"><span class="infection-nav-icon" aria-hidden="true"><img id="nanoNavIcon" alt=""></span><span>Nano</span></button><button class="event-nav-alert" data-screen="events" class="events-nav" title="Events"><img class="event-nav-emblem" src="assets/events/emblems/nav.webp" alt=""><span>Events</span></button><button data-screen="championship" class="champ-nav" title="Solo Championships" aria-label="Solo Championships"><img src="assets/championship/crest.webp" alt=""><span>Champ</span></button><button data-screen="alliance" title="Alliance" ><span aria-hidden="true" class="art illustrated nav-art " style="--art-x:66.66666666666667%;--art-y:66.66666666666667%"></span><span>Alliance</span></button></nav></section><div id="navBackdrop" hidden></div><section id="navSubmenu" aria-label="Game shortcuts" hidden></section>
+<section id="homeLauncher" aria-label="Main navigation"><nav id="nav" aria-label="Game areas"><button data-screen="map" title="Map" aria-current="page"><span aria-hidden="true" class="art illustrated nav-art " style="--art-x:0.0%;--art-y:0.0%"></span><span>Map</span></button><button data-nav-group="hq" aria-controls="navSubmenu" aria-expanded="false" title="HQ menu" ><span aria-hidden="true" class="art illustrated nav-art " style="--art-x:33.333333333333336%;--art-y:0.0%"></span><span>HQ</span><i id="navVirusReady" class="vice-virus-nav-badge" hidden aria-hidden="true"></i></button><button data-nav-group="command" aria-controls="navSubmenu" aria-expanded="false" title="Ops menu"><span aria-hidden="true" class="art illustrated facility-art" style="--art-x:50%;--art-y:100%"></span><span>Ops</span><i id="navOpsBadge" hidden></i></button><button data-screen="heroes" title="Data units"><span aria-hidden="true">✦</span><span>Data units</span></button><button data-screen="infection" title="Nano Infection"><span class="infection-nav-icon" aria-hidden="true"><img id="nanoNavIcon" alt=""></span><span>Nano</span></button><button class="event-nav-alert" data-screen="events" class="events-nav" title="Events"><img class="event-nav-emblem" src="assets/events/emblems/nav.webp" alt=""><span>Events</span></button><button data-screen="championship" class="champ-nav" title="Solo Championships" aria-label="Solo Championships"><img src="assets/championship/crest.webp" alt=""><span>Champ</span></button><button data-screen="alliance" title="Alliance" ><span aria-hidden="true" class="art illustrated nav-art " style="--art-x:66.66666666666667%;--art-y:66.66666666666667%"></span><span>Alliance</span></button></nav></section><div id="navBackdrop" hidden></div><section id="navSubmenu" aria-label="Game shortcuts" hidden></section>
 <dialog id="fieldIntro" class="field-intro" aria-labelledby="fieldIntroTitle"></dialog>
 <dialog id="vipRevealDialog" aria-labelledby="vipRevealTitle"><div id="vipRevealContent"></div></dialog>
 <dialog id="heroRallyDialog" aria-labelledby="heroRallyTitle"></dialog>
@@ -3941,12 +3982,10 @@ const facilities=[
  {id:'cells',name:'Power Supply',label:'Power conversion',desc:'A regulated power unit stores energy in cells for hardware upgrades.',cost:[90,30,2],power:2,output:'cells',rate:.035},
  {id:'lab',name:'Compiler Lab',label:'Network research',desc:'Compile sandboxed exploit, masking and throughput upgrades. The lab needs power to compile.',cost:[95,55,3],power:2,output:null},
  {id:'bunks',name:'LAN Switch',label:'Network capacity',desc:'Adds operator seats and expands the memory available to your payload fleet.',cost:[55,25,1],power:0,output:null},
- {id:'yard',name:'Payload Sandbox',label:'Payload compilation',desc:'Train Flood Worms, then unlock Bastion Trojans and Relay Rootkits at levels 2 and 3.',cost:[55,30,2],power:0,output:null}
+ {id:'yard',name:'Payload Sandbox',label:'Payload compilation',desc:'Supports the Glass Nursery, Bastion Foundry and Relay Spire. Their virus tiers have separate HQ and lab requirements.',cost:[55,30,2],power:0,output:null}
 ];
 const resources=['parts','data','cells'];
-const prestigeTestMode=new URLSearchParams(location.search).get('prestige-test');
-const prestigeTest=prestigeTestMode==='1'||prestigeTestMode==='max10';
-const gameKey='vice-class-campaign-hq8-test'+(prestigeTestMode==='max10'?'-prestige-max10':prestigeTest?'-prestige-sandbox':'');
+const gameKey='vice-class-campaign-hq8-test';
 function load(key){try{return JSON.parse(localStorage.getItem(key)||'null');}catch{return null;}}
 const defaults={
  mapVersion:4,bossWar:{},chassisInventory:null,alliancePosition:null,allianceProgress:{},hqSkin:'standard',operatorSkin:'operator-original',cosmetics:[],slotMk:[1,1,1,1,1,1],foundMk:[1,1,1,1,1,1],discoveryMisses:0,holdings:{},daily:null,hqClaims:[],guild:null,guildTokens:0,guildDonations:0,application:null,vipMarks:0,vipDay:'',trail:'classic',
@@ -4020,17 +4059,31 @@ function campaignCost(cost,intensity=1,hq=level('core')){
 }
 const incomeScale=rank=>rank<=10?1+(rank-1)*.065:4.3+(rank-11)*1.05;
 function hudAmount(amount){
- const value=Math.floor(amount);
- for(const [base,suffix] of [[1e12,'t'],[1e9,'b'],[1e6,'m'],[1e3,'k']]){
+ const value=Math.floor(Number(amount)||0);
+ if(value<10000)return String(value);
+ for(const [base,suffix] of [[1e15,'Q'],[1e12,'T'],[1e9,'B'],[1e6,'M'],[1e3,'K']]){
   if(value>=base)return Math.floor(value/base)+suffix;
  }
  return String(value);
 }
+const hudResourceNames={parts:'Parts',data:'Data',cells:'Cells',rank:'Reputation'};
 function updateHudAmount(id,amount){
- const el=$(id);
- el.textContent=hudAmount(amount);
- el.title=num(amount);
- el.setAttribute('aria-label',el.title);
+ const el=$(id),short=hudAmount(amount),exact=Math.floor(Number(amount)||0).toLocaleString('en-GB');
+ if(el.textContent!==short)el.textContent=short;
+ if(el.title!==exact){el.title=exact;el.setAttribute('aria-label',exact);}
+ const button=el.closest('[data-hud-resource]');
+ if(button){
+  const label=hudResourceNames[id]+' '+exact+'. Show exact totals';
+  if(button.getAttribute('aria-label')!==label)button.setAttribute('aria-label',label);
+  const exactNode=$(id+'Exact');
+  if(exactNode&&exactNode.textContent!==exact)exactNode.textContent=exact;
+ }
+}
+const hudTotalsDialog=$('hudResourceDialog');
+const openHudTotals=()=>{if(!hudTotalsDialog.open)hudTotalsDialog.showModal();};
+for(const tile of document.querySelectorAll('#topHud [data-hud-resource]')){
+ tile.addEventListener('click',openHudTotals);
+ tile.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openHudTotals();}});
 }
 const staff=id=>save.staff[id]||0;
 const freeCrew=()=>save.crew-Object.values(save.staff).reduce((a,b)=>a+b,0);
@@ -4306,7 +4359,7 @@ function discoveryText(){
  const max=mkForHq(),candidates=findTargets();
  if(max===1)return save.prestige?'HQ 14 unlocks P2 equipment finds from map activities.':'HQ 4 unlocks random Mk II gear finds from map activities.';
  if(!candidates.length)return 'All available chassis found. '+(max===mkForHq(maxHq)?'You have unlocked the final tier.':'Upgrade HQ to unlock '+mkNames[max+1]+'.');
- return 'Map victories, gathering returns and facility payouts can reveal equipment. Backstop: '+save.discoveryMisses+'/3 misses.';
+ return 'Map victories, gathering returns and facility payouts can reveal equipment. Gear needed for the next HQ is more likely, but any eligible slot can drop. Backstop: '+save.discoveryMisses+'/3 misses.';
 }
 function discoveryIndicator(){
  return '<div class="discovery-head"><small>'+discoveryText()+'</small>'+(findTargets().length?'<span class="discover-marks" aria-hidden="true">'+Array.from({length:3},(_,i)=>'<i class="'+(i<save.discoveryMisses?'lit':'')+'"></i>').join('')+'</span>':'')+'</div>';
@@ -4318,7 +4371,11 @@ function discoverGear(source){
  const goal=hqRequirements(level('core')+1);
  const required=options.filter(x=>goal?.slots.includes(x.i)&&rigMax(x.i)<goal.target&&highestOwnedMk(x.i)<1+(goal.target-9)/3);
  const priorities=options.filter(x=>x.lv>=rigMax(x.i)&&fittedMk(x.i)<x.mk);
- const pool=required.length?required:priorities.length&&Math.random()<.7?priorities:options;
+ const nonRequired=options.filter(option=>!required.includes(option));
+ // Prefer progression pieces without locking other eligible slots out of discoveries.
+ const pool=required.length
+  ? (!nonRequired.length||Math.random()<.75?required:nonRequired)
+  : (priorities.length&&Math.random()<.7?priorities:options);
  const selected=pool[Math.floor(Math.random()*pool.length)];
  save.chassisInventory[selected.i].push(selected.mk);save.foundMk[selected.i]=Math.max(save.foundMk[selected.i]||1,selected.mk);save.discoveryMisses=0;recordDaily('gear');
  const name=chassisName(selected.i,selected.mk)+' '+mkNames[selected.mk];
@@ -4327,7 +4384,7 @@ function discoverGear(source){
 }
 const chassisResale=mk=>[0,10,24,38,55][mk]||0;
 function swapChassis(i,mk){
- if(!Number.isInteger(i)||!storedChassis(i)?.includes(mk))return false;
+ if(!Number.isInteger(i)||i<0||i>=rigs.length||!Number.isInteger(mk)||mk<=fittedMk(i)||!storedChassis(i)?.includes(mk))return false;
  save.chassisInventory[i]=storedChassis(i).filter(t=>t!==mk);
  save.chassisInventory[i].push(fittedMk(i));
  save.slotMk[i]=mk;
@@ -4346,15 +4403,18 @@ function chassisImageSource(index,mk=fittedMk(index)){
  return save.prestige&&prestigeChassisThemes[mk-1]?'assets/prestige/chassis/p'+mk+'-'+(index+1)+'.webp':chassisPortraits[index];
 }
 function chassisArt(index,mk=fittedMk(index),level=effectiveRigLevel(index)){
- const finish=(save.prestige?prestigeChassisThemes[mk-1]?.[1]:['','#8cafbc','#67e9ab','#b798ff','#ffc977'][mk])||'#b6edff';
- return '<span class="chassis-art" data-mk="'+mk+'" style="--finish:'+finish+'" aria-hidden="true"><img alt="" src="'+chassisImageSource(index,mk)+'"><span class="chassis-plate">'+mkNames[mk]+'</span><i style="width:'+Math.min(100,level/rigMax(index)*100)+'%"></i></span>';
+ const finish=(save.prestige?prestigeChassisThemes[mk-1]?.[1]:['','#8cafbc','#ffc377','#73bdff','#ff9bad','#84ffc8','#ffe097','#c8f5ff','#e6a9ff'][mk])||'#b6edff';
+ const mark=Number(mk),atlas=!save.prestige&&Number.isInteger(mark)&&mark>=1&&mark<=8?(mark===1?'hardware.webp':'hardware-mk'+mark+'.webp'):'';
+ return '<span class="chassis-art" data-mk="'+mk+'" data-hardware-slot="'+index+'" data-hardware-atlas="'+Boolean(atlas)+'" style="--finish:'+finish+(atlas?';--hw-atlas:url(assets/vice-operator/'+atlas+')':'')+'" aria-hidden="true"><img alt="" src="'+chassisImageSource(index,mk)+'"><span class="chassis-plate">'+mkNames[mk]+'</span><i style="width:'+Math.min(100,level/rigMax(index)*100)+'%"></i></span>';
 }
 function chassisInventoryRows(i=null){
  const slots=i===null?rigs.map((_,index)=>index):[i];
  const pieces=slots.flatMap(index=>storedChassis(index).map(mk=>[index,mk]));
  return pieces.length?pieces.map(([index,mk])=>{
   const cap=9+(mk-1)*3,current=rigMax(index),delta=cap-current,sale=chassisResale(mk);
-  return '<article class="inventory-piece chassis-card">'+chassisArt(index,mk,0)+'<div class="chassis-info"><b>'+chassisName(index,mk)+'</b><small>'+rigParts[index]+' · '+mkNames[mk]+'</small><span class="chassis-comparison" data-gain="'+(delta>0)+'">Level cap '+current+' → '+cap+'</span></div><div class="chassis-actions"><button data-chassis-swap="'+index+':'+mk+'" aria-label="Swap in '+slotFinds[index]+' '+mkNames[mk]+'"><span aria-hidden="true">⇄</span> Swap in</button><button data-chassis-sell="'+index+':'+mk+'" aria-label="Sell '+slotFinds[index]+' for '+sale+' credits"><span aria-hidden="true">◈</span> Sell <b>'+sale+' CR</b></button></div></article>';
+  const canSwap=mk>fittedMk(index),reason=mk===fittedMk(index)?'Same mark already fitted':'Lower mark than fitted';
+  const swap=canSwap?'<button data-chassis-swap="'+index+':'+mk+'" aria-label="Swap in '+slotFinds[index]+' '+mkNames[mk]+'"><span aria-hidden="true">⇄</span> Swap in</button>':'<button type="button" disabled aria-label="Swap in unavailable: '+reason+'" title="'+reason+'">Swap in</button>';
+  return '<article class="inventory-piece chassis-card">'+chassisArt(index,mk,0)+'<div class="chassis-info"><b>'+chassisName(index,mk)+'</b><small>'+rigParts[index]+' · '+mkNames[mk]+'</small><span class="chassis-comparison" data-gain="'+(delta>0)+'">Level cap '+current+' → '+cap+'</span>'+(!canSwap?'<small class="chassis-swap-reason">'+reason+' · sell only</small>':'')+'</div><div class="chassis-actions">'+swap+'<button data-chassis-sell="'+index+':'+mk+'" aria-label="Sell '+slotFinds[index]+' for '+sale+' credits"><span aria-hidden="true">◈</span> Sell <b>'+sale+' CR</b></button></div></article>';
  }).join(''):'<small>No spare chassis stored.</small>';
 }
 function renderGearFinds(i=null){
@@ -4390,7 +4450,7 @@ function goGameBack(){
  if(screen==='shop'&&shopFocus){shopFocus=null;$('deck').scrollTop=0;render();return;}
  if(screen==='infection'&&infectionView!=='map'){infectionView='map';infectionPreview=null;$('deck').scrollTop=0;render();return;}
  if(screen==='vip'&&vipPage!=='tiers'){vipPage='tiers';$('deck').scrollTop=0;render();return;}
- if(screen==='yard'&&yardTab==='formations'){yardTab='training';$('deck').scrollTop=0;render();return;}
+ if(screen==='yard'&&yardTab==='formations'&&gameBackStack.at(-1)?.screen!=='operator'){yardTab='training';$('deck').scrollTop=0;render();return;}
  if(screen==='operator'&&profilePage==='detail'){profilePage='equipment';$('deck').scrollTop=0;render();return;}
  const previous=gameBackStack.pop();
  if(previous){
@@ -4406,7 +4466,7 @@ function switchScreen(next,remember=true){
   gameBackStack.push({screen,layer:mapLayer});
   if(gameBackStack.length>45)gameBackStack.shift();
  }
- $('gameNavigation').hidden=next==='map';
+ $('gameNavigation').hidden=next==='map'||next==='yard';
  if(menus.some(([id])=>id===next)&&menu!==next){menu=next;listPage=0;openedMail=null;}
  const enteringMap=next==='map'&&screen!=='map';
  closeNavGroup();
@@ -4416,7 +4476,8 @@ function switchScreen(next,remember=true){
  document.body.classList.toggle('immersive',screen==='operator'||screen==='vip'||screen==='mail');
  $('world').hidden=screen!=='map';
  $('deck').hidden=screen==='map';
- $('homeLauncher').hidden=screen!=='map';
+ $('homeLauncher').hidden=screen!=='map'&&screen!=='yard';
+ document.body.classList.toggle('yard-screen',screen==='yard');
  $('deck').classList.toggle('operator-deck',screen==='operator');
  $('deck').classList.toggle('mail-deck',screen==='mail');
  document.body.classList.toggle('nano-screen',screen==='infection');
@@ -4446,6 +4507,7 @@ function openMainTab(next){
  if(next==='heroes'){inspectedHero=null;inspectedHeroGear=null;heroPane='skills';}
  if(next==='classes'){moduleIndex=0;classRosterOpen=false;classPreview=null;}
  if(next==='hideout')facilitySelected=null;
+ if(next==='future'&&screen!=='future')futureLevel=0;
  if(next==='yard'){unitIndex=0;yardTab='training';yardPreviewPending=true;formationSlot=0;formationDraft=null;}
  if(next==='map'&&screen==='map'){frameMapHome();updateMapStatus();return;}
  if(next==='shop'){shopFocus=null;shopSection='resources';}
@@ -4454,7 +4516,7 @@ function openMainTab(next){
  switchScreen(next);
 }
 const navGroups={
- hq:{title:'HQ Command',theme:'hideout',sections:[['Command',[['hideout','HQ'],['research','Research'],['yard','Viruses'],['sectors','Sectors']]],['Development',[['refinery','Refinery'],['classes','Classes'],['future','Future']]]]},
+ hq:{title:'HQ Command',theme:'hideout',sections:[['Command',[['hideout','HQ'],['research','Research'],['yard','Viruses'],['sectors','Sectors']]],['Development',[['refinery','Refinery'],['classes','Classes'],['future','HQ Roadmap']]]]},
  command:{title:'Operations',theme:'missions',sections:[['Field',[['marches','Marches'],['missions','Daily'],['signals','Nodes'],['mail','Mail']]],['Supply',[['shop','Shop'],['inventory','Items'],['premium','Prism']]]]}
 };
 let navGroup=null,navDailyCount=0,navMailCount=0;
@@ -4484,6 +4546,19 @@ function refreshNavBadges(){
  }
  const trigger=document.querySelector('[data-nav-group="command"]');
  trigger.setAttribute('aria-label','Operations menu'+(total?' · '+total+' alerts':''));
+ const readyBatches=trainingJobs().filter(job=>job.ready&&job.count>0).length;
+ const readyLabel=readyBatches?' · '+readyBatches+' virus '+(readyBatches===1?'batch':'batches')+' ready to collect':'';
+ const hqIndicator=$('navVirusReady'),virusIndicator=$('navSubmenu').querySelector('[data-nav-badge="yard"]');
+ for(const [point,label] of [[hqIndicator,'HQ'],[virusIndicator,'Viruses']]){
+  if(!point)continue;
+  point.hidden=!readyBatches;
+  const countText=readyBatches?String(readyBatches):'';
+  if(point.textContent!==countText)point.textContent=countText;
+  const button=point.closest('button');
+  const accessibleLabel=label+readyLabel;
+  if(button.getAttribute('aria-label')!==accessibleLabel)button.setAttribute('aria-label',accessibleLabel);
+ }
+
  for(const [id,count] of [['missions',navDailyCount],['mail',navMailCount]]){
   const indicator=$('navSubmenu').querySelector('[data-nav-badge="'+id+'"]');
   if(indicator){indicator.hidden=!count;indicator.textContent=count>9?'9+':count;}
@@ -4505,7 +4580,7 @@ function showNavGroup(id){
   '<section><h3>'+label+'</h3><div class="nav-shortcuts" style="--shortcut-count:'+items.length+'">'+items.map(([screenId,name,page])=>{
    const image=screenId==='sectors'?sectorAsset('logo'):screenId==='refinery'?'assets/prestige/nullglass.webp':screenId==='premium'?premiumImages[0]:sectionImages[headThemes[page==='field'?'marches':page==='members'?'classes':screenId]?.[0]??emblem];
    return '<button data-nav-go="'+screenId+'"'+(page?' data-nav-alliance="'+page+'"':'')+'><img class="nav-shortcut-emblem" src="'+image+'" alt=""><span>'+name+'</span>'+
-    (['missions','mail'].includes(screenId)?'<i data-nav-badge="'+screenId+'" hidden></i>':'')+'</button>';
+    (screenId==='yard'?'<i data-nav-badge="yard" class="vice-virus-nav-badge" hidden aria-hidden="true"></i>':['missions','mail'].includes(screenId)?'<i data-nav-badge="'+screenId+'" hidden></i>':'')+'</button>';
   }).join('')+'</div></section>').join('');
  menu.hidden=false;$('navBackdrop').hidden=false;
  document.querySelector('[data-nav-group="'+id+'"]').setAttribute('aria-expanded','true');refreshNavBadges();
@@ -4517,8 +4592,26 @@ $('nav').onclick=e=>{
  else if(b.dataset.screen){closeNavGroup();openMainTab(b.dataset.screen);}
 };
 for(const id of ['hudProfile','hudVip'])$(id).onclick=()=>{closeNavGroup();openMainTab($(id).dataset.screen);};
+function openOperatorFormations(){
+ if(screen!=='operator')return;
+ yardTab='formations';formationSlot=0;formationDraft=null;
+ switchScreen('yard');
+}
+$('hudFormations').onclick=openOperatorFormations;
+function openResearchFromHq(){
+ const job=save.research;
+ const activeId=job?.end>Date.now()&&researchById(job.id)?job.id:null;
+ if(activeId)selectedResearch=activeId;
+ openMainTab('research');
+ if(activeId)requestAnimationFrame(()=>{
+  if(screen!=='research'||save.research!==job||job.end<=Date.now())return;
+  $('content').querySelector('[data-research-node="'+activeId+'"]')?.scrollIntoView({block:'center',inline:'nearest'});
+  openResearchDetail(activeId);
+ });
+}
 $('navSubmenu').onclick=e=>{
  const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.navGo==='research'&&navGroup==='hq'){openResearchFromHq();return;}
  if(b.dataset.navGo)openMainTab(b.dataset.navGo);
 };
 $('navBackdrop').onclick=()=>closeNavGroup(true);
@@ -4575,6 +4668,7 @@ function panelTitle(title,caption=''){
  const header=$('topHud'),label=$('areaTitle'),note=$('areaCaption'),emblem=$('areaEmblem');
  if(header.dataset.section!==screen||header.dataset.theme!==String(index)){
   header.dataset.section=screen;header.dataset.theme=String(index);
+  header.querySelector(".hud").setAttribute("aria-label",screen==="operator"?"Operator shortcuts":"Resources and shortcuts");
   header.style.setProperty('--accent',accent);header.style.setProperty('--tone-dark',dark);
   header.style.setProperty('--panel-angle',angle);header.style.setProperty('--panel-radius',radius);
   header.style.setProperty('--title-face',"'"+family+"'");header.style.setProperty('--title-weight',weight);
@@ -4603,7 +4697,7 @@ function render(){
   panelTitle(inspectedHeroGear&&hero?heroItem(hero.id,inspectedHeroGear).name:hero?.name||'Data Units',hero?.role||'March specialists');
   content.innerHTML=renderHeroes();return;
  }
- if(screen==='future'){panelTitle('Future','HQ development path');content.innerHTML=renderFuture();return;}
+ if(screen==='future'){panelTitle('HQ Roadmap','HQ development path');content.innerHTML=renderFuture();return;}
  
  if(screen==='hideout'){
   panelTitle(save.prestige?'Obsidian HQ':hideout.name,'Lv. '+level('core')+' · '+powerUsed()+'/'+powerCap()+' power · '+troopCount()+'/'+troopCap()+' bots');
@@ -4613,8 +4707,13 @@ function render(){
   enteringFacility=false;
  }
  if(screen==='yard'){
-  panelTitle('Virus Labs','Sandbox Lv. '+level('yard')+' · '+troopCount()+'/'+troopCap()+' capacity');
-  content.innerHTML=renderYardTabs()+(yardTab==='formations'?renderFormationEditor():renderBotCard());
+  if(yardTab==='formations'){
+   panelTitle('Formations');
+   content.innerHTML=renderFormationEditor();
+  }else{
+   panelTitle('Virus Labs','Sandbox Lv. '+level('yard')+' · '+troopCount()+'/'+troopCap()+' capacity');
+   content.innerHTML=renderBotCard();
+  }
   if(yardTab==='training'&&yardPreviewPending){
    yardPreviewPending=false;
    playYardPreview(content.querySelector('.virus-tier-stage'));
@@ -4637,8 +4736,8 @@ function render(){
   content.innerHTML=renderClassCommand();
  }
  if(screen==='operator'){
-  panelTitle('Operator',activeClass().name+' · Rep '+rep());
-  content.innerHTML='<div class="profile-class-link"><button data-menu="classes">'+iconArt('nav',6)+'<span>Class · '+activeClass().name+'</span><b aria-hidden="true">›</b></button></div>'+renderOperator();
+  panelTitle('Operator');
+  content.innerHTML=renderOperator();
  }
  if(menus.some(([id])=>id===screen))renderCommand(content);
 }
@@ -4685,22 +4784,23 @@ function drawHqDeployment(g,sprite,x,y,size,t,style,color){
   drawEnergyPulse(g,x+Math.cos(angle)*size*.47,y+Math.sin(angle)*size*.2-lift,angle+Math.PI/2,color,7,2.6,.85);
  }
 }
+const hqMeshReady=skin=>skin?.id==='standard'&&Boolean(window.ViceBreakwaterHQ);
 const hqMotionPhase=now=>reducedEffects.matches?0:(now%3800)/3800;
 function updateHqDisplays(now){
  if(screen!=='hideout')return;
  const canvas=document.querySelector('.hq-live-model');
  if(!canvas||canvas.closest('.performing'))return;
  const skin=hqActive(),sprite=activeHqImage(skin);
- if(!sprite?.width||!sprite.height)return;
+ if(!hqMeshReady(skin)&&(!sprite?.width||!sprite.height))return;
  const g=canvas.getContext('2d'),{width:w,height:h}=canvas;
  g.clearRect(0,0,w,h);
- if(skin.globe&&loadedSkinSprite(skin)){
+ if(skin.globe&&(hqMeshReady(skin)||loadedSkinSprite(skin))){
   drawCyberverseHq(g,sprite,w/2,h*.49,Math.min(h*.95,w*.87),hqOrbitTime(now/1000),skin);
  }else drawHqDeployment(g,sprite,w/2,h*.56,Math.min(h*.73,w*.64),hqMotionPhase(now),(skin.art??-1)+1,skin.color);
 }
 function drawActionScene(g,w,h,t,m){
  if(m.type==='march'){drawMarchSkinPreview(g,w,h,t,m.entry);return;}
- if(m.entry?.globe&&loadedSkinSprite(m.entry)){
+ if(m.entry?.globe&&(hqMeshReady(m.entry)||loadedSkinSprite(m.entry))){
   drawCyberverseHq(g,loadedSkinSprite(m.entry),w/2,h*.49,Math.min(w*.92,h*.94),hqOrbitTime(t*7.6),m.entry);
   return;
  }
@@ -4816,7 +4916,7 @@ function playStageMove(button){
  const sprite=bot?stage.querySelector('.bot-portrait img'):id==='core'?activeHqImage(hqActive()):hardwareSprites.get(id)||mapSprites.get(buildingIcons[id]);
  if(!sprite)return;
  const model={type:bot?'bot':'facility',key:id,color:move.color,sprite,tier,style:key==='core'?(hqActive().art??-1)+1:bot?id%3:0,entry:key==='core'?hqActive():null};
- if(sprite.naturalWidth)runActionScene(canvas,button,model);
+ if(hqMeshReady(entry)||sprite.naturalWidth)runActionScene(canvas,button,model);
  else sprite.decode().then(()=>{if(button.isConnected&&!button.disabled)runActionScene(canvas,button,model);}).catch(()=>{});
 }
 let yardPreviewPending=false;
@@ -4824,6 +4924,7 @@ function playYardPreview(stage){
  if(!stage||reducedEffects.matches)return;
  const image=stage.querySelector('.bot-portrait img');
  const button=stage.querySelector('[data-stage-motion]');
+ if(!image||!button)return;
  image.decode().then(()=>{
   if(stage.isConnected&&!button.disabled)playStageMove(button);
  }).catch(()=>{});
@@ -4836,7 +4937,7 @@ function renderBotCard(){
   return '<article style="--virus-ink:'+virus.color+'"><button data-unit-index="'+i+'" aria-pressed="'+(unitIndex===i)+'">'+
    '<img src="'+(save.prestige?'assets/prestige/'+['mine','network','boss'][i]+'.webp':'assets/virus-labs/'+virus.id+'-building.webp')+'" alt=""><b>'+virus.building+'</b><small>'+
    (!virusUnlocked(virus)?'Locked · HQ '+virus.hq:ready?'Batch ready':job?'<time data-clock="'+job.end+'">'+queueClock(job)+'</time>':'Lab Lv. '+virusLabLevel(virus))+
-   '</small></button>'+(ready?'<button class="virus-collect" data-collect-virus="'+virus.id+'" aria-label="Collect '+job.count+' '+virus.name+'">✓ '+job.count+'</button>':'')+'</article>';
+   '</small></button></article>';
  }).join('')+'</div>';
  const max=virusBatchLimit(b),promoteMax=virusPromotionLimit(b,tier),limit=Math.max(max,promoteMax);
  const count=clamp(virusBatchCounts[b.id]||1,1,Math.max(1,limit));
@@ -4847,56 +4948,177 @@ function renderBotCard(){
    '<img src="'+virusTierArt(b,choice)+'" alt=""><b>Tier '+virusTierMarks[i]+'</b><small>'+variant.name+'</small>'+
    (reason?'<small class="virus-tier-lock">HQ '+variant.hq+' · Lab '+variant.hq+'</small>':'<small>'+(num(readyVirusTiers(b)[i])+' ready')+'</small>')+'</button>';
  }).join('')+'</div>';
- const queue=q?'<section class="virus-current-job">'+queueLine(q.ready?'Ready to collect · '+q.count:(q.fromTier?'Promoting ':'Compiling ')+q.count+' · Tier '+virusTierMarks[(q.tier||1)-1],q.ready?null:q)+
-  (q.ready?'<button data-collect-virus="'+b.id+'">Collect '+q.count+'</button>':'')+'</section>':'';
- const controls=lock?'<p class="virus-tier-denied"><b>Access denied</b> · '+lock+'</p>':q?'': 
-  '<label class="virus-batch">Batch size <input type="number" inputmode="numeric" min="1" max="'+Math.max(1,limit)+'" value="'+count+'" data-virus-batch="'+b.id+'"> <button data-virus-max="'+b.id+'" '+(!limit?'disabled':'')+'>Max '+limit+'</button></label>'+
-  virusBatchButton(b,count,tier,false)+(promoteMax?virusBatchButton(b,count,tier,true):'');
+ const queue=q?'<section class="vice-virus-hero-queue" data-ready="'+Boolean(q.ready)+'" aria-label="Virus training status"><div class="vice-virus-queue-copy"><b>'+
+  (q.ready?'Batch ready':q.fromTier?'Promoting':'Compiling')+'</b><span>'+q.count+' · Tier '+virusTierMarks[(q.tier||1)-1]+'</span></div>'+
+  (q.ready?'<button type="button" data-collect-virus="'+b.id+'">Collect '+q.count+'</button>':
+   '<time aria-label="Training time remaining" data-clock="'+q.end+'">'+queueClock(q)+'</time><progress aria-label="Training progress" data-timer="'+q.start+'" data-end="'+q.end+'" value="'+clamp(100*(Date.now()-q.start)/Math.max(1,q.end-q.start),0,100)+'" max="100"></progress>'+
+   '<button type="button" class="vice-virus-speed" data-virus-speed="'+b.id+'" aria-label="Finish batch with Prism Cores" title="Prism Core speed-up"><span class="vice-virus-prism" aria-hidden="true"></span></button>')+'</section>':'';
+ const controls=lock?'<p class="virus-tier-denied"><b>Access denied</b> · '+lock+'</p>':q?'':
+  '<div class="vice-virus-training-controls"><div class="virus-batch"><label for="virusTrainingBatch">Batch size</label><input id="virusTrainingBatch" type="number" inputmode="numeric" min="1" max="'+Math.max(1,limit)+'" value="'+count+'" data-virus-batch="'+b.id+'"><button type="button" data-virus-max="'+b.id+'" '+(!limit?'disabled':'')+'>Max '+limit+'</button></div>'+
+  '<div class="vice-virus-training-actions">'+virusBatchButton(b,count,tier,false)+(promoteMax?virusBatchButton(b,count,tier,true):'')+'</div></div>';
  return '<div class="virus-training-room"><section class="virus-dossier" style="--virus-ink:'+b.color+'"><div class="virus-dossier-head"><div><small>'+b.building+'</small><h2>'+config.name+'</h2></div><b>Tier '+tierName+'</b></div>'+
   '<div class="bot-stage virus-tier-stage" data-model="'+unitIndex+'" data-tier="'+tier+'" data-locked="'+!!lock+'" style="--bot-glow:'+b.color+'60">'+stageActionArt(virusMotions[unitIndex].name)+
-  '<div class="bot-portrait"><img src="'+virusTierArt(b,tier)+'" alt="'+config.name+'"></div><div class="stage-tools"><span></span>'+motionButton('bot')+'</div></div>'+tierRail+
+  '<div class="bot-portrait"><img src="'+virusTierArt(b,tier)+'" alt="'+config.name+'"></div>'+queue+'</div>'+tierRail+
   '<section class="virus-lab-detail"><div class="split"><b>'+b.skill+'</b><span>'+num(readyVirusTiers(b)[tier-1])+' at this tier</span></div><details class="virus-skill-note"><summary>Skill details</summary><p>'+b.skillText+'</p></details>'+
   '<div class="operation-badges"><span>'+Math.round(virusFieldStat(b,'power',tier))+' attack</span><span>'+Math.round(virusFieldStat(b,'guard',tier))+' defense</span><span>'+Math.round(virusFieldStat(b,'mining',tier))+' resources/min</span></div>'+
   '<p>Lab Lv. '+virusLabLevel(b)+' · Batch limit '+max+(max<3+virusLabLevel(b)*2?' · Storage limited':'')+'</p>'+
-  activeBoosts('training')+queue+controls+
+  '<div class="vice-virus-storage" aria-label="'+b.building+' storage"><b>Lab storage</b><span>'+num(virusStorageUsed(b))+' / '+num(virusStorageCap(b))+'<small> across all tiers</small></span></div>'+
+  activeBoosts('training')+controls+
   (virusUnlocked(b)&&upgrade?'<button data-upgrade-virus-lab="'+b.id+'" '+(!upgrade||!canPay(virusLabCost(b))?'disabled':'')+'>'+
    (upgrade?'Upgrade lab · '+costText(virusLabCost(b)):'Raise HQ and Sandbox to upgrade further')+'</button>':'')+'</section></section>'+campus+'</div>';
 }
+function researchNodeArt(item){
+  const learned=techRank(item.id),grade=item.legacy?Math.min(4,learned?1+Math.floor((learned-1)/5):0):Math.min(4,learned);
+  const icon=item.storageFor?'assets/virus-labs/'+item.storageFor+'-building.webp':item.id==='mutual-aid'?'assets/alliance/relay.webp':'assets/research-tree/'+item.art+'.webp';
+  return '<span class="research-art" data-grade="'+grade+'" style="--rank-hue:'+(learned*4)+'deg"><img loading="lazy" decoding="async" src="'+icon+'" alt=""><i aria-hidden="true"></i></span>';
+}
 function renderResearchCard(){
  const node=researchById(selectedResearch)||researchNodes[0],job=save.research;
- const online=active(facilities.find(f=>f.id==='lab')),rank=techRank(node.id);
- const state=item=>job?.id===item.id?'running':techRank(item.id)?'complete':level('core')<item.hq||level('lab')<item.required||item.previous&&!techRank(item.previous)?'locked':'available';
- const art=item=>{
-  const learned=techRank(item.id),grade=item.legacy?Math.min(4,learned?1+Math.floor((learned-1)/5):0):Math.min(4,learned);
-  return '<span class="research-art" data-grade="'+grade+'" style="--rank-hue:'+(learned*4)+'deg"><img loading="lazy" decoding="async" src="assets/research-tree/'+item.art+'.webp" alt=""><i aria-hidden="true"></i></span>';
- };
- const branchTabs=researchBranches.map(branch=>'<button data-research-branch="'+branch.id+'" aria-pressed="'+(node.branch===branch)+'" style="--tree-ink:'+branch.color+'">'+branch.name+'</button>').join('');
- const branchNodes=researchNodes.filter(item=>item.branch===node.branch);
- const height=120+branchNodes.length*112;
- const points=branchNodes.map((item,row)=>({item,x:row%2?670:330,y:124+row*112}));
- const lines=points.map(({item,x,y})=>{
-  const before=points.find(point=>point.item.id===item.previous);
-  const startX=before?.x??500,startY=before?before.y+36:62,elbow=before?(startY+y-36)/2:84;
-  return '<path d="M '+startX+' '+startY+' V '+elbow+' H '+x+' V '+(y-34)+'" stroke="'+item.branch.color+'" class="'+(state(item)==='locked'?'line-locked':'')+'"/>';
- }).join('');
+ const state=item=>job?.id===item.id?'running':techRank(item.id)?'complete':level('core')<item.hq||level('lab')<item.required||item.parents.some(id=>!techRank(id))?'locked':'available';
+ const branchTabs=researchBranches.map(branch=>'<button data-research-branch="'+branch.id+'" data-research-theme="'+branch.id+'" aria-pressed="'+(node.branch===branch)+'" style="--tree-ink:'+branch.color+'"><strong>'+branch.name+'</strong></button>').join('');
+ const branchNodes=researchNodes.filter(item=>item.branch===node.branch&&!item.storageFor);
+ const points=branchNodes.map(item=>({item,x:item.column,y:72+item.row*109}));
+ const height=Math.max(...points.map(point=>point.y))+55;
+ const pointById=new Map(points.map(point=>[point.item.id,point]));
+ const lines=points.flatMap(({item,x,y})=>item.parents.map(parent=>{
+  const before=pointById.get(parent);
+  const startX=before.x,startY=before.y+46,endY=y-46,elbow=(startY+endY)/2;
+  return '<path d="M '+startX+' '+startY+' V '+elbow+' H '+x+' V '+endY+'" stroke="'+item.branch.color+'" class="'+(state(item)==='locked'?'line-locked':'')+'"/>';
+ })).join('');
  const tree='<div class="research-network branch-network" style="--branch-height:'+height+'px"><svg class="research-wires" viewBox="0 0 1000 '+height+'" preserveAspectRatio="none" aria-hidden="true">'+lines+'</svg>'+
-  '<div class="research-root"><img src="assets/cyberverse-ui/facility-lab.webp" alt=""><strong>Compiler Lab</strong></div>'+
-  points.map(({item,x,y})=>'<button class="research-node" data-research-node="'+item.id+'" data-state="'+state(item)+'" aria-pressed="'+(item.id===node.id)+'" style="--node-x:'+x/10+'%;--node-y:'+y/height*100+'%;--tree-ink:'+item.branch.color+'">'+art(item)+'<span><strong>'+item.name+'</strong><small>HQ '+item.hq+' · '+({running:'Researching',complete:'Rank '+techRank(item.id)+'/'+researchRankCap(item),locked:'Locked',available:'Ready'})[state(item)]+'</small></span></button>').join('')+'</div>';
- const gate=researchGate(node),cost=techCost(node);
- const finished=gate==='Max rank',next=researchRequirements(node);
- return '<section class="research-console"><div class="research-overview"><div><h2>Research Tree</h2><p>HQ 1–20 · Compiler Lab '+(online?'online':'offline')+'</p></div>'+
-  (job?'<div class="research-queue"><b>'+(researchById(job.id)?.name||'Research')+'</b><time data-clock="'+job.end+'">'+queueClock(job)+'</time></div>':'')+'</div>'+
-  '<nav class="research-tabs" aria-label="Research branches">'+branchTabs+'</nav>'+
-  '<div class="research-world" tabindex="0" aria-label="Research tree. Scroll to explore this research branch.">'+tree+'</div>'+
-  '<article class="research-details" style="--tree-ink:'+node.branch.color+'">'+art(node)+'<div><small>'+node.branch.name+' · HQ '+node.hq+' · Rank '+rank+'/'+researchRankCap(node)+'</small><h2>'+node.name+'</h2><p>'+node.benefit+'</p>'+
-  (!finished?'<small>Next rank requires HQ '+next.hq+' and Compiler Lab Lv. '+next.lab+(node.previous?' · '+researchById(node.previous).name:'')+'</small>':'')+
-  (rank?'<p class="research-rank-current">Current · '+researchRankBenefit(node,rank)+'</p>':'')+
-  (!finished?'<p class="research-rank-next">Next · '+researchRankBenefit(node,rank+1)+'</p>':'')+
-  (node.branch.id==='alliance'?'<small>Alliance membership activates this benefit.</small>':'')+
-  (gate?'<p class="research-gate">'+gate+'</p>':'')+
-  (!finished?'<p>'+costText(cost)+' · '+clockText(researchDuration(node))+'</p>':'')+
-  '<div class="actions">'+(!finished?'<button class="primary" data-tech="'+node.id+'" '+(gate?'disabled':'')+'>Start research</button>':'')+'<button data-facility="lab" data-open-hq>Manage Lab</button></div></div></article></section>';
+  points.map(({item,x,y})=>'<button class="research-node" data-research-node="'+item.id+'" data-state="'+state(item)+'" aria-haspopup="dialog" style="--node-x:'+x/10+'%;--node-y:'+y/height*100+'%;--tree-ink:'+item.branch.color+'">'+researchNodeArt(item)+'<span><strong>'+item.name+'</strong><small>HQ '+item.hq+' · '+(state(item)==='running'?'<time aria-label="Research time remaining" data-clock="'+job.end+'">'+queueClock(job)+'</time>':({complete:'Rank '+techRank(item.id)+'/'+researchRankCap(item),locked:'Locked',available:'Ready'})[state(item)])+'</small></span></button>').join('')+'</div>';
+ const logistics=node.branch.id==='logistics';
+ const storage=logistics?'<section class="vice-research-lab-storage" id="researchLabStorage" aria-label="Virus lab storage research"><h2>Lab Storage</h2><p>Each rank adds 10 spaces to its own virus family.</p><div class="vice-research-storage-grid">'+
+  researchNodes.filter(item=>item.storageFor).map(item=>{
+   const jobActive=job?.id===item.id,rank=techRank(item.id),next=researchRequirements(item),status=state(item);
+   return '<button class="research-node" data-research-node="'+item.id+'" data-state="'+status+'" aria-haspopup="dialog" style="--tree-ink:'+item.branch.color+'">'+researchNodeArt(item)+'<strong>'+item.name+'</strong><small>Rank '+rank+'/3 · '+(jobActive?'<time aria-label="Research time remaining" data-clock="'+job.end+'">'+queueClock(job)+'</time>':rank>=3?'Complete':'HQ '+next.hq+(status==='locked'?' · Locked':''))+'</small></button>';
+  }).join('')+'</div></section>':'';
+ return '<section class="research-console">'+
+  '<div class="research-tabs" role="navigation" aria-label="Research branches">'+branchTabs+'</div>'+
+  '<div class="research-world" data-research-theme="'+node.branch.id+'" tabindex="0" aria-label="Research tree. Scroll to explore this research branch.">'+(logistics?'<button type="button" data-research-storage-jump>Lab Storage ↓</button>':'')+tree+storage+'</div>'+'</section>';
 }
+let researchDetailId=null,researchDetailStamp='',researchSpeedOffer=null;
+function queueCoreQuote(job,at=Date.now()){
+ const saved=Math.max(0,(job?.end||0)-at);
+ return {saved,cost:Math.ceil(saved*2/300000)};
+}
+let virusFinishOffer=null;
+function buyVirusFinish(expectedJob,maxCost,at=Date.now()){
+ if(!expectedJob||expectedJob.ready||save.virusTraining?.[expectedJob.id]!==expectedJob)return 0;
+ const {saved,cost}=queueCoreQuote(expectedJob,at),wallet=premiumState();
+ if(!saved||cost>maxCost||wallet.balance<cost)return 0;
+ wallet.balance-=cost;
+ expectedJob.end=at;
+ return cost;
+}
+function refreshVirusFinish(){
+ if(!virusFinishOffer)return;
+ const {job,maxCost}=virusFinishOffer,balance=save.prism?.balance||0;
+ const quote=queueCoreQuote(job),valid=screen==='yard'&&save.virusTraining?.[job.id]===job&&!job.ready&&quote.saved>0&&quote.cost<=maxCost;
+ const costText=valid?quote.cost.toLocaleString('en-GB')+' Prism '+(quote.cost===1?'Core':'Cores')+' to clear the remaining timer.':'This batch is no longer running.';
+ const balanceText='You have '+balance.toLocaleString('en-GB')+' Prism Cores.'+(valid&&balance<quote.cost?' Not enough to finish now.':'');
+ if($('virusFinishCost').textContent!==costText)$('virusFinishCost').textContent=costText;
+ if($('virusFinishBalance').textContent!==balanceText)$('virusFinishBalance').textContent=balanceText;
+ $('virusFinishDialog').querySelector('[data-virus-finish-confirm]').disabled=!valid||balance<quote.cost;
+}
+function openVirusFinish(id){
+ if(screen!=='yard')return;
+ const job=save.virusTraining?.[id],virus=bots.find(b=>b.id===id);
+ const quote=queueCoreQuote(job);
+ if(!virus||!job||job.ready||!quote.saved)return;
+ virusFinishOffer={job,maxCost:quote.cost};
+ $('virusFinishSummary').textContent=job.count+' · Tier '+virusTierMarks[(job.tier||1)-1]+' · '+virus.building+'. Collect the batch after finishing.';
+ refreshVirusFinish();
+ if(!$('virusFinishDialog').open)$('virusFinishDialog').showModal();
+}
+$('virusFinishDialog').addEventListener('click',event=>{
+ const button=event.target.closest('button');
+ if(!button||button.disabled)return;
+ if(button.hasAttribute('data-virus-finish-cancel')){$('virusFinishDialog').close();return;}
+ if(!button.hasAttribute('data-virus-finish-confirm')||!virusFinishOffer)return;
+ const {job,maxCost}=virusFinishOffer;
+ const spent=buyVirusFinish(job,maxCost);
+ if(!spent){refreshVirusFinish();return;}
+ $('virusFinishDialog').close();virusFinishOffer=null;persist();sync();render();
+ notice('Batch ready to collect · '+spent+' Prism '+(spent===1?'Core':'Cores')+' used.');
+});
+$('virusFinishDialog').addEventListener('close',()=>{
+ const job=virusFinishOffer?.job;virusFinishOffer=null;
+ if(screen==='yard'&&job&&!job.ready)$('content').querySelector('[data-virus-speed="'+job.id+'"]')?.focus({preventScroll:true});
+});
+function buyResearchSpeedup(expectedJob,maxCost,at=Date.now()){
+ if(!expectedJob||save.research!==expectedJob||expectedJob.id!==researchDetailId)return 0;
+ const {saved,cost}=queueCoreQuote(expectedJob,at),wallet=premiumState();
+ if(!saved||cost>maxCost||wallet.balance<cost)return 0;
+ wallet.balance-=cost;
+ expectedJob.end=at;
+ return cost;
+}
+function refreshResearchDetail(){
+ const dialog=$('researchDetailDialog');
+ if(!dialog.open&& !researchDetailId)return;
+ const node=researchById(researchDetailId);
+ if(!node)return;
+ const rank=techRank(node.id),gate=researchGate(node),cost=techCost(node),duration=researchDuration(node),job=save.research;
+ const running=job?.id===node.id,balance=save.prism?.balance||0;
+ if(researchSpeedOffer&&(!running||researchSpeedOffer.job!==job||job.end<=Date.now()))researchSpeedOffer=null;
+ const quote=running?queueCoreQuote(job):null;
+ const costLabel=quote?quote.cost.toLocaleString('en-GB'):'0';
+ const balanceLabel=balance.toLocaleString('en-GB');
+ const speed=running&&(researchSpeedOffer?
+  '<p class="vice-research-speed-note">Spend up to <b>'+researchSpeedOffer.maxCost+' Prism Cores</b> to complete this research now? If the price falls while you wait, you pay the lower price.</p><div class="vice-research-actions"><button type="button" data-research-speed-cancel>Cancel</button><button type="button" class="primary" data-research-speed-confirm '+(balance<quote.cost?'disabled':'')+'>Confirm finish</button></div>':
+  '<div class="vice-research-finish"><button type="button" class="vice-prism-finish" data-research-speed-preview '+(!quote.saved||quote.cost>balance?'disabled':'')+'><span class="vice-prism-gem" aria-hidden="true"></span><span class="vice-prism-label"><strong>Finish Now</strong><small>Skip the remaining timer</small></span><span class="vice-prism-numbers"><strong>'+costLabel+' '+(quote.cost===1?'Core':'Cores')+'</strong><small>You have '+balanceLabel+'</small></span></button>'+(quote.cost>balance?'<small class="vice-prism-shortfall">Not enough Prism Cores.</small>':'')+'</div>');
+ const stamp=JSON.stringify([node.id,rank,gate,cost,duration,job?.id,job?.end,balance,researchSpeedOffer?.maxCost,researchSpeedOffer?balance>=quote.cost:quote?.cost]);
+ if(stamp===researchDetailStamp)return;
+ researchDetailStamp=stamp;
+ const finished=gate==='Max rank',next=researchRequirements(node);
+ $('researchDetailBody').innerHTML='<article class="vice-research-detail" style="--tree-ink:'+node.branch.color+'"><div class="vice-research-hero">'+researchNodeArt(node)+'<div><small>'+node.branch.name+' · Rank '+rank+'/'+researchRankCap(node)+'</small><h2 id="researchDetailTitle">'+node.name+'</h2></div></div><div class="vice-research-info"><p>'+node.benefit+'</p>'+
+  (rank?'<p class="research-rank-current"><b>Current</b> · '+researchRankBenefit(node,rank)+'</p>':'')+
+  (!finished?'<p class="research-rank-next"><b>Next rank</b> · '+researchRankBenefit(node,rank+1)+'</p><p><b>Requires</b> · HQ '+next.hq+' · Compiler Lab Lv. '+next.lab+(node.parents.length?' · Rank 1: '+node.parents.map(id=>researchById(id).name).join(', '):'')+'</p>':'')+
+  (node.branch.id==='alliance'?'<p>Alliance membership activates this benefit.</p>':'')+
+  (gate?'<p class="research-gate">'+gate+(running?' · <time data-clock="'+job.end+'">'+queueClock(job)+'</time>':'')+'</p>':'')+
+  (!finished&&!running?'<p class="vice-research-cost"><b>'+costText(cost)+'</b><span>'+clockText(duration)+'</span></p>':'')+
+  (speed||(!finished&&!running?'<div class="vice-research-actions"><button class="primary" data-tech="'+node.id+'" '+(gate?'disabled':'')+'>Start research</button></div>':''))+'</div></article>';
+}
+function openResearchDetail(id){
+ if(screen!=='research'||!researchById(id))return;
+ researchDetailId=id;researchDetailStamp='';researchSpeedOffer=null;
+ refreshResearchDetail();
+ if(!$('researchDetailDialog').open)$('researchDetailDialog').showModal();
+}
+$('researchDetailDialog').addEventListener('click',event=>{
+ const button=event.target.closest('button');
+ if(!button||button.disabled)return;
+ if(button.hasAttribute('data-research-close')){$('researchDetailDialog').close();return;}
+ if(button.hasAttribute('data-research-speed-preview')){
+  const job=save.research;
+  if(job?.id!==researchDetailId)return;
+  const quote=queueCoreQuote(job);
+  if(!quote.saved||quote.cost>(save.prism?.balance||0)){refreshResearchDetail();return;}
+  researchSpeedOffer={job,maxCost:quote.cost};researchDetailStamp='';
+  refreshResearchDetail();$('researchDetailDialog').querySelector('[data-research-speed-cancel]')?.focus();return;
+ }
+ if(button.hasAttribute('data-research-speed-cancel')){
+  researchSpeedOffer=null;researchDetailStamp='';refreshResearchDetail();
+  $('researchDetailDialog').querySelector('[data-research-speed-preview]')?.focus();return;
+ }
+ if(button.hasAttribute('data-research-speed-confirm')){
+  const offer=researchSpeedOffer;
+  researchSpeedOffer=null;researchDetailStamp='';
+  const spent=offer?buyResearchSpeedup(offer.job,offer.maxCost):0;
+  if(spent){persist();sync();render();notice('Research completed · '+spent+' Prism '+(spent===1?'Core':'Cores')+' used.');}
+  refreshResearchDetail();$('researchDetailDialog').querySelector('[data-research-close]').focus();return;
+ }
+ if(button.dataset.tech){
+  manageCommand(button.dataset);persist();render();sync();refreshResearchDetail();
+  $('researchDetailDialog').querySelector('[data-research-close]').focus();
+ }
+});
+$('researchDetailDialog').addEventListener('close',()=>{
+ const id=researchDetailId;
+ researchDetailId=null;researchDetailStamp='';researchSpeedOffer=null;
+ if(screen==='research')$('content').querySelector('[data-research-node="'+id+'"]')?.focus({preventScroll:true});
+});
 function facilityCard(f){
  const l=level(f.id), running=active(f),nullglass=constructionNullglass(f);
  return '<article class="card facility"><div class="split"><span class="eyebrow">'+f.label+'</span><span class="tag">'+(l?'Level '+l:'Unbuilt')+'</span></div><div class="facility-title">'+hardwareArt(f.id)+'<div><h2>'+f.name+'</h2><small>'+f.desc+'</small></div></div>'+(f.output?'<div class="support-detail"><b>'+supplyEffects[f.id].title+' · +'+percent(supplyEffects[f.id].value())+'</b><small>'+supplyEffects[f.id].description+' (up to 3 operators). Requires power. '+freeCrew()+' crew available.</small>'+(freeCrew()<1?'<button data-facility="bunks">Recruit at LAN Switch</button>':'')+'</div>':'')+(l&&f.power?'<div class="reward">'+(running?'Online · '+drawPower(f)+' power':'Standby')+(f.output?' · '+production(f).toFixed(2)+'/s':'')+'</div>':'')+(l&&f.output?'<div class="crew split"><button data-crew="'+f.id+'" data-delta="-1" aria-label="Remove crew from '+f.name+'" '+(!staff(f.id)?'disabled':'')+'>−</button><b>'+staff(f.id)+' / '+(l+1)+' crew</b><button data-crew="'+f.id+'" data-delta="1" aria-label="Assign crew to '+f.name+'" '+(freeCrew()<1||staff(f.id)>=l+1?'disabled':'')+'>+</button></div>':'')+'<div class="actions"><button data-build="'+f.id+'" '+(constructionGate(f.id)?'disabled':'')+'>'+actionPrice(constructionGate(f.id)||(l?'Upgrade to Lv. '+(l+1):'Build '+f.name),constructionGate(f.id)?'':costText(buildCost(f)))+'</button>'+(l&&f.power?'<button data-power="'+f.id+'">'+(running?'Standby':'Power on')+'</button>':'')+'</div>'+(nullglass&&l<(prestigeFacilities.includes(f)?level('core')-f.hq+1:maxHq)?'<div class="facility-material"><span>Nullglass '+num(refineryState().balance)+' / '+nullglass+'</span><button data-menu="refinery">Open Refinery</button></div>':'')+(f.id==='core'?hqCommandBanner()+requirementsCard():'')+'</article>';
@@ -4923,6 +5145,10 @@ $('content').onclick=e=>{
  const button=e.target.closest('button');
  if(!button||button.disabled)return;
  const d=button.dataset;
+ if(d.researchStorageJump!==undefined){$('researchLabStorage')?.scrollIntoView({block:'start'});return;}
+ if(d.researchNode){openResearchDetail(d.researchNode);return;}
+ if(d.virusSpeed){openVirusFinish(d.virusSpeed);return;}
+ if(d.formationQuick){adjustFormationQuick(d.formationVirus,d.formationQuick);return;}
  if(d.worldRecall&&allianceWorld.recall(d.worldRecall)){persist();render();return;}
  if(d.forwardRecall&&allianceCommand.recallStage(d.forwardRecall)){persist();render();return;}
  if(screen==='alliance'&&allianceCommand.action(d)){persist();render();sync();return;}
@@ -5256,14 +5482,14 @@ function drawMeridianBoundary(origin,scale,now,isLocked,boundaryKey=null){
   meridianBoundaryKey=key;
   meridianBoundaryLoops=meridianPerimeter(isLocked);
  }
- const dash=12,gap=15;
+ const dash=10,gap=20;
  ctx.save();ctx.lineJoin='round';ctx.lineCap='round';
  for(const loop of meridianBoundaryLoops){
   const points=loop.map(([x,y])=>[origin.x+x*scale,origin.y+y*scale]);
   path(ctx,points,'#ee335149',false,5.5);
   path(ctx,points,'#962b46',false,1.6);
   ctx.setLineDash([dash,gap]);
-  ctx.lineDashOffset=reducedEffects.matches?0:-((now*.043)%(dash+gap));
+  ctx.lineDashOffset=meridianMotionShift(now,dash,gap,.019);
   path(ctx,points,'#ff677e',false,2.1);
   ctx.setLineDash([]);
  }
@@ -5326,11 +5552,20 @@ function drawMeridianMap(origin,left,top,right,bottom,sites,now,lockAt=null,boun
  for(const {line} of roads)path(ctx,line,'#0b1429',false,Math.max(3.2,scale*18));
  for(const {line,locked} of roads)path(ctx,line,locked?'#40516f':'#48788b',false,Math.max(1.25,scale*4));
  for(const line of access)path(ctx,line,'#567c9e96',false,Math.max(.8,scale*2.6));
+ // Only pulse roads inside districts the player has actually opened.
+ // The normal road stroke above keeps locked routes visible but still.
+ const dash=Math.max(7,scale*15),gap=Math.max(18,scale*42);
+ ctx.setLineDash([dash,gap]);
+ ctx.lineDashOffset=meridianMotionShift(now,dash,gap,.034);
+ ctx.lineWidth=Math.max(1.25,scale*3.6);
+ ctx.beginPath();
+ for(const {line,locked} of roads){
+  if(locked)continue;
+  line.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));
+ }
+ ctx.strokeStyle='#99edffda';ctx.stroke();
+ ctx.setLineDash([]);ctx.lineDashOffset=0;
  if(scale>=.24){
-  ctx.setLineDash([Math.max(3,scale*12),Math.max(12,scale*39)]);
-  ctx.lineDashOffset=-(seconds*20)%70;
-  for(const {line,locked} of roads)path(ctx,line,locked?'#939cc47d':'#99f6ffde',false,Math.max(1.1,scale*4));
-  ctx.setLineDash([]);
   for(const {point:[x,y],color,locked} of junctions){
    const radius=Math.max(3,scale*8);
    circle(ctx,x,y,radius+1,color+(locked?'60':'b0'));
@@ -5464,9 +5699,12 @@ function release(e){
  if(pointers.size){const p=contact();gesture={p,start:p,drag:true};return;}
  canvas.classList.remove('drag');gesture=null;
  if(!tap)return;
- trackedMapMarch=null;
- const p=mapPoint(relative(e)),sector=sectorIndex(p.x,p.y);
  const tapPoint=relative(e);
+ activateMapTap(tapPoint);
+}
+function activateMapTap(tapPoint){
+ trackedMapMarch=null;
+ const p=mapPoint(tapPoint),sector=sectorIndex(p.x,p.y);
  if(mapLayer==='warzone'){allianceWorld.tap(tapPoint);return;}
 
  if(mapLayer==='alliance'){openTerritoryDistrict(territoryDistrictAt(p.x,p.y),tapPoint);return;}
@@ -6025,7 +6263,7 @@ function drawSiteMarker(site,p,kind,color,now,active){
  ctx.save();
  if(site.base||site.facility||site.boss||site.ally||site.pvpEnemy){
   const size=structureSize(site);
-  if(skin?.globe&&loadedSkinSprite(skin)){
+  if(skin?.globe&&(hqMeshReady(skin)||loadedSkinSprite(skin))){
    drawCyberverseHq(ctx,loadedSkinSprite(skin),p.x,p.y-size*.43,size,hqOrbitTime(now/1000),skin);
    ctx.restore();
    return;
@@ -6376,15 +6614,30 @@ const researchBranches=[
 ];
 const researchNodes=researchBranches.flatMap(branch=>branch.nodes.map(([id,name,hq,benefit,metric,amount],index)=>{
  const legacy=techs.find(tech=>tech.id===id);
- const previous=index>0?branch.nodes[index-1][0]:null;
+ const layout=branch.nodes.length===7?[[0,500,[]],[1,173,[0]],[1,500,[0]],[1,827,[0]],[2,500,[1,2,3]],[3,330,[4]],[3,670,[4]]][index]:[index,500,index?[index-1]:[]];
+ const [row,column,links]=layout,parents=links.map(i=>branch.nodes[i][0]);
  const art=branch.id==='alliance'||index===0?branch.id:'node-'+branch.id+'-'+((index-1)%4);
- return {id,name,hq,benefit,metric,amount,branch,legacy,previous,art,
+ return {id,name,hq,benefit,metric,amount,branch,legacy,parents,row,column,art,
   required:legacy?.required??Math.max(1,hq-2),
   cost:legacy?.cost??[35+hq*12,25+hq*9,2+Math.floor(hq*.85)]};
 }));
+const researchStorageSpecs=[
+ ['flood','Glass Storage',[3,4,5],[15,35,75]],
+ ['proxy','Bastion Storage',[5,7,9],[40,90,180]],
+ ['ghost','Relay Storage',[10,12,14],[60,150,300]]
+];
+const researchStorageId=virusId=>'storage-'+virusId;
+researchStorageSpecs.forEach(([storageFor,name,hqs,baseMinutes])=>{
+ const hq=hqs[0];
+ researchNodes.push({id:researchStorageId(storageFor),name,hq,hqs,baseMinutes,storageFor,metric:'virusStorage',amount:10,
+  benefit:'Each rank adds 10 storage spaces for this lab. All three virus tiers share that capacity.',
+  branch:researchBranches.find(branch=>branch.id==='logistics'),parents:[],required:Math.max(1,hq-2),
+  cost:[35+hq*12,25+hq*9,2+Math.floor(hq*.85)]});
+});
 const researchById=id=>researchNodes.find(node=>node.id===id);
-function researchRankCap(node){return Math.max(techRank(node.id),node.legacy?5:3);}
+function researchRankCap(node){return node.storageFor?3:Math.max(techRank(node.id),node.legacy?5:3);}
 function researchRequirements(node,rank=techRank(node.id)+1){
+ if(node.storageFor){const hq=node.hqs[clamp(rank-1,0,2)];return {hq,lab:Math.max(1,hq-2)};}
  const extra=rank-1;
  return node.legacy?{hq:Math.max(node.hq,rank),lab:Math.max(node.required,rank)}:
   {hq:Math.min(20,node.hq+extra*(node.hq<=5?2:1)),lab:Math.min(20,node.required+extra)};
@@ -6392,6 +6645,7 @@ function researchRequirements(node,rank=techRank(node.id)+1){
 function researchGain(node,rank){
  if(!rank)return 0;
  if(node.metric==='slots')return node.amount;
+ if(node.storageFor)return node.amount*clamp(rank,0,3);
  if(node.metric==='protect')return node.amount+Math.floor((rank-1)/2);
  return node.amount*(1+.25*(rank-1));
 }
@@ -6404,6 +6658,7 @@ function campaignBonus(metric){
  },0);
 }
 function researchRankBenefit(node,rank){
+ if(node.storageFor)return '+'+researchGain(node,rank)+' storage spaces for this lab';
  if(node.id==='pressure')return '+'+rank*12+'% standard attack power · +'+Math.min(24,rank*2.6).toFixed(1)+'% in Prestige network battles';
  if(node.id==='stealth')return '+'+rank+' viruses protected from losses';
  if(node.id==='yield')return '+'+rank*12+'% HQ resource production';
@@ -6418,7 +6673,8 @@ function researchGate(node){
  if(techRank(node.id)>=researchRankCap(node))return 'Max rank';
  const {hq,lab}=researchRequirements(node);
  if(level('core')<hq)return 'Requires HQ '+hq;
- if(node.previous&&!techRank(node.previous))return 'Complete Rank 1 of '+researchById(node.previous).name+' first';
+ const missing=node.parents.filter(id=>!techRank(id));
+ if(missing.length)return 'Complete Rank 1: '+missing.map(id=>researchById(id).name).join(', ');
  if(level('lab')<lab)return 'Requires Compiler Lab Lv. '+lab;
  if(!active(facilities.find(f=>f.id==='lab')))return 'Power on the Compiler Lab';
  if(save.research)return save.research.id===node.id?'Research in progress':'Compiler Lab is researching another upgrade';
@@ -6427,11 +6683,23 @@ function researchGate(node){
 }
 function researchDuration(node){
  const rank=techRank(node.id);
- const base=Math.min(43200000,(15000+6500*node.hq*node.hq)*Math.pow(2.4,rank));
+ const base=node.baseMinutes
+  ?node.baseMinutes[Math.min(rank,node.baseMinutes.length-1)]*60000
+  :Math.min(43200000,(15000+6500*node.hq*node.hq)*Math.pow(2.4,rank));
  return Math.round(base*(1-archiveBonus('signal',.12))*(1-perk('architect',.40))*(1-exchangeSkinBonus('research'))*(1-allianceCommand.bonus('research'))/(1+supplyEffects.server.value()));
 }
-const troopCount=()=>bots.reduce((sum,b)=>sum+(save.bots[b.id]||0),0)+reservedBots()+trainingJobs().reduce((sum,job)=>sum+job.count,0);
-const troopCap=()=>10+level('bunks')*5+level('yard')*3+(premiumActive('training')?12:0);
+const troopCount=()=>bots.reduce((sum,b)=>sum+virusStorageUsed(b),0);
+const virusBaseStorage=()=>10+level('bunks')*5+level('yard')*3;
+function virusStorageUsed(virus){
+ return (save.bots[virus.id]||0)+reservedBots(virus.id)+trainingJobs().reduce((sum,job)=>sum+(job.id===virus.id?job.count:0),0);
+}
+function virusStorageCap(virus){
+ const unlocked=bots.filter(virusUnlocked),index=unlocked.indexOf(virus);
+ if(index<0)return 0;
+ const bonus=premiumActive('training')?Math.floor(12/unlocked.length)+(index<12%unlocked.length?1:0):0;
+ return virusBaseStorage()+bonus+researchGain(researchById(researchStorageId(virus.id)),techRank(researchStorageId(virus.id)));
+}
+const troopCap=()=>bots.reduce((sum,virus)=>sum+virusStorageCap(virus),0);
 const modRank=id=>save.modules.includes(id)?save.moduleRanks[id]||1:0;
 const modUpgradeCost=m=>campaignCost(m.cost.map(n=>n*(.65+.35*modRank(m.id))));
 const techRank=id=>save.tech[id]||0;
@@ -6536,7 +6804,7 @@ const virusLabCap=()=>Math.min(level('core'),level('yard'));
 const virusLabCost=virus=>withNullglass(campaignCost([55,40,3].map(n=>n*(virusLabLevel(virus)-prestigeOffset())*(1+Math.floor((virus.hq-prestigeOffset())/5)))),save.prestige?1+Math.floor((virusLabLevel(virus)-11)/3):0);
 const virusLabBatchSize=virus=>3+virusLabLevel(virus)*2+(premiumActive('training')?3:0);
 function virusBatchLimit(virus){
- return Math.max(0,Math.min(virusLabBatchSize(virus)+allianceWorld.bonuses('trainingBatch'),troopCap()-troopCount()));
+ return Math.max(0,Math.min(virusLabBatchSize(virus)+allianceWorld.bonuses('trainingBatch'),virusStorageCap(virus)-virusStorageUsed(virus)));
 }
 function virusPromotionLimit(virus,tier){
  return tier>=2&&tier<=3?Math.min(virusLabBatchSize(virus),readyVirusTiers(virus)[tier-2]):0;
@@ -6552,7 +6820,7 @@ function virusBatchOffer(virus,count,tier,promote){
  const duration=valid?Math.round(virusTrainingDuration(virus,count,tier)*(promote?.5:1)):0;
  const title=promote?'Promote '+(valid?count+' ':'')+'Tier '+virusTierMarks[tier-2]+' → '+virusTierMarks[tier-1]:'Train'+(valid?' '+count:'');
  return {cost,duration,label:title+(valid?' · '+clockText(duration):''),
-  detail:valid?costText(cost):limit?'Choose 1–'+limit:promote?'No units available':'Storage full',
+  detail:valid?costText(cost):limit?'Choose 1–'+limit:promote?'No units available':virusUnlocked(virus)?'This lab’s storage is full':'Lab locked',
   disabled:!valid||Boolean(virusTierGate(virus,tier))||level('yard')<1||Boolean(save.virusTraining?.[virus.id])||!canPay(cost)};
 }
 function virusBatchButton(virus,count,tier,promote){
@@ -6736,7 +7004,7 @@ function creditValue(id){
 function rigInspector(){
  const r=rigs[rigIndex],i=rigIndex,lv=effectiveRigLevel(i),key='chip'+i,equipped=save.rigGear[i],spare=save.items[key]||0;
  const fit=equipped?'<button data-rig-remove>Unequip chip</button>':spare?'<button class="primary" data-rig-equip>Equip '+r.item+'</button>':'<button data-shop-item="'+key+'">Open Shop</button>';
- return '<article class="card rig-inspector" style="'+gearLook(lv).style+';--hero-ink:var(--gear-ink)"><div class="hero-dossier-banner"><div><small>'+(save.prestige?mkNames[fittedMk(i)]+' chassis':r.name+' · '+gearLook(lv).name)+'</small><h2>'+(save.prestige?chassisName(i,fittedMk(i)):rigParts[i])+'</h2></div><div class="vault-gear-level">'+gearBadge(lv,true)+ViceVault.gearToggle(i)+'</div></div><figure class="rig-detail-art">'+chassisArt(i)+'</figure>'+gearLadder(lv,rigMax(i))+'<p>'+r.desc+'. '+(lv>=rigMax(i)?'Chassis cap '+rigMax(i)+'.':(3-lv%3)+' levels to the next tier.')+'</p><p>'+r.item+' · '+shopGoods.find(g=>g.id===key).desc+' · '+spare+' in inventory · '+(equipped?'Equipped':'Slot empty')+'</p><div class="actions">'+fit+'<button class="chassis-upgrade" data-rig-up '+(lv>=rigMax(i)||!canPay(rigCost(i))?'disabled':'')+'>'+(lv>=rigMax(i)?'Cap reached':'Upgrade · '+costText(rigCost(i)))+'</button></div>'+(spare?'<div class="gear-stash-row split"><small>Sell unequipped chip</small><button data-sell-gear="'+key+'">Sell · '+creditValue(key)+' CR</button></div>':'')+'</article>';
+ return '<article class="card rig-inspector" data-hardware-slot="'+i+'" style="'+gearLook(lv).style+';--hero-ink:var(--gear-ink)"><div class="hero-dossier-banner"><div><small>'+(save.prestige?mkNames[fittedMk(i)]+' chassis':r.name+' · '+gearLook(lv).name)+'</small><h2>'+(save.prestige?chassisName(i,fittedMk(i)):rigParts[i])+'</h2></div><div class="vault-gear-level">'+gearBadge(lv,true)+ViceVault.gearToggle(i)+'</div></div><figure class="rig-detail-art">'+chassisArt(i)+'</figure>'+gearLadder(lv,rigMax(i))+'<p>'+r.desc+'. '+(lv>=rigMax(i)?'Chassis cap '+rigMax(i)+'.':(3-lv%3)+' levels to the next tier.')+'</p><p>'+r.item+' · '+shopGoods.find(g=>g.id===key).desc+' · '+spare+' in inventory · '+(equipped?'Equipped':'Slot empty')+'</p><div class="actions">'+fit+'<button class="chassis-upgrade" data-rig-up '+(lv>=rigMax(i)||!canPay(rigCost(i))?'disabled':'')+'>'+(lv>=rigMax(i)?'Cap reached':'Upgrade · '+costText(rigCost(i)))+'</button></div>'+(spare?'<div class="gear-stash-row split"><small>Sell unequipped chip</small><button data-sell-gear="'+key+'">Sell · '+creditValue(key)+' CR</button></div>':'')+'</article>';
 }
 function modulesInspector(){
  const m=mods[moduleIndex],installed=save.loadout[save.classId]===m.id,owned=save.modules.includes(m.id),cost=modUpgradeCost(m);
@@ -6750,9 +7018,8 @@ function operatorInspector(){
  (gearKind==='modules'?modulesInspector():rigInspector()+renderGearFinds(rigIndex))+'</div>';
 }
 function operatorLoadout(){
- const operator=activeClass(),move=signatureMoves[operator.id];
- return '<section class="operator-console" style="--hero-ink:'+operator.color+'"><div class="hero-dossier-banner operator-banner"><div><small>'+operatorSkinActive().name+'</small><h2>'+operator.name+'</h2></div><button data-signature title="'+move.detail+'">'+move.name+'</button></div>'+
-  renderRig(operator)+gearFocus()+'</section>';
+ const operator=activeClass();
+ return '<section class="operator-console" style="--hero-ink:'+operator.color+'">'+renderRig(operator)+gearFocus()+'</section>';
 }
 const percent=n=>Math.round(n*100)+'%';
 const assaultFlat=mod=>8+4*rigTier(0)*ViceVault.multiplier(0)+(mod==='amp'?22+10*(modRank('amp')-1):0);
@@ -6777,13 +7044,14 @@ function renderOperatorStats(){
   ['Squad limit',squadLimit()+' bots','Upgrade the Kernel Tower'],
   ['Concurrent marches',marchCapacityLabel(),'Manage your capacity in Marches']
  ];
- return '<div class="profile-stats">'+rows.map(([name,value,detail])=>'<div class="stat-cell"><small>'+name+'</small><b>'+value+'</b><small>'+detail+'</small></div>').join('')+'</div><div class="actions"><button data-menu="hideout">Upgrade HQ</button><button data-menu="research">Research bonuses</button><button data-menu="marches">March limits</button></div>';
+ return '<h2 class="op-subtab-heading">Field Statistics</h2><div class="profile-stats">'+rows.map(([name,value,detail])=>'<div class="stat-cell"><small>'+name+'</small><b>'+value+'</b><small>'+detail+'</small></div>').join('')+'</div><div class="actions"><button data-menu="hideout">Upgrade HQ</button><button data-menu="research">Research bonuses</button><button data-menu="marches">March limits</button></div>';
 }
 function renderOperator(){
  const tabs='<div class="segmented">'+option('profile-page','equipment','Equipment',profilePage==='detail'?'equipment':profilePage)+option('profile-page','modules','Modules',profilePage)+option('profile-page','finds','Gear Finds',profilePage)+option('profile-page','stats','Stats',profilePage)+'</div>';
- return '<div class="profile-id"><div><h2>'+htmlText(save.name)+'</h2><small>'+htmlText(save.callsign)+' · '+htmlText(activeClass().name)+'</small></div><button data-edit>Edit identity</button></div>'+tabs+(profilePage==='stats'?renderOperatorStats():profilePage==='detail'?operatorInspector():profilePage==='modules'?modulesInspector():profilePage==='finds'?renderGearFinds():operatorLoadout());
+ return ViceAchievements.profile(save,activeClass(),profilePage)+tabs+(profilePage==='achievements'?ViceAchievements.view(save):profilePage==='stats'?renderOperatorStats():profilePage==='detail'?operatorInspector():profilePage==='modules'?modulesInspector():profilePage==='finds'?renderGearFinds():operatorLoadout());
 }
 function profileAction(d){
+ if(ViceAchievements.action(save,d))return true;
  if(d.profilePage){profilePage=d.profilePage;return true;}
  if(d.gearKind){gearKind=d.gearKind;profilePage='detail';return true;}
  if(d.rig!==undefined){rigIndex=Number(d.rig);gearKind='suit';profilePage='detail';return true;}
@@ -6924,9 +7192,9 @@ function soloKernelRequirements(){
  const upgradeLabel='HQ '+(rank+1)+' requirements';
  const fields=hqBuildingIds.map(id=>{
   const f=facilities.find(item=>item.id===id),lv=level(id);
-  return '<li><button data-facility="'+id+'">'+f.name+'</button><b>'+lv+' / '+rank+'</b></li>';
+  return '<li><button data-facility="'+id+'"><span>'+f.name+'</span><b>'+lv+' / '+rank+'</b></button></li>';
  }).join('');
- const support=supportIds.map(id=>'<li><button data-facility="'+id+'">'+facilities.find(f=>f.id===id).name+'</button><b>'+(supportReady(id)?'Ready':'Needs staff or power')+'</b></li>').join('');
+ const support=supportIds.map(id=>'<li><button data-facility="'+id+'"><span>'+facilities.find(f=>f.id===id).name+'</span><b>'+(supportReady(id)?'Ready':'Needs staff or power')+'</b></button></li>').join('');
  return '<details class="solo-room-requirements"><summary>'+upgradeLabel+' <small>'+ready+'/6 ready'+(goal?' · Gear '+goal.count+'/'+goal.slots.length:'')+'</small></summary><ul>'+fields+support+'</ul>'+(goal?hqGearTiles(goal):'')+'</details>';
 }
 function soloFacilityRoom(f){
@@ -7164,8 +7432,8 @@ function gearMilestone(next){
  return 'Upgrade '+hqGearNames(goal)+' to level '+goal.target+' for HQ '+next+'.';
 }
 const hqChapters=[
- {rank:2,title:'Boot the bridge',story:'During the blackout, a miner at Breakwater wrote the first surviving block. Restore the second kernel and its receipt reveals a route into the residential backplane.',unlocks:['HQ 2 districts and their world boss','Third march slot','Second construction slot','Bastion Trojan training with a level 2 Payload Sandbox'],next:'Raise your Helmet and Knee Guards to level 3. Their first bonuses make early assaults stronger and marches faster.'},
- {rank:3,title:'Trace the buried bus',story:'The block header contains a subnet the old grid tried to erase. Bring your compiler online and follow the trace into the first shared alliance links.',unlocks:['HQ 3 districts and their world boss','Relay Rootkit training with a level 3 Payload Sandbox'],next:gearMilestone(4)},
+ {rank:2,title:'Boot the bridge',story:'During the blackout, a miner at Breakwater wrote the first surviving block. Restore the second kernel and its receipt reveals a route into the residential backplane.',unlocks:['HQ 2 districts and their world boss','Third march slot','Second construction slot','Prism campaign challenges and the Harvest Protocol research gate'],next:'Raise your Helmet and Knee Guards to level 3. Their first bonuses make early assaults stronger and marches faster.'},
+ {rank:3,title:'Trace the buried bus',story:'The block header contains a subnet the old grid tried to erase. Bring your compiler online and follow the trace into the first shared alliance links.',unlocks:['HQ 3 districts and their world boss','Alliance Map access after joining an alliance','Jade Spine training with Glass Nursery Lv. 3'],next:gearMilestone(4)},
  {rank:4,title:'Recover the NAND archive',story:'An obsolete SSD array still holds the old watchdog signatures. Fit stronger hardware before reverse-mapping the next layer of the network.',unlocks:['HQ 4 districts and their world boss','Mk II chassis can drop from map activities'],next:gearMilestone(5)},
  {rank:5,title:'Keep the miner online',story:'Rival processes are reclaiming dormant compute boards. Build redundancy and use scan reports to choose the right payload before probing their buffers.',unlocks:['HQ 5 districts and their world boss','Mk III chassis and the Bastion retaliation system','Manual Bastion Collect All after three solo collections'],next:gearMilestone(6)},
  {rank:6,title:'Enter the hostile segment',story:'Ember Frontier is a live rival network. Scan its endpoints, watch its firewalls and call for backup before its processes reach your kernel.',unlocks:['HQ 6 districts and their world boss','Mk IV chassis finds'],next:gearMilestone(7)},
@@ -7412,7 +7680,7 @@ function resolveQueues(now){
   if(march.haul){
    depleteGatherSite(march,march.depart??march.end);
    if(layerOf(node)==='city')recordEventActivity('ore',Math.floor(miningProgress(march,march.depart??march.end).total/100),march.end);
-   give(march.haul);const crypto=Number(march.crypto)||0;save.crypto=cryptoBalance()+crypto;save.gatherRuns++;recordDaily('gather',1,march.end,layerOf(node)==='city');allianceEvent('gather',1,march.alliance,march.end);save.xp+=8;save.vipXP+=6;
+   give(march.haul);ViceAchievements.addGather(save,march.haul);const crypto=Number(march.crypto)||0;save.crypto=cryptoBalance()+crypto;save.gatherRuns++;recordDaily('gather',1,march.end,layerOf(node)==='city');allianceEvent('gather',1,march.alliance,march.end);save.xp+=8;save.vipXP+=6;
    incoming('Crypto mined · '+node.name,deployedHeroCaption(march.hero)+'Mined '+num(crypto)+' Crypto and deposited '+costText(march.haul)+'. All payloads returned safely. '+(gatherSiteDepleted(node)?'Scan near the depleted site to locate fresh supplies.':'Fresh supplies were located by your scan.'),null,'Gathering');
    const find=discoverGear(node.name);
    done.push('Haul delivered from '+node.name+(find?' · Gear recovered: '+find:''));continue;
@@ -7505,6 +7773,8 @@ function updateControls(){
  }
  if(tickChampionship(Date.now())){persist();if(screen==='championship')render();}
  if(screen==='events'&&eventRenderKey!==eventScreenStamp())render();
+ if($('researchDetailDialog').open)refreshResearchDetail();
+ if($('virusFinishDialog').open)refreshVirusFinish();
  if($('territoryDialog').open&&objectiveByDistrict.has(territorySelected)){
   const entry=save.territory?.objectives?.[territorySelected];
   if(entry){const scores=objectiveScores(entry,Date.now());$('territoryDialog').querySelectorAll('[data-occupation-team]').forEach(el=>el.textContent=objectiveDuration(scores[el.dataset.occupationTeam]));}
@@ -7524,12 +7794,11 @@ function updateControls(){
  document.querySelectorAll('[data-mod]').forEach(b=>{const m=mods.find(x=>x.id===b.dataset.mod);b.disabled=save.loadout[save.classId]===m.id||(!save.modules.includes(m.id)&&(!techRank(m.tech)||!canPay(m.cost)));});
 }
 function manageCommand(d){
- if(d.researchNode&&researchById(d.researchNode)){selectedResearch=d.researchNode;return true;}
  if(d.researchBranch){
   const nodes=researchNodes.filter(node=>node.branch.id===d.researchBranch);
   if(nodes.length){
    selectedResearch=(nodes.find(node=>!researchGate(node))||nodes.find(node=>!techRank(node.id))||nodes.at(-1)).id;
-   requestAnimationFrame(()=>document.querySelector('[data-research-node="'+selectedResearch+'"]')?.scrollIntoView({block:'nearest',inline:'center'}));
+   requestAnimationFrame(()=>$('content').querySelector('.research-world')?.scrollTo(0,0));
   }
   return true;
  }
@@ -7689,7 +7958,10 @@ function marchCapacityLabel(){
  return slots.split?'Attack '+slots.attack+'/'+slots.attackMax+' · Gather / facility '+slots.support+'/'+slots.supportMax:
   (slots.attack+slots.support)+'/'+marchLimit()+' operations';
 }
-const reservedBots=()=>allianceCommand.reserved()+objectiveDeployments().reduce((sum,job)=>sum+botTotals(job.squad),0)+save.marches.reduce((total,m)=>total+botTotals(m.bots),0)+botTotals(save.territory?.field?.squad)+(save.territory?.garrisons||[]).reduce((sum,g)=>sum+botTotals(g.squad),0)+(save.territory?.traffic||[]).reduce((sum,j)=>sum+botTotals(j.join?.squad),0);
+function reservedBots(virusId){
+ const count=squad=>virusId?(squad?.[virusId]||0):botTotals(squad);
+ return allianceCommand.reserved(virusId)+objectiveDeployments().reduce((sum,job)=>sum+count(job.squad),0)+save.marches.reduce((total,m)=>total+count(m.bots),0)+count(save.territory?.field?.squad)+(save.territory?.garrisons||[]).reduce((sum,g)=>sum+count(g.squad),0)+(save.territory?.traffic||[]).reduce((sum,j)=>sum+count(j.join?.squad),0);
+}
 const dayKey=()=>new Date().toISOString().slice(0,10);
 const creditsLabel=()=>save.credits+' CR';
 let moduleIndex=0,rigIndex=0,unitIndex=0,districtIndex=sectorIndex(player.x,player.y),menu='missions',listPage=0,rankMode='players',scanPulse=null;
@@ -7780,11 +8052,27 @@ hqSkins.push(
 const extraTrails=[
  {craft:true,id:'jade-wing',name:'FPGA Skimmer',min:2,price:20,art:4,fx:1,color:'#a5ff79',returning:'#c8ffc4',desc:'A scanning pulse follows the march.'},
  {craft:true,id:'stormbyte',name:'Clock Surge',min:4,price:36,art:5,fx:2,color:'#6bc7ff',returning:'#9aebff',desc:'Blue sparks arc along the route.'},
- {craft:true,id:'rift-wake',name:'Cipher Relay',min:7,price:65,art:6,fx:3,color:'#e49cff',returning:'#f2c3ff',desc:'Orbiting shards and a violet afterimage.'},
- {craft:true,id:'solar-comet',name:'Thermal Cache',min:10,price:95,art:7,fx:4,color:'#ffc76a',returning:'#fff0a7',desc:'A bright comet tail and traveling solar bursts.'}
+ {craft:true,id:'rift-wake',name:'Cipher Relay',min:7,price:65,art:6,fx:3,color:'#e49cff',returning:'#f2c3ff',desc:'A silver courier with violet glass and a braided wake.'},
+ {craft:true,id:'solar-comet',name:'Thermal Cache',min:10,price:95,art:7,fx:4,color:'#ffc76a',returning:'#fff0a7',desc:'A solar flagship with three streams of golden plasma.'}
 ];
 let cosmeticPage='supplies';
 const reducedEffects=matchMedia('(prefers-reduced-motion: reduce)');
+const meridianMotionActive=()=>typeof save.meridianMotion==='boolean'?save.meridianMotion:!reducedEffects.matches;
+const meridianMotionShift=(now,dash,gap,speed)=>meridianMotionActive()?-(now*speed%(dash+gap)):0;
+function refreshMeridianMotion(){
+ const button=$('meridianMotion'),active=meridianMotionActive();
+ button.setAttribute('aria-checked',String(active));
+ button.firstElementChild.textContent=active?'On':'Off';
+}
+$('hudSettings').onclick=()=>{
+ refreshMeridianMotion();
+ $('gameSettingsDialog').showModal();
+};
+$('meridianMotion').onclick=()=>{
+ save.meridianMotion=!meridianMotionActive();
+ persist();refreshMeridianMotion();
+};
+reducedEffects.addEventListener?.('change',refreshMeridianMotion);
 let shopFocus=null;
 const chipIndex=id=>/^chip[0-5]$/.test(id)?Number(id.slice(4)):-1;
 function ownsChip(id){
@@ -7849,7 +8137,7 @@ const premiumItems=[
  {id:'damage',art:2,name:'Pulse Overdrive',price:18,min:3,section:'combat',detail:'+25% attack power for assaults launched within 10 minutes.'},
  {id:'defense',art:3,name:'Bulwark Plating',price:18,min:3,section:'combat',detail:'+30% HQ and outpost garrison power for 10 minutes.'},
  {id:'march',art:4,name:'Spare Command Relay',price:30,min:4,section:'capacity',detail:'Unlocks five attack marches and three shared gathering or facility marches for 20 minutes.'},
- {id:'training',art:5,name:'Parallel Assembly Rack',price:25,min:4,section:'capacity',detail:'+12 virus storage and +3 per training batch for 20 minutes.'},
+ {id:'training',art:5,name:'Parallel Assembly Rack',price:25,min:4,section:'capacity',detail:'+12 storage split across unlocked labs and +3 per training batch for 20 minutes.'},
  {id:'build',art:6,name:'Construction Accelerator',price:16,min:3,section:'speed',detail:'Remove up to 60 seconds from the current building upgrade.'},
  {id:'research',art:7,name:'Instant Compile',price:13,min:3,section:'speed',detail:'Remove up to 30 seconds from the current research project.'},
  {id:'train',art:8,name:'Rapid Fabrication',price:9,min:3,section:'speed',detail:'Remove up to 12 seconds from the current training batch.'}
@@ -8150,8 +8438,9 @@ function drawFlowingRoute(march,now,style,reverse=false,skin=null){
  const skinTrail=skinTrails[skin?.id],spacing=skinTrail?.[1]||34;
  const curve=marchCurve(march),points=curve.points.map(screenPoint);
  const glow=skinTrail?(reverse?skin.returning:skin.color):style.color;
+ const soft=skin?.id==='classic'&&Boolean(window.ViceSignature);
  const line=points.map(({x,y})=>[x,y]);
- drawCyberverseTrail(ctx,line,style.color,moving?-direction*now*.095:0,style.mode);
+ drawCyberverseTrail(ctx,line,skinTrail?glow:style.color,moving?-direction*now*.095:0,style.mode);
  const stagger=(curve.seed%97)/97*spacing;
  const flow=moving?((direction*now*.085+stagger)%spacing+spacing)%spacing:spacing/2;
  let traveled=0;
@@ -8165,8 +8454,8 @@ function drawFlowingRoute(march,now,style,reverse=false,skin=null){
    if(x< -12||x>view.width+12||y< -12||y>view.height+12)continue;
    const accent=skinTrail&&n%2===0;
    const angle=Math.atan2(dy,dx)+(reverse?Math.PI:0);
-   const width=style.mode==='gather'?3.4:4.5;
-   drawEnergyPulse(ctx,x,y,angle,accent?glow:style.color,spacing*.43,width,accent?.88:.73);
+   const width=soft?2.1:style.mode==='gather'?3.4:4.5;
+   drawEnergyPulse(ctx,x,y,angle,accent?glow:style.color,spacing*(soft?.59:.43),width,soft?.45:accent?.88:.73);
   }
  }
 }
@@ -8204,8 +8493,10 @@ function cosmeticArt(item){
 function marchSkinPreview(item){
  const glyphs={packet:'□',bolt:'ϟ',diamond:'◇',hex:'⬡',chevron:'»',prism:'✦'};
  const glyph=glyphs[skinTrails[item.id]?.[0]||'chevron'];
- const ship=cosmeticArt(item);
- return '<div class="march-cosmetic-preview" data-preview-stage aria-hidden="true"><div class="march-preview-representative">'+ship+'<div class="route-preview" data-route-shape="'+(item.shape||skinTrails[item.id]?.[0]||'packet')+'" style="--effect:'+item.color+'"><span>'+glyph+'</span></div>'+'</div><canvas class="action-canvas"></canvas></div>';
+ const poster=window.ViceSignature?.poster(item.id)||'';
+ const ship=poster?'<img class="cosmetic-model signature-ship-poster" alt="" src="'+poster+'">':cosmeticArt(item);
+ const trail=poster?'':'<div class="route-preview" data-route-shape="'+(item.shape||skinTrails[item.id]?.[0]||'packet')+'" style="--effect:'+item.color+'"><span>'+glyph+'</span></div>';
+ return '<div class="march-cosmetic-preview" data-preview-stage aria-hidden="true"><div class="march-preview-representative">'+ship+trail+'</div><canvas class="action-canvas"></canvas></div>';
 }
 function cosmeticCard(item,kind){
  const owned=cosmeticOwned(item),qualified=vipTier()>=item.min;
@@ -8213,12 +8504,13 @@ function cosmeticCard(item,kind){
  const visual=kind==='routes'?'':kind==='hq'||kind==='shields'?skinPreviewArt(item,kind):kind==='marches'?marchSkinPreview(item):cosmeticArt(item);
  const routeSample=kind==='routes'?'<div class="route-preview vip-route-sample" data-route-shape="'+item.shape+'" style="--effect:'+item.color+'" aria-hidden="true"><span>'+item.glyph+'</span></div>':'';
  const applicable=!item.operator||item.operator===save.classId;
+ const tierLabel=kind==='marches'&&item.exchange?'Meridian Exchange':kind==='marches'&&item.min===10?'VIP 10 · Flagship':item.min?'VIP '+item.min:'Standard';
  let action=active?'Equipped':owned?(applicable?(kind==='marches'?'Equip in slot '+(marchSkinEdit+1):'Equip'):'Owned · '+classes.find(c=>c.id===item.operator).name):qualified?'Unlock · '+item.price+' marks':'Requires VIP '+item.min;
  if(!qualified&&!item.price)action='Requires VIP '+item.min;
- return '<article class="cosmetic-card '+(active?'active':'')+'" style="--skin-color:'+item.color+'"><div class="vip-skin-showcase">'+visual+routeSample+'</div><small class="vip-product-kicker">'+(item.min?'VIP '+item.min:'Standard')+' · '+(active?'Equipped':owned&&qualified?'In collection':!qualified?'Locked':'Permanent unlock')+'</small><h2>'+item.name+'</h2><p>'+(item.desc||'')+'</p><div class="preview-controls">'+(kind==='hq'||kind==='shields'||kind==='marches'?'<button data-cosmetic-preview="'+item.id+'">▷ Play animation</button>':'')+'<button '+(owned?'data-equip-cosmetic':'data-unlock-cosmetic')+'="'+item.id+'" '+(active||!qualified||owned&&!applicable||!owned&&save.vipMarks<item.price?'disabled':'')+'>'+action+'</button></div></article>';
+ return '<article class="cosmetic-card '+(active?'active':'')+'" style="--skin-color:'+item.color+'"><div class="vip-skin-showcase">'+visual+routeSample+'</div><small class="vip-product-kicker">'+(tierLabel)+' · '+(active?'Equipped':owned&&qualified?'In collection':!qualified?'Locked':'Permanent unlock')+'</small><h2>'+item.name+'</h2><p>'+(item.desc||'')+'</p><div class="preview-controls">'+(kind==='hq'||kind==='shields'||kind==='marches'?'<button data-cosmetic-preview="'+item.id+'">▷ Play animation</button>':'')+(kind==='marches'&&window.ViceSignature?.has(item.id)?'<button type="button" data-cipher-inspect="'+item.id+'" data-ship-tier="'+tierLabel+'" aria-haspopup="dialog">Inspect 3D</button>':'')+'<button '+(owned?'data-equip-cosmetic':'data-unlock-cosmetic')+'="'+item.id+'" '+(active||!qualified||owned&&!applicable||!owned&&save.vipMarks<item.price?'disabled':'')+'>'+action+'</button></div></article>';
 }
 function renderCosmetics(kind){
- const items=kind==='hq'?hqSkins:kind==='shields'?shieldSkins:kind==='operator'?operatorSkins:vipTrails;
+ const items=kind==='hq'?hqSkins:kind==='shields'?shieldSkins:kind==='operator'?operatorSkins:[...vipTrails].sort((a,b)=>Number(Boolean(a.exchange))-Number(Boolean(b.exchange))||a.min-b.min);
  return (kind==='marches'?renderMarchSkinSlots():'')+'<div class="cosmetics-grid">'+items.filter(s=>!s.exchange||kind==='marches'&&cosmeticOwned(s)).map(s=>cosmeticCard(s,kind)).join('')+'</div>';
 }
 function vipShopContent(){
@@ -8292,9 +8584,21 @@ function drawNanoShield(p,size,skin,now,g=ctx,preview=false){
  drawEnergyPulse(g,x,y+sweep,0,ink,w*.72,h*.13,.32);
  g.restore();
 }
+let breakwaterPoster='';
+function hqSkinPoster(item,kind){
+ if(kind!=='hq'||!hqMeshReady(item))return cosmeticArt(item);
+ if(!breakwaterPoster){
+  const c=document.createElement('canvas');c.width=290;c.height=250;
+  const g=c.getContext('2d');
+  if(!g)return cosmeticArt(item);
+  drawCyberverseHq(g,null,145,134,270,0,item);
+  breakwaterPoster=c.toDataURL('image/png');
+ }
+ return '<img class="cosmetic-model breakwater-hq-poster" alt="" src="'+breakwaterPoster+'">';
+}
 function skinPreviewArt(item,kind){
  const shield=kind==='shields';
- return '<div class="preview-skin-stage" data-preview-stage>'+cosmeticArt(item)+
+ return '<div class="preview-skin-stage" data-preview-stage>'+hqSkinPoster(item,kind)+
   (shield?'<span class="shield-schematic" aria-hidden="true" data-pattern="'+item.pattern+'" style="--shield-ink:'+item.color+'"></span>':'')+
   (shield?stageActionArt('Run firewall'):'<canvas class="action-canvas" aria-hidden="true"></canvas>')+'</div>';
 }
@@ -8304,7 +8608,7 @@ function playCosmeticPreview(button){
  if(!entry||!canvas)return;
  if(vipTrails.includes(entry)){runActionScene(canvas,button,{type:'march',entry});return;}
  const sprite=activeHqImage(entry.pattern?hqActive():entry);
- if(!sprite)return;
+ if(!sprite&&!hqMeshReady(entry))return;
  const model={type:entry.pattern?'shield':'skin',key:'core',color:entry.color,sprite,style:(entry.art??-1)+1,entry};
  if(sprite.naturalWidth)runActionScene(canvas,button,model);
  else sprite.decode().then(()=>{
@@ -8355,41 +8659,62 @@ function leadBot(march){
  const counts=march.bots||{};
  return bots.reduce((lead,bot,i)=>(counts[bot.id]||0)>(counts[bots[lead].id]||0)?i:lead,0);
 }
+// Continuous wakes, distinct by hull: ports, length, opening angle,
+ // ripple, glow width, phase rate and the cooler/hotter edge of the wake.
 const marchEngines={
- classic:{ports:[0],shape:'packet',rate:2.1,span:.56,wave:.07,core:.09},
- mint:{ports:[-.19,.19],shape:'hex',rate:1.9,span:.72,wave:.15,core:.075},
- arc:{ports:[-.23,0,.23],shape:'bolt',rate:3.4,span:.89,wave:.12,core:.060},
- violet:{ports:[0],shape:'diamond',rate:2.65,span:.79,wave:.22,core:.12},
- crown:{ports:[-.17,.17],shape:'hex',rate:2.7,span:1.00,wave:.035,core:.085},
- 'jade-wing':{ports:[-.26,.26],shape:'chevron',rate:3.15,span:.66,wave:.21,core:.058},
- stormbyte:{ports:[-.13,0,.13],shape:'bolt',rate:4.3,span:.74,wave:.26,core:.056},
- 'rift-wake':{ports:[-.20,.20],shape:'prism',rate:1.8,span:1.09,wave:.30,core:.076},
- 'solar-comet':{ports:[0],shape:'prism',rate:4.5,span:1.20,wave:.055,core:.149},
- 'exchange-comet':{ports:[-.21,.21],shape:'diamond',rate:3.8,span:1.12,wave:.085,core:.093},
- 'exchange-boreal':{ports:[-.27,0,.27],shape:'packet',rate:1.55,span:.63,wave:.045,core:.095},
- 'exchange-phantom':{ports:[-.31,.31],shape:'chevron',rate:3.55,span:.84,wave:.31,core:.052},
- 'exchange-spectral':{ports:[0],shape:'hex',rate:1.35,span:1.11,wave:.40,core:.103}
+ classic:{ports:[-.302,.302],span:.55,fan:.026,wave:.018,core:.047,rate:2.1,edge:'#ffe4b1',aft:.61},
+ mint:{ports:[-.12,.12],span:.63,fan:.030,wave:.064,core:.038,rate:1.9,edge:'#bdfbe1',aft:.49},
+ arc:{ports:[-.23,0,.23],span:.74,fan:.031,wave:.032,core:.028,rate:3.4,edge:'#d3fcff',aft:.47},
+ violet:{ports:[0],span:.72,fan:.02,wave:.092,core:.071,rate:2.65,edge:'#f4bbff',aft:.50},
+ crown:{ports:[-.23,.23],span:1.02,fan:.10,wave:.030,core:.054,rate:2.7,edge:'#fff0a6',aft:.55},
+ 'jade-wing':{ports:[-.26,.26],span:.63,fan:.078,wave:.033,core:.030,rate:3.15,edge:'#c6ff99',aft:.48},
+ stormbyte:{ports:[-.16,0,.16],span:.70,fan:.033,wave:.076,core:.025,rate:4.3,edge:'#a4aaff',aft:.52},
+ 'rift-wake':{ports:[-.413,.413],span:.70,fan:-.064,wave:.050,core:.047,rate:1.8,edge:'#f1b4ff',aft:.62},
+ 'solar-comet':{ports:[-.13,0,.13],span:1.05,fan:.13,wave:.055,core:.052,rate:4.5,edge:'#ffef9a',aft:.61},
+ 'exchange-comet':{ports:[-.21,.21],span:.95,fan:.041,wave:.025,core:.038,rate:3.8,edge:'#effdff',aft:.51},
+ 'exchange-boreal':{ports:[-.27,0,.27],span:.56,fan:.036,wave:.015,core:.038,rate:1.55,edge:'#daff94',aft:.53},
+ 'exchange-phantom':{ports:[-.31,.31],span:.79,fan:-.05,wave:.072,core:.031,rate:3.55,edge:'#ffe5fb',aft:.53},
+ 'exchange-spectral':{ports:[0],span:.96,fan:.023,wave:.098,core:.062,rate:1.35,edge:'#ffd4a8',aft:.52}
 };
-function drawMarchSkin(g,p,angle,t,skin,animate=true,tint=skin.color,traveling=true){
- const sprite=loadedSkinSprite(skin),engine=marchEngines[skin.id]||marchEngines.classic;
- const size=64+skin.fx*5,phase=animate?t:t*.56;
+function drawMarchWake(g,id,t,animate,tint,size,bend){
+ const engine=marchEngines[id]||marchEngines.classic;
+ const phase=animate?t*engine.rate:0,turn=clamp(bend,-.32,.32)*size;
+ for(let i=0;i<engine.ports.length;i++){
+  const port=engine.ports[i],side=Math.sign(port),middle=!port&&engine.ports.length>1;
+  const start=-size*engine.aft,end=size*engine.span*(1+(animate?.062*Math.sin(phase*2.6+i):0))*(middle?1.12:1);
+  const spread=engine.core*size*(middle?1.18:1);
+  const fill=g.createLinearGradient(start,0,start-end,0);
+  fill.addColorStop(0,engine.edge+'73');fill.addColorStop(.18,tint+'91');
+  fill.addColorStop(.55,tint+'42');fill.addColorStop(1,tint+'00');
+  const core=g.createLinearGradient(start,0,start-end,0);
+  core.addColorStop(0,'#fff8eac9');core.addColorStop(.19,engine.edge+'ae');
+  core.addColorStop(.48,engine.edge+'53');core.addColorStop(1,tint+'00');
+  const center=u=>size*(port+side*engine.fan*u*u+
+    engine.wave*u*Math.sin(u*4.8-phase+i*.91))+turn*u*u;
+  const width=(u,k)=>spread*k*(.62+1.4*Math.sin(u*Math.PI*.85))*(1-u);
+  function ribbon(gradient,k){
+   g.beginPath();
+   for(let j=0;j<=12;j++){
+    const u=j/12,x=start-end*u,y=center(u)-width(u,k);
+    if(!j)g.moveTo(x,y);else g.lineTo(x,y);
+   }
+   for(let j=11;j>=0;j--){
+    const u=j/12;g.lineTo(start-end*u,center(u)+width(u,k));
+   }
+   g.closePath();g.fillStyle=gradient;g.fill();
+  }
+  ribbon(fill,1.12);ribbon(core,.31);
+ }
+}
+function drawMarchSkin(g,p,angle,t,skin,animate=true,tint=skin.color,traveling=true,bend=0,detail=false){
+ const mesh=window.ViceSignature?.has(skin.id);
+ const sprite=mesh?null:loadedSkinSprite(skin),size=64+skin.fx*5;
  g.save();
  g.translate(p.x,p.y);
- drawEnergyPulse(g,2,3,0,'#0d1a2a',size*.49,size*.14,.82);
+ if(!mesh)drawEnergyPulse(g,2,3,0,'#0d1a2a',size*.49,size*.14,.82);
  g.translate(0,-5);g.rotate(angle);
- if(traveling)engine.ports.forEach((lane,index)=>{
-  const y=lane*size,throttle=.81+.19*Math.sin(phase*engine.rate*8+index*1.4);
-  drawEnergyPulse(g,-size*.44,y,0,tint,size*engine.span*.48*throttle,size*engine.core,.95);
-  drawEnergyPulse(g,-size*.38,y,0,'#f4faff',size*engine.span*.14,size*engine.core*.44,.97);
-  for(let i=0;i<4;i++){
-   const age=(phase*engine.rate+i*.25+index*.13)%1;
-   const px=-size*(.34+engine.span*age);
-   const py=y+Math.sin(i*2.2+age*Math.PI*2+index)*age*size*engine.wave;
-   g.save();g.globalAlpha*=.99*(1-age*.89);
-   drawCyberverseLink(g,px,py,age*.42,size*(engine.core*.94-age*engine.core*.41),{shape:engine.shape,color:tint});
-   g.restore();
-  }
- });
+ if(traveling)drawMarchWake(g,skin.id,t,animate,tint,mesh?49:size,bend);
+ if(mesh){g.restore();ViceSignature.draw(g,p,angle,t,animate,tint,false,bend,skin.id,{detail});return;}
  if(sprite?.naturalWidth){
   const scale=size/Math.min(sprite.naturalWidth,sprite.naturalHeight);
   const w=sprite.naturalWidth*scale,h=sprite.naturalHeight*scale;
@@ -8404,12 +8729,8 @@ function drawMarchSkinPreview(g,w,h,t,skin){
  const progress=.11+.78*t,x=x0+(x1-x0)*progress,y=curve(progress);
  g.fillStyle='#071923';g.fillRect(0,0,w,h);
  drawCyberverseTrail(g,points,skin.color,reducedEffects.matches?0:-t*42,'preview');
- for(let i=1;i<=3;i++){
-  const u=progress-i*.07;if(u<0)continue;
-  drawCyberverseLink(g,x0+(x1-x0)*u,curve(u),0,5,{shape:skinTrails[skin.id]?.[0]||'chevron',color:skin.color});
- }
  const heading=Math.atan2(curve(progress+.012)-curve(progress),.012*(x1-x0));
- drawMarchSkin(g,{x,y},heading,t*3.8,skin,!reducedEffects.matches,skin.color);
+ drawMarchSkin(g,{x,y},heading,t*3.8,skin,!reducedEffects.matches,skin.color,true,0,true);
 }
 
 function drawMarchEffect(p,tint,trail,now,march,current=Date.now()){
@@ -8420,10 +8741,16 @@ function drawMarchEffect(p,tint,trail,now,march,current=Date.now()){
  const angle=Math.atan2(to.y-from.y,to.x-from.x),model=leadBot(march);
  if(trail.id==='classic')tint=bots[model].color;
  const animate=!reducedEffects.matches,t=now/1000;
- if(trail.id!=='classic'||loadedSkinSprite(trail)){
+ if(trail.id!=='classic'||window.ViceSignature||loadedSkinSprite(trail)){
   const traveling=!marchIsHolding(march,current);
   const skinTime=Math.max(0,(current-march.start)/1000);
-  drawMarchSkin(ctx,p,angle,skinTime,trail,animate,tint,traveling);return;
+  const d0=Math.hypot(p.x-from.x,p.y-from.y),d1=Math.hypot(to.x-p.x,to.y-p.y);
+  let bend=0;
+  if(window.ViceSignature?.has(trail.id)&&traveling&&d0>.045&&d1>.045){
+   const turn=Math.atan2(to.y-p.y,to.x-p.x)-Math.atan2(p.y-from.y,p.x-from.x);
+   bend=Math.atan2(Math.sin(turn),Math.cos(turn));
+  }
+  drawMarchSkin(ctx,p,angle,skinTime,trail,animate,tint,traveling,bend);return;
  }
  const kind=march.reinforce?'escort':march.haul?'gather':'attack';
  const unit=marchBotAssets[model],vehicle=marchVehicles.get(kind);
@@ -8448,15 +8775,15 @@ function drawMarchEffect(p,tint,trail,now,march,current=Date.now()){
 const vipMax=10;
 const vipTier=()=>Math.min(vipMax,Math.floor(save.vipXP/75));
 const vipTrails=[
- {craft:true,id:'classic',name:'Virus Signature',min:0,color:'#ffd27b',returning:'#9af0ab',fx:0,desc:'An amber drone with a compact virus signature.'},
- {craft:true,id:'mint',name:'Disk Reader',min:2,color:'#67ffaf',returning:'#9af0ab',fx:1,desc:'A mint-lit disk that leaves a trail of data packets.'},
+ {craft:true,id:'classic',name:'Virus Signature',min:0,color:'#ffd27b',returning:'#9af0ab',fx:0,desc:'A 3D amber courier with banking turns and soft twin exhaust.'},
+ {craft:true,id:'mint',name:'Disk Reader',min:2,color:'#67ffaf',returning:'#9af0ab',fx:1,desc:'A mint-lit disk with a curling twin wake.'},
  {craft:true,id:'arc',name:'Pulse Router',min:5,color:'#67e9ff',returning:'#b9f9ff',fx:2,desc:'A split-wing craft with an electric-blue wake.'},
  {craft:true,id:'violet',name:'Encrypted Cache',min:8,color:'#e199ff',returning:'#ffe0fc',fx:3,desc:'An amethyst courier with a segmented hull.'},
- {craft:true,id:'crown',name:'Wafer Courier',min:10,color:'#ffbb55',returning:'#ffe8a0',fx:4,desc:'A gold wafer carrier with a hexagonal trail.'},
+ {craft:true,id:'crown',name:'Wafer Courier',min:10,color:'#ffbb55',returning:'#ffe8a0',fx:4,desc:'A gold wafer carrier with two sweeping ribbons of light.'},
  {craft:true,id:'exchange-comet',artId:'comet',name:'Glacier Comet',exchange:true,min:0,price:120,cores:4,fx:2,color:'#8fdfff',returning:'#d2f2ff',desc:'A crystalline interceptor with a blue wake.'},
  {craft:true,id:'exchange-boreal',artId:'boreal',name:'Boreal Dredger',exchange:true,min:0,price:185,cores:5,fx:1,color:'#83ffaf',returning:'#bdffce',desc:'An emerald drillcraft built for long mining runs.'},
  {craft:true,id:'exchange-phantom',artId:'phantom',name:'Phantom Vector',exchange:true,min:0,price:195,cores:6,fx:3,color:'#ff91dc',returning:'#ffd4ed',desc:'A stealth craft with swept fins and a magenta pulse engine.'},
- {craft:true,id:'exchange-spectral',artId:'spectral',name:'Spectral Runner',exchange:true,min:0,price:150,cores:5,fx:4,color:'#ffbd76',returning:'#fff0bf',desc:'An amber hoverbike that leaves a ringed afterimage.'},
+ {craft:true,id:'exchange-spectral',artId:'spectral',name:'Spectral Runner',exchange:true,min:0,price:150,cores:5,fx:4,color:'#ffbd76',returning:'#fff0bf',desc:'An amber hoverbike with a long, rippling wake.'},
  ...extraTrails
 ];
 const trailActive=()=>vipTrails.find(t=>t.id===save.trail&&t.min<=vipTier()&&cosmeticOwned(t))||vipTrails[0];
@@ -9071,17 +9398,35 @@ function readFormationDraft(){
  const stored=formationFor(formationSlot);
  return stored?{name:stored.name,bots:{...stored.bots}}:{name:'',bots:Object.fromEntries(bots.map(b=>[b.id,0]))};
 }
-function renderYardTabs(){
- return '<div class="yard-planner-tabs segmented">'+option('yard-tab','training',iconArt('nav',2)+'Virus Labs',yardTab)+option('yard-tab','formations',iconArt('nav',4)+'Formations',yardTab)+'</div>';
+function formationQuickLimit(virus,draft){
+ const current=draft.bots[virus.id]||0;
+ const remaining=squadLimit()-botTotals(draft.bots)+current;
+ return virusUnlocked(virus)?Math.max(0,Math.min(remaining,save.bots[virus.id]||0)):0;
+}
+function formationQuickButtons(virus,draft){
+ const n=draft.bots[virus.id]||0,available=formationQuickLimit(virus,draft);
+ return [['minus','−10',!n],['plus','+10',n>=available],['max','Max',n>=available]].map(([action,label,disabled])=>
+  '<button type="button" data-formation-quick="'+action+'" data-formation-virus="'+virus.id+'" aria-label="'+label+' '+virus.name+'" '+(disabled?'disabled':'')+'>'+label+'</button>').join('');
 }
 function renderFormationEditor(){
  const draft=formationDraft??=readFormationDraft(),stored=formationFor(formationSlot),total=botTotals(draft.bots),max=squadLimit(),active=configuredDefault()===String(formationSlot);
- return '<section class="formation-workbench"><header class="formation-banner"><div><h2>Formation planner</h2><p>Set the virus count for each strain. Saved squads are available in target briefings.</p></div>'+iconArt('nav',4)+'</header>'+
- '<div class="formation-slots segmented">'+Array.from({length:formationSlots},(_,i)=>option('formation-slot',i,htmlText(formationFor(i)?.name||'Slot '+(i+1)),formationSlot)).join('')+'</div>'+
- '<label class="formation-name">Formation name<input id="formationName" maxlength="22" placeholder="Formation '+(formationSlot+1)+'" value="'+htmlText(draft.name)+'"></label>'+
- '<div class="formation-units">'+bots.map((b,i)=>'<label>'+botArt(i)+'<span><b>'+b.name+'</b><small>'+(save.bots[b.id]||0)+' ready</small></span><input type="number" inputmode="numeric" min="0" max="'+max+'" step="1" data-formation-count="'+b.id+'" aria-label="'+b.name+' count" value="'+draft.bots[b.id]+'"></label>').join('')+'</div>'+
- '<p id="formationTotal" class="formation-total" aria-live="polite">'+total+' / '+max+' viruses</p><div class="actions"><button class="primary" data-formation-save '+(!total||total>max?'disabled':'')+'>Save formation</button>'+
- (stored?'<button data-formation-default '+(active?'disabled':'')+'>'+(active?'Default formation':'Make default')+'</button>':'')+'</div></section>';
+ return '<section class="formation-workbench vice-formation"><div class="formation-banner"><div><small>OPERATOR / SQUAD LOADOUTS</small><h2>Formation Planner</h2><p>Build a squad preset for your next operation.</p></div><div class="vice-formation-squad-art" aria-hidden="true">'+bots.map(virus=>'<img src="'+virusTierArt(virus,1)+'" alt="">').join('')+'</div></div>'+
+ '<div class="formation-slots segmented" aria-label="Formation slots">'+Array.from({length:formationSlots},(_,i)=>option('formation-slot',i,htmlText(formationFor(i)?.name||'Slot '+(i+1)),formationSlot)).join('')+'</div>'+
+ '<label class="formation-name" for="formationName">Rename formation<input type="text" id="formationName" maxlength="22" autocomplete="off" enterkeyhint="done" placeholder="Formation '+(formationSlot+1)+'" value="'+htmlText(draft.name)+'"></label>'+
+ '<div class="formation-units">'+bots.map(b=>'<article class="vice-formation-unit" style="--formation-ink:'+b.color+'"><img class="vice-formation-virus" src="'+virusTierArt(b,1)+'" alt="'+htmlText(b.name)+'"><div class="vice-formation-unit-body"><div class="vice-formation-unit-label"><small>'+(virusUnlocked(b)?(save.bots[b.id]||0)+' ready':'Locked · HQ '+b.hq)+'</small></div><div class="vice-formation-counts"><input type="number" inputmode="numeric" min="0" max="'+max+'" step="1" data-formation-count="'+b.id+'" aria-label="'+b.name+' count" value="'+(draft.bots[b.id]||0)+'">'+formationQuickButtons(b,draft)+'</div></div></article>').join('')+'</div>'+
+ '<div class="vice-formation-save-dock"><p id="formationTotal" class="formation-total" aria-live="polite">'+total+' / '+max+' squad capacity</p><div class="actions"><button class="primary" data-formation-save '+(!total||total>max?'disabled':'')+'>Save formation</button>'+
+ (stored?'<button data-formation-default '+(active?'disabled':'')+'>'+(active?'Default formation':'Make default')+'</button>':'')+'</div></div></section>';
+}
+function adjustFormationQuick(id,action){
+ if(screen!=='yard'||yardTab!=='formations')return;
+ const virus=bots.find(item=>item.id===id),input=virus&&$('content').querySelector('[data-formation-count="'+id+'"]');
+ if(!input||!['minus','plus','max'].includes(action))return;
+ const draft=formationDraft??=readFormationDraft(),current=draft.bots[id]||0;
+ const limit=formationQuickLimit(virus,draft);
+ const next=action==='minus'?Math.max(0,current-10):Math.max(current,Math.min(limit,action==='plus'?current+10:limit));
+ if(next===current)return;
+ input.value=next;
+ updateFormationDraft(input);
 }
 function updateFormationDraft(input){
  if(screen!=='yard'||yardTab!=='formations'||!input.matches('#formationName,[data-formation-count]'))return false;
@@ -9092,12 +9437,15 @@ function updateFormationDraft(input){
   draft.bots[input.dataset.formationCount]=Number.isFinite(next)?Math.max(0,Math.min(squadLimit()+1,Math.floor(next))):0;
  }
  const sum=botTotals(draft.bots),max=squadLimit();
- $('formationTotal').textContent=sum+' / '+max+' bots'+(sum>max?' · Above squad capacity':'');
+ $('formationTotal').textContent=sum+' / '+max+' squad capacity'+(sum>max?' · Limit exceeded':'');
  document.querySelector('[data-formation-save]').disabled=!sum||sum>max;
+ for(const control of $('content').querySelectorAll('[data-formation-quick]')){
+  const id=control.dataset.formationVirus,current=draft.bots[id]||0,virus=bots.find(item=>item.id===id);
+  control.disabled=control.dataset.formationQuick==='minus'?!current:current>=formationQuickLimit(virus,draft);
+ }
  return true;
 }
 function formationEditorAction(d){
- if(d.yardTab){yardTab=d.yardTab;yardPreviewPending=yardTab==='training';$('deck').scrollTop=0;return true;}
  if(d.formationSlot!==undefined){formationSlot=Number(d.formationSlot);formationDraft=readFormationDraft();return true;}
  if(d.formationSave!==undefined){
   const draft=formationDraft,total=draft&&botTotals(draft.bots);
@@ -10823,24 +11171,134 @@ function mailFolderArt(id){
 }
 
 const futureThemes=[
- ['First Light','✦','#9af3a2'],['Bridgeworks','⌁','#8de9ff'],['Signal Array','◈','#b4a7ff'],
- ['Chassis Forge','⬡','#f2a777'],['Perimeter Watch','⛨','#ff8a9c'],['Frontier Gate','⟐','#ffd473'],
- ['Dark Mesh','✧','#bfa1ff'],['Vault Network','▣','#8bffc9'],['Rival Backbone','⌬','#ffb263'],['City Kernel','✷','#f5e7a1']
+ ['First Light','#91f4ae','M12 2l2.7 6.3L22 12l-7.3 2.7L12 22l-2.7-7.3L2 12l7.3-3.7z'],
+ ['Bridgeworks','#8de9ff','M3 19h18M5 17V8m14 9V8M3 8h18M6 11l6 5 6-5'],
+ ['Signal Array','#bdabff','M5 4a10 10 0 0 1 14 0M8 7a6 6 0 0 1 8 0m-5 3h2l4 11H7z'],
+ ['Chassis Forge','#ffbd84','M5 4h14l2 4-3 8-6 4-6-4-3-8zm3 5h8l-1 4H9z'],
+ ['Perimeter Watch','#ff9fbd','M12 2l8 4v6c0 4-4 7-8 10-4-3-8-6-8-10V6zm-3 10 2 2 4-5'],
+ ['Frontier Gate','#ffda85','M5 21V4h14v17M9 21V8h6v13M2 21h20'],
+ ['Dark Mesh','#c6adff','M12 3l8 5v8l-8 5-8-5V8zm0 0v18M4 8l16 8M20 8 4 16'],
+ ['Vault Network','#80fbd3','M3 5h18v14H3zm5 7a4 4 0 1 0 8 0 4 4 0 1 0-8 0m8 0h3M5 8h1m-1 8h1'],
+ ['Rival Backbone','#ffb273','M4 19l5-9 4 4 6-10m-4 0h4v4M4 5v14h16'],
+ ['City Kernel','#f6e7a3','M7 7h10v10H7zM10 10h4v4h-4zM9 3v4m6-4v4M9 17v4m6-4v4M3 9h4m-4 6h4m10-6h4m-4 6h4']
 ];
+const futureMarks={
+ map:'M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zm6-3v15m6-12v15',
+ training:'M12 2l3 4 5 1 2 5-3 3v5l-7 2-7-2v-5l-3-3 2-5 5-1zM9 12h6m-3-3v6',
+ research:'M8 3h8m-6 0v7L4 20h16l-6-10V3M7 16h10',
+ gear:'M12 3l8 4v5c0 4-4 7-8 9-4-2-8-5-8-9V7zm-3 7 3 3 3-3',
+ events:'M4 6h16v15H4zm4-3v6m8-6v6M4 10h16m-12 5h2m4 0h2m-8 3h2',
+ hq:'M3 21h18M6 21V9h4V3h4v6h4v12m-9-7h6m-6 3h6',
+ people:'M9 8a3 3 0 1 0 0-.1m-6 12v-2a6 6 0 0 1 12 0v2m2-15a3 3 0 0 1 0 6m1 3a4 4 0 0 1 3 4v2'
+};
+const futureArt=[
+ 'assets/vice-interiors/city.webp','assets/alliance-command/command-district.webp',
+ 'assets/research-tree/logistics.webp','assets/vice-operator/hardware-mk2.webp',
+ 'assets/virus-labs/creatures/proxy-1.webp','assets/research-tree/attack.webp',
+ 'assets/virus-labs/creatures/proxy-2.webp','assets/vice-redesign/salvage.webp',
+ 'assets/vice-operator/hardware-mk7.webp','assets/prestige/hq.webp'
+];
+const futureSectionArt={
+ map:'assets/alliance-command/command-district.webp',
+ training:'assets/virus-labs/creatures/flood-2.webp',
+ research:'assets/research-tree/economy.webp',
+ gear:'assets/vice-operator/hardware-mk6.webp',
+ events:'assets/vice-redesign/ghostlight.webp',
+ hq:'assets/prestige/hq.webp',
+ people:'assets/vice-operator/operator.webp'
+};
+function futureIcon(path){
+ return '<svg viewBox="0 0 40 40" aria-hidden="true" fill="none">'+
+ '<path d="M5 12l8-8h17l6 6v18l-9 8H10l-6-6z" fill="#0f192e" fill-opacity=".68" stroke="currentColor" stroke-opacity=".72"/>'+
+ '<path d="M6 16v-4l6-6h8m13 19v4l-5 5h-8M6 27h4m20-16h4" stroke="currentColor" stroke-width="2"/>'+
+ '<path d="M14 9h14l3 3v14l-6 5H13l-4-4V15z" fill="currentColor" fill-opacity=".17"/>'+
+ '<g transform="translate(8 8)" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="'+path+'"/></g></svg>';
+}
+function futureBadge(type){return '<span class="fg-item-icon" data-kind="'+type+'" aria-hidden="true" style="--fg-icon-art:url('+futureSectionArt[type]+')">'+futureIcon(futureMarks[type])+'</span>';}
 let futureLevel=0;
+function futureEntries(rank){
+ const rows=[],add=(type,title,body,badge='')=>rows.push({type,title,body,badge});
+ const prestige=Boolean(save.prestige),start=1+prestigeOffset(),mk=mkForHq(rank);
+ const boss=cityBosses.find(b=>b.id==='city-boss-'+rank);
+ add('map',(prestige?'Obsidian Circuit':'Port Meridian')+' · HQ '+rank+' districts',
+   (boss?.name?'Boss: '+boss.name+'. ':'')+(rank>start?'Requires every earlier campaign boss clear as well as HQ '+rank+'. Individual targets can also have Rep or squad requirements.':'Scan the starter district, gather Crypto and take on local targets.'),rank>start?'Boss clears required':'Map');
+ if(rank===start)add('hq','Starting facilities and Operator',
+   'Build and power your production facilities and Compiler Lab. Operator class, gear, Data Units, Formations, Mail, Inventory, VIP and daily missions are available from the start.');
+ if(!prestige&&rank===2){
+  add('hq','Second construction slot','Two normal building jobs can run at once. A Crane Permit is separate.');
+  add('map','Third base march slot','The base slot cap rises from two to three. Parallel Dispatch research can add another later.');
+ }
+ if(!prestige&&rank===allianceHq){
+  add('people','Alliances and Alliance Map','Join or found an alliance. The Alliance Map also requires membership; its districts have separate Alliance Level gates.','Membership required');
+  add('map','Solo Sectors operations','Scout and capture in the Solo Sectors campaign. Missions still require an available squad.');
+  add('events','Alliance events and operations','Membership gives access to Alliance activities. Individual events also follow their own schedules, Alliance ranks and operation requirements.','Alliance gates');
+ }
+ if(!prestige&&rank===5)add('map','Bastion retaliation and Collect All','Manual Collect All requires three Solo facility collections. A facility becomes eligible for retaliation after three collections at that site.','Collections required');
+ if(!prestige&&rank===frontierHq)add('map','Ember Frontier · PvP map','HQ 6 opens the PvP map. Frontier districts also have separate Alliance Level requirements.','Map access');
+ if(!prestige&&rank===10){
+  add('map','Alliance Rift relic lanes','Requires personal HQ 10, an Alliance HQ at level 25 and a personal HQ deployed beside a connected lane. Rally requirements still apply.','Alliance progress');
+  add('hq','Obsidian Ascension checklist','HQ 10 makes the Prestige I checklist available. Entering Prestige requires completing the checklist; the real Nullglass Refinery is a Prestige I feature.','Not an automatic unlock');
+ }
+ if(rank===start||mk>mkForHq(rank-1))add('gear',mkNames[mk]+' chassis · gear cap '+(9+(mk-1)*3),
+   rank===start?'Starting chassis. Rank up the individual gear pieces separately.':'This mark can now drop from eligible map activities. Fit it to raise that piece’s level cap; the drop does not raise the gear level.','Drop eligibility');
+ for(const virus of bots){
+  const tiers=virusTiers[virus.id].map((v,i)=>({...v,tier:i+1})).filter(v=>v.hq===rank);
+  if(tiers.length)add('training',virus.building+' · '+tiers.map(v=>v.name+' (T'+v.tier+')').join(' / '),
+   'Requires '+virus.building+' Lv. '+rank+' to train '+(tiers.length>1?'these tiers':'this tier')+'. The individual lab cap is limited by HQ and Payload Sandbox.','Lab upgrade required');
+ }
+ for(const unit of heroes.filter(h=>h.hq===rank))add('people',unit.name,unit.role+'. Becomes available to enlist; not automatically added to your roster.');
+ const research=[];
+ for(const node of researchNodes){
+  for(let i=1;i<=researchRankCap(node);i++){
+   const req=researchRequirements(node,i);
+   if(req.hq===rank)research.push({node,i,lab:req.lab});
+  }
+ }
+ if(!prestige&&rank===1){
+  add('events','Ghostlight Sentinel · Blackout Vault','Eligible from HQ 1. Bring at least one ready virus for a scored run. Rankings are by HQ bracket; this preview uses a weekly UTC calendar.','Ready squad required');
+  add('events','First Signal and Signal Rush','Onboarding starts these at HQ 1. First Signal runs for up to 24 hours, with its last HQ milestone at 6. Signal Rush runs for 72 hours and has simulated rivals.','New players');
+  add('events','Circuit Series and daily objectives','The schedule is available from HQ 1. Timed operations still follow their event windows, and some objectives have separate requirements.','Scheduled');
+ }
+ if(!prestige&&rank===8)add('events','Salvage Run','HQ 8 qualifies you for the weekly operation. It runs Wednesday 00:00 to Friday 00:00 UTC. Scout first; the guarded route requires a ready squad.','Scheduled');
+ const newContracts=contracts.filter(c=>(c.hq||1)===rank);
+ if(newContracts.length)add('events',newContracts.length+' '+(newContracts.length===1?'contract':'contracts')+' open',newContracts.map(c=>c.name||c.title).filter(Boolean).join(' · '),'Ops');
+ const challenges=premiumChallenges.filter(c=>c.min===rank);
+ if(challenges.length)add('events','Prism campaign challenges',challenges.map(c=>c.name).join(' · '),'Complete objectives');
+ const exchange=[...exchangePacks.filter(x=>x[5]===rank).map(x=>x[1]),...exchangeMix.filter(x=>(x[5]??1)===rank).map(x=>x[1]),...exchangeBoosts.filter(x=>x[5]===rank).map(x=>x[1])];
+ return {rows,research,exchange:[...new Set(exchange)]};
+}
 function renderFuture(){
- const current=level('core'),rank=futureLevel||Math.min(maxHq,current+1);
- const [name,glyph,color]=save.prestige?[prestigeBossNames[rank-11],'✦','#d8b1ff']:futureThemes[rank-1];
- const chapter=hqChapters.find(entry=>entry.rank===rank);
- const unlocks=save.prestige?['Prestige chassis and upgraded firewall clearances']:chapter?[...chapter.unlocks]:['Choose an operator class','Port Meridian, scanning, supply runs and early facilities','Glass Worm training and saved formations','Research, equipment, daily missions, Mail and VIP'];
- const count=districts.filter((_,i)=>sectorRequirement(i,'city')===rank).length;
- if(rank===2)unlocks.push('Prism campaign challenges');
- if(rank>1+prestigeOffset())unlocks.push('Defeat the HQ '+(rank-1)+' boss to open this region');
- if(!save.prestige&&rank>=2)unlocks.push('More network contracts · Prism challenge tier '+rank);
- for(const virus of bots.filter(b=>b.hq===rank))unlocks.push(virus.name+' virus · '+virus.power+' attack · '+virus.guard+' defense');
- for(const unit of heroes.filter(h=>h.hq===rank))unlocks.push(unit.name+' · '+unit.role);
- unlocks.push(count+' newly accessible '+(save.prestige?'Obsidian Circuit':'Port Meridian')+' districts','Facility level cap '+rank+' · '+(3+rank*2)+' HQ power');
- return '<section class="future-guide" style="--stage-color:'+color+'"><div class="future-levels" aria-label="HQ stages">'+futureThemes.map(([label,mark],i)=>'<button data-future-level="'+(i+1+prestigeOffset())+'" aria-pressed="'+(rank===i+1+prestigeOffset())+'" title="'+label+'"><i>'+mark+'</i><span>HQ '+(i+1)+'</span></button>').join('')+'</div><header class="future-banner"><i>'+glyph+'</i><div><small>HQ '+rank+' · '+(rank===current?'Current tier':rank<current?'Unlocked':'Locked')+'</small><h2>'+name+'</h2></div></header><article class="card"><h2>'+ (chapter?.title||'Establish Breakwater')+'</h2><p>'+(chapter?.story||'Boot the Breakwater kernel. Probe the old backplane, compile a payload, and bring back your first encrypted block.')+'</p><ul>'+unlocks.map(text=>'<li>'+text+'</li>').join('')+'</ul></article><article class="card"><h2>'+(rank>1?'Requirements for HQ '+rank:'First objective')+'</h2><p>'+(rank===1?'Staff and power the production buildings to start your HQ progression.':'Match the Compiler Lab, Payload Sandbox and LAN Switch to HQ '+(rank-1)+'. Meet the production clearance'+(rank>=4?' and raise '+hqGearNames(hqRequirements(rank))+' to Lv. '+hqGearGoal(rank):'')+'.')+'</p></article></section>';
+ const current=level('core'),start=1+prestigeOffset();
+ const overview=futureLevel<start||futureLevel>maxHq;
+ const rank=overview?Math.min(maxHq,current+1):futureLevel;
+ const [theme,color,path]=futureThemes[rank-start],name=save.prestige?(prestigeBossNames[rank-11]||theme):theme;
+ const {rows,research,exchange}=futureEntries(rank),goal=hqRequirements(rank);
+ const row=(type,title,body,badge)=>'<li class="fg-row"><div><strong>'+htmlText(title)+'</strong>'+ (badge?'<small class="fg-chip">'+htmlText(badge)+'</small>':'')+'<p>'+htmlText(body)+'</p></div>'+futureBadge(type)+'</li>';
+ const renderTypes=types=>rows.filter(x=>types.includes(x.type)).map(x=>row(x.type,x.title,x.body,x.badge)).join('');
+ const sections=[['HQ, map & gear',['hq','map','gear'],'hq'],['Virus labs & data units',['training','people'],'training'],['Events & objectives',['events'],'events']];
+ const levelButtons=futureThemes.map(([label,ink,mark],i)=>{
+  const levelNo=i+start;
+  return '<button data-future-level="'+levelNo+'" aria-pressed="'+(levelNo===rank&&!overview)+'" '+(levelNo===current?'aria-current="step" ':'')+'aria-label="HQ '+levelNo+' · '+label+'" style="--fg-tab:'+ink+'"><b>HQ '+levelNo+'</b><span>'+futureIcon(mark)+'</span></button>';
+ }).join('');
+ const levelNav='<div class="future-levels fg-levels" role="group" aria-label="Choose HQ level">'+levelButtons+'</div>';
+ if(overview)return '<section class="future-guide fg-guide fg-home" style="--stage-color:#bcafff">'+
+ '<header class="fg-banner" style="--fg-hero:url(assets/prestige/hq.webp)"><div class="fg-banner-text"><small>KERNEL TOWER / DEVELOPMENT</small><h2>HQ Roadmap</h2><p>Plan your next upgrade</p></div><span class="fg-emblem">'+futureIcon(futureThemes[9][2])+'</span></header>'+
+ '<section class="fg-section fg-briefing"><h3>Mission briefing'+futureBadge('hq')+'</h3><p>Pick an HQ level to see what it takes to reach it and what opens once you get there.</p><ul>'+
+ row('gear','Plan your upgrade','Open the next HQ level, then check its building and gear requirements.','')+
+ row('events','Check what else you need',save.prestige?'Look for boss clear and lab upgrade notes before heading out.':'For example, HQ 8 makes you eligible for Salvage Run, but it only runs during its weekly window.','')+
+ '</ul></section><div class="fg-summary"><b>Choose an HQ level</b><span>Currently HQ '+current+'</span>'+futureBadge('map')+'</div>'+levelNav+'</section>';
+ return '<section class="future-guide fg-guide" style="--stage-color:'+color+'">'+
+ '<header class="fg-banner" style="--fg-hero:url('+futureArt[rank-start]+')"><div class="fg-banner-text"><small>KERNEL TOWER / DEVELOPMENT</small><h2>'+htmlText(name)+'</h2><p>HQ '+rank+' <span>· '+(rank===current?'Current level':rank<current?'Reached':rank===current+1?'Next level':'Future level')+'</span></p></div><span class="fg-emblem">'+futureIcon(path)+'</span></header>'+
+ '<button class="fg-overview" data-future-overview><span>‹ Roadmap overview</span>'+futureBadge('map')+'</button>'+levelNav+
+ '<div class="fg-summary"><b>HQ '+rank+' briefing</b><span>Building cap '+rank+' · Base power '+(3+rank*2)+'</span>'+futureBadge('hq')+'</div>'+
+ sections.map(([label,types,icon])=>{const content=renderTypes(types);return content?'<section class="fg-section"><h3>'+label+futureBadge(icon)+'</h3><ul>'+content+'</ul></section>':'';}).join('')+
+ (research.length?'<details class="fg-section fg-detail"><summary><b>Research</b><span>'+research.length+' rank'+(research.length!==1?'s':'')+'</span>'+futureBadge('research')+'</summary><p>These ranks meet their HQ requirement here. You still need the listed Compiler Lab level, earlier ranks and any prerequisite nodes.</p><ul>'+research.map(({node,i,lab})=>row('research',node.name+' · Rank '+i,node.branch.name+' · Compiler Lab Lv. '+lab+(node.storageFor?' · +10 storage for this lab':''),'')).join('')+'</ul></details>':'')+
+ (exchange.length?'<details class="fg-section fg-detail"><summary><b>Meridian Exchange</b><span>'+exchange.length+' offers</span>'+futureBadge('gear')+'</summary><ul>'+row('gear','Circuit Mark offers',exchange.join(' · '),'Cost and daily limits still apply')+'</ul></details>':'')+
+ '<details class="fg-section fg-detail"><summary><b>'+(rank>start?'Requirements for HQ '+rank:'First objective')+'</b>'+futureBadge('hq')+'</summary><ul>'+
+ (rank===start?row('hq','Establish your base','Build, staff and power your three production facilities.',''):
+ row('hq','Buildings and production','Compiler Lab, Payload Sandbox and LAN Switch at Lv. '+(rank-1)+'. ASIC Miner Rack, NVMe SSD Array and Power Supply at Lv. '+Math.max(1,rank-2)+' or higher, staffed and powered.','')+
+ (goal?row('gear',hqGearNames(goal),'Both equipped pieces need gear level '+goal.target+'.',''):'')+
+ (save.prestige?row('map','Previous campaign bosses','Clear the earlier Obsidian Circuit bosses before upgrading.',''):''))+'</ul></details></section>';
 }
 
 const territoryColors=['#7cf0ac','#ffd380','#baa2ff','#75dfff'];
@@ -11748,6 +12206,7 @@ function drawDistrictTerritory(now,wall){
 
 }
 function territoryAction(d){
+ if(d.futureOverview!==undefined){futureLevel=0;return true;}
  if(d.futureLevel){futureLevel=Number(d.futureLevel);return true;}
  const onMap=screen==='map'&&mapLayer==='alliance';
  const inField=screen==='alliance'&&alliancePage==='field'&&fieldRealm==='alliance'&&$('territoryDialog').open;
@@ -13640,7 +14099,7 @@ const exchangeCustomPacks=[
 ];
 const exchangeBoosts=[
  ['construction','Crane Permit','crane','+1 construction slot. Projects continue after the boost ends.',65,2],
- ['training','Assembly Overdrive','incubator','+3 per virus training batch and +12 virus storage.',55,3],
+ ['training','Assembly Overdrive','incubator','+3 per virus training batch and +12 storage split across unlocked labs.',55,3],
  ['march','Dispatch Relay','dispatch','+1 simultaneous march. Active marches continue after the boost ends.',70,4]
 ];
 const exchangeSkinPerks={
@@ -13895,8 +14354,8 @@ function prestigeBusy(){
 let prestigeConfirm=false;
 function prestigeBanner(){
  if(!save.prestige&&level('core')<10)return '';
- const test=prestigeTest?'<small>TEST CAMPAIGN · separate save</small>':'<small>PRESTIGE I</small>';
- if(save.prestige)return '<section class="prestige-banner hq-brief"><div><small>'+ (prestigeTest?'Test campaign · separate save':'Prestige I')+'</small><h2>Obsidian Circuit</h2><p>HQ '+level('core')+' / 20 · '+cityBosses.filter(bossDefeated).length+' / 10 bosses</p></div><div class="prestige-map-links"><button data-prestige-map>Solo map</button><button data-menu="sectors">Solo Sectors</button></div></section>';
+ const test='<small>PRESTIGE I</small>';
+ if(save.prestige)return '<section class="prestige-banner hq-brief"><div><small>'+ 'Prestige I'+'</small><h2>Obsidian Circuit</h2><p>HQ '+level('core')+' / 20 · '+cityBosses.filter(bossDefeated).length+' / 10 bosses</p></div><div class="prestige-map-links"><button data-prestige-map>Solo map</button><button data-menu="sectors">Solo Sectors</button></div></section>';
  const checks=prestigeChecklist(),ready=checks.every(row=>row[2]);
  const intro=ready?'Your HQ 10 campaign is complete. Enter the Obsidian Circuit and progress from HQ 11 to HQ 20.':'Complete the HQ 10 campaign to unlock the Obsidian Circuit.';
  return '<section class="prestige-banner"><div class="prestige-hero"><div>'+test+'<h2>Obsidian Ascension</h2><p>'+intro+'</p></div><img src="assets/prestige/hq.webp" alt=""></div><details '+(ready?'':'open')+'><summary>Ascension requirements</summary><ul>'+checks.map(([name,value,met])=>'<li><b>'+name+'</b><span>'+(met?'✓ ':'')+value+'</span></li>').join('')+'</ul></details>'+
@@ -13938,25 +14397,6 @@ function prestigeAction(d){
  prestigeReloading=true;location.reload();
  return 'reloading';
 }
-function seedPrestigeTest(){
- Object.assign(save,{
-  classId:'breaker',classRanks:{breaker:5},classActivates:0,name:'Prestige Tester',scanBriefSeen:true,
-  parts:250000,data:200000,cells:25000,xp:50000,crew:13,
-  staff:{salvage:2,server:2,cells:2},levels:Object.fromEntries(facilities.map(f=>[f.id,10])),
-  rig:Array(6).fill(30),slotMk:Array(6).fill(8),foundMk:Array(6).fill(8),paused:{},
-  virusLabs:{flood:10,proxy:10,ghost:10},bots:{flood:18,proxy:18,ghost:18},
-  virusTierStock:{flood:[0,0,18],proxy:[0,0,18],ghost:[0,0,18]},
-  worldBossState:{defeated:Object.fromEntries(cityBosses.map(node=>[node.id,true])),damage:{}},
-  cleared:Object.fromEntries(prestigeTargets().map(node=>[node.id,1])),
-  tech:Object.fromEntries(techs.map(tech=>[tech.id,10])),
-  heroes:Object.fromEntries(heroes.map(hero=>[hero.id,heroRankMax])),
-  heroGearLevels:Object.fromEntries(heroes.map(hero=>[hero.id,Object.fromEntries(Object.keys(heroSlotNames).map(slot=>[slot,gearRankCap]))])),
-  heroLoadouts:Object.fromEntries(heroes.map(hero=>[hero.id,'equipped'])),
-  heroEquipment:Object.fromEntries(heroes.map(hero=>[hero.id,Object.fromEntries(Object.keys(heroEquipmentSlots).map(slot=>[slot,'equipped']))])),
-  soloToolkit:{levels:{cracker:10,water:10,firewall:10},notes:{}}
- });
-}
-
 const refineryOdds=[40,30,15,10,5];
 const refineryLimit=5;
 function refineryState(){
@@ -13966,7 +14406,7 @@ function refineryState(){
  return state;
 }
 function refineryCost(used){
- return [5000,3500,175].map(amount=>amount*(used+1));
+ return [10000,7000,350].map(amount=>amount*(used+1));
 }
 function withNullglass(cost,amount){
  if(amount>0)cost.nullglass=amount;
@@ -13986,43 +14426,56 @@ function refineryResult(roll){
 function nullglassArt(){
  return '<img class="nullglass-art" src="assets/prestige/nullglass.webp" alt="">';
 }
+function refineryButtonLabel(next,ready){
+ return next?(ready?'Refine batch':'Insufficient materials'):'Daily limit reached';
+}
 function renderRefinery(){
- if(!save.prestige)return '<section class="refinery-panel"><h2>Nullglass Refinery</h2><p>Complete HQ 10 and ascend to Prestige I to unlock refining.</p><button data-menu="hideout">Open HQ</button></section>';
- const state=refineryState(),cost=refineryCost(state.used),next=state.used<refineryLimit;
+ if(!save.prestige)return '<section class="refinery-panel vice-refinery"><div class="vice-refinery-hero"><div class="vice-refinery-copy"><small>PRESTIGE MATERIALS · LOCKED</small><h2>Nullglass Refinery</h2><p>Complete the HQ 10 campaign and enter Prestige I to refine Nullglass.</p></div><div class="vice-refinery-crystal" aria-hidden="true">'+nullglassArt()+'</div></div></section>';
+ const state=refineryState(),owned=resources.map(id=>save[id]),cost=refineryCost(state.used),next=state.used<refineryLimit,ready=canPay(cost);
  const shows=['salvage','server','cells'];
- return '<section class="refinery-panel"><div class="refinery-balance"><div><h2>Nullglass</h2><p>Required for Prestige construction and lab upgrades.</p></div><strong>'+nullglassArt()+num(state.balance)+'</strong></div>'+
-  '<div class="refinery-reactor">'+nullglassArt()+'<div class="refinery-port"><span></span><span></span><span></span></div></div>'+
-  '<div class="refinery-inputs">'+cost.map((amount,i)=>'<div>'+hardwareArt(shows[i])+'<b>'+resources[i]+'</b><small>'+(next?num(amount):'—')+'</small></div>').join('')+'</div>'+
-  '<div class="refinery-controls"><div><b>'+(refineryLimit-state.used)+' / '+refineryLimit+' batches remaining</b><small>Resets at 00:00 UTC</small></div><button data-refinery-odds>View odds</button></div>'+
-  '<button class="refinery-refine" data-refine data-batch="'+state.day+':'+state.used+'" '+(!next||!canPay(cost)?'disabled':'')+'>'+(next?(canPay(cost)?'Refine':'Insufficient materials'):'Daily limit reached')+'</button></section>';
+ return '<section class="refinery-panel vice-refinery"><div class="vice-refinery-hero"><div class="vice-refinery-copy"><small>PRESTIGE MATERIALS</small><h2>Nullglass Refinery</h2><p>Convert materials into Nullglass for Prestige construction and lab upgrades.</p><span class="vice-refinery-balance">'+nullglassArt()+'<span><small>'+'Nullglass balance'+'</small><b>'+num(state.balance)+'</b></span></span></div><div class="vice-refinery-crystal" aria-hidden="true">'+nullglassArt()+'</div></div>'+
+  '<div class="vice-refinery-section"><div class="vice-refinery-section-head"><h3>Batch inputs</h3><small>'+(next?'Batch '+(state.used+1)+' of '+refineryLimit:'All batches used')+'</small></div>'+
+  '<div class="refinery-inputs">'+cost.map((amount,i)=>'<div data-material="'+i+'" data-affordable="'+(owned[i]>=amount)+'">'+hardwareArt(shows[i])+'<b>'+resources[i]+'</b><strong>'+(next?num(amount):'—')+'</strong><small data-refinery-owned="'+i+'">'+num(owned[i])+' available</small></div>').join('')+'</div></div>'+
+  '<div class="vice-refinery-section vice-refinery-queue"><div><h3>Daily batches</h3><span class="vice-refinery-batch-meter" aria-hidden="true">'+Array.from({length:refineryLimit},(_,i)=>'<i data-used="'+(i<state.used)+'"></i>').join('')+'</span><p>'+(refineryLimit-state.used)+' of '+refineryLimit+' left · Resets at 00:00 UTC</p></div><button type="button" data-refinery-odds>View odds</button></div>'+
+  '<button type="button" class="refinery-refine" data-refine data-batch="'+state.day+':'+state.used+'" '+(!next||!ready?'disabled':'')+'>'+nullglassArt()+'<span><b data-refinery-label>'+refineryButtonLabel(next,ready)+'</b><small>'+'Yields 1–5 Nullglass'+'</small></span></button>'+
+  '</section>';
 }
 function refreshRefinery(){
  const button=$('content').querySelector('[data-refine]');
  if(!button)return;
- const state=refineryState(),next=state.used<refineryLimit;
+ if(!save.prestige)return;
+ const state=refineryState(),owned=resources.map(id=>save[id]),next=state.used<refineryLimit;
  if(button.dataset.batch!==state.day+':'+state.used){render();return;}
- const ready=canPay(refineryCost(state.used));
+ const cost=refineryCost(state.used),ready=canPay(cost);
  button.disabled=!next||!ready;
- button.textContent=next?(ready?'Refine':'Insufficient materials'):'Daily limit reached';
+ const label=button.querySelector('[data-refinery-label]'),text=refineryButtonLabel(next,ready);
+ if(label&&label.textContent!==text)label.textContent=text;
+ $('content').querySelectorAll('[data-refinery-owned]').forEach(el=>{
+  const i=Number(el.dataset.refineryOwned),current=num(owned[i])+' available';
+  if(el.textContent!==current)el.textContent=current;
+  el.parentElement.dataset.affordable=String(owned[i]>=cost[i]);
+ });
 }
 function openRefineryDialog(title,body){
  const dialog=$('refineryDialog');
- dialog.innerHTML='<div class="refinery-dialog-content"><h2 id="refineryDialogTitle">'+title+'</h2>'+body+
+ dialog.innerHTML='<div class="refinery-dialog-content"><small class="vice-refinery-dialog-label">NULLGLASS REFINERY</small><h2 id="refineryDialogTitle">'+title+'</h2>'+body+
   '<form method="dialog"><button autofocus>Done</button></form></div>';
  if(!dialog.open)dialog.showModal();
 }
 function refineryAction(d){
  if(d.refineryOdds===undefined&&d.refine===undefined)return false;
  if(!save.prestige)return true;
+ const state=refineryState();
  if(d.refineryOdds!==undefined){
   openRefineryDialog('Refining odds','<ul class="refinery-odds">'+refineryOdds.map((odds,i)=>'<li>'+nullglassArt()+'<span>'+(i+1)+' Nullglass</span><b>'+odds+'%</b></li>').join('')+'</ul>');
   return true;
  }
- const state=refineryState(),cost=refineryCost(state.used);
+ const cost=refineryCost(state.used);
  if($('refineryDialog').open||d.batch!==state.day+':'+state.used||state.used>=refineryLimit||!canPay(cost))return true;
  const amount=refineryResult(Math.random()*100);
- spend(cost);state.used++;state.balance+=amount;
- openRefineryDialog('Batch refined','<div class="refinery-reveal">'+nullglassArt()+'<strong>+'+amount+'</strong><span>Nullglass</span></div><p>Balance '+num(state.balance)+'</p>');
+ spend(cost);
+ state.used++;state.balance+=amount;persist();
+ openRefineryDialog('Batch refined','<div class="refinery-reveal">'+nullglassArt()+'<strong>+'+amount+'</strong><span>Nullglass</span></div><p>'+'Balance '+num(state.balance)+'</p>');
  return true;
 }
 
@@ -14466,7 +14919,6 @@ for(const march of save.marches){
  if(!prestigeMapReady&&!march.reinforce&&(march.layer||'city')==='city'&&site&&
     (march.stops?.at(-1)?.x!==site.x||march.stops?.at(-1)?.y!==site.y))Object.assign(march,itinerary(site));
 }
-if(prestigeTest&&!existing)seedPrestigeTest();
 if(!save.classId){
  $('onboard').hidden=false;
  for(const id of ['world','nav','topHud'])$(id).inert=true;
@@ -14487,12 +14939,6 @@ $('premiumHud').onclick=()=>{
  if(ready.length){premiumPage='earn';premiumTier=ready[0].min;switchScreen('premium');}
  else openMainTab('premium');
 };
-const hqSkinLink=new URL(location.href);
-if(hqSkinLink.searchParams.get('hq-skin')==='cyberverse'){
- save.hqSkin='cyberverse';
- hqSkinLink.searchParams.delete('hq-skin');
- history.replaceState(history.state,'',hqSkinLink);
-}
 function vaultSnapshot(){
  let capacity=squadLimit(),ready=0,virusPower=0;
  for(const virus of bots.filter(virusUnlocked).sort((a,b)=>virusFieldStat(b,'power')-virusFieldStat(a,'power'))){
@@ -14534,11 +14980,13 @@ else if(Date.now()-previousStamp>120000&&facilities.some(f=>production(f)>0))not
 allianceCommand.migrateTerritory(Date.now());persist();resize();frameMapHome();
 const initialCamera=allianceWorld.state().cameras.city;
 if(initialCamera){Object.assign(view,{x:initialCamera.x,y:initialCamera.y,z:initialCamera.z});selected=initialCamera.selected?siteById(initialCamera.selected):null;homeFraming=false;constrainView();}
-updateMapStatus();if((prestigeTest&&!existing)||save.prestigeArrival){delete save.prestigeArrival;persist();openMainTab('hideout');}if(save.classId)$('gameNavigation').hidden=screen==='map';resize();maybeShowScanBrief();sync();
+updateMapStatus();if(save.prestigeArrival){delete save.prestigeArrival;persist();openMainTab('hideout');}if(save.classId)$('gameNavigation').hidden=screen==='map'||screen==='yard';resize();maybeShowScanBrief();sync();
 setInterval(sync,250);
 setInterval(persist,4000);
 addEventListener('pagehide',()=>{progressTo(Date.now());persist();});
 requestAnimationFrame(renderMap);
 </script>
+<script src="vice-events-redesign.js?v=vice-live-bd68345"></script>
+<script src="vice-building-headers.js?v=5"></script>
 </body>
 </html>

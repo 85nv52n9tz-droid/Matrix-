@@ -1,0 +1,7 @@
+#deck[data-section="operator"] #content {--op-line:#7160a1;--op-card:#14182d;--op-cut:10px;--op-angular:polygon(var(--op-cut) 0,100% 0,100% calc(100% - var(--op-cut)),calc(100% - var(--op-cut)) 100%,0 100%,0 var(--op-cut));font-family:ViceEventCopy,system-ui;color:#eef1fa}
+#deck[data-section="operator"] #content :is(.segmented,.profile-stats) {gap:6px}
+#deck[data-section="operator"] #content .segmented button{border-radius:0;clip-path:var(--op-angular);border:1px solid #565075;padding:6px 9px;min-height:44px;background:#14182d;color:#e2eaf6;font-family:ViceEventCopy,system-ui}
+#deck[data-section="operator"] #content .segmented button[aria-pressed="true"]{border-color:#7af5ff;background:linear-gradient(100deg,#19445b,#26254c);color:#c1fbff}
+#deck[data-section="operator"] #content :is(.stat-cell,.gear-stash-row,.card:not(.rig-inspector)){border-color:var(--op-line);border-radius:0;background:linear-gradient(120deg,#1a1a34,var(--op-card));clip-path:var(--op-angular)}
+#deck[data-section="operator"] #content :is(.va-hero h2,.va-card h3){font-family:ViceEventDisplay,'Russo One',system-ui;font-weight:400}
+#deck[data-section="operator"] #content :is(.va-kicker,.va-status){font-family:ViceEventMeta,monospace}

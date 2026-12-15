@@ -1,0 +1,35 @@
+#topHud #hudProfile[data-vice-avatar]{position:relative}
+body #topHud .area-identity #hudProfile[data-vice-avatar] img{opacity:0}
+body #topHud .area-identity #hudProfile[data-vice-avatar]::before{content:"";aspect-ratio:1;display:block;background:var(--va-avatar-image) center / cover no-repeat;position:absolute;inset:50% auto auto 50%;width:var(--vice-profile-art,38px);z-index:0;transform:translate(-50%,-50%);pointer-events:none;border-radius:0;border:1px solid #89dafd9e;clip-path:polygon(5px 0,100% 0,100% calc(100% - 5px),calc(100% - 5px) 100%,0 100%,0 5px)}
+#deck #content .va-hero.va-single-card{display:grid;grid-template-columns:minmax(0,1fr);align-content:end;align-items:end;gap:0}
+#deck #content .va-single-card .va-identity-left{max-width:65%}
+#deck #content .va-single-card .va-profile-actions{display:flex;align-items:center;gap:2px;min-width:0;max-width:none;z-index:1}
+#deck #content .va-single-card .va-profile-actions .va-cta{margin-top:0}
+#deck #content .va-single-card .va-inline-pins{align-self:center;align-items:center;margin:0 0 0 auto;padding:0}
+#deck #content .va-inline-pin-medals{display:flex;align-items:center;gap:2px}
+body #topHud :is(#hudAvatar,#hudFormations,#hudSettings){display:none}
+body #topHud[data-section=operator] .area-identity{flex:0 1 auto}
+body #topHud[data-section=operator] .hud{width:auto;flex:1 1 auto;grid-template-columns:44px 44px minmax(44px,1fr) repeat(3,var(--vice-hud-action-hit))}
+body #topHud[data-section=operator] .hud > [data-hud-resource]{display:none}
+body #topHud[data-section=operator] :is(#hudAvatar,#hudFormations,#hudSettings){display:grid;place-items:center;justify-self:start;width:44px;height:44px;min-height:44px;margin:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;clip-path:none}
+body #topHud :is(#hudAvatar,#hudFormations,#hudSettings) svg{width:28px;height:28px;filter:drop-shadow(0 0 5px #8b63ed8c)}
+body #topHud :is(#hudAvatar,#hudFormations,#hudSettings):focus-visible{outline:2px solid #9afaff;outline-offset:-2px}
+@media(max-width:360px){#deck #content .va-single-card .va-inline-pins .va-medal{width:24px;height:24px}}
+#viceAvatarDialog{box-sizing:border-box;width:min(96vw,430px);max-height:min(88dvh,650px);padding:0;border:1px solid #8b6ac9;border-radius:11px;background:#13182d;color:#eff1ff;overflow:hidden}
+#viceAvatarDialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+#viceAvatarDialog::backdrop{background:#070916c9}
+#viceAvatarDialog .va-avatar-head{height:auto;display:flex;justify-content:space-between;align-items:center;gap:.4rem;padding:.65rem .8rem;background:linear-gradient(105deg,#2d2051,#13182d 77%);border-bottom:1px solid #6a528a}
+#viceAvatarDialog .va-avatar-head small{color:#d3abff;font-size:.65rem;font-weight:800;letter-spacing:.14em}
+#viceAvatarDialog .va-avatar-head h2{margin:0;font-size:1.25rem}
+#viceAvatarDialog .va-avatar-head button{min-height:44px;min-width:44px;font-size:1.2rem}
+#viceAvatarDialog .va-avatar-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-content:start;gap:5px;padding:.65rem;overflow:auto}
+#viceAvatarDialog .va-avatar-choice{display:grid;place-items:center;gap:3px;min-width:0;min-height:54px;height:auto;padding:2px 1px;color:#e4dfff;background:#1b2240;border:1px solid #665685;border-radius:5px;font-size:clamp(8px,2.35vw,11px);line-height:1.1}
+#viceAvatarDialog .va-avatar-choice[aria-pressed=true]{border-color:#6ef0ff;box-shadow:inset 0 0 0 1px #6ef0ff;background:#18465b}
+#viceAvatarDialog .va-avatar-thumb{display:block;width:clamp(38px,10.8vw,46px);height:auto;aspect-ratio:1;object-fit:cover;border:1px solid #a998d88c;border-radius:4px;pointer-events:none}
+#viceAvatarDialog .va-avatar-actions{display:flex;justify-content:flex-end;gap:.4rem;padding:.65rem .8rem;border-top:1px solid #55476f;background:#161d35}
+#viceAvatarDialog .va-avatar-actions button{min-height:44px}
+#viceAvatarDialog [data-vice-avatar-save]{background:#3cdcf3;color:#091828;border-color:#3cdcf3;font-weight:800}
+
+#deck #content .vice-formation-back{min-height:44px;padding:4px 9px;border:1px solid #9a7ad0;border-radius:8px 2px 8px 2px;background:linear-gradient(120deg,#352451,#171d37);color:#f0e7ff}
+
+@media(max-width:360px){body #topHud[data-section=operator] .area-title{font-size:10px}}

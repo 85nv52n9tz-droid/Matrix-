@@ -1,0 +1,80 @@
+/* Shared mobile layout for all nine virus tier portraits. */
+#deck #content .virus-training-room .virus-dossier .virus-tier-stage[data-vice-hero] {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: auto;
+  min-height: clamp(158px, 48vw, 220px);
+  background-color: #0a0e22;
+  background-image: radial-gradient(ellipse at 77% 52%,var(--bot-glow),transparent 72%),var(--virus-lab-art,none);
+  background-position: center,var(--virus-lab-pos,right center);
+  background-size: cover,var(--virus-lab-size,cover);
+  background-repeat: no-repeat;
+}
+#deck #content .virus-tier-stage[data-vice-hero] > .vice-bld-copy {
+  width: 62%;
+  min-height: inherit;
+  padding: 13px 0 13px 12px;
+  margin: 0;
+  gap: 5px;
+  align-items: flex-start;
+  text-align: left;
+}
+#deck #content .virus-tier-stage[data-vice-hero] .vice-bld-title {
+  text-align: left;
+  text-wrap: wrap;
+  overflow-wrap: anywhere;
+  font-size: clamp(20px,5.6vw,34px);
+}
+#deck #content .virus-tier-stage[data-vice-hero]::after {
+  background: linear-gradient(90deg,#090c20 0%,rgba(9,12,32,.9) 32%,rgba(9,12,32,.27) 63%,transparent 82%);
+}
+#deck #content .virus-tier-stage[data-vice-hero] > .bot-portrait {
+  inset: 3px 0 3px auto;
+  width: 56%;
+  max-width: none;
+}
+#deck #content .virus-tier-stage[data-vice-hero] > .bot-portrait img {
+  width: 100%;
+  height: 100%;
+  object-position: center;
+  scale: var(--virus-art-scale, 1.15);
+}
+#deck #content .virus-tier-stage[data-vice-hero][data-model="0"][data-tier="1"] {--virus-art-scale:1.2}
+#deck #content .virus-tier-stage[data-vice-hero][data-model="1"][data-tier="1"],
+#deck #content .virus-tier-stage[data-vice-hero][data-model="1"][data-tier="2"] {--virus-art-scale:1.23}
+#deck #content .virus-tier-stage[data-vice-hero] .vice-bld-action {
+  white-space: normal;
+  text-align: left;
+}
+
+/* Width belongs to the panel, not to the longest action text for a tier. */
+#deck #content .virus-training-room {
+  width:100%;
+  max-width:720px;
+  min-width:0;
+  justify-self:stretch;
+  align-self:stretch;
+  margin:0 auto;
+}
+#deck #content .virus-training-room > :is(.virus-dossier,.virus-campus) {
+  width:100%;
+  min-width:0;
+  box-sizing:border-box;
+}
+#deck #content .virus-training-room .virus-tier-stage[data-vice-hero] {
+  --virus-cut:12px;
+  border-radius:0;
+  border-color:var(--virus-ink,#70dfee);
+  clip-path:polygon(var(--virus-cut) 0,100% 0,100% calc(100% - var(--virus-cut)),calc(100% - var(--virus-cut)) 100%,0 100%,0 var(--virus-cut));
+}
+#deck #content .virus-training-room .virus-dossier {border-radius:0;background:#101b2e}
+#deck #content .virus-tier-stage[data-vice-hero] > .vice-bld-copy {padding-left:clamp(11px,3.3vw,19px);width:min(66%,350px)}
+#deck #content .virus-tier-stage[data-vice-hero] .vice-bld-title {font-family:ViceEventDisplay,'Russo One',sans-serif;font-weight:400;letter-spacing:-.02em}
+#deck #content .virus-tier-stage[data-vice-hero] .vice-bld-role {font-family:ViceEventMeta,monospace;text-transform:uppercase;color:var(--virus-ink,#d8bcff);letter-spacing:.065em}
+#deck #content .virus-tier-stage[data-vice-hero] .vice-bld-action {border-radius:0;clip-path:polygon(7px 0,100% 0,100% calc(100% - 7px),calc(100% - 7px) 100%,0 100%,0 7px);line-height:1.25;min-height:44px}
+#deck #content .virus-tier-stage[data-vice-hero] .vice-bld-action:disabled{opacity:1;background:#293044;border-color:#6a7187;color:#e2e5ee}
+#deck #content .virus-training-room .virus-tier-stage[data-vice-hero]{place-items:start;justify-items:start;align-content:start}
+#deck #content .virus-tier-stage[data-vice-hero]>.vice-bld-copy{justify-self:start;align-self:start;margin-inline:0 auto}
+#deck #content .virus-tier-stage[data-vice-hero] .vice-bld-action{white-space:nowrap;font-size:13px;padding-inline:11px;max-width:100%}
+#deck #content .virus-tier-stage[data-vice-hero] .vice-lab-cost{font-size:10px;line-height:1.25;color:#d9e4f6;max-width:100%;overflow-wrap:anywhere}

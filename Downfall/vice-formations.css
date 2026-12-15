@@ -1,0 +1,34 @@
+#deck #content .vice-formation{width:min(100%,700px);min-width:0;margin:0 auto;gap:7px;color:#eef1ff}
+#deck #content .vice-formation .formation-banner{box-sizing:border-box;position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) minmax(96px,41%);min-height:102px;gap:2px;padding:9px 8px 9px 10px;overflow:hidden;border-radius:12px 2px 12px 2px;border:1px solid #9275c5;background:linear-gradient(100deg,#10132afc,#161434b8 64%,#30234f74),url("assets/vice-redesign/signal.webp") center 58% / cover no-repeat,#151a32}
+#deck #content .vice-formation .formation-banner small{display:block;color:#d0adff;font:700 9px/1.1 ViceEventMeta,monospace;letter-spacing:.09em}
+#deck #content .vice-formation .formation-banner h2{margin:3px 0;color:#f5efff;font:400 clamp(16px,5.2vw,29px)/1.09 ViceEventDisplay,system-ui}
+#deck #content .vice-formation .formation-banner p{margin:2px 0;color:#dae3fb;font-size:11px;line-height:1.2}
+#deck #content .vice-formation-squad-art{height:85px;display:grid;place-items:center;grid-template-columns:repeat(3,minmax(0,1fr));isolation:isolate;pointer-events:none}
+#deck #content .vice-formation-squad-art img{width:146%;max-width:none;height:100%;object-fit:contain;filter:drop-shadow(0 0 6px #856bffa0)}
+#deck #content .vice-formation-squad-art img:nth-child(2){z-index:1;scale:1.12}
+#deck #content .vice-formation .formation-slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+#deck #content .vice-formation .formation-slots button{min-width:0;min-height:44px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border:1px solid #665591;border-radius:8px 2px 8px 2px;background:linear-gradient(135deg,#2b224b,#171d36);color:#ece3ff}
+#deck #content .vice-formation .formation-slots button[aria-pressed=true]{border-color:#c39dff;box-shadow:inset 0 -2px #af82ef}
+#deck #content .vice-formation .formation-name{grid-template-columns:minmax(0,1fr);font:700 10px/1.1 ViceEventMeta,monospace;text-transform:uppercase;color:#d3c0f8}
+#deck #content .vice-formation #formationName{box-sizing:border-box;width:100%;min-width:0;min-height:44px;font:500 16px/1.2 system-ui;text-transform:none;border:1px solid #7664a1;border-radius:7px 2px;background:#141d36;color:#f4efff}
+#deck #content .vice-formation .vice-formation-unit{display:grid;grid-template-columns:clamp(42px,15vw,69px) minmax(0,1fr);align-items:center;gap:7px;min-width:0;padding:5px;border:1px solid color-mix(in srgb,var(--formation-ink) 47%,#394667);border-radius:8px 2px 8px 2px;background:linear-gradient(140deg,color-mix(in srgb,var(--formation-ink) 13%,#1e2542),#111a30 80%)}
+#deck #content .vice-formation .vice-formation-virus{width:100%;aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 2px 5px #02050d)}
+#deck #content .vice-formation-unit-body{display:grid;gap:3px;min-width:0}
+#deck #content .vice-formation-unit-label{display:flex;flex-wrap:wrap;justify-content:space-between;gap:3px 5px;align-items:baseline}
+#deck #content .vice-formation-unit-label b{font:400 clamp(10px,3.2vw,14px)/1.1 ViceEventDisplay,system-ui;color:#f1f4ff}
+#deck #content .vice-formation-counts{display:grid;grid-template-columns:minmax(37px,1fr) repeat(3,minmax(36px,auto));gap:4px;align-items:stretch}
+#deck #content .vice-formation-counts :is(input,button){box-sizing:border-box;width:100%;min-width:0;min-height:44px;padding:2px 4px;border:1px solid #675d92;border-radius:6px 2px;background:#181f3b;color:#e9e7ff}
+#deck #content .vice-formation-counts input{font:650 16px/1 system-ui}
+#deck #content .vice-formation-counts button{font:700 11px/1 system-ui}
+#deck #content .vice-formation-counts [data-formation-quick=max]{background:linear-gradient(125deg,#493269,#251e43);border-color:#9d7dc4}
+#deck #content .vice-formation-counts button:disabled{opacity:.64;border-style:dashed;background:#20263e}
+#deck #content .vice-formation .formation-total{margin:0;color:#ded2fc;font:700 11px/1.1 ViceEventMeta,monospace}
+#deck #content .vice-formation .actions button{min-height:44px;border:1px solid #9d80cf;border-radius:9px 2px 9px 2px;background:linear-gradient(120deg,#443163,#222140);color:#f3eaff}
+#deck #content .vice-formation input:focus-visible,#deck #content .vice-formation button:focus-visible{outline:2px solid #e9dfff;outline-offset:1px}
+
+#deck #content .vice-formation{gap:5px}
+#deck #content .vice-formation .formation-slots button{min-height:36px;padding:2px 4px}
+#deck #content .vice-formation-unit-label{justify-content:flex-start}
+#deck #content .vice-formation-save-dock{position:sticky;bottom:0;z-index:4;display:grid;grid-template-columns:minmax(61px,.45fr) minmax(0,1fr);align-items:center;gap:6px;padding:4px 5px;background:#121a30f8;border:1px solid #675689;border-radius:8px 2px 8px 2px;box-shadow:0 -3px 10px #080b1e59}
+#deck #content .vice-formation-save-dock .actions{display:flex;flex-wrap:nowrap;gap:4px;margin:0;min-width:0}
+#deck #content .vice-formation-save-dock .actions button{flex:1 1 90px;min-width:0;padding-inline:4px;font-size:11px;line-height:1.1}

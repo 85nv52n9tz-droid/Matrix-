@@ -1,0 +1,113 @@
+/* Match Events without changing the bar, icons or destinations. */
+#navSubmenu:is([data-group=hq],[data-group=command]){
+  --popup-violet:#b789ff;
+  --popup-cyan:#87ebff;
+  --popup-cut:12px;
+  --popup-key:var(--popup-violet);
+  position:fixed;
+  padding:0 10px 10px;
+  border:1px solid #7863ab;
+  border-radius:0;
+  background:linear-gradient(155deg,#171432 0%,#10162b 48%,#0b1021 100%);
+  box-shadow:inset 0 1px 0 #cfafff26;
+  clip-path:polygon(var(--popup-cut) 0,100% 0,100% calc(100% - var(--popup-cut)),calc(100% - var(--popup-cut)) 100%,0 100%,0 var(--popup-cut));
+}
+#navSubmenu[data-group=command]{--popup-key:var(--popup-cyan)}
+#navSubmenu:is([data-group=hq],[data-group=command]) .nav-menu-head{
+  min-height:51px;
+  margin:0 -10px 7px;
+  padding:4px 10px;
+  grid-template-columns:42px minmax(0,1fr);
+  gap:9px;
+  border-bottom:1px solid #8c68bf;
+  background:linear-gradient(100deg,#1f1a3d,#201437 58%,#111a33);
+}
+#navSubmenu:is([data-group=hq],[data-group=command]) .nav-menu-head::before{
+  background:radial-gradient(ellipse at 1% 50%,color-mix(in srgb,var(--popup-key) 34%,transparent),transparent 52%),repeating-linear-gradient(125deg,transparent 0 15px,#d5b3ff15 16px,transparent 17px 30px);
+}
+#navSubmenu:is([data-group=hq],[data-group=command]) .nav-menu-head::after{display:none}
+#navSubmenu:is([data-group=hq],[data-group=command]) .nav-menu-emblem{width:42px;height:38px}
+#navSubmenu:is([data-group=hq],[data-group=command]) .nav-menu-head h2{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-family:ViceEventDisplay,system-ui,sans-serif;
+  font-size:clamp(18px,5.2vw,24px);
+  font-weight:400;
+  letter-spacing:.015em;
+  line-height:1.15;
+  color:#f4f0ff;
+}
+#navSubmenu:is([data-group=hq],[data-group=command]) .nav-menu-head h2::before{
+  content:"";
+  display:block;
+  flex:0 0 9px;
+  height:9px;
+  background:var(--popup-key);
+  transform:skew(-28deg);
+}
+#navSubmenu:is([data-group=hq],[data-group=command]) section h3{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin:6px 0 5px;
+  font:400 11px/1.2 ViceEventMeta,monospace;
+  letter-spacing:.09em;
+  color:#d6ccef;
+}
+#navSubmenu:is([data-group=hq],[data-group=command]) section h3::after{
+  content:"";
+  flex:1;
+  height:1px;
+  background:linear-gradient(90deg,#78639f,#4c5484 50%,transparent);
+}
+#navSubmenu:is([data-group=hq],[data-group=command]) .nav-shortcuts{gap:5px}
+#navSubmenu:is([data-group=hq],[data-group=command]) .nav-shortcuts button{
+  --tile-cut:7px;
+  grid-template-rows:48px auto;
+  height:auto;
+  min-height:69px;
+  gap:1px;
+  padding:2px;
+  border:1px solid #5b577f;
+  border-radius:0;
+  background:radial-gradient(ellipse at 50% 5%,#28254c,transparent 80%),linear-gradient(145deg,#151b33,#101629);
+  color:#f1eeff;
+  box-shadow:inset 0 1px #c8b5ff18;
+  clip-path:polygon(var(--tile-cut) 0,100% 0,100% calc(100% - var(--tile-cut)),calc(100% - var(--tile-cut)) 100%,0 100%,0 var(--tile-cut));
+}
+#navSubmenu:is([data-group=hq],[data-group=command]) .nav-shortcuts button::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  --diagonal:linear-gradient(135deg,transparent 44%,#7887ad 46%,#7887ad 55%,transparent 57%);
+  background:var(--diagonal) top left/var(--tile-cut) var(--tile-cut) no-repeat,var(--diagonal) bottom right/var(--tile-cut) var(--tile-cut) no-repeat;
+}
+#navSubmenu:is([data-group=hq],[data-group=command]) .nav-shortcuts button span{
+  max-width:100%;
+  font:650 clamp(11px,3.35vw,13px)/1.18 ViceEventCopy,system-ui,sans-serif;
+  letter-spacing:0;
+  white-space:normal;
+  overflow-wrap:anywhere;
+}
+#navSubmenu:is([data-group=hq],[data-group=command]) .nav-shortcuts button:is(:focus-visible,:active){
+  border-color:var(--popup-key);
+  outline:2px solid var(--popup-key);
+  outline-offset:-3px;
+  background:#23314c;
+}
+@media (hover:hover){
+  #navSubmenu:is([data-group=hq],[data-group=command]) .nav-shortcuts button:hover{
+    border-color:var(--popup-key);
+    background:#232c46;
+  }
+}
+@media (max-width:360px){
+  #navSubmenu:is([data-group=hq],[data-group=command]){padding-inline:8px}
+  #navSubmenu:is([data-group=hq],[data-group=command]) .nav-menu-head{margin-inline:-8px}
+  #navSubmenu:is([data-group=hq],[data-group=command]) .nav-shortcuts{gap:4px}
+}
+@media (prefers-reduced-motion:reduce){
+  #navSubmenu:is([data-group=hq],[data-group=command]){animation:none}
+}

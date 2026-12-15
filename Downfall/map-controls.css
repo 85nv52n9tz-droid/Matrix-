@@ -20,3 +20,31 @@
   pointer-events:none;
   filter:drop-shadow(0 1px 2px #000) drop-shadow(0 0 3px #000);
 }
+
+/* Slimmer right-hand controls, with the original touch area retained. */
+#world .map-tools > button:not([hidden]) {
+  position:relative;
+  transform:scale(.86);
+  transform-origin:right center;
+  overflow:visible;
+  clip-path:none;
+}
+#world .map-tools > button:not([hidden])::after {
+  content:"";
+  position:absolute;
+  inset:-4px;
+  background:transparent;
+}
+
+#gameSettingsDialog{width:min(400px,calc(100% - 22px));max-width:none;padding:0;background:#131c32;color:#f0f6ff;border:1px solid #7162a1;border-radius:5px 16px 5px 5px}
+#gameSettingsDialog::backdrop{background:#050812bc}
+.vice-map-settings{padding:13px;margin:0}
+.vice-map-settings header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 9px;border:1px solid #555478;background:linear-gradient(110deg,#282146,#153148);border-radius:3px 12px 3px 3px}
+.vice-map-settings header h2{margin:2px 0 0;font:800 24px/1.12 ViceEventDisplay,system-ui}
+.vice-map-settings header small{font:700 10px ViceEventMeta,system-ui;letter-spacing:.1em;color:#c8b5ff}
+.vice-map-settings header button{min-width:40px;min-height:40px;font-size:21px}
+.vice-map-settings h3{font:800 14px ViceEventDisplay,system-ui;margin:13px 0 6px;color:#b4ecff}
+.vice-map-setting{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;border:1px solid #445371;padding:8px;background:#182841}
+.vice-map-setting p{font-size:12px;color:#c4d4ec;line-height:1.4;margin:3px 0 0}
+#meridianMotion{min-width:57px;min-height:42px;border-color:#677b97;background:#263247;color:#e1eafa}
+#meridianMotion[aria-checked=true]{border-color:#7ed9eb;background:#184762;color:#cef8ff}

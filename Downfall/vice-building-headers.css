@@ -1,0 +1,55 @@
+#content [data-vice-hero]{position:relative;isolation:isolate;min-height:clamp(186px,51vw,250px);border:1px solid #8662c8;border-radius:12px;overflow:hidden;background-color:#141326;text-align:left}
+#content [data-vice-hero]::after{content:"";position:absolute;z-index:2;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(8,7,24,.96),rgba(10,8,28,.86) 40%,transparent 85%)}
+#content .vice-bld-copy{position:relative;z-index:3;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-height:inherit;gap:6px;padding:17px 13px;width:72%;box-sizing:border-box;pointer-events:none}
+#content .vice-bld-role{font-size:10px;color:#d8bcff;font-weight:800;letter-spacing:.12em}
+#content .vice-bld-title{font-size:clamp(23px,6vw,37px);line-height:1.02;color:#f6f4ff;margin:0;max-width:100%;text-wrap:balance}
+#content .vice-bld-status,#content .vice-bld-detail{font-size:11px;color:#e2d6f8}
+#content .vice-bld-status{padding:4px 7px;background:#241b3e;border-left:2px solid #b47aff}
+#content .vice-bld-action{pointer-events:auto;margin-top:4px;min-height:44px;max-width:100%;background:#18e1f9;color:#081521;border-color:#18e1f9;font-weight:800}
+#content .vice-bld-action:disabled{opacity:.65}
+#content .vice-bld-old-title{display:none}
+#content [data-vice-hero]>.stage-tools,#content [data-vice-hero]>.solo-room-timer{z-index:4}
+#content .solo-room-art[data-vice-hero]>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right center}
+#content [data-vice-hero]>.building-portrait,#content [data-vice-hero]>.bot-portrait{position:absolute;left:32%;width:68%;right:0;top:0;bottom:0;transform:none}
+#content [data-vice-hero]>.building-portrait :is(img,video),#content [data-vice-hero]>.bot-portrait img{width:100%;height:100%;object-fit:contain;object-position:center right}
+
+/* Full-bleed facility scenes with tier and controls still rendered by the game. */
+#deck #content .hq-facility-detail [data-vice-facility]{--cut:13px;position:relative;display:block;flex:none;width:100%;height:auto;min-height:clamp(220px,61vw,310px);max-height:none;margin:0;border-radius:0;border-color:var(--vice-fac-accent);padding:0;clip-path:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut));background-color:#0d1128;background-image:var(--vice-fac-art);background-size:200% 200%;background-position:var(--vice-fac-pos);background-repeat:no-repeat}
+#deck #content .hq-facility-detail [data-vice-facility]::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(135deg,transparent calc(50% - .6px),var(--vice-fac-accent) calc(50% - .6px),var(--vice-fac-accent) calc(50% + .6px),transparent calc(50% + .6px)) top left/var(--cut) var(--cut) no-repeat,linear-gradient(135deg,transparent calc(50% - .6px),var(--vice-fac-accent) calc(50% - .6px),var(--vice-fac-accent) calc(50% + .6px),transparent calc(50% + .6px)) bottom right/var(--cut) var(--cut) no-repeat}
+#deck #content .hq-facility-detail [data-vice-facility]::after{background:linear-gradient(90deg,#060a1aeb 0%,#090a1dcc 31%,#0b0f216e 59%,#09112303 98%);z-index:1}
+#deck #content [data-vice-facility]>.building-portrait,#deck #content [data-vice-facility]>img{visibility:hidden}
+#deck #content [data-vice-facility] .vice-bld-copy{min-height:inherit;width:100%;max-width:390px;padding:20px 18px;gap:8px}
+#deck #content [data-vice-facility] .vice-bld-title{font-family:ViceEventDisplay,'Russo One',sans-serif;font-size:clamp(25px,7vw,46px);font-weight:400;line-height:1.02;letter-spacing:-.02em;max-width:min(66vw,360px);text-wrap:balance}
+#deck #content [data-vice-facility] .vice-bld-role{font-family:ViceEventMeta,monospace;font-size:clamp(9px,2.6vw,12px);font-weight:400;text-transform:uppercase;color:var(--vice-fac-accent)}
+#deck #content [data-vice-facility] .vice-bld-status{color:var(--vice-fac-accent);border-color:var(--vice-fac-accent);background:#11132be0;font-size:13px;padding:5px 8px}
+#deck #content [data-vice-facility] .vice-bld-action{height:auto;padding:8px 12px;min-height:44px;border-radius:0;clip-path:polygon(7px 0,100% 0,100% calc(100% - 7px),calc(100% - 7px) 100%,0 100%,0 7px);text-align:left}
+#deck #content [data-vice-facility] .vice-bld-action:disabled{opacity:1;color:#eadabf;background:#2b2333;border-color:#a18262}
+#deck #content [data-vice-facility] .vice-bld-action:not(:disabled){background:linear-gradient(90deg,#90f7ff,#34ddec);color:#091624}
+#deck #content .hq-facility-detail.solo-room{min-height:0}
+#deck #content [data-vice-facility]{place-items:start;justify-items:start}
+#deck #content [data-vice-facility]>.vice-bld-copy{justify-self:start;align-self:start;margin-inline:0 auto}
+#deck #content [data-vice-facility] .vice-bld-summary{margin:0;max-width:min(66vw,300px);font-family:ViceEventCopy,system-ui,sans-serif;color:#deebff;font-size:clamp(11px,3vw,14px);line-height:1.3}
+#deck #content [data-vice-facility] .vice-bld-secondary{display:flex;flex-wrap:wrap;gap:6px;max-width:100%;pointer-events:auto}
+#deck #content [data-vice-facility] .vice-bld-secondary button{min-height:44px;background:#101c35ed;border:1px solid var(--vice-fac-accent);border-radius:0;color:#e5f0ff;clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px)}
+/* Keep production controls on the hero; keep HQ requirements separate. */
+#deck #content [data-vice-facility] .vice-bld-crew{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 8px;width:fit-content;max-width:100%;margin:1px 0 0;padding:3px 5px 3px 9px;border:1px solid color-mix(in srgb,var(--vice-fac-accent) 65%,#354865);border-left:3px solid var(--vice-fac-accent);border-radius:0;background:#0a162cee;color:#e4efff;font:600 clamp(11px,2.9vw,13px)/1.2 ViceEventCopy,system-ui;pointer-events:auto}
+#deck #content [data-vice-facility] .vice-bld-crew>span:has(button){display:flex;gap:5px}
+#deck #content [data-vice-facility] .vice-bld-crew [data-crew]{width:44px;min-width:44px;min-height:44px;padding:4px;line-height:1;border-radius:0;border:1px solid var(--vice-fac-accent);background:#172e48;color:var(--vice-fac-accent);font-size:18px;font-weight:700}
+#deck #content [data-vice-facility] .vice-bld-crew [data-crew]:disabled{opacity:.52}
+#deck #content .vice-bld-req{--req-edge:#c696ed;display:block;border:1px solid var(--req-edge);border-radius:0;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);background:linear-gradient(108deg,#14172c,#1c1936);padding:0;margin:8px 0;color:#e3eafa}
+#deck #content .vice-bld-req>summary{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:12px;margin:0;min-height:44px;font-family:ViceEventDisplay,system-ui;font-size:clamp(14px,4vw,18px);font-weight:400;cursor:pointer}
+#deck #content .vice-bld-req>summary::after{content:'+';color:#e2c6ff}
+#deck #content .vice-bld-req[open]>summary::after{content:'−'}
+#deck #content .vice-bld-req>summary small{margin-left:auto;color:#d8b8f5;font:400 11px ViceEventMeta,monospace}
+#deck #content .vice-bld-req>ul,#deck #content .vice-bld-req .required-buildings{display:grid;grid-template-columns:1fr;gap:7px;padding:0 9px 9px;margin:0;list-style:none}
+#deck #content .vice-bld-req-row{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:2px 8px;border:1px solid color-mix(in srgb,var(--req-ink) 44%,#303d56);border-left:3px solid var(--req-ink);border-radius:0;background:color-mix(in srgb,var(--req-ink) 9%,#101a30);color:#e9efff;min-width:0}
+#deck #content .vice-bld-req-row button,#deck #content button.vice-bld-req-row b{color:var(--req-ink)}
+#deck #content .vice-bld-req-row button{background:transparent;border:0;box-shadow:none;min-height:40px;text-align:left;padding:0 3px;margin:0;white-space:normal}
+#deck #content .vice-bld-req-row>b{font:400 11px ViceEventMeta,monospace;text-align:right;color:#f2f4ff}
+#deck #content .hq-prereqs.vice-bld-req>b,#deck #content .hq-prereqs.vice-bld-req>small{display:block;margin:8px 10px}
+#deck #content .solo-room-requirements li.vice-bld-req-row{display:block;padding:0}
+#deck #content .solo-room-requirements li.vice-bld-req-row>button{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;max-width:none;min-height:44px;padding:5px 8px;text-align:left;cursor:pointer}
+#deck #content .solo-room-requirements li.vice-bld-req-row>button>b{font:400 11px ViceEventMeta,monospace;text-align:right;color:#f2f4ff;flex:none}
+#deck #content .solo-room-requirements li.vice-bld-req-row>button:focus-visible{outline:2px solid var(--req-ink);outline-offset:-3px}
+#deck #content .solo-room-requirements li.vice-bld-req-row{border:0;background:none}
+#deck #content .solo-room-requirements li.vice-bld-req-row>button{border:1px solid color-mix(in srgb,var(--req-ink) 44%,#303d56);border-left:3px solid var(--req-ink);border-radius:0;background:color-mix(in srgb,var(--req-ink) 9%,#101a30)}

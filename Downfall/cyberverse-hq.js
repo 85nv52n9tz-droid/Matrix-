@@ -23,8 +23,8 @@ cyberverseSilhouette.lineTo(109, 554);
 cyberverseSilhouette.closePath();
 
 
-// Visible with reduced motion at a slower pace. The HQ sprite stays anchored.
-function hqOrbitTime(seconds){return seconds*(reducedEffects.matches?1.42:2.7);}
+// A readable fixed presentation for reduced-motion; normal mode keeps the pose anchored.
+function hqOrbitTime(seconds){return reducedEffects.matches?.75:seconds*2.7;}
 
 const hqOrbits={
  standard:{count:14,rx:425,ry:126,tilt:48,rate:.84,width:13,gap:.20,lamp:'bar',metal:'#bd8f55',rail:1},
@@ -80,11 +80,11 @@ function drawCyberverseRing(g,seconds,front,highlight,ink,orbit,sprite){
  g.closePath();g.clip();
  const rim=orbit.width*2.45;
  const trace=(offset,reverse=false)=>{
-  for(let i=0;i<=96;i++){
-   const angle=(reverse?96-i:i)*Math.PI/48;
-   const [x,y]=cyberverseOrbitPoint(angle,orbit,offset);
-   if(i)g.lineTo(x,y);else g.moveTo(x,y);
-  }
+  const rx=orbit.rx+offset,ry=orbit.ry+offset*.27;
+  g.save();g.transform(1,orbit.tilt/rx,0,1,450,337);
+  g.moveTo(rx,0);
+  g.ellipse(0,0,rx,ry,0,0,reverse?-Math.PI*2:Math.PI*2,reverse);
+  g.restore();
  };
  g.beginPath();trace(rim);g.closePath();trace(-rim,true);g.closePath();
  const metal=g.createLinearGradient(0,145,0,525);
@@ -100,8 +100,6 @@ function drawCyberverseRing(g,seconds,front,highlight,ink,orbit,sprite){
  }
  for(let i=0;i<orbit.count;i++){
   const angle=leader+i*step,end=angle+step*(1-orbit.gap);
-  const midpoint=(angle+end)/2;
-  if(front?Math.sin(midpoint)<-.55:Math.sin(midpoint)>.55)continue;
   const [x,y]=cyberverseOrbitPoint(angle,orbit),[u,v]=cyberverseOrbitPoint(end,orbit);
   const length=Math.hypot(u-x,v-y),w=orbit.width;
   g.save();g.translate(x,y);g.rotate(Math.atan2(v-y,u-x));
@@ -115,8 +113,12 @@ function drawCyberverseRing(g,seconds,front,highlight,ink,orbit,sprite){
   }else{
    const plate=g.createLinearGradient(0,-w,0,w);
    plate.addColorStop(0,orbit.metal);plate.addColorStop(.48,'#211d32');plate.addColorStop(1,orbit.metal);
-   g.beginPath();g.moveTo(0,-w*.72);g.lineTo(length*.87,-w);g.lineTo(length,0);
-   g.lineTo(length*.88,w*.78);g.lineTo(0,w*.74);g.closePath();
+   g.beginPath();g.moveTo(0,-w*.52);
+   g.quadraticCurveTo(length*.44,-w*1.06,length*.86,-w*.86);
+   g.quadraticCurveTo(length,-w*.63,length,0);
+   g.quadraticCurveTo(length,w*.70,length*.85,w*.72);
+   g.quadraticCurveTo(length*.39,w*1.01,0,w*.52);
+   g.quadraticCurveTo(-w*.1,0,0,-w*.52);g.closePath();
    g.fillStyle=plate;g.fill();g.strokeStyle=ink+'b0';g.lineWidth=highlight*.46;g.stroke();
    drawHqRingDetail(g,length,orbit,i<2?'#fff4ff':ink);
   }
@@ -124,7 +126,6 @@ function drawCyberverseRing(g,seconds,front,highlight,ink,orbit,sprite){
  }
  for(let i=0;i<6;i++){
   const a=leader-i*.10*Math.sign(orbit.rate);
-  if((Math.sin(a)>=0)!==front)continue;
   const [x,y]=cyberverseOrbitPoint(a,orbit);
   g.fillStyle=i===0?'#fff9ec':ink+Math.round((1-i*.14)*230).toString(16).padStart(2,'0');
   g.beginPath();g.arc(x,y,Math.max(6,highlight*1.75)+8-i,0,Math.PI*2);g.fill();
@@ -139,7 +140,8 @@ function drawCyberverseHq(g,sprite,x,y,size,seconds,skin){
  g.save();g.globalAlpha=.83;drawCyberverseRing(g,seconds,false,highlight,ink,orbit,spriteRing);g.restore();
  g.save();
  if(skin.id==='cyberverse')g.clip(cyberverseSilhouette);
- g.drawImage(sprite,0,0,900,900);
+ if(skin.id==='standard'&&window.ViceBreakwaterHQ)window.ViceBreakwaterHQ.draw(g,seconds);
+ else if(sprite)g.drawImage(sprite,0,0,900,900);
  g.restore();
  drawCyberverseRing(g,seconds,true,highlight,ink,orbit,spriteRing);
  g.restore();

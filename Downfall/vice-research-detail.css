@@ -1,0 +1,74 @@
+#deck #content .research-console{grid-template-rows:auto minmax(150px,1fr)}
+#deck #content .research-console .research-tabs button{min-height:44px;border-radius:7px 2px 7px 2px}
+#deck #content .research-console .research-world{border-radius:8px 2px 8px 2px}
+#deck #content .research-console .research-node{border-radius:9px 2px 9px 2px}
+#deck #content .research-console .research-node:focus-visible{outline:2px solid var(--tree-ink);outline-offset:2px}
+#researchDetailDialog{box-sizing:border-box;position:fixed;max-width:none;width:min(470px,calc(100% - 20px));max-height:calc(100dvh - 24px);margin:auto;padding:0;overflow:auto;overscroll-behavior:contain;border:1px solid #766fae;border-radius:14px 3px 14px 3px;color:#ecf4ff;background:#101528;box-shadow:0 18px 70px #000a}
+#researchDetailDialog::backdrop{background:#040917b3}
+#researchDetailDialog > [data-research-close]{position:absolute;right:4px;top:4px;z-index:1;width:44px;height:44px;min-width:44px;padding:0;border:1px solid #8292b0;border-radius:6px;background:#15213c;color:#e6f4ff;font-size:22px;line-height:1}
+#researchDetailDialog .vice-research-hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:9px;align-items:center;min-height:99px;padding:10px 53px 10px 12px;border-bottom:1px solid var(--tree-ink);background:radial-gradient(ellipse at 15% 15%,color-mix(in srgb,var(--tree-ink) 23%,#141c36),transparent 72%),#161d33}
+#researchDetailDialog .research-art{position:relative;isolation:isolate;display:grid;place-items:center;width:clamp(52px,17vw,78px);aspect-ratio:1}
+#researchDetailDialog .research-art img{width:100%;height:100%;object-fit:contain}
+#researchDetailDialog .vice-research-hero small{font-size:10px;text-transform:uppercase;font-weight:800;letter-spacing:.08em;color:var(--tree-ink)}
+#researchDetailDialog h2{margin:4px 0 0;color:#f0f6ff;font:400 clamp(17px,5.3vw,27px)/1.1 ViceEventDisplay,system-ui;overflow-wrap:anywhere}
+#researchDetailDialog .vice-research-info{padding:3px 12px 12px;font-size:13px;line-height:1.35}
+#researchDetailDialog .vice-research-info p{margin:0;padding:8px 0;border-bottom:1px solid #35415e}
+#researchDetailDialog .research-gate{color:#ffd69b}
+#researchDetailDialog .vice-research-cost{display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:space-between}
+#researchDetailDialog .vice-research-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+#researchDetailDialog .vice-research-actions button{min-height:44px;flex:1 1 113px;border-radius:8px 2px 8px 2px}
+#researchDetailDialog .vice-research-actions .primary:not(:disabled){color:#0b1524;background:var(--tree-ink)}
+#deck #content .research-console .research-node{width:30%;min-width:0;height:92px;justify-content:center;gap:3px;flex-direction:column;text-align:center;padding:3px 2px}
+#deck #content .research-console .research-node .research-art{width:49px;height:49px}
+#deck #content .research-console .research-node strong{font-size:clamp(9px,2.65vw,13px);overflow-wrap:anywhere}
+#deck #content .research-console .research-node small{font-size:clamp(8px,2.1vw,10px)}
+
+#deck #content .research-console .branch-network{min-height:0}
+#deck #content .research-console .research-node time{color:var(--tree-ink);font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+#deck #content .research-console .research-world[data-research-theme]{background-image:linear-gradient(165deg,#091224b5,#090f22d9),var(--research-backdrop);background-size:cover;background-position:center}
+#deck #content .research-console [data-research-theme=economy]{--research-backdrop:url("assets/vice-redesign/salvage.webp")}
+#deck #content .research-console [data-research-theme=attack]{--research-backdrop:url("assets/vice-redesign/ghostlight.webp")}
+#deck #content .research-console [data-research-theme=defense]{--research-backdrop:url("assets/vice-interiors/city.webp")}
+#deck #content .research-console [data-research-theme=logistics]{--research-backdrop:url("assets/cyberverse-ui/solo-hq-campus.webp")}
+#deck #content .research-console [data-research-theme=alliance]{--research-backdrop:url("assets/alliance-command/command-district-portrait.webp")}
+#deck #content .research-console .research-node .research-art,#deck #content .research-console .research-node .research-art img{opacity:1;mix-blend-mode:normal}
+#deck #content .research-console .research-node[data-state=locked] .research-art img{filter:none}
+#deck #content .research-console .research-node[data-state=locked] small{color:#c4d0e3}
+
+#researchDetailDialog .vice-research-finish{margin-top:10px}
+#researchDetailDialog .vice-prism-finish{display:grid;width:100%;min-height:64px;grid-template-columns:33px minmax(0,1fr) auto;align-items:center;gap:7px;padding:6px 9px;border:1px solid #aa7af1;border-radius:11px 3px 11px 3px;background:linear-gradient(114deg,#39215b,#211a3e 64%,#322253);color:#f8efff;text-align:left;box-shadow:inset 0 1px 0 #caa5ff47,0 0 12px #915ce43b}
+#researchDetailDialog .vice-prism-gem{width:33px;height:33px;background:url("assets/vice-hud/actions.webp") 0% center / 300% 100% no-repeat;filter:drop-shadow(0 0 5px #b475ff9c)}
+#researchDetailDialog .vice-prism-label,#researchDetailDialog .vice-prism-numbers{display:grid;gap:4px;line-height:1.04}
+#researchDetailDialog .vice-prism-label strong{font:400 clamp(13px,4.3vw,18px)/1.1 ViceEventDisplay,system-ui}
+#researchDetailDialog .vice-prism-label small,#researchDetailDialog .vice-prism-numbers small{font-size:10px;color:#dfcdf0}
+#researchDetailDialog .vice-prism-numbers{padding-left:7px;border-left:1px solid #bf9be480;text-align:right;font-variant-numeric:tabular-nums}
+#researchDetailDialog .vice-prism-numbers strong{color:#efd2ff;font-size:clamp(12px,3.8vw,16px)}
+#researchDetailDialog .vice-prism-finish:disabled{opacity:.78;box-shadow:none}
+#researchDetailDialog .vice-prism-finish:focus-visible{outline:2px solid #eed4ff;outline-offset:2px}
+#researchDetailDialog .vice-prism-shortfall{display:block;margin-top:5px;color:#ffd39c}
+
+/* Illustrated branch tiles occupy their own row before the scrollable tree. */
+#deck #content .research-console{grid-template-rows:minmax(52px,auto) minmax(150px,1fr);row-gap:10px}
+#deck #content .research-console .research-tabs{gap:4px;grid-template-rows:minmax(52px,auto);grid-auto-rows:auto;align-items:stretch;box-shadow:none}
+#deck #content .research-console .research-tabs button[data-research-theme]{display:grid;place-items:end center;min-height:52px;box-sizing:border-box;padding:4px 1px 7px;color:#f8f6ff;border:1px solid color-mix(in srgb,var(--tree-ink) 48%,#4d4871);border-radius:10px 2px 10px 2px;background:linear-gradient(180deg,#11203820 5%,#0a1024e8 90%),var(--research-backdrop) center / cover no-repeat,#161932;text-shadow:0 1px 4px #050615;box-shadow:inset 0 1px 0 #caa5ff29}
+#deck #content .research-console .research-tabs button[data-research-theme][aria-pressed=true]{color:#fff;border-color:var(--tree-ink);background:linear-gradient(180deg,color-mix(in srgb,var(--tree-ink) 20%,#141a3433),#0a1024e8 90%),var(--research-backdrop) center / cover no-repeat,#17203f;box-shadow:inset 0 -2px 0 var(--tree-ink),0 0 8px color-mix(in srgb,var(--tree-ink) 34%,transparent)}
+#deck #content .research-console .research-tabs button strong{font:400 clamp(8px,2.55vw,14px)/1.08 ViceEventDisplay,"Space Grotesk",system-ui;text-transform:uppercase;letter-spacing:-.04em;max-width:100%;overflow-wrap:normal}
+#deck #content .research-console .research-tabs button:focus-visible{outline:2px solid #fff;outline-offset:-3px}
+#deck #content .research-console .research-art::before,#researchDetailDialog .research-art::before{content:none}
+
+#researchDetailDialog .vice-research-actions button:is([data-tech],[data-research-speed-confirm],[data-research-speed-cancel]){min-height:48px;padding:7px 8px;border-radius:10px 3px 10px 3px;font:400 clamp(11px,3.1vw,15px)/1.12 ViceEventDisplay,system-ui;letter-spacing:.015em}
+#researchDetailDialog .vice-research-actions button[data-tech]:not(:disabled){border:1px solid var(--tree-ink);background:linear-gradient(115deg,color-mix(in srgb,var(--tree-ink) 83%,white),var(--tree-ink));color:#09182b;box-shadow:0 0 14px color-mix(in srgb,var(--tree-ink) 25%,transparent)}
+#researchDetailDialog .vice-research-actions button[data-tech]:disabled{opacity:1;background:linear-gradient(115deg,#25314a,#161e34);color:#bacadd;border:1px dashed #6c7996;box-shadow:none}
+#researchDetailDialog .vice-research-actions button[data-research-speed-cancel]{border:1px solid #8d78b8;background:linear-gradient(115deg,#24213d,#171c30);color:#f0e9ff}
+#researchDetailDialog .vice-research-actions button[data-research-speed-confirm]:not(:disabled){border:1px solid #c79bff;background:linear-gradient(115deg,#7045a5,#442870);color:#fff6ff;box-shadow:0 0 13px #9d6de16b}
+#researchDetailDialog .vice-research-actions button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+
+#deck #content .research-console [data-research-storage-jump]{display:block;margin:6px 8px 0 auto;min-height:44px;padding:4px 10px;border:1px solid #a783d5;border-radius:8px 2px 8px 2px;background:linear-gradient(120deg,#38275a,#161e39);color:#f2e9ff;font:400 11px/1.1 ViceEventDisplay,system-ui}
+#deck #content .research-console .vice-research-lab-storage{margin:1px 7px 10px;padding:9px;border:1px solid #8b70be;border-radius:10px 2px 10px 2px;background:linear-gradient(145deg,#292341ed,#111c31f5);color:#eff2ff}
+#deck #content .research-console .vice-research-lab-storage h2{margin:0;font:400 clamp(16px,5vw,24px)/1.1 ViceEventDisplay,system-ui}
+#deck #content .research-console .vice-research-lab-storage p{margin:4px 0 7px;font-size:11px;color:#cbd5ee}
+#deck #content .research-console .vice-research-storage-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+#deck #content .research-console .vice-research-storage-grid .research-node{display:grid;place-items:center;align-content:center;min-height:80px;height:auto;width:100%;padding:4px;border:1px solid #9f8ec8;background:linear-gradient(155deg,#2e294c,#131c32 82%);color:#eff5ff}
+#deck #content .research-console .vice-research-storage-grid .research-node:last-child{grid-column:1/-1;justify-self:center;max-width:calc((100% - 6px)/2)}
+#deck #content .research-console .vice-research-storage-grid .research-node[data-state=locked]{border-style:dashed}

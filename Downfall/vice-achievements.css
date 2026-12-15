@@ -1,0 +1,56 @@
+.va-profile,.va-view{color:#edf5ff;padding:.25rem 0 .7rem}.va-hero{padding:1.05rem;display:flex;align-items:center;gap:.8rem;min-height:130px;border:1px solid #8554d5;border-radius:.8rem;background:radial-gradient(ellipse at 95% 20%,#522d81,#11152b 64%);overflow:hidden}.va-operator{min-height:145px;background:linear-gradient(90deg,#080c19 4%,#0a1025ed 27%,#1015294d 80%),url(assets/vip-skins/operator-original.webp) right 26% / auto 165% no-repeat,#17182e}.va-hero h2{margin:.25rem 0;font-size:clamp(1.3rem,6vw,2rem);line-height:1;overflow-wrap:anywhere}.va-hero p{margin:.45rem 0;color:#b9d2eb;font-weight:bold}.va-kicker{font-size:.62rem;font-weight:bold;letter-spacing:.14em;color:#c2a2ff}.va-pins{padding:.7rem;margin:.6rem 0;border:1px solid #5b5481;border-radius:.7rem;background:#131830}.va-pins>b{color:#d4c0ff;text-transform:uppercase;font-size:.73rem;letter-spacing:.13em}.va-pins>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.35rem;text-align:center;margin-top:.5rem}.va-pins small{display:block;font-size:.76rem;color:#c4d4ea}.va-medal,.va-empty{display:block;width:61px;height:62px;flex:none;margin:auto}.va-empty{display:grid;place-items:center;width:49px;height:49px;margin:6px auto 7px;border:1px dashed #65718b;border-radius:40%;color:#8091b1}.va-shell{fill:#101a2c;stroke:var(--medal);stroke-width:2}.va-ring{fill:var(--medal);fill-opacity:.15;stroke:var(--medal);stroke-opacity:.6}.va-mark{fill:none;stroke:var(--medal);stroke-width:3;stroke-linejoin:round;stroke-linecap:round;filter:drop-shadow(0 0 3px var(--medal))}.va-cta{background:#45def5;color:#06121c;font-weight:800;width:100%;min-height:44px}.va-gather .va-medal{width:76px;height:76px;margin:0}.va-gather progress{width:100%;accent-color:#37e5ff}.va-rows{display:grid;gap:.45rem;margin-top:.65rem}.va-card{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:.45rem;padding:.45rem;border:1px solid #51456f;border-radius:.65rem;background:linear-gradient(100deg,#151934,#111726)}.va-card .va-medal{width:45px;height:45px}.va-card h3{margin:0;font-size:.93rem;overflow-wrap:anywhere}.va-card small{display:block;margin:.15rem 0;color:#b7c3dc;font-size:.69rem}.va-card button{min-height:44px;color:#53e9ff}.va-status{font-size:.7rem;color:#b5a5d6}
+/* Operator dossier: match the angled VICE event cards. */
+#content .va-profile,#content .va-view{--va-cut:14px;--va-shape:polygon(var(--va-cut) 0,100% 0,100% calc(100% - var(--va-cut)),calc(100% - var(--va-cut)) 100%,0 100%,0 var(--va-cut));display:grid;gap:.55rem}
+#content .va-hero,#content .va-pins,#content .va-card,#content .va-cta{border-radius:0;clip-path:var(--va-shape)}
+#content .va-hero.va-operator{min-height:clamp(148px,46vw,206px);padding:1.1rem 13px;border-color:#7055bc;background:linear-gradient(90deg,#080b1cf7 0%,#110c24e6 27%,#0b102b86 55%,transparent 86%),url("assets/vice-operator/operator.webp") right center / cover no-repeat,#141329}
+#content .va-operator>div{max-width:66%}
+#content .va-hero h2{font-size:clamp(1.33rem,6vw,2.35rem);letter-spacing:-.025em;font-weight:850;text-wrap:balance}
+#content .va-hero p{margin:.44rem 0 .24rem;color:#d3edf9}
+#content .va-hero small{font-size:.72rem;color:#d2bdf3}
+#content .va-kicker{display:flex;align-items:center;gap:.4rem;color:#e2ccff;font-size:.63rem;letter-spacing:.15em}
+#content .va-kicker::before{content:"";height:.54rem;width:.78rem;background:#b780ff;clip-path:polygon(30% 0,100% 0,70% 100%,0 100%)}
+#content .va-pins{margin:0;padding:.65rem .7rem;border-color:#5e5082;background:linear-gradient(130deg,#252043,#141929 64%)}
+#content .va-pins .va-pins-head{display:flex;align-items:center;justify-content:space-between;gap:.4rem;margin:0;text-align:left}
+#content .va-pins-head h3{margin:0;color:#e9ddff;font-size:.85rem;letter-spacing:.1em;text-transform:uppercase}
+#content .va-pins-head button{min-height:44px;padding:.25rem .52rem;color:#e7dcff;border-color:#8067b0;background:#231b3b;font-weight:700;white-space:normal}
+#content .va-pins .va-pins-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.45rem;margin-top:.35rem;text-align:center}
+#content .va-pins-grid>div{min-width:0;padding:.25rem .15rem;background:#0d1528;border-bottom:1px solid #5f527b}
+#content .va-pins-grid small{margin:.18rem 0 .25rem;overflow-wrap:anywhere}
+#content .va-medal{aspect-ratio:1;display:block;width:61px;height:auto;background:url("assets/vice-operator/badges.webp") var(--badge-x) var(--badge-y) / 200% 300% no-repeat}
+#content .va-gather .va-medal{width:76px}
+#content .va-card .va-medal{width:45px}
+#content .va-empty{clip-path:polygon(50% 0,91% 22%,91% 72%,50% 100%,9% 72%,9% 22%);border:0;border-radius:0;width:61px;height:61px;margin:0 auto;background:#1e2a4a}
+#content .va-gather{background:radial-gradient(ellipse at 7% 54%,#442f26,#191632 55%,#101728);border-color:#7864a3}
+#content .va-card{padding:.5rem .65rem;border-color:#625480}
+#content .va-card h3{color:#eee7ff}
+#content .va-cta{margin:0;letter-spacing:.07em;text-transform:uppercase;color:#071322;background:#49e4f2}
+@media(max-width:360px){#content .va-pins{padding-inline:.45rem}#content .va-pins-grid small{font-size:.67rem}}
+/* Keep the Operator tabs near the top on short screens. */
+#content .va-profile{gap:.34rem;padding:.16rem 0 .24rem}
+#content .va-hero.va-operator{min-height:clamp(103px,32vw,153px);padding:.62rem .72rem}
+#content .va-operator h2{font-size:clamp(1.2rem,5.8vw,2.15rem)}
+#content .va-operator p{margin:.3rem 0 .1rem;font-size:.8rem}
+#content .va-pins{padding:.25rem .54rem .36rem}
+#content .va-pins-head button{min-height:44px;padding:.12rem .43rem;font-size:.73rem}
+#content .va-pins .va-pins-grid{margin-top:0;gap:.24rem}
+#content .va-pins-grid>div{padding:0 .1rem}
+#content .va-pins-grid .va-medal,#content .va-pins-grid .va-empty{width:37px}
+#content .va-pins-grid .va-empty{height:37px}
+#content .va-pins-grid small{font-size:.68rem;margin:.1rem 0 .17rem}
+
+#deck #content .va-profile:has(.va-single-card){padding-bottom:.05rem;margin:0}
+#deck #content .va-hero.va-single-card{position:relative;isolation:isolate;display:flex;align-items:flex-end;justify-content:space-between;gap:7px;padding:11px 10px 11px 12px;min-height:clamp(128px,37vw,158px);background-position:center,right 37%;background-size:cover,cover}
+#deck #content .va-single-card .va-identity-left{display:grid;justify-items:start;align-content:end;min-width:0;max-width:65%;gap:2px;margin:0;z-index:1}
+#deck #content .va-single-card .va-identity-left h2{margin:2px 0;line-height:1;overflow-wrap:anywhere}
+#deck #content .va-single-card .va-identity-left p{margin:2px 0;color:#cbdcf4}
+#deck #content .va-single-card .va-identity-left>small{font-size:11px;color:#e0cff5}
+#deck #content .va-single-card .va-cta{width:max-content;max-width:100%;min-height:44px;margin:4px 0 0;padding:4px 7px;white-space:normal;text-align:left;line-height:1.12;font-size:clamp(10px,2.85vw,12px);letter-spacing:0;font-weight:760}
+#deck #content .va-single-card .va-inline-pins{display:flex;align-self:flex-end;justify-content:flex-end;flex:none;margin:0 0 2px auto;gap:2px;padding:2px 0;z-index:1}
+#deck #content .va-inline-medal{display:block}
+#deck #content .va-inline-pins .va-medal{width:clamp(25px,8.2vw,40px);height:clamp(25px,8.2vw,40px);margin:0;filter:drop-shadow(0 2px 4px #0009)}
+
+/* Visually smaller action, with the full mobile touch target retained. */
+#deck #content .va-single-card .va-cta{position:relative;isolation:isolate;min-height:44px;min-width:0;padding:3px 6px;font-size:clamp(9px,2.6vw,11px);background:transparent;border:0;clip-path:none;box-shadow:none}
+#deck #content .va-single-card .va-cta::before{content:"";position:absolute;inset:6px 0;z-index:-1;background:#49e4f2;border:1px solid #89f8ff;clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px)}
+#deck #content .va-single-card .va-cta:focus-visible{outline:2px solid #9afaff;outline-offset:-1px}
+#deck #content .va-inline-pins .va-medal{width:clamp(29px,9.2vw,43px);height:clamp(29px,9.2vw,43px)}

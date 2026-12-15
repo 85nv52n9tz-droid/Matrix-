@@ -29,9 +29,11 @@ window.ViceVault=(()=>{
   if(c.week<S.week||(c.week===S.week&&c.day<=S.day))return;
   if(c.week===S.week){S.day=c.day;persist();return;}
   const archives=(S.archives||[]).filter(r=>r.week>=c.week-4);
-  if(S.bracket!==null&&S.pieces.length>=5&&!S.claimed){
+  if(S.bracket!==null&&S.pieces.length>=5){
    const rank=ranked(S.bracket,true).findIndex(row=>row.you)+1;
-   archives.push({week:S.week,rank,bonus:payouts[S.bracket][Math.min(rank-1,3)],claimed:false});
+   if(!S.claimed)archives.push({week:S.week,rank,bonus:payouts[S.bracket][Math.min(rank-1,3)],claimed:false});
+   if(rank>0&&variants[(S.week-1)%variants.length]==='Ghostlight')
+    window.dispatchEvent?.(new CustomEvent('vice:ghostlight-settled',{detail:{week:S.week,rank}}));
   }
   S={...fresh(),...c,calendar:true,archives,items:S.items,fitted:S.fitted,itemBonus:S.itemBonus,fittedBonus:S.fittedBonus};
   pendingSlot=null;rewardWeek=null;active=null;persist();
@@ -174,5 +176,9 @@ window.ViceVault=(()=>{
  const gearBanner=()=>Object.keys(S.items).length?'<section class="vault-gear-card"><b>Blackout attachments</b><p>Fitted: '+Object.keys(S.fitted).length+' of 6 · Boost existing gear bonuses</p></section>':'';
  const spareSlots=()=>Object.keys(S.items).map(Number).filter(i=>S.items[i]!==S.fitted[i]);
  const inventory=()=>spareSlots().length?'<section class="vault-gear-card"><h3>Items · Blackout loot</h3>'+spareSlots().map(i=>'<div class="vault-inv-row"><div class="vault-chip-heading">'+chipArt(i,'vault-chip-detail')+'<div><b>'+itemLabel(i,S.items[i])+'</b><small>+'+itemPct(i)+'% to this gear’s '+statNames[i]+' bonus'+(S.fitted[i]&&S.fitted[i]!==S.items[i]?' · Mk '+S.fitted[i]+' still fitted':'')+'</small></div></div>'+installButton(i)+'</div>').join('')+'</section>':'';
- return {open(el,api){dialog=el;game=api;pendingSlot=null;rewardWeek=null;dialog.onclick=click;render();if(!dialog.open)dialog.showModal();},gearSlot,gearToggle,gearBanner,equip,inventory,multiplier,slotBadge,unequip};
+ function featuredBossName(hq){
+  const {week}=schedule(),i=S.calendar&&S.week===week&&S.bracket!==null?S.bracket:band(hq);
+  return bosses[i].replace('Blackout',variants[(week-1)%variants.length]);
+ }
+ return {featuredBossName,open(el,api){dialog=el;game=api;pendingSlot=null;rewardWeek=null;dialog.onclick=click;render();if(!dialog.open)dialog.showModal();},gearSlot,gearToggle,gearBanner,equip,inventory,multiplier,slotBadge,unequip};
 })();

@@ -1,0 +1,51 @@
+#deck .operator-console>.operator-banner,#deck .rig-inspector>.hero-dossier-banner{border:1px solid #8d64c9;background:linear-gradient(106deg,#15182c,#261940 58%,#161225);border-radius:2px 14px 2px 14px;padding:12px 14px;min-width:0;gap:8px;box-shadow:inset 3px 0 #b688ff}
+#deck .operator-console>.operator-banner h2,#deck .rig-inspector>.hero-dossier-banner h2{font-size:clamp(21px,6vw,34px);font-weight:900;line-height:1.03;letter-spacing:.015em;color:#f5f8ff;margin:2px 0;overflow-wrap:anywhere}
+#deck .operator-console>.operator-banner small,#deck .rig-inspector>.hero-dossier-banner small{color:#bfa4f3;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:800}
+#deck .operator-console>.operator-banner>[data-signature]{display:none!important}
+#deck .operator-loadout-stage{grid-template-columns:clamp(78px,24vw,118px) minmax(0,1fr) clamp(78px,24vw,118px);height:auto;min-height:300px;grid-template-rows:repeat(3,minmax(0,auto));gap:5px;padding:7px;background:radial-gradient(ellipse at 50% 40%,#35244b,#14172a 60%,#0b1020);border:1px solid #544572;border-radius:2px 13px 2px 13px}
+#deck .operator-loadout-stage .hero-loadout-slot{justify-items:stretch;align-self:stretch;align-content:start;text-align:left;min-width:0;gap:3px;padding:4px;border:1px solid #6a5885;border-radius:1px 9px 1px 9px;background:linear-gradient(162deg,#291f43,#112039);color:#f3eeff;box-shadow:inset 2px 0 #8060a5}
+#deck .operator-loadout-stage .hero-loadout-slot:focus-visible{outline:2px solid #74f6ff;outline-offset:1px}
+#deck .operator-loadout-stage .hero-loadout-slot[data-equipped=true]{border-color:#6af0ee;box-shadow:inset 2px 0 #6af0ee}
+#deck .operator-loadout-stage .hero-loadout-slot strong{font-size:11px;overflow-wrap:anywhere;padding:0 2px;line-height:1.13}
+#deck .operator-loadout-stage .hero-loadout-slot small{padding:0 2px;font-size:9px;line-height:1.13}
+#deck :is(.operator-loadout-stage [data-rig],.rig-inspector[data-hardware-slot]) .chassis-art{isolation:isolate}
+#deck .chassis-art[data-hardware-atlas="true"]::after{content:"";position:absolute;inset:0;background-image:var(--hw-atlas);background-size:200% 300%;background-position:var(--hw-x,0%) var(--hw-y,0%);background-repeat:no-repeat;pointer-events:none;z-index:1}
+#deck .operator-loadout-stage [data-rig]>.chassis-art{width:100%;height:auto;aspect-ratio:var(--vice-hardware-tile-ratio,1);margin:0;min-height:42px;max-height:85px;border-radius:1px 5px 1px 5px}
+#deck .operator-loadout-stage [data-rig]>.chassis-art>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#deck .chassis-art:is([data-hardware-slot="1"],[data-hardware-slot="3"],[data-hardware-slot="5"]){--hw-x:100%}
+#deck .chassis-art:is([data-hardware-slot="2"],[data-hardware-slot="3"]){--hw-y:50%}
+#deck .chassis-art:is([data-hardware-slot="4"],[data-hardware-slot="5"]){--hw-y:100%}
+#deck .rig-inspector .rig-detail-art{display:grid;place-items:center;padding:0;min-height:150px;margin:8px 0;background:linear-gradient(110deg,#171b32,#33214c,#111a29);border:1px solid #755e9d;border-radius:2px 13px 2px 13px;overflow:hidden}
+#deck .rig-inspector[data-hardware-slot] .rig-detail-art>.chassis-art{width:min(100%,210px);height:auto;aspect-ratio:var(--vice-hardware-tile-ratio,1)}
+#deck .rig-inspector[data-hardware-slot] .rig-detail-art .chassis-plate{z-index:2;background:#141527e8;color:#ecdcff}
+#deck .rig-inspector .chassis-upgrade:not(:disabled){background:#54eaff;color:#091723;border-color:#54eaff;font-weight:900}
+@media(max-width:350px){#deck .operator-loadout-stage{grid-template-columns:74px minmax(0,1fr) 74px;gap:3px;padding:4px}}
+#deck .chassis-art[data-hardware-atlas="true"]>img{visibility:hidden}
+#deck .chassis-art[data-hardware-atlas="true"]>.chassis-plate,#deck .chassis-art[data-hardware-atlas="true"]>i{z-index:2}
+#deck[data-section="operator"] :is(.operator-console>.operator-banner,.rig-inspector>.hero-dossier-banner) h2{font-family:ViceEventDisplay,'Russo One',system-ui;font-weight:400}
+/* Give the six equipment cards enough room for their new art on mobile. */
+#deck[data-section="operator"] .operator-loadout-stage{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;gap:7px;min-height:0;padding:7px}
+#deck[data-section="operator"] .operator-loadout-stage>.visual-stage{display:none}
+#deck[data-section="operator"] .operator-loadout-stage>.hero-loadout-slot{grid-row:auto;grid-column:auto;padding:6px 8px;gap:4px;border-radius:0;clip-path:var(--op-angular)}
+#deck[data-section="operator"] .operator-loadout-stage>.hero-loadout-slot>.chassis-art{width:min(78px,100%);height:auto;max-height:none;justify-self:center}
+#deck[data-section="operator"] .operator-loadout-stage>.hero-loadout-slot strong{font-size:12px}
+#deck[data-section="operator"] :is(.operator-console>.operator-banner,.rig-inspector>.hero-dossier-banner){border-radius:0;clip-path:var(--op-angular)}
+#deck .operator-loadout-stage .hero-loadout-slot .vault-slot-chip{display:grid;max-width:100%;width:fit-content;gap:2px;white-space:normal;overflow-wrap:anywhere;text-align:left;padding:4px 5px;border-radius:0}
+#deck .operator-loadout-stage .hero-loadout-slot .vault-slot-state{font-size:9px;letter-spacing:.02em;color:#eadcc1}
+
+/* Light follows the equipped item's transparent silhouette, not the card. */
+#deck[data-section="operator"] :is(.operator-loadout-stage,.rig-inspector) .chassis-art[data-hardware-atlas="true"]::after,
+#deck[data-section="operator"] :is(.operator-loadout-stage,.rig-inspector) .chassis-art[data-hardware-atlas="false"]>img{
+ filter:drop-shadow(0 0 2px color-mix(in srgb,var(--finish,#a6e8ff) 75%,transparent)) drop-shadow(0 0 5px color-mix(in srgb,var(--finish,#a6e8ff) 40%,transparent));
+}
+#deck[data-section="operator"] :is(.operator-loadout-stage,.rig-inspector) .chassis-art[data-mk="7"][data-hardware-atlas="true"]::after{
+ filter:drop-shadow(0 0 2px color-mix(in srgb,var(--finish,#a6e8ff) 60%,transparent));
+}
+
+/* The first rendered sheet has a sliver of the next row at the tile seam.
+   Keep a small gutter inside the two top cells without changing the art files. */
+#deck .chassis-art[data-hardware-atlas="true"]:is([data-hardware-slot="0"],[data-hardware-slot="1"])::after{
+ background-size:220% 330%;
+ background-position:var(--hw-top-safe-x,4.167%) 1.25%;
+}
+#deck .chassis-art[data-hardware-slot="1"]{--hw-top-safe-x:95.833%}

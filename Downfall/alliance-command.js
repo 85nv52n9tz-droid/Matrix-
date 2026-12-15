@@ -891,10 +891,10 @@ const allianceCommand = (() => {
     '<button data-forward-recall="'+x.id+'" '+(x.status==='returning'||x.recall?'disabled':'')+'>Recall</button></div>';
   }).join('')||line('Inspect a connected alliance building to stage a squad.'));
  }
- function reserved(){
-  const g=guild(),recovery=(state().recovery||[]).reduce((sum,job)=>sum+job.count,0);
+ function reserved(virusId){
+  const g=guild(),recovery=(state().recovery||[]).reduce((sum,job)=>sum+(!virusId||job.virus===virusId?job.count:0),0);
   const groups=[...stages(),...(g?[...g.structures,...(g.rally?[g.rally]:[])]:[])];
-  return recovery+groups.reduce((sum,b)=>sum+b.garrison.reduce((n,row)=>n+row.count,0),0);
+  return recovery+groups.reduce((sum,b)=>sum+(b.garrison||[]).reduce((n,row)=>n+(!virusId||row.id===virusId?row.count:0),0),0);
  }
  const buildingLore={
   nexus:'Port crews routed their first encrypted uplink through this tower. Every allied signal traces back here.',
