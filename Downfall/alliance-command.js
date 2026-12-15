@@ -48,7 +48,7 @@ const allianceCommand = (() => {
   ['facility','Secure the port','Collect from 1 facility',1,1,45,18]
  ];
  const pages=[['home','Overview',1,0],['help','Help All',1,5],['members','Members',1,1],['research','Research',1,4],
-  ['territory','Territory',1,7],['missions','Missions',1,9],['events','Events',1,8],['shop','Shop',1,2],['gifts','Gifts',1,6],['war','War',2,3],['rankings','Rankings',1,11],['chat','Chat',1,9]];
+  ['territory','Territory',1,7],['missions','Missions',1,9],['events','Events',1,8],['shop','Shop',1,2],['gifts','Gifts',1,6],['war','War',2,3],['rankings','Rankings',1,11],['chat','Activity Log',1,9]];
  let treeNode='crew',page='home',placement='',lastPaint=0;
  const hex=s=>htmlText(String(s??''));
  const data=(id,label,value='',type='text')=>'<label>'+label+'<input id="ac-'+id+'" type="'+type+'" value="'+hex(value)+'"></label>';
@@ -294,36 +294,118 @@ const allianceCommand = (() => {
  }
  function eventGoal(g,id){return Math.round(events[id][4]*(1+(rankOf(g).n-1)*.065));}
  function runFor(g,id,at){return g.periods[id+':'+epoch(events[id][2],at)];}
+ const operationLimit=3;
+ const personalEventGoal=(id,max)=>Math.ceil(max*(id==='breach'?.055:id==='rogue'||id==='convoy'?.08:.18));
+ function operationAttempts(g,id,actor,at){
+  const hit=member(g,actor)?.operationWindows?.[id];
+  return hit?.window===epoch(events[id][2],at)?hit.count:0;
+ }
+ function recordOperationAttempt(g,id,actor,at){
+  const m=member(g,actor),window=epoch(events[id][2],at),count=operationAttempts(g,id,actor,at);
+  (m.operationWindows??={})[id]={window,count:count+1};
+ }
+ function breachReady(){
+  const network=allianceWorld.network();
+  return Boolean(network?.hq&&allianceWorld.connectivity(network).includes(network.hq));
+ }
+ function rallySquad(){
+  const virus=bots.filter(v=>readyVirusTiers(v).some(Boolean)).at(-1);
+  if(!virus)return null;
+  const tier=readyVirusTiers(virus).findLastIndex(Boolean)+1,count=Math.min(squadLimit(),readyVirusTiers(virus)[tier-1]);
+  return count?{virus,tier,count}:null;
+ }
+ function operationIssue(g,id,at,checkSquad=true){
+  const e=events[id];
+  if(!has(g,'war'))return 'An officer with War permission must deploy the squad.';
+  if(rankOf(g).n<e[1])return 'Requires Alliance level '+e[1]+'.';
+  if(g.rally)return 'An alliance squad is already deployed.';
+  if(id==='breach'&&!breachReady())return 'Finish building your Alliance HQ on the Alliance Map first.';
+  if(runFor(g,id,at)?.milestone)return 'The alliance already defeated this target.';
+  if(operationAttempts(g,id,playerId,at)>=operationLimit)return 'You used all three deployments for this '+(id==='breach'?'week.':'day.');
+  if(g.funds<40)return 'Requires 40 Alliance Funds.';
+  if(checkSquad&&!rallySquad())return 'Train and collect ready viruses first.';
+  return '';
+ }
+ function operationStrike(g,id,at,squads,defence){
+  const key=id+':'+epoch(events[id][2],at);
+  const run=g.periods[key]??={total:0,by:{},claimed:{},milestone:false,goal:eventGoal(g,id)};
+  const max=run.goal??eventGoal(g,id);
+  const power=squads.reduce((n,x)=>n+x.power,0);
+  if(!power||run.milestone)return 0;
+  run.startedAt??=at;
+  const ratio=power/Math.max(1,defence),weekly=id==='breach';
+  const fraction=Math.min(weekly?.072:.15,(weekly?.005:.025)+ratio*(weekly?.05:.08));
+  const damage=Math.max(0,Math.min(max-run.total,Math.max(1,Math.round(max*fraction))));
+  let left=damage;
+  for(let i=0;i<squads.length;i++){
+   const row=squads[i],credit=i===squads.length-1?left:Math.min(left,Math.floor(damage*row.power/power));
+   left-=credit;
+   run.by[row.id]=(run.by[row.id]||0)+credit;
+  }
+  run.total+=damage;
+  if(run.total>=max){
+   run.milestone=true;
+   gift(g,events[id][0]+' completion cache',Math.ceil(max*.15),at);
+   if(g===guild())notify(events[id][0]+' defeated','Your alliance cleared the operation. Members who contributed enough damage can claim its rewards in Rally Hangar.');
+  }
+  return damage;
+ }
+ function simulatedOperation(g,agent,at){
+  if(agent.units<3||g.rally||(agent.nextOperation||0)>at)return;
+  const available=['rogue','convoy','breach'].filter(id=>{
+   const run=runFor(g,id,at);
+   return run?.startedAt&&run.startedAt<=at&&!run.milestone&&operationAttempts(g,id,agent.id,at)<operationLimit&&
+    (id!=='breach'||breachReady());
+  });
+  if(!available.length)return;
+  const id=available[(Math.floor(at/3600000)+agent.id.length)%available.length];
+  const power=Math.min(8,agent.units)*bots[0].power+agent.hq*3;
+  const defence=(id==='breach'?265:135)+rankOf(g).n*5;
+  const damage=operationStrike(g,id,at,[{id:agent.id,power}],defence);
+  if(damage){
+   recordOperationAttempt(g,id,agent.id,at);agent.nextOperation=at+90*60000;
+   report(g,actorName(agent.id)+' dealt '+damage+' damage to '+events[id][0]+'.',at);
+  }
+ }
  function startRally(g,at,event=null){
   const config=event&&events[event],convoy=event==='convoy',breach=event==='breach';
-  if(!has(g,'war')||rankOf(g).n<(config?config[1]:2)||g.rally||g.funds<40)return false;
-  if(breach&&!online(g,'nexus'))return false;
-  const run=config&&runFor(g,event,at);
-  if(run?.milestone)return false;
-  const virus=bots.filter(v=>readyVirusTiers(v).some(Boolean)).at(-1);if(!virus)return false;
-  const tier=readyVirusTiers(virus).findLastIndex(Boolean)+1,count=Math.min(squadLimit(),readyVirusTiers(virus)[tier-1]);
-  if(!count)return false;
+  if(config?operationIssue(g,event,at):!has(g,'war')||rankOf(g).n<2||g.rally||g.funds<40)return false;
+  const chosen=rallySquad();if(!chosen)return false;
+  const {virus,tier,count}=chosen;
   const target=(convoy?nodes.find(n=>n.stock&&!locked(n)):nodes.find(n=>n.cityBoss&&!locked(n)))||
    nodes.find(n=>n.defense&&!n.facility&&!n.stock&&!locked(n));
-  if(!target)return false;
+  if(!target){if(config)notice('No unlocked target is available for this operation.');return false;}
+  const home=breach?allianceWorld.network().hq:realmHome('city');
+  const end=at+Math.max(90000,marchTravelTime(Math.hypot(target.x-home.x,target.y-home.y))*2);
+  if(config&&end>=ends(config[2],at)){
+   notice('The squad needs more time than remains before reset. Try again after reset.');return false;
+  }
   g.funds-=40;changeReadyVirusTier(virus,tier,-count);
-  const home=realmHome('city');
-  g.rally={id:target.id,targetName:target.name,event,end:at+Math.max(90000,marchTravelTime(Math.hypot(target.x-home.x,target.y-home.y))*2),
-   garrison:[{id:virus.id,tier,count}],helpers:{},attack:count*virusFieldStat(virus,breach?'guard':'power',tier)*assaultFactor(),defence:Math.max(40,siteDefense(target)||0)*(1.25+rankOf(g).n*.05)};
-  notice('Alliance squad deployed to '+target.name+'. Track it in Alliance Overview.');
+  if(config)recordOperationAttempt(g,event,playerId,at);
+  g.rally={id:target.id,targetName:breach?'Alliance HQ perimeter':target.name,event,end,
+   garrison:[{id:virus.id,tier,count}],helpers:{},attack:count*virusFieldStat(virus,breach?'guard':'power',tier)*assaultFactor(),
+   defence:(breach?1.70:1)*Math.max(40,siteDefense(target)||0)*(1.25+rankOf(g).n*.05)};
+  notice('Alliance squad deployed to '+g.rally.targetName+'. Track it in Rally Hangar.');
   return true;
  }
  function completeRally(g,at){
   const job=g.rally,win=job.attack+Object.values(job.helpers).reduce((sum,row)=>sum+row.power,0)>=job.defence;
   for(const [id,row] of Object.entries(job.helpers)){const agent=state().agents[id];if(agent)agent.units+=Math.max(0,row.units-(win?0:1));}
-  returnUnits(job,win?0:Math.ceil(job.garrison[0].count*.25),at);g.rally=null;
+  returnUnits(job,win?0:Math.ceil(job.garrison[0].count*(job.event==='breach'?.33:.25)),at);g.rally=null;
+  if(job.event){
+   const squads=[...Object.entries(job.helpers).map(([id,row])=>({id,power:row.power})),{id:playerId,power:job.attack}];
+   const damage=operationStrike(g,job.event,at,squads,job.defence),run=runFor(g,job.event,at);
+   if(win)gain(g,playerId,12,'combat',at);
+   const left=Math.max(0,(run?.goal??eventGoal(g,job.event))-(run?.total||0));
+   report(g,events[job.event][0]+' · '+damage+' damage dealt · '+left+' health remaining. '+(win?'Squad returned.':'The target fought back; some viruses were lost.'),at);
+   return;
+  }
   if(win){
    gain(g,playerId,50,'combat',at);
-   if(job.event)gain(g,playerId,eventGoal(g,job.event),job.event,at);
-   for(const id of Object.keys(job.helpers))gain(g,id,10,job.event||'combat',at);
-   gift(g,job.event?events[job.event][0]+' cache':'Cooperative rally cache',40,at);state().credits+=24;
+   for(const id of Object.keys(job.helpers))gain(g,id,10,'combat',at);
+   gift(g,'Cooperative rally cache',40,at);state().credits+=24;
   }
-  report(g,(job.event?events[job.event][0]:'Rally')+' · '+rallyTarget(job)+' · '+(win?'Victory. Earned 24 Credits and an alliance gift.':'Defeat. The squad has returned.'),at);
+  report(g,'Rally · '+rallyTarget(job)+' · '+(win?'Victory. Earned 24 Credits and an alliance gift.':'Defeat. The squad has returned.'),at);
  }
  function simulate(g,agent,at){
   const m=member(g,agent.id);
@@ -341,6 +423,7 @@ const allianceCommand = (() => {
   if(g.rally&&!g.rally.helpers[agent.id]&&agent.units>=3&&g.rally.end>at){
    agent.units-=2;g.rally.helpers[agent.id]={units:2,power:2*bots[0].power};
   }
+  simulatedOperation(g,agent,at);
   donate(g,agent.id,at);
   Object.values(g.help).some(request=>help(g,request,agent.id,at));
   if(!g.research&&startResearch(g,g.priority,agent.id,at))return;
@@ -411,7 +494,11 @@ const allianceCommand = (() => {
     if(g||name.length<3||!/^[A-Z0-9]{2,5}$/.test(tag)||Object.values(s.guilds).some(a=>a.tag===tag||a.name.toLowerCase()===name.toLowerCase())||!canPay([180,100,12])){
      notice('Use a unique name and tag. Creation costs 180 Parts, 100 Data and 12 Cells.');break;
     }
-    spend([180,100,12]);s.id='alliance-'+(++s.seq);s.guilds[s.id]=makeGuild(name,tag,playerId,now);s.applications={};break;
+    spend([180,100,12]);s.id='alliance-'+(++s.seq);
+    const created=s.guilds[s.id]=makeGuild(name,tag,playerId,now);
+    [created.funds,created.materials]=allianceWorld.hqCost();
+    s.applications={};
+    break;
    }
    case 'apply':{
     const target=s.guilds[v];if(g||!target)break;
@@ -424,7 +511,16 @@ const allianceCommand = (() => {
     switch(d.ac){
      case 'donate':if(!donate(g,playerId,now))notice('Daily donation used or resources insufficient.');break;
      case 'help':requestHelp(g,v);break;
-     case 'help-all':Object.values(g.help).forEach(r=>help(g,r,playerId,now));break;
+     case 'help-all':{
+      const count=eligibleHelp(g,now).filter(r=>help(g,r,playerId,now)).length;
+      notice(count?'Helped on '+count+' alliance '+(count===1?'request.':'requests.'):'No eligible requests right now.');
+      break;
+     }
+     case 'help-member':{
+      const request=g.help[v];
+      if(request&&!help(g,request,playerId,now))notice('This request is no longer available.');
+      break;
+     }
      case 'approve':if(has(g,'review')&&g.requests[v])join(s.id,v,now);break;
      case 'invite':if(has(g,'invite')&&s.agents[v])g.invitations[v]=now;break;
      case 'deny':if(has(g,'review'))delete g.requests[v];break;
@@ -476,20 +572,29 @@ const allianceCommand = (() => {
      }
      case 'beacon-launch':allianceWorld.launchBeaconRally();break;
      case 'beacon-cancel':allianceWorld.cancelBeaconRally();break;
-     case 'rally':if(!startRally(g,now,['rogue','convoy','breach'].includes(v)?v:null))notice('Rally requirements are unmet.');break;
+     case 'rally':{
+      const event=['rogue','convoy','breach'].includes(v)?v:null;
+      const reason=event?operationIssue(g,event,now):'';
+      if(reason){notice(reason);break;}
+      if(!startRally(g,now,event)&&!event)notice('No eligible target or available deployment window.');
+      break;
+     }
      case 'buy':{
       const item=stock.find(x=>x[0]===v);if(!item)break;
       const [,label,l,cost,goods,limit]=item,key=epoch('day',now)+':'+v;
       if(rankOf(g).n<l||s.credits<cost||(s.shop[key]||0)>=limit)break;
       s.credits-=cost;s.shop[key]=(s.shop[key]||0)+1;give(goods);notice(label+' delivered.');break;
      }
-     case 'gift':{
-      const item=g.gifts.find(x=>String(x.id)===v);
-      if(item&&item.end>now&&!item.claimed[playerId]){item.claimed[playerId]=true;s.credits+=item.value;}break;
+     case 'gift':claimGifts(g,now,v);break;
+     case 'gift-all':{
+      const result=claimGifts(g,now);
+      notice(result.count?'Claimed '+result.count+' gifts · '+result.value+' Alliance Credits.':'No unclaimed gifts.');
+      break;
      }
+     case 'open-rift-lane':allianceWorld.openDailyLane(v);break;
      case 'event':{
       const event=events[v],run=event&&runFor(g,v,now);
-      if(run?.milestone&&!run.claimed[playerId]&&run.by[playerId]>=Math.ceil((run.goal??eventGoal(g,v))*.18)){
+      if(run?.milestone&&!run.claimed[playerId]&&run.by[playerId]>=personalEventGoal(v,run.goal??eventGoal(g,v))){
        run.claimed[playerId]=true;s.credits+=Math.ceil((run.goal??eventGoal(g,v))*.50);
        give([event[4]*5,event[4]*3,Math.ceil(event[4]/5)]);
       }break;
@@ -497,6 +602,16 @@ const allianceCommand = (() => {
     }
   }
   return true;
+ }
+ function eligibleHelp(g,now){
+  return Object.values(g.help).filter(r=>r.owner!==playerId&&r.expires>now&&!r.helpers[playerId]&&r.count<5);
+ }
+ function claimGifts(g,at,only=null){
+  const ready=g.gifts.filter(x=>x.end>at&&!x.claimed[playerId]&&(only===null||String(x.id)===only));
+  const value=ready.reduce((n,x)=>n+x.value,0);
+  for(const item of ready)item.claimed[playerId]=true;
+  state().credits+=value;
+  return {count:ready.length,value};
  }
  const timer=(at,now)=>Math.max(0,Math.ceil((at-now)/60000))+'m';
  const countdown=(end,now)=>'<time data-clock="'+end+'">'+clockText(end-now)+'</time>';
@@ -524,7 +639,7 @@ const allianceCommand = (() => {
  }
  // Anchor the labels to the buildings in the district painting.
  const districtLandmarks=[
-  ['chat','Comms Relay',14,33,-12,15,43],
+  ['chat','Activity Log',14,33,-12,15,43],
   ['members','Roster Hall',31,36,9,32,47],
   ['territory','Command HQ',50,19,0,50,31],
   ['research','Research Lab',65,35,10,69,44],
@@ -558,7 +673,7 @@ const allianceCommand = (() => {
   g.funds-=30;b.hp=Math.min(max,b.hp+100);return true;
  }
  let territoryTab='brief',territoryPick='';
- function territoryHub(g,summary,levelInfo,header,operations){
+ function territoryHub(g,summary,levelInfo,operations){
   const native=allianceWorld.networkBuildings(),connected=connectivity(g);
   const tabs=[['brief','Overview'],['network','Network'],['support','Support']];
   const tabbar='<nav class="aw-hq-tabs" aria-label="Command HQ sections">'+tabs.map(([id,label])=>
@@ -570,7 +685,7 @@ const allianceCommand = (() => {
     '<article class="aw-hq-selected">'+selected.art+'<div><h3>'+selected.name+'</h3><p>'+selected.status+'</p>'+selected.action+'</div></article>';
   };
   let body='';
-  if(territoryTab==='brief')body=header+'<section class="ac-network-banner"><strong>NETWORK PROGRESS</strong><span>LEVEL '+levelInfo.n+' · '+
+  if(territoryTab==='brief')body='<section class="ac-network-banner"><strong>NETWORK PROGRESS</strong><span>LEVEL '+levelInfo.n+' · '+
    (levelInfo.n===30?'MAXIMUM':levelInfo.remaining+' / '+threshold(levelInfo.n)+' XP')+'</span><progress value="'+(levelInfo.n===30?1:levelInfo.remaining)+'" max="'+(levelInfo.n===30?1:threshold(levelInfo.n))+'"></progress>'+
    summary+line(hex(g.announcement||'No announcement posted.'))+'</section>'+
    '<details class="aw-hq-operations" '+(operations?'open':'')+'><summary>Active operations</summary><div>'+(operations||line('No active operations.'))+'</div></details>';
@@ -597,10 +712,40 @@ const allianceCommand = (() => {
   if(element.id!=='aw-hq-structure')return false;
   territoryPick=element.value;render();$('aw-hq-structure')?.focus();return true;
  }
+ const panelLead=(title,note,icon,extra='')=>'<div class="ac-panel-lead'+(extra?' ac-panel-lead-actions':'')+'">'+art(icon)+'<div class="ac-panel-copy"><h2>'+title+'</h2><p>'+note+'</p></div>'+extra+'</div>';
+ const progressBar=(value,max,label)=>'<progress class="ac-panel-progress" aria-label="'+label+'" value="'+Math.min(value,max)+'" max="'+max+'"></progress>';
+ const panelCard=(title,tag,body,icon,ready=false)=>'<article class="ac-card ac-panel-card'+(ready?' ac-panel-ready':'')+'">'+art(icon)+
+  '<div class="ac-panel-card-body"><div class="ac-panel-card-top"><h3>'+title+'</h3><span>'+tag+'</span></div>'+body+'</div></article>';
+ function allianceLog(g){
+  const combined=[...g.reports.map(x=>({title:x.message,at:x.at})),...(save.mail||[]).filter(x=>x.type==='Alliance'||x.type==='Alliance World').map(x=>({title:x.title,at:x.stamp}))];
+  // The engine can record the same outcome in both Alliance Mail and the report list.
+  const unique=combined.sort((a,b)=>b.at-a.at).filter((x,i,all)=>!all.slice(0,i).some(y=>y.title===x.title&&Math.abs(y.at-x.at)<60000)).slice(0,12);
+  return panelLead('Activity Log','Recent alliance operations, milestones, and updates.',9)+
+   (unique.length?'<ul class="ac-activity-feed">'+unique.map(x=>'<li><strong>'+hex(x.title)+'</strong><time datetime="'+new Date(x.at).toISOString()+'">'+new Date(x.at).toLocaleDateString('en-GB',{month:'short',day:'numeric'})+' · '+new Date(x.at).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})+'</time></li>').join('')+'</ul>':card('Quiet for now',line('New alliance activity will appear here.'),9));
+ }
+ const rallyEventIds=new Set(['rogue','convoy','breach']);
+ function eventCards(g,levelInfo,now,forRally){
+  return Object.entries(events).filter(([id,e])=>e[1]<=levelInfo.n&&rallyEventIds.has(id)===forRally).map(([id,[label,,period,kind,,img]])=>{
+    const run=runFor(g,id,now),goal=run?.goal??eventGoal(g,id),points=run?.by[playerId]||0;
+    const required=personalEventGoal(id,goal),ready=Boolean(run?.milestone&&!run.claimed[playerId]&&points>=required);
+    const remaining=Math.max(0,goal-(run?.total||0)),issue=forRally?operationIssue(g,id,now):'';
+    const active=forRally&&g.rally?.event===id?g.rally:null;
+    return panelCard(label,active?'DEPLOYED':run?.claimed[playerId]?'CLAIMED':ready?'READY':period==='day'?'DAILY':period==='week'?'WEEKLY':'MONTHLY',
+     line(({rogue:'Chip away at the Rogue AI with your alliance.',convoy:'Wear down the forces ambushing the Data Convoy.',breach:'Push back a tougher weekly breach from your completed Alliance HQ.',
+      gather:'Mine resources to advance the shared objective.',territory:'Build territory and capture facilities.',activity:'Contribute through campaign activity.'})[kind])+
+     (forRally?line(remaining+' / '+goal+' health · Your damage '+points+' / '+required)+progressBar(remaining,goal,'Target health')+
+       line(operationAttempts(g,id,playerId,now)+' / 3 deployments this '+(id==='breach'?'week':'day')+' · 40 Funds per deployment'):
+       line('Alliance '+(run?.total||0)+' / '+goal+' · You '+points+' / '+required)+progressBar(run?.total||0,goal,'Alliance progress'))+
+     line('Resets in '+countdown(ends(period,now),now))+
+     (active?'<p class="ac-deployed-timer"><b>Squad resolves in '+countdown(active.end,now)+'</b><br>'+hex(rallyTarget(active))+' · '+Object.keys(active.helpers||{}).length+' simulated helpers joined</p>':
+      forRally?button('rally','Deploy alliance squad',id,Boolean(issue))+(issue&&!run?.milestone?line(hex(issue)):''):'')+
+     button('event',run?.claimed[playerId]?'Claimed':'Claim rewards',id,!ready),img,ready);
+  }).join('');
+ }
  function renderHub(){
   lastPaint=Date.now();
   const s=state(),g=guild(),now=lastPaint,levelInfo=g?rankOf(g):null;
-  const header='<header class="ac-hero"><div><small>VICE · ALLIANCE '+version+'</small><h2>'+hex(g?g.name:'Alliance Command')+'</h2><p>'+(g?'['+hex(g.tag)+'] · Alliance level '+levelInfo.n+' · '+ranks[member(g).rank-1]:'Build a cooperative network in your campaign.')+'</p></div></header>';
+  const header='<header class="ac-hero"><div><small>VICE · ALLIANCE '+version+'</small><h2>Alliance Command</h2><p>Build a cooperative network in your campaign.</p></div></header>';
   let body='';
   if(!g){
    const query=input('search').toLowerCase();
@@ -624,61 +769,53 @@ const allianceCommand = (() => {
      Object.entries(g.permissions).map(([key,r])=>data(key,'Minimum rank · '+key,r,'number')).join('')+button('settings','Save settings'));
     if(has(g,'announce'))body+=card('Announcement',data('announcement','Message',g.announcement)+button('announce','Post'));
    }
-   if(page==='help')body=card('Member assistance',button('help-all','Help All')+
-    Object.values(g.help).filter(r=>r.owner!==playerId&&r.expires>now&&!r.helpers[playerId]&&r.count<5).map(r=>line(hex(r.label)+' · '+r.count+'/5')).join('')+
-    personalJobs().filter(([,j])=>j.end>now).map(([kind,j,label])=>button('help','Request '+label+' help',jobKey(kind,j),Boolean(g.help[jobKey(kind,j)]))).join(''),5);
+   if(page==='help'){
+    const requests=eligibleHelp(g,now);
+    const personal=personalJobs().filter(([,j])=>j.end>now);
+    body=panelLead('Support Depot','Speed up a teammate’s job and earn 4 Alliance Credits for each help.',5,
+     button('help-all',requests.length?'Help All ('+requests.length+')':'Help All','',!requests.length))+
+     (requests.length?requests.map(r=>panelCard(hex(r.label),r.count+'/5 HELPED',
+      line(hex(r.owner==='structure'?'Alliance construction':actorName(r.owner))+' · '+countdown(r.expires,now))+
+      progressBar(r.count,5,'Assistance received')+button('help-member','Help',r.key),5)).join(''):
+      card('Everyone is caught up',line('When a member asks for help, their job will appear here.'),5))+
+     (personal.length?card('Request help with your own jobs',personal.map(([kind,j,label])=>button('help','Request '+label+' help',jobKey(kind,j),Boolean(g.help[jobKey(kind,j)]))).join('')):'');
+   }
    if(page==='research')body=renderTechTree(g,levelInfo,researchStatus,summary);
-   if(page==='territory')body=territoryHub(g,summary,levelInfo,header,buildingStatus+researchStatus+rallyStatus);
+   if(page==='territory')body=territoryHub(g,summary,levelInfo,buildingStatus+researchStatus+rallyStatus);
    if(page==='shop')body=card('Alliance credits',summary+line('Stock refreshes in '+timer(ends('day',now),now)))+stock.filter(([, ,l])=>levelInfo.n>=l).map(([id,label,,cost,items,max])=>{
     const remaining=max-(s.shop[epoch('day',now)+':'+id]||0);
     return card(label,line(items[0]+' Parts · '+items[1]+' Data · '+items[2]+' Cells · '+remaining+' left')+button('buy','Buy · '+cost+' Credits',id,!remaining||s.credits<cost),2);
    }).join('');
-   if(page==='gifts')body=g.gifts.filter(x=>x.end>now).slice().reverse().map(x=>card(hex(x.name),line(x.value+' Credits')+button('gift',x.claimed[playerId]?'Claimed':'Claim gift',x.id,x.claimed[playerId]),2)).join('')||card('Alliance gifts',line('Collective milestones, successful rallies and defence earn gifts.'),2);
+   if(page==='gifts'){
+    const active=g.gifts.filter(x=>x.end>now),ready=active.filter(x=>!x.claimed[playerId]);
+    const total=ready.reduce((v,x)=>v+x.value,0);
+    body=panelLead('Supply Docks',ready.length?ready.length+' ready gifts · '+total+' Alliance Credits':'No unclaimed gifts. Rally wins and milestones earn more.',6,
+     button('gift-all','Claim All','',!ready.length))+
+     (active.slice().sort((a,b)=>Number(!!a.claimed[playerId])-Number(!!b.claimed[playerId])||b.end-a.end).map(x=>
+      panelCard(hex(x.name),x.claimed[playerId]?'CLAIMED':'READY',line(x.value+' Alliance Credits')+
+       button('gift',x.claimed[playerId]?'Claimed':'Claim gift',x.id,x.claimed[playerId]),2,!x.claimed[playerId])).join('')||card('No deliveries',line('New gifts will be delivered here.'),2));
+   }
    if(page==='missions'){
     const daily=missionDay(g,now);
-    body=card('Daily Alliance Missions',line('Complete objectives in your campaign and claim supplies for the alliance treasury.')+line('Resets in '+countdown(ends('day',now),now)))+
+    body=panelLead('Mission Board','Daily missions reset in '+countdown(ends('day',now),now)+'.',9)+
      missions.map(([id,title,detail,rank,target,funds,materials])=>{
       const count=daily?.counts[id]||0,claimed=daily?.claimed[id];
-      return card(title,line(detail+' · '+count+'/'+target)+line(funds+' Funds · '+materials+' Network Materials · 12 Credits')+
-       button('mission',claimed?'Claimed':'Claim mission',id,Boolean(claimed)||count<target));
+      const ready=!claimed&&count>=target&&levelInfo.n>=rank;
+      return panelCard(title,claimed?'CLAIMED':ready?'READY':levelInfo.n<rank?'ALLIANCE '+rank:count+' / '+target,
+       line(detail)+progressBar(count,target,'Mission progress')+line(funds+' Funds · '+materials+' Materials · 12 Credits')+
+       button('mission',claimed?'Claimed':'Claim mission',id,!ready),9,ready);
      }).join('');
    }
-   if(page==='events')body=Object.entries(events).filter(([,e])=>e[1]<=levelInfo.n).map(([id,[label,,period,kind,,img]])=>{
-    const run=runFor(g,id,now),goal=run?.goal??eventGoal(g,id),points=run?.by[playerId]||0;
-    return card(label,line('Resets in '+timer(ends(period,now),now))+
-     line(({rogue:'Rally against the Rogue AI.',convoy:'Deploy an escort squad for the Data Convoy.',breach:'Dispatch a defence squad from a connected Nexus.',
-      gather:'Mine resources to advance the shared objective.',territory:'Build territory and collect from facilities.',activity:'Contribute through daily campaign activity.'})[kind])+
-     (['rogue','convoy','breach'].includes(id)&&has(g,'war')?button('rally','Deploy alliance squad',id,Boolean(g.rally||run?.milestone)):'')+line((run?.total||0)+' / '+goal+' alliance points · '+points+' / '+Math.ceil(goal*.18)+' personal points')+
-     button('event',run?.claimed[playerId]?'Claimed':'Claim rewards',id,Boolean(run?.claimed[playerId])||!run?.milestone||points<Math.ceil(goal*.18)),img);
-   }).join('');
-   if(page==='war')body=allianceWorld.beaconRallyPanel()+card('Rally operations',(rallyStatus||line('Send ready viruses and spend 40 Funds. Check the result here or in Mail.'))+button('rally','Launch rally','',Boolean(g.rally)||!has(g,'war'))+
-    g.reports.map(r=>line(hex(r.message))).join(''),3);
+   if(page==='events')body=panelLead('Event Terminal','Track shared objectives and your personal contribution.',8)+eventCards(g,levelInfo,now,false);
+   if(page==='war')body=panelLead('Rally Hangar','Stage a squad, check today’s Rift scores, or send a standard alliance rally.',3)+
+    allianceWorld.dailyLaneStatus(now).map(r=>panelCard(r.lane+' Rift Sentinel',r.tag,line(r.detail)+button('open-rift-lane','View lane boss',r.lane),8,r.tag==='READY')).join('')+
+    allianceWorld.beaconRallyPanel()+eventCards(g,levelInfo,now,true)+card('Standard alliance rally',((g.rally&&!g.rally.event?rallyStatus:'')||line('Spend 40 Funds and dispatch ready viruses. Reports appear in Activity Log.'))+
+     button('rally','Launch standard rally','',Boolean(g.rally)||!has(g,'war'))+
+     g.reports.slice(0,3).map(r=>line(hex(r.message))).join(''),3);
    if(page==='rankings')body=card('Member contributions',Object.entries(g.members).sort((a,b)=>b[1].points-a[1].points).map(([id,m],i)=>line((i+1)+'. '+hex(actorName(id))+' · '+m.points)).join(''),11);
-   if(page==='chat')body=card('Alliance chat',g.chat.map(row=>line('<b>'+hex(actorName(row.actor))+'</b> · '+hex(row.message))).join('')+data('message','Message')+button('chat','Send'),9);
+   if(page==='chat')body=allianceLog(g);
   }
-  return '<section class="ac'+(g&&page==='home'?' ac-overview':'')+'">'+(g&&['home','territory'].includes(page)?'':header)+(page!=='home'?button('page','‹ Overview','home'):'')+body+'</section>';
- }
- function canMaxTestAlliance(){
-  const g=guild();
-  return Boolean(save.items.allianceTestCache&&member(g)?.rank===5);
- }
- function maxTestAlliance(){
-  if(!canMaxTestAlliance())return false;
-  const g=guild();
-  for(let level=rankOf(g).n,remaining=rankOf(g).remaining;level<30;level++,remaining=0){
-   g.xp+=threshold(level)-remaining;
-  }
-  for(const [id] of technology)g.tech[id]=5;
-  g.research=null;
-  return true;
- }
- function useTestCache(){
-  const g=guild();
-  if(!save.items.allianceTestCache||!member(g))return false;
-  state().credits+=1000;
-  g.funds+=1000;
-  g.materials+=1000;
-  return true;
+  return '<section class="ac'+(g&&page==='home'?' ac-overview':'')+'">'+(g?'':header)+(page!=='home'?button('page','‹ Overview','home'):'')+body+'</section>';
  }
  function stages(){return state().stages??=[];}
  function stageBuilding(stage){return guild()?.structures.find(b=>b.id===stage.building&&!b.stored);}
@@ -839,6 +976,6 @@ const allianceCommand = (() => {
   }
   ctx.restore();
  }
- return {operationJobs,worldAccess:()=>({id:state().id,guilds:state().guilds,agents:state().agents,supports:g=>g?.structures.filter(b=>!b.stored&&b.layer==='warzone')||[],supportName:b=>buildings[b.type][0],supportArt:b=>buildings[b.type][7],supportPurpose:b=>buildingPurpose[b.type],supportMax:b=>buildings[b.type][2],repairSupport,recallSupport:returnUnits,loseSupport:(b,at)=>returnUnits(b,Math.floor(b.garrison.reduce((n,row)=>n+row.count,0)/2),at),inspectSupport:inspect,donate,gainFor:gain,level:g=>rankOf(g).n,rewardCredits:n=>{state().credits+=n;},gain:(amount,kind,at)=>{const g=guild();if(g)gain(g,playerId,amount,kind,at);}}),useTestCache,canMaxTestAlliance,maxTestAlliance,joined:()=>Boolean(guild()),open,back,action,renderHub,tick,bonus,activity,reserved,stages,stageBuilding,sendStage,stageOptions,stageRows,selectStage,launchStage,finishStage,recallStage,inspectAt,draw,changeHubField,migrateTerritory,hasPlacement:()=>Boolean(placement),confirmPlacement,placementHint:()=>placement?(placementIssue(guild(),placement,view)||'Ready to place '+buildings[placement][0]+'.'):'',
+ return {operationJobs,worldAccess:()=>({id:state().id,guilds:state().guilds,agents:state().agents,supports:g=>g?.structures.filter(b=>!b.stored&&b.layer==='warzone')||[],supportName:b=>buildings[b.type][0],supportArt:b=>buildings[b.type][7],supportPurpose:b=>buildingPurpose[b.type],supportMax:b=>buildings[b.type][2],repairSupport,recallSupport:returnUnits,loseSupport:(b,at)=>returnUnits(b,Math.floor(b.garrison.reduce((n,row)=>n+row.count,0)/2),at),inspectSupport:inspect,donate,gainFor:gain,level:g=>rankOf(g).n,rewardCredits:n=>{state().credits+=n;},gain:(amount,kind,at)=>{const g=guild();if(g)gain(g,playerId,amount,kind,at);}}),joined:()=>Boolean(guild()),open,back,action,renderHub,tick,bonus,activity,reserved,stages,stageBuilding,sendStage,stageOptions,stageRows,selectStage,launchStage,finishStage,recallStage,inspectAt,draw,changeHubField,migrateTerritory,hasPlacement:()=>Boolean(placement),confirmPlacement,placementHint:()=>placement?(placementIssue(guild(),placement,view)||'Ready to place '+buildings[placement][0]+'.'):'',
   cancelPlacement:()=>{placement='';}};
 })();

@@ -1,0 +1,30 @@
+/* Keep these changes inside the two bottom-bar destination menus. */
+#navSubmenu:is([data-group=hq],[data-group=command]) .nav-menu-head {
+  grid-template-columns:46px minmax(0,1fr);
+}
+#navSubmenu:is([data-group=hq],[data-group=command]) .nav-shortcuts {
+  gap:6px;
+}
+#navSubmenu:is([data-group=hq],[data-group=command]) .nav-shortcuts button {
+  height:72px;
+  min-height:72px;
+  grid-template-rows:48px minmax(13px,auto);
+  padding:3px 3px;
+  gap:2px;
+  border:1px solid color-mix(in srgb,var(--accent) 44%,#35495d);
+  border-radius:8px;
+  background:radial-gradient(ellipse at 50% 25%,color-mix(in srgb,var(--accent) 18%,#182939),#122232 78%);
+  box-shadow:inset 0 1px 0 #e1f8ff14,0 2px 4px #03091345;
+}
+#navSubmenu:is([data-group=hq],[data-group=command]) .nav-shortcut-emblem {
+  width:min(58px,100%);
+  height:48px;
+}
+#navSubmenu:is([data-group=hq],[data-group=command]) .nav-shortcuts button span {
+  font:650 11px/1.1 'Rajdhani',system-ui;
+  white-space:nowrap;
+}
+#navSubmenu:is([data-group=hq],[data-group=command]) .nav-shortcuts button:focus-visible {
+  outline:2px solid var(--accent);
+  outline-offset:-2px;
+}

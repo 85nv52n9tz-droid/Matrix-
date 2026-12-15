@@ -6,10 +6,65 @@ const allianceWorld=(()=>{
  const central=(col,row)=>Math.abs(col-centerCol)+Math.abs(row-centerRow)<=1;
  const protectedAt=p=>central(Math.floor(p.x/W),Math.floor(p.y/H));
  const middle=()=>({x:(centerCol+.5)*W,y:(centerRow+.5)*H});
- const start=()=>({x:(centerCol+.5)*W,y:(worldRows-1.5)*H});
+ // Equal eleven-district axes within the existing world coordinate space.
+ const inner=5,maxHQ=inner*inner,finalTier=maxHQ;
+ const lanes=['North','East','South','West'],laneMinHQ=10,extractTime=120000;
+ function riftProfile(rank=Math.max(laneMinHQ,level('core'))){
+  const prestige=Math.max(0,rank-10);
+  const defense=Math.ceil((50+rank*28+rank*rank*5)*2*(1+.14*prestige));
+  const mult=5*(1+.45*prestige);
+  return {rank,defense,reward:[250+rank*65,175+rank*47,15+rank*5].map(v=>Math.ceil(v*mult)).concat([215+rank*65])};
+ }
+ const laneAt=(col,row)=>{
+  const x=col-centerCol,y=row-centerRow;
+  if(x===0&&Math.abs(y)>=2&&Math.abs(y)<=inner)return y<0?'North':'South';
+  if(y===0&&Math.abs(x)>=2&&Math.abs(x)<=inner)return x>0?'East':'West';
+  return null;
+ };
+ const laneOf=p=>p?laneAt(Math.floor(p.x/W),Math.floor(p.y/H)):null;
+ const dailyKey=at=>Math.floor(at/day);
+ const dailyLanes=id=>[['North','West'],['North','East'],['South','East'],['South','West']][cornerOf(id)];
+ const crossLaneTransfer=(from,to,id)=>from&&to&&from!==to&&dailyLanes(id).includes(from)&&dailyLanes(id).includes(to);
+ const lanePoint=(name,d)=>{
+  const [x,y]=[[0,-1],[1,0],[0,1],[-1,0]][lanes.indexOf(name)];
+  return {x:(centerCol+.5+x*d)*W,y:(centerRow+.5+y*d)*H};
+ };
+ const corners=[[-1,-1],[1,-1],[1,1],[-1,1]];
+ const cornerOf=id=>{const match=/^network-([0-2])$/.exec(id||'');return match?Number(match[1]):3;};
+ const inDistricts=(col,row)=>Math.abs(col-centerCol)<=inner&&Math.abs(row-centerRow)<=inner;
+ const onMap=p=>inDistricts(Math.floor(p.x/W),Math.floor(p.y/H));
+ const cornerDistrict=id=>{const [sx,sy]=corners[cornerOf(id)];return [centerCol+sx*inner,centerRow+sy*inner];};
+ const cornerPoint=id=>{const [col,row]=cornerDistrict(id);return {x:(col+.5)*W,y:(row+.5)*H};};
+ const cornerOnly=(p,id)=>{const [col,row]=cornerDistrict(id);return Math.floor(p.x/W)===col&&Math.floor(p.y/H)===row;};
+ const levelAt=(col,row,id)=>{
+  if(!inDistricts(col,row))return Infinity;
+  if(central(col,row))return finalTier;
+  const [x,y]=cornerDistrict(id),u=Math.abs(col-x),v=Math.abs(row-y);
+  if(u>=inner||v>=inner)return Infinity;
+  // Fill each outward L one cell at a time. Both arms touch the
+  // previous square, and the diagonal closes every band.
+  const band=Math.max(u,v);
+  return band*band+(v===band?band+u:v)+1;
+ };
+ const required=(p,id)=>levelAt(Math.floor(p.x/W),Math.floor(p.y/H),id);
+ const districtOpen=(p,id,n=network(id))=>required(p,id)<=(n?.hq?.level||1);
+ // Only the four neutral lanes become shared. Rival home districts never do.
+ const districtReachable=(p,id,n=network(id))=>districtOpen(p,id,n)||Boolean(laneOf(p)&&n?.hq?.level>=maxHQ);
+ const districtGate=(p,id)=>laneOf(p)?'Alliance HQ '+maxHQ+' opens the PvP lanes.':
+  Number.isFinite(required(p,id))?'Unlock this district with Alliance HQ '+required(p,id)+' first.':
+  'Rival home districts are protected. Extend into a neutral PvP lane instead.';
+ const start=()=>cornerPoint(own());
  const home=()=>deployed()?state().relocation.position:network()?.hq||start();
  const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
- const info=p=>protectedAt(p)?'Protected objective district':district(p.x,p.y)>=Math.floor(Math.min(worldRows,worldCols)/2)-1?'Outer starting district':district(p.x,p.y)>2?'Expansion district':district(p.x,p.y)>1?'Strategic facility district':'Advanced combat district';
+ const info=p=>{
+  const rank=required(p,own());
+  const lane=laneOf(p);
+  if(lane)return lane+' PvP lane'+(districtReachable(p,own())?' · Personal HQs exposed':' · HQ '+maxHQ);
+  if(!Number.isFinite(rank))return onMap(p)?'Protected rival home district':'Outside Alliance World districts';
+  if(protectedAt(p))return 'Nexus objectives · Alliance HQ '+finalTier;
+  return rank===1?'Reserved starting corner':'Alliance HQ '+rank+' district'+(districtOpen(p,own())?'':' · Locked');
+ };
+ const hqCost=()=>[180,75];
  const capacities=[4,6,8,10,12,15,18,21,25,30,34,38,42,46,50,55,60,65,70,80];
  const commands=()=>allianceCommand.worldAccess();
  const own=()=>commands().id;
@@ -33,7 +88,7 @@ const allianceWorld=(()=>{
   cache.set(n,{revision:networksRevision,connected,sources});return connected;
  }
  const covers=(n,p)=>connectivity(n).some(b=>distance(b,p)<=radius(b));
- const capacity=n=>n?.hq?capacities[n.hq.level-1]:0;
+ const capacity=n=>n?.hq?capacities[Math.min(n.hq.level,capacities.length)-1]:0;
  const used=n=>n.beacons.filter(b=>b.hp>0).length;
  const occupied=(n,p,kind)=>all(n).some(b=>b.hp>0&&distance(b,p)<(kind==='hq'?580:95));
  function storeLegacy(id,b,remaining){
@@ -46,6 +101,7 @@ const allianceWorld=(()=>{
   if(mapLayer!==layer)return 'Alliance construction is available only in Alliance World.';
   const n=network();
   if(!p||!Number.isFinite(p.x)||!Number.isFinite(p.y)||p.x<80||p.x>worldW-80||p.y<80||p.y>worldH-80||protectedAt(p))return 'Choose an eligible district outside the protected objectives.';
+  if(!districtReachable(p,own(),n))return districtGate(p,own());
   if(!covers(n,p))return 'Place the building inside connected Alliance HQ or Supply Beacon coverage.';
   return overlap(p,own())?'Clear more space around nearby structures, HQs or objectives.':'';
  }
@@ -85,7 +141,7 @@ const allianceWorld=(()=>{
   const recovered=n?.recovered?.[kind]?.[0];if(recovered)return {cost:[0,0],duration:recovered.remaining};
   const depth=p?Math.max(0,4-district(p.x,p.y)):0;
   const reduction=Math.min(.25,(g?.tech.crew||0)*.025+(kind==='beacon'&&id===own()?bonuses('beaconBuild'):0));
-  const cost=kind==='hq'?[180,75]:kind==='upgrade'?[Math.round(180*level**1.2),90+35*level]:
+  const cost=kind==='hq'?hqCost():kind==='upgrade'?[Math.round(180*level**1.2),90+35*level]:
    [Math.ceil((75+count*14+depth*30+distance(n?.hq||p,p)*.018)* (1-reduction)/(1+(level-1)*.025)),30+count*6+depth*12];
   return {cost,duration:Math.round((kind==='hq'?180:kind==='upgrade'?180+level*90:100+count*14+depth*35)*1000*(1-reduction))};
  }
@@ -94,6 +150,10 @@ const allianceWorld=(()=>{
  }
  function frontierIssue(id,target){
   if(!id||id===target.owner)return 'Choose a rival structure.';
+  const lane=laneOf(target);
+  if(!lane)return 'Rival home districts are protected from raids.';
+  if(target.kind==='lane-hq')return laneCombatIssue(lane,id);
+  if(!districtReachable(target,id))return districtGate(target,id);
   if(target.siege)return 'A rally is occupying this beacon.';
   if(!target.hp||target.dismantled)return 'This structure has been destroyed.';
   const attackers=connectivity(network(id)).filter(b=>b.kind==='beacon');
@@ -111,11 +171,12 @@ const allianceWorld=(()=>{
   return true;
  }
  function structureTarget(b){
-  const support=Boolean(b.type),title=support?commands().supportName(b):b.kind==='hq'?'Alliance HQ':'Supply Beacon';
+  const support=Boolean(b.type),title=b.kind==='lane-hq'?'Simulated Forward HQ':support?commands().supportName(b):b.kind==='hq'?'Alliance HQ':'Supply Beacon';
   return {id:'aw-front-'+(support?'support':'network')+'-'+b.id,x:b.x,y:b.y,layer,worldKind:'infrastructure',owner:b.owner,
    name:(team(b.owner)?.tag||'Alliance')+' · '+title,level:1,core:1,kind:1,structure:b,reward:[0,0,0,0]};
  }
  function guard(b,at=Date.now()){
+  if(b.kind==='lane-hq')return 95;
   const reinforcement=save.marches.filter(m=>m.worldSupport==='structure'&&m.worldBuild===structureTarget(b).id&&m.arrive<=at&&m.depart>at)
    .reduce((sum,m)=>sum+m.power*.6,0);
   const garrison=(b.garrison||[]).reduce((sum,row)=>sum+virusFieldStat(bots.find(v=>v.id===row.id),'guard',row.tier)*row.count,0);
@@ -130,6 +191,7 @@ const allianceWorld=(()=>{
   b.hp=Math.max(0,b.hp-Math.min(150,Math.max(24,Math.floor((power-defence)*.47+32))));
   networksRevision++;
   if(!b.hp&&b.type)commands().loseSupport(b,at);
+  if(!b.hp&&b.kind==='lane-hq'){b.returnAt=at+30*60000;if(state().laneRaid?.lane===laneOf(b))delete state().laneRaid;}
   if(b.owner===own()||id===own()){
    const name=structureTarget(b).name;
    const links=Math.max(0,previous-connectivity(network(b.owner)).length);
@@ -153,13 +215,15 @@ const allianceWorld=(()=>{
   if((g.members[actor]?.rank||0)<g.permissions.build)return 'An officer with construction permission is required.';
   if(kind==='upgrade'){
    if(!operational(n.hq))return 'Complete the Alliance HQ first.';
-   if(n.hq.upgradeEnd||n.hq.level>=20)return 'Upgrade already running or maximum level reached.';
+   if(n.hq.upgradeEnd||n.hq.level>=maxHQ)return 'Upgrade already running or maximum level reached.';
    if(commands().level(g)<n.hq.level+1)return 'Raise your alliance to level '+(n.hq.level+1)+'.';
   }else{
    if(!p||p.x<80||p.x>worldW-80||p.y<80||p.y>worldH-80)return 'Choose a point inside the map.';
    if(protectedAt(p))return 'This district is reserved for warfare objectives.';
    if(kind==='hq'&&n.hq)return 'Your alliance already has an HQ.';
-   if(kind==='hq'&&district(p.x,p.y)<4)return 'Establish HQ in an outer starting district.';
+   if(!onMap(p))return 'Choose an Alliance World district.';
+   if(kind==='hq'&&!cornerOnly(p,id))return 'Establish your Alliance HQ in its reserved corner district.';
+   if(kind==='beacon'&&!districtReachable(p,id,n))return districtGate(p,id);
    if(kind==='beacon'&&!operational(n.hq))return 'Complete the Alliance HQ before building beacons.';
    if(kind==='beacon'&&!covers(n,p))return 'Connect this point to a completed HQ or Supply Beacon.';
    if(kind==='beacon'&&used(n)>=capacity(n))return 'Supply Beacon capacity reached.';
@@ -215,7 +279,25 @@ const allianceWorld=(()=>{
   ['Southern Stronghold',0,1,'guard',.08],['Western Stronghold',-1,0,'production',.08],
   ['Central Nexus',0,0,'production',.10]
  ];
- const bonusLocations=[[-3,-4],[1,-4],[3,-2],[5,1],[3,4],[-3,4],[-5,1],[-2,2]];
+ const facilityPlan=[
+  [1,0,8,.03], // HQ 2: Virus Engineering
+  [2,1,7,.05], // HQ 3: Data Processing
+  [0,2,2,.05], // HQ 3: Resource Processing
+  [3,2,1,.07], // HQ 4: Quantum Research
+  [4,3,0,.09], // HQ 5: Industrial Fabrication
+  [0,1,11,.03,'mining','Crypto Extraction Facility'], // HQ 2: Mining yield
+  [2,0,3,.05], // HQ 3: Network Logistics
+  [3,0,4,.07], // HQ 4: Defence Command
+  [1,4,10,2,'trainingBatch'], // HQ 5: Two more viruses per training batch
+  [4,1,5,.09,'loot','Cache Recovery Facility']  // HQ 5: Assault loot
+ ];
+ // Offset each site within its district using a fixed seed. Reflect the
+ // offsets so every alliance has identical distances from its own corner.
+ const facilityOffset=(slot,attempt)=>{
+  const rand=k=>((Math.imul(k+197,1103515245)^Math.imul(k+37,2246822519))>>>0)/4294967296;
+  const k=1+slot*117+attempt*41;
+  return [(rand(k)-.5)*W*.54,(rand(k+17)-.5)*H*.54];
+ };
  const extraPatrols=[[-5,-4],[-3,-3],[-2,-4],[0,-4],[3,-4],[5,-2],[5,2],[3,3],[0,4],[-3,3],[-5,-1],[-2,1]];
  const locations=[[-4,-4],[-1,-4],[2,-4],[4,-3],[4,0],[4,3],[1,4],[-2,4],[-4,3],[-4,0],[-2,-2],[2,2]];
  let sites;
@@ -226,18 +308,56 @@ const allianceWorld=(()=>{
    return {id:'aw-'+kind+'-'+i,layer,worldKind:kind,name:label,x:(centerCol+dx+.5)*W,y:(centerRow+dy+.5)*H,
     level:depth,core:1,kind:i%3,art,defense,metric,amount,reward:[45*depth,30*depth,3*depth,10*depth]};
   };
-  sites=[
-   ...locations.map(([x,y],i)=>make('facility',i,facilities[i][0],x,y,2+i,45+18*(5-Math.max(Math.abs(x),Math.abs(y))),facilities[i][1],facilities[i][2])),
+  const patrols=[
    ...locations.map(([x,y],i)=>{const t=make('pve',i,enemyNames[i%6],x,y,19+i%6,24+20*(5-Math.max(Math.abs(x),Math.abs(y))));t.x+=185;t.y-=128;return t;}),
-   ...bonusLocations.map(([x,y],i)=>{const [name,metric,amount]=facilities[(i+3)%facilities.length];return make('facility',locations.length+i,name+' Annex',x,y,2+(i+3)%facilities.length,65+15*(5-Math.max(Math.abs(x),Math.abs(y))),metric,amount*.7);}),
-   ...extraPatrols.map(([x,y],i)=>make('pve',locations.length+i,enemyNames[i%6]+' · Reserve',x,y,19+i%6,30+16*(5-Math.max(Math.abs(x),Math.abs(y))))),
+   ...extraPatrols.map(([x,y],i)=>make('pve',locations.length+i,enemyNames[i%6]+' · Reserve',x,y,19+i%6,30+16*(5-Math.max(Math.abs(x),Math.abs(y)))))
+  ];
+  const offsets=facilityPlan.map(([u,v],slot)=>{
+   const position=(sx,sy,ox,oy)=>({x:(centerCol+sx*(inner-u)+.5)*W+sx*ox,y:(centerRow+sy*(inner-v)+.5)*H+sy*oy});
+   for(let attempt=0;attempt<24;attempt++){
+    const [ox,oy]=facilityOffset(slot,attempt);
+    if(corners.every(([sx,sy])=>patrols.every(t=>distance(position(sx,sy,ox,oy),t)>150)))return [ox,oy];
+   }
+   return [0,0];
+  });
+  sites=[
+   ...corners.flatMap(([sx,sy],i)=>facilityPlan.map(([u,v,type,amount,metricOverride,nameOverride],slot)=>{
+    const [label,metric]=facilities[type],tier=1+Math.max(u,v);
+    // Stable IDs for the original five per corner, including existing claims.
+    const id=slot<5?i*5+slot:20+i*5+slot-5;
+    const t=make('facility',id,nameOverride||label,sx*(inner-u),sy*(inner-v),2+type,45+18*(tier-1),metricOverride||metric,amount);
+    t.x+=sx*offsets[slot][0];t.y+=sy*offsets[slot][1];t.level=levelAt(Math.floor(t.x/W),Math.floor(t.y/H),i===3?null:'network-'+i);
+    return t;
+   })),
+   ...patrols,
+   ...lanes.map((name,i)=>({...make('pve',locations.length+extraPatrols.length+i,name+' Rift Sentinel',0,0,19+i,140),
+    ...lanePoint(name,5),laneBoss:name,npc:true,get level(){return riftProfile().rank;},
+    get defense(){return riftProfile().defense;},get reward(){return riftProfile().reward;} })),
+   ...lanes.map((name,i)=>({...make('rift-mine',i,name+' Rift Extractor',0,0,13,0),
+    ...lanePoint(name,2),laneMine:name,npc:true,get level(){return riftProfile().rank;}})),
    ...major.map(([label,x,y,metric,bonus],i)=>make(i===4?'nexus':'stronghold',i,label,x,y,14+i,150+i*22,metric,bonus))
   ];
+  // Legacy patrol IDs must remain resolvable for any marches already sent.
+  // Move only markers that fell inside a new PvP lane or the Nexus cross.
+  const homes=['network-0','network-1','network-2',null].map(cornerPoint);
+  for(const t of patrols.filter(t=>laneOf(t)||protectedAt(t))){
+   const candidates=[];
+   for(let row=centerRow-inner;row<=centerRow+inner;row++)for(let col=centerCol-inner;col<=centerCol+inner;col++){
+    if(col===centerCol||row===centerRow)continue;
+    for(const [ox,oy] of [[.28,.28],[.72,.28],[.28,.72],[.72,.72]]){
+     const p={x:(col+ox)*W,y:(row+oy)*H};
+     if(homes.some(h=>distance(h,p)<210)||sites.some(other=>other!==t&&distance(other,p)<160))continue;
+     candidates.push(p);
+    }
+   }
+   const spot=candidates.sort((a,b)=>distance(a,t)-distance(b,t))[0];
+   if(spot)Object.assign(t,spot);
+  }
   return sites;
  }
  function target(id){
   if(typeof id!=='string'||!id.startsWith('aw-'))return null;
-  if(id.startsWith('aw-front-'))return [...structures(),...supportStructures()].map(structureTarget).find(t=>t.id===id)||null;
+  if(id.startsWith('aw-front-'))return [...structures(),...supportStructures(),...laneRivals()].map(structureTarget).find(t=>t.id===id)||null;
   return targets().find(t=>t.id===id)||null;
  }
  const record=t=>state().sites[t.id]??={owner:null,respawn:0};
@@ -253,6 +373,8 @@ const allianceWorld=(()=>{
  function eventClock(t,at){return schedule(t,at+(localDev()?(state().devOffset||0):0));}
  function eventTime(at){return at+(localDev()?(state().devOffset||0):0);}
  function access(t,n){
+  const id=n&&Object.keys(state().networks).find(key=>state().networks[key]===n);
+  if(!n||!districtReachable(t,id,n))return false;
   if(t.worldKind==='facility')return covers(n,t);
   const r={x:W*.5,y:H*.5};
   return connectivity(n).some(b=>Math.hypot(Math.max(0,Math.abs(b.x-t.x)-r.x),Math.max(0,Math.abs(b.y-t.y)-r.y))<=radius(b));
@@ -261,27 +383,178 @@ const allianceWorld=(()=>{
   const n=network(id),s=state(),g=team(id);
   if(!g||!operational(n?.hq))return 'Complete your Alliance HQ first.';
   if(!p||!Number.isFinite(p.x)||!Number.isFinite(p.y)||p.x<80||p.y<80||p.x>worldW-80||p.y>worldH-80)return 'Choose a location inside the map boundaries.';
-  if(protectedAt(p)||!covers(n,p))return 'Choose open ground within connected territory outside protected districts.';
-  if(structures().some(b=>b.hp>0&&distance(b,p)<85)||targets().some(t=>distance(t,p)<100)||supportStructures().some(b=>b.hp>0&&distance(b,p)<85))return 'This position is too close to a structure.';
-  if(Object.entries(state().networks).some(([other,net])=>other!==id&&covers(net,p)))return 'Choose a position outside contested overlap.';
+  if(laneOf(p)&&level('core')<laneMinHQ)return 'Personal HQ '+laneMinHQ+' is required to teleport into a PvP lane.';
+  if(!districtReachable(p,id,n)||protectedAt(p)||!covers(n,p))return 'Choose open ground in an unlocked district within connected territory.';
+  if([...structures(),...laneRivals()].some(b=>b.hp>0&&distance(b,p)<85)||targets().some(t=>distance(t,p)<100)||supportStructures().some(b=>b.hp>0&&distance(b,p)<85))return 'This position is too close to a structure.';
+  if(!laneOf(p)&&Object.entries(state().networks).some(([other,net])=>other!==id&&covers(net,p)))return 'Choose a position outside contested overlap.';
   if(id===own()&&save.marches.some(m=>m.layer===layer))return 'Recall or finish Alliance World marches before relocating.';
-  if(s.relocation?.id===id&&(s.relocation.until>at||g.funds<35))return s.relocation.until>at?'Relocation on cooldown.':'Requires 35 Alliance Funds.';
+  const transfer=crossLaneTransfer(laneOf(s.relocation?.position),laneOf(p),id);
+  if(s.relocation?.id===id&&!transfer&&s.relocation.until>at)return 'Relocation on cooldown.';
+  if(s.relocation?.id===id&&g.funds<35)return 'Requires 35 Alliance Funds.';
   return '';
  }
  function relocate(p,at=Date.now()){
   const error=relocationIssue(p,at);if(error)return error;
   const s=state(),id=own();
   if(s.relocation?.id===id)team(id).funds-=35;
+  const lane=laneOf(p),wasInLane=laneOf(s.relocation?.position);
+  const laneIntegrity=lane&&wasInLane?s.relocation.laneIntegrity:undefined;
   s.relocation={id,position:{x:p.x,y:p.y},until:at+hour};
+  delete s.laneRaid;
+  if(lane){
+   s.relocation.laneIntegrity=laneIntegrity??240;
+   s.relocation.laneNextRaid=at+3*60000;
+   seedLaneRival(lane,at);
+   incoming('PvP lane deployment',lane+' lane · Your personal HQ is exposed. Rally the daily Sentinel, mine the Rift Extractor, or engage the simulated rival HQ.',null,'Alliance World');
+  }
   if(mapLayer===layer){Object.assign(player,p);save.warzonePosition={...p};}
   return '';
  }
  const deployed=()=>state().relocation?.id===own()&&Boolean(own())&&covers(network(),state().relocation.position);
+ const laneRivals=()=>Object.values(state().laneRivals||{});
+ function laneCombatIssue(lane,id=own()){
+  const r=state().relocation;
+  if(level('core')<laneMinHQ)return 'Personal HQ '+laneMinHQ+' is required to enter this PvP lane.';
+  return r?.id===id&&laneOf(r.position)===lane&&covers(network(id),r.position)?'':'Teleport your personal HQ into this PvP lane first.';
+ }
+ function seedLaneRival(lane,at){
+  const s=state(),rivals=s.laneRivals??={},old=rivals[lane];
+  if(old&&(old.hp||old.returnAt>at))return;
+  const slot=lanes.indexOf(lane),owner=['network-0','network-1','network-2','network-0'][slot];
+  const vertical=lane==='North'||lane==='South';
+  const candidates=[5,2].flatMap(d=>[-1,1].flatMap(side=>[.32,.25].map(scale=>{
+   const p=lanePoint(lane,d);
+   return {x:p.x+(vertical?side*W*scale:0),y:p.y+(vertical?0:side*H*scale)};
+  })));
+  const pos=candidates.find(p=>distance(p,s.relocation.position)>180&&!structures().some(b=>b.hp>0&&distance(b,p)<125)&&!targets().some(t=>distance(t,p)<125));
+  if(pos)rivals[lane]={...pos,id:900000+slot,owner,kind:'lane-hq',level:1,hp:270};
+ }
+ function laneRaidJobs(){
+  const raid=state().laneRaid,at=Date.now(),jobs=raid?[{name:'Incoming PvP raid · '+raid.lane,end:raid.end}]:[];
+  for(const m of save.marches)if(m.worldMining&&!m.worldMining.settled&&m.arrive<=at){
+   const job=m.worldMining;
+   jobs.push({name:job.contested?'Rift extraction':'Rift mining · Rival challenge',end:job.contested?job.finish:job.contest});
+  }
+  return jobs;
+ }
+ const mineReward=rank=>riftProfile(rank).reward.slice(0,3).map(n=>Math.round(n*.65));
+ function miningIssue(t,at=Date.now()){
+  const lock=laneCombatIssue(t.laneMine);
+  if(lock)return lock;
+  if(save.marches.some(m=>m.id===t.id))return 'An extraction squad is already assigned here.';
+  if(record(t).respawn>at)return 'This extractor is replenishing.';
+  return '';
+ }
+ function miningSelection(count){
+  const assigned={};
+  let left=count;
+  for(const bot of bots){
+   if(!left)break;
+   const ready=virusUnlocked(bot)?readyVirusTiers(bot).reduce((a,n)=>a+n,0):0;
+   const take=Math.min(left,ready);
+   if(take){assigned[bot.id]=take;left-=take;}
+  }
+  return left?null:assigned;
+ }
+ function launchRiftMining(t,count,at=Date.now()){
+  if(![5,10,20].includes(count)||!t?.laneMine)return 'Choose a valid mining squad.';
+  const invalid=miningIssue(t,at);
+  if(invalid)return invalid;
+  if(marchPoolFull('support'))return 'No mining march slot available.';
+  const assigned=miningSelection(count);
+  if(!assigned)return 'Train more ready viruses to send this squad.';
+  const sent=virusTierSquad(assigned);
+  const guard=Math.round(sent.reduce((n,x)=>n+virusFieldStat(bots.find(b=>b.id===x.id),'guard',x.tier)*x.count,0));
+  const path=itinerary(t,home()),leg=marchTravelTime(path.length),profile=riftProfile();
+  for(const x of sent)changeReadyVirusTier(bots.find(b=>b.id===x.id),x.tier,-x.count);
+  const arrive=at+leg,finish=arrive+extractTime,payout=mineReward(profile.rank);
+  save.marches.push({id:t.id,layer,pool:'support',worldAlliance:own(),skin:nextMarchSkin(),bots:assigned,survivors:assigned,
+   tierSent:sent,tierSurvivors:sent,losses:0,start:at,arrive,depart:finish,end:finish+leg,...path,
+   worldMining:{lane:t.laneMine,ready:arrive,contest:arrive+45000,finish,guard,
+    pressure:Math.round(profile.defense*.078),payout,haul:[0,0,0]}});
+  persist();
+  return '';
+ }
+ function finishRiftExtraction(m,at,reason=''){
+  const j=m.worldMining;
+  if(j.settled)return;
+  j.settled=true;
+  const fraction=Math.min(1,Math.max(0,(at-j.ready)/extractTime));
+  j.haul=j.payout.map(v=>Math.floor(v*fraction));
+  j.reason=reason;
+  if(reason){
+   const returnLeg=Math.max(1000,Math.round(m.arrive-m.start));
+   m.depart=Math.min(at,j.finish);m.end=m.depart+returnLeg;
+  }
+  if(fraction>0){const t=target(m.id);if(t)record(t).respawn=at+20*60000;}
+  if(reason&&fraction>0)incoming('Rift extraction interrupted',reason+' Your mining squad is returning with the supplies already extracted.',null,'Alliance World');
+ }
+ function tickRiftMining(at){
+  for(const m of save.marches){
+   const j=m.worldMining;
+   if(!j||j.settled||at<j.ready)continue;
+   if(laneCombatIssue(j.lane,m.worldAlliance)){finishRiftExtraction(m,Math.min(at,j.finish),'Forward position lost.');continue;}
+   if(!j.contested&&at>=j.contest){
+    j.contested=true;
+    if(state().laneRivals?.[j.lane]?.hp>0){
+     if(j.guard<j.pressure){finishRiftExtraction(m,j.contest,'A simulated rival drove the squad off.');continue;}
+     incoming('Rift mining squad held the field','Your squad repelled the simulated rival and kept extracting.',null,'Alliance World');
+    }
+   }
+   if(at>=j.finish)finishRiftExtraction(m,j.finish);
+  }
+ }
+ function deliverRiftMining(m){
+  const j=m.worldMining;
+  if(!j?.settled||j.delivered)return false;
+  j.delivered=true;
+  if(j.haul.some(n=>n>0))give(j.haul);
+  return true;
+ }
+ function tickLaneRaid(at){
+  const s=state(),r=s.relocation,lane=laneOf(r?.position);
+  if(!lane||r.id!==own()){delete s.laneRaid;return;}
+  if(level('core')<laneMinHQ){
+   const hq=network()?.hq;
+   if(hq){
+    const p={x:hq.x,y:hq.y};
+    s.relocation={id:own(),position:p,until:at};save.warzonePosition={...p};
+    if(mapLayer===layer){Object.assign(player,p);if(screen==='map')frameMapHome();}
+    incoming('PvP lane entry updated','Your HQ returned safely. Personal HQ '+laneMinHQ+' is now required for PvP lanes.',null,'Alliance World');
+   }
+   delete s.laneRaid;persist();return;
+  }
+  const rival=s.laneRivals?.[lane];
+  if(!rival?.hp){delete s.laneRaid;return;}
+  if(s.laneRaid?.end<=at){
+   delete s.laneRaid;r.laneIntegrity=Math.max(0,(r.laneIntegrity??240)-65);
+   r.laneNextRaid=at+5*60000;
+   if(!r.laneIntegrity){
+    const hq=network()?.hq;
+    if(hq){
+     const p=[[0,105],[0,-105],[105,0],[-105,0]].map(([x,y])=>({x:hq.x+x,y:hq.y+y}))
+      .find(point=>cornerOnly(point,own())&&!targets().some(t=>distance(t,point)<110))||{x:hq.x,y:hq.y};
+     s.relocation={id:own(),position:p,until:at};save.warzonePosition={...p};
+     if(mapLayer===layer){Object.assign(player,p);if(screen==='map')frameMapHome();}
+    }
+    incoming('Forward HQ forced to retreat','Your personal HQ returned to your home district. Your Alliance HQ, buildings, and ready viruses were not destroyed.',null,'Alliance World');
+   }else incoming('Forward HQ raided',r.laneIntegrity+' / 240 integrity remains. Defeat the rival HQ to stop its raids.',null,'Alliance World');
+   persist();
+  }else if(!s.laneRaid&&at>=r.laneNextRaid){
+   s.laneRaid={lane,start:at,end:at+60000};
+   incoming('Incoming raid · '+lane+' PvP lane','The simulated rival will reach your personal HQ in one minute.',null,'Alliance World');
+   persist();
+  }
+ }
  function gate(t,at=Date.now()){
   if(!deployed())return 'Relocate your HQ into connected alliance territory first.';
   if(t.worldKind==='infrastructure')return frontierIssue(own(),t.structure);
   const r=record(t),n=network();
-  if(t.worldKind==='pve')return r.respawn>at?'Patrol is rebuilding.':'';
+  if(t.laneMine)return miningIssue(t,at);
+  if(t.laneBoss)return dailyRiftGate(t,at)||'This Sentinel can only be attacked by an alliance rally.';
+  if(t.worldKind==='pve'&&!t.laneBoss&&laneOf(t))return 'This lane is reserved for PvP objectives.';
+  if(t.worldKind==='pve')return r.respawn>at?'Target is rebuilding.':'';
+  if(!districtReachable(t,own(),n))return districtGate(t,own());
   if(!access(t,n))return 'Extend connected Supply Beacon coverage to this objective.';
   if(t.worldKind==='facility')return r.owner===own()?'Already controlled by your alliance.':'';
   if(t.worldKind==='nexus'&&commands().level(team(own()))<8)return 'Requires alliance level 8.';
@@ -377,6 +650,7 @@ const allianceWorld=(()=>{
  }
  function startMarch(m,t){
   m.worldAlliance=own();
+
   if(rallyTargetId===t.id){
    const g=team(own()),available=commands().agents||{};
    const helpers=availableHelpers(own());
@@ -399,7 +673,7 @@ const allianceWorld=(()=>{
    const r=state().sites[t.id];
    if(t.metric===metric&&r?.owner===own()&&access(t,network()))sum+=t.amount;
   }
-  return Math.min(metric==='protect'?2:metric==='materials'?12:.16,sum);
+  return Math.min(metric==='protect'?2:metric==='materials'?12:metric==='trainingBatch'?4:.16,sum);
  }
  function stats(r,id){
   r.scores??={};return r.scores[id]??={hold:0,attacks:0,defences:0,units:0,reinf:0,rallies:0};
@@ -460,7 +734,9 @@ const allianceWorld=(()=>{
  }
  function arrive(m,t){
   const at=m.arrive,id=m.worldAlliance,g=team(id);
-  if(!g)return;
+  if(!g||m.worldMining)return;
+  if(m.worldRift){completeDailyRift(m,t,at);return;}
+  if(t?.laneBoss){m.win=false;return;}
   if(t?.worldKind==='infrastructure'){
    if(!m.worldSupport){
     const eligible=!frontierIssue(id,t.structure);
@@ -491,7 +767,7 @@ const allianceWorld=(()=>{
    }
    return;
   }
-  const r=record(t),n=network(id),valid=t.worldKind==='pve'?r.respawn<=at:access(t,n);
+  const r=record(t),n=network(id),valid=t.worldKind==='pve'?r.respawn<=at&&(!t.laneBoss||!laneCombatIssue(t.laneBoss,id)):access(t,n);
   if(t.worldKind==='pve'||t.worldKind==='facility'){
    if(!valid||!m.win||t.worldKind==='facility'&&r.owner===id)return;
    if(t.worldKind==='pve'){
@@ -544,16 +820,51 @@ const allianceWorld=(()=>{
     if(t||m.worldSupport==='assist')arrive(m,t);m.worldResolved=true;
    }
   }
-  settleEvents(at);settleOccupations(at);
+  settleEvents(at);settleOccupations(at);tickRiftMining(at);settleDailyRifts(at);
  }
  function assistance(point,building){
   const error=relocationIssue(point);
   return building&&building.owner===own()&&building.buildEnd?'<button data-world-support="assist">Send construction assistance</button>':
-   !building?'<section class="district-summary"><h3>Personal HQ</h3><button type="button" data-world-relocate '+(error?'disabled':'')+'>Teleport HQ</button><p>'+htmlText(error||(deployed()?'Relocate to this location · 35 Alliance Funds':'Deploy your personal HQ here · Free'))+'</p></section>':'';
+   !building?'<section class="district-summary"><h3>Personal HQ</h3><button type="button" data-world-relocate '+(error?'disabled':'')+'>Teleport HQ</button><p>'+htmlText(error||(deployed()?'Relocate to this location · 35 Alliance Funds':'Deploy your personal HQ here · Free'))+'</p>'+
+    (laneOf(point)?'<p>PvP lane: teleport in to fight the Rift Sentinel for personal rewards. Your personal HQ can be raided here.</p>':'')+'</section>':'';
  }
  let lastEconomy=0;
+ function adoptCornerLayout(at){
+  const s=state();
+  if(s.cornerLayout)return;
+  const c=commands();if(!c.guilds['network-0']||save.marches.some(m=>m.layer===layer))return;
+  s.cornerLayout=1;
+  // Old facility claims refer to old positions; keep the record but do not grant ownership of a different facility.
+  s.previousFacilityClaims={};
+  for(const key of Object.keys(s.sites))if(key.startsWith('aw-facility-')){
+   s.previousFacilityClaims[key]=s.sites[key];delete s.sites[key];
+  }
+  for(const id of ['network-0','network-1','network-2'])if(c.guilds[id]&&!network(id).hq){
+   const seq=(s.sequence||0)+1;s.sequence=seq;
+   network(id).hq={...cornerPoint(id),kind:'hq',id:seq,hp:480,level:1,buildEnd:0};
+  }
+  for(const [id,n] of Object.entries(s.networks)){
+   if(!c.guilds[id]||!n.hq||cornerOnly(n.hq,id))continue;
+   const goal=cornerPoint(id),dx=goal.x-n.hq.x,dy=goal.y-n.hq.y;
+   const moved=p=>({x:p.x+dx,y:p.y+dy});
+   for(const b of [...all(n),...c.supports(c.guilds[id])]){
+    const next=moved(b);
+    if(onMap(next)&&!protectedAt(next))Object.assign(b,next);
+   }
+   if(s.relocation?.id===id){
+    const next=moved(s.relocation.position);
+    if(onMap(next)&&!protectedAt(next)){
+     s.relocation.position=next;save.warzonePosition={...next};
+     if(mapLayer===layer)Object.assign(player,next);
+    }
+   }
+  }
+  networksRevision++;
+  if(mapLayer===layer&&screen==='map')frameMapHome();
+ }
  function tick(at){
-  completeConstruction(at);processArrivals(at);
+  adoptCornerLayout(at);
+  completeConstruction(at);processArrivals(at);tickLaneRaid(at);
   if(at-lastEconomy<15000)return;
   lastEconomy=at;simulateWorld(at);
   const nexus=targets().at(-1),scheduleNow=eventClock(nexus,at),s0=state();
@@ -600,10 +911,10 @@ const allianceWorld=(()=>{
  function simulateWorld(at){
   const s=state();if((s.nextAI||0)>at)return;
   s.nextAI=at+60000;
-  const access=commands();
-  for(const [id,g] of Object.entries(access.guilds)){
+  const commandState=commands();
+  for(const [id,g] of Object.entries(commandState.guilds)){
    if(!id.startsWith('network-'))continue;
-   const actor=Object.keys(g.members).find(key=>g.members[key].rank===5),agent=access.agents?.[actor];
+   const actor=Object.keys(g.members).find(key=>g.members[key].rank===5),agent=commandState.agents?.[actor];
    if(!agent)continue;
    const n=network(id),index=Number(id.slice(-1));
    const underSiege=n.beacons.find(b=>b.siege&&b.siege.until>at);
@@ -619,7 +930,7 @@ const allianceWorld=(()=>{
    if(n.operation?.end<=at){
     const mission=n.operation,t=target(mission.site);
     const win=t&&covers(n,t)&&mission.power>=defence(t);
-    if(win){record(t).owner=id;access.gainFor(g,actor,24,'territory',mission.end);}
+    if(win){record(t).owner=id;commandState.gainFor(g,actor,24,'territory',mission.end);}
     agent.units+=Math.max(0,mission.units-(win?0:1));n.operation=null;
    }
    if(!n.operation&&!n.warMarch&&!n.raid&&!n.counter&&agent.units<Math.min(12,agent.hq+5)&&agent.resources[0]>=30&&agent.resources[1]>=20){
@@ -630,7 +941,7 @@ const allianceWorld=(()=>{
     agent.worldIncome=at+(10+index*4)*60000;
     const income=[24+agent.hq*3,16+agent.hq*2,3];
     agent.resources=agent.resources.map((r,i)=>Math.min(1800,r+income[i]));
-    access.donate(g,actor,now);
+    commandState.donate(g,actor,now);
     if(!n.worldBudgetAt||n.worldBudgetAt<=at){
      const donation=[55,35,4];
      if(donation.every((cost,i)=>agent.resources[i]>=cost)){
@@ -643,12 +954,12 @@ const allianceWorld=(()=>{
     if(!n.launchFunded&&seed.every((amount,i)=>agent.resources[i]>=amount)){
      agent.resources=agent.resources.map((amount,i)=>amount-seed[i]);g.funds+=125;g.materials+=60;n.launchFunded=true;
     }
-    const point={x:(index===0?1.5:index===1?worldCols-1.5:centerCol+.5)*W,y:(index===2?1.5:centerRow+.5)*H};
+    const point=cornerPoint(id);
     construct('hq',point,now,id,actor);continue;
    }
    if(!operational(n.hq))continue;
    if(n.hq.hp<240&&g.funds>=30&&g.materials>=10){repair(n.hq,id,actor);continue;}
-   if(!n.hq.upgradeEnd&&used(n)>=capacity(n)&&!construct('upgrade',n.hq,now,id,actor))continue;
+   if(!n.hq.upgradeEnd&&(used(n)>=capacity(n)||!targets().some(t=>t.worldKind==='facility'&&districtOpen(t,id,n)&&record(t).owner!==id))&&!construct('upgrade',n.hq,now,id,actor))continue;
    const rival=[...structures(),...supportStructures()].filter(b=>b.owner!==id&&!frontierIssue(id,b)).sort((a,b)=>Number(b.kind==='beacon')-Number(a.kind==='beacon')||distance(n.hq,a)-distance(n.hq,b))[0];
    if(rival&&!n.operation&&!n.warMarch&&!n.raid&&!n.counter&&agent.units>=5&&(n.nextRaid||0)<=at){
     const units=agent.units,from=agent.worldPosition||n.hq;
@@ -656,8 +967,8 @@ const allianceWorld=(()=>{
     n.nextRaid=at+9*60000;agent.units=0;
     if(rival.owner===own())incoming('Rival beacon raid',g.name+' is sending a squad to '+structureTarget(rival).name+'.',null,'Alliance World');
    }
-   const goals=targets().filter(t=>t.worldKind==='facility'&&record(t).owner!==id);
-   const desired=(index===2&&used(n)>=3?targets().at(-1):null)||goals.slice().sort((a,b)=>{
+   const goals=targets().filter(t=>t.worldKind==='facility'&&districtOpen(t,id,n)&&record(t).owner!==id);
+   const desired=(index===2&&n.hq.level>=finalTier&&used(n)>=3?targets().at(-1):null)||goals.slice().sort((a,b)=>{
     const point=connectivity(n).at(-1)||n.hq;
     return distance(a,point)-distance(b,point)+(index===0&&b.metric==='production'?150:0)-(index===0&&a.metric==='production'?150:0);
    })[0];
@@ -817,6 +1128,7 @@ const allianceWorld=(()=>{
   if(!m)return false;
   if(m.frontierOccupation){const b=target(m.id)?.structure;if(b?.siege)endOccupation(b,at,false);return true;}
   const p=marchPosition(m,at),base=m.stops[0],back=itinerary({...p,layer},base);
+  if(m.worldMining&&!m.worldMining.settled)finishRiftExtraction(m,at,'Squad recalled.');
   const duration=heroTravel(m.hero,marchTravelTime(back.length,true));
   if(!m.worldResolved){
    m.worldResolved=true;m.tierSurvivors=m.tierSent;m.survivors=m.bots;m.losses=0;m.win=false;m.recalled=true;
@@ -829,7 +1141,151 @@ const allianceWorld=(()=>{
   const b=structures().find(x=>'aw-build-'+x.id===id);
   return b?{...b,id,layer,name:b.kind==='hq'?'Alliance HQ construction':'Supply Beacon construction'}:null;
  }
+ function benefitText(t){
+  const labels={training:'training time',mining:'mining yield',data:'HQ data production',production:'HQ resource production',
+   speed:'march speed',research:'research time',guard:'virus defence',build:'building time',loot:'assault loot',
+   attack:'assault power',beaconBuild:'beacon construction time',protect:'viruses protected',materials:'network materials'};
+  if(t.metric==='trainingBatch')return '+'+t.amount+' viruses per training batch';
+  if(['protect','materials'].includes(t.metric))return '+'+t.amount+' '+labels[t.metric];
+  return (['training','research','build','beaconBuild'].includes(t.metric)?'−':'+')+Math.round(t.amount*100)+'% '+(labels[t.metric]||t.metric);
+ }
+ const dailyRiftState=()=>state().dailyRifts??={drafts:{},entries:{}};
+ const dailyRiftId=(id,lane,at)=>id+'|'+lane+'|'+dailyKey(at);
+ function dailyRiftGate(t,at=Date.now()){
+  const id=own();
+  if(!t?.laneBoss||!id)return 'Join an alliance to rally.';
+  if(!dailyLanes(id).includes(t.laneBoss))return 'Your alliance can only rally its two adjacent PvP lanes.';
+  const lock=laneCombatIssue(t.laneBoss,id);if(lock)return lock;
+  if(dailyRiftState().entries[dailyRiftId(id,t.laneBoss,at)])return 'Your alliance has already scored in this lane today.';
+  if(save.marches.some(m=>m.worldRift?.lane===t.laneBoss&&m.worldAlliance===id&&!m.recalled))return 'A daily rally is already marching in this lane.';
+  return '';
+ }
+ const draftFor=(t,at)=>dailyRiftState().drafts[dailyRiftId(own(),t.laneBoss,at)];
+ function eligibleRiftAllies(){
+  const agents=commands().agents||{},g=team(own());
+  return Object.keys(g?.members||{}).filter(id=>agents[id]?.units>=2).slice(0,3);
+ }
+ function stageRiftAllies(t,count,at=Date.now()){
+  if(dailyRiftGate(t,at)||![1,2,3].includes(count))return false;
+  const members=eligibleRiftAllies().slice(0,count);if(members.length<count)return false;
+  const h=state().relocation.position,points=[];
+  for(const radius of [110,165,220,270])for(let i=0;i<12;i++){
+   const angle=i*Math.PI/6,p={x:Math.round(h.x+radius*Math.cos(angle)),y:Math.round(h.y+radius*Math.sin(angle))};
+   if(laneOf(p)!==t.laneBoss||!covers(network(),p)||points.some(q=>distance(p,q)<85)||
+      [...targets(),...structures(),...laneRivals()].some(q=>distance(p,q)<95))continue;
+   if(points.length<count)points.push(p);
+  }
+  if(points.length<count)return false;
+  dailyRiftState().drafts[dailyRiftId(own(),t.laneBoss,at)]={simulated:count,points:points.map((p,i)=>({...p,member:members[i]}))};
+  persist();return true;
+ }
+ function launchDailyRift(t,count,at=Date.now()){
+  const blocked=dailyRiftGate(t,at);if(blocked)return blocked;
+  const available=eligibleRiftAllies();
+  const helpers=(draftFor(t,at)?.points||[]).filter(p=>available.includes(p.member)&&laneOf(p)===t.laneBoss&&covers(network(),p));
+  const allies=helpers.length;
+  if(allies<1)return 'At least two members must be deployed in the same lane.';
+  if(![5,10,20].includes(count))return 'Choose a valid rally squad.';
+  if(marchPoolFull('attack'))return 'No attack march slot available.';
+  const assigned=miningSelection(count);if(!assigned)return 'Not enough ready viruses to send this squad.';
+  const sent=virusTierSquad(assigned),profile=riftProfile(),route=itinerary(t,home()),leg=marchTravelTime(route.length);
+  const matchEnd=(dailyKey(at)+1)*day;
+  if(at+leg>=matchEnd)return 'Not enough time to reach the Sentinel before the daily reset.';
+  const leaderStrength=Math.round(sent.reduce((total,row)=>total+virusFieldStat(bots.find(b=>b.id===row.id),'power',row.tier)*row.count,0)*assaultFactor());
+  const contributions=[leaderStrength,...Array.from({length:allies},(_,i)=>Math.round(profile.defense*(.38+.07*i)))];
+  const hp=Math.round(profile.defense*4);
+  const enemySeed=(dailyKey(at)+lanes.indexOf(t.laneBoss)*5)%9;
+  const rivalScore=Math.round(hp*(.34+enemySeed*.03));
+  const rivalCorner=t.laneBoss==='North'?[0,1]:t.laneBoss==='East'?[1,2]:t.laneBoss==='South'?[2,3]:[0,3];
+  const opponent=rivalCorner.find(i=>i!==cornerOf(own()));
+  const rivalName=team('network-'+opponent)?.name||'Simulated rival alliance';
+  for(const row of sent)changeReadyVirusTier(bots.find(b=>b.id===row.id),row.tier,-row.count);
+  const worldRally=helpers.map(p=>{commands().agents[p.member].units-=2;return {id:p.member,units:2};});
+  save.marches.push({id:t.id,layer,pool:'attack',worldAlliance:own(),skin:nextMarchSkin(),bots:assigned,survivors:assigned,tierSent:sent,tierSurvivors:sent,
+   start:at,arrive:at+leg,depart:at+leg+9000,end:at+leg*2+9000,losses:0,...route,
+   worldRally,worldRift:{lane:t.laneBoss,hp,contributors:allies+1,contributions,rivalScore,rivalName,key:dailyRiftId(own(),t.laneBoss,at),matchEnd,
+    reward:profile.reward.slice(0,3)}});
+  persist();return '';
+ }
+ function completeDailyRift(m,t,at){
+  const d=m.worldRift,table=dailyRiftState();
+  if(!d||!t||at>=d.matchEnd||table.entries[d.key]||laneCombatIssue(d.lane,m.worldAlliance)){
+   incoming('Rift rally interrupted','The rally did not score. Your squad is returning.',null,'Alliance World');
+   return;
+  }
+  const score=Math.min(d.hp,d.contributions.reduce((n,v)=>n+v,0));
+  const row=table.entries[d.key]={...d,score,paid:false,participationPaid:true};
+  give(row.reward.map(v=>Math.floor(v*.55)));
+  m.win=true;
+  incoming('Rift rally score · '+d.lane,score+' damage dealt. Participation supplies were added; rank settles at midnight UTC.',null,'Alliance World');
+ }
+ function settleDailyRifts(at){
+  const s=state().dailyRifts;if(!s)return;
+  let changed=false;
+  for(const row of Object.values(s.entries))if(!row.paid&&at>=row.matchEnd){
+   row.paid=true;changed=true;
+   const won=row.score>=row.rivalScore;
+   if(won)give(row.reward.map(v=>Math.floor(v*.45)));
+   incoming('Daily Rift results · '+row.lane,(won?'Winner bonus delivered. ':'Participation reward already delivered. ')+row.score+' damage vs '+row.rivalScore+' from '+row.rivalName+'.',null,'Alliance World');
+  }
+  for(const key of Object.keys(s.drafts))if(Number(key.split('|').at(-1))<dailyKey(at)){delete s.drafts[key];changed=true;}
+  for(const [key,row] of Object.entries(s.entries))if(row.paid&&row.matchEnd<at-2*day){delete s.entries[key];changed=true;}
+  if(changed)persist();
+ }
+ function dailyRiftIntel(t){
+  const now=Date.now(),box=$('warzoneIntel'),p=riftProfile(),row=dailyRiftState().entries[dailyRiftId(own(),t.laneBoss,now)];
+  const invalid=dailyRiftGate(t,now),members=(draftFor(t,now)?.simulated||0)+1;
+  const hp=row?.hp||p.defense*4,damage=row?.score||0,reset=(dailyKey(now)+1)*day;
+  const simButtons=[1,2,3].map(n=>'<button data-rift-stage="'+n+'" aria-pressed="'+(members===n+1)+'" '+(invalid||eligibleRiftAllies().length<n?'disabled':'')+'>'+n+' AI '+(n===1?'ally':'allies')+'</button>').join(' ');
+  const launch=[5,10,20].map(n=>'<button data-rift-launch="'+n+'" '+(invalid||members<2||!miningSelection(n)||marchPoolFull('attack')?'disabled':'')+'>Send '+n+' viruses</button>').join(' ');
+  box.innerHTML=modalTitle(t.name,'DAILY ALLIANCE RALLY · '+t.laneBoss.toUpperCase()+' LANE')+
+   '<p>Ranks by rally damage, not the killing blow. One scored rally per alliance per adjacent lane. Resets at midnight UTC · '+clock(reset)+'.</p>'+
+   '<p>Sentinel integrity: '+(hp-damage)+' / '+hp+' · '+damage+' damage scored</p><progress value="'+(hp-damage)+'" max="'+hp+'" aria-label="Sentinel integrity"></progress>'+
+   (row?'<p>Your alliance: '+row.score+' damage · '+row.contributors+' members<br>'+htmlText(row.rivalName)+' (simulated): '+row.rivalScore+' damage</p>':
+    '<p>Stage at least one ready AI ally from your alliance in this lane. These rallies and rankings run in your local campaign, not against other players.</p><div class="aw-actions">'+simButtons+'</div><p>'+members+' / 2 minimum staged</p><div class="aw-actions">'+launch+'</div>')+
+   '<p>Participation: '+costText(p.reward.slice(0,3).map(n=>Math.floor(n*.55)))+' · Winner bonus at reset.</p>'+
+   (invalid?'<p>'+htmlText(invalid)+'</p>':'');
+  box.onclick=e=>{
+   const b=e.target.closest('button');if(!b)return;
+   if(b.dataset.riftStage){if(!stageRiftAllies(t,Number(b.dataset.riftStage))){notice('You need ready AI allies and clear positions inside your covered lane.');return;}dailyRiftIntel(t);}
+   if(b.dataset.riftLaunch){const error=launchDailyRift(t,Number(b.dataset.riftLaunch));if(error){notice(error);return;}box.close();notice('Daily alliance rally dispatched.');}
+  };
+  if(!box.open)box.showModal();
+ }
+ function dailyLaneStatus(at=Date.now()){
+  const id=own(),s=state().dailyRifts;
+  return dailyLanes(id).map(lane=>{
+   const score=s?.entries?.[dailyRiftId(id,lane,at)];
+   if(score)return {lane,tag:'SCORED',detail:score.score+' damage · settles at midnight UTC'};
+   if(save.marches.some(m=>m.worldRift?.lane===lane&&m.worldAlliance===id&&!m.recalled))return {lane,tag:'UNDERWAY',detail:'Squad dispatched to the Sentinel.'};
+   const lock=laneCombatIssue(lane,id);
+   return {lane,tag:lock?'NOT STAGED':'READY',detail:lock||'Stage two or more members in this lane.'};
+  });
+ }
+ function openDailyLane(lane){
+  if(!dailyLanes(own()).includes(lane))return false;
+  const t=targets().find(t=>t.laneBoss===lane);if(!t)return false;
+  locate(t);dailyRiftIntel(t);return true;
+ }
+ function miningIntel(t){
+  const now=Date.now(),box=$('warzoneIntel'),m=save.marches.find(m=>m.id===t.id);
+  const invalid=miningIssue(t,now),p=riftProfile(),loot=mineReward(p.rank);
+  const buttons=[5,10,20].map(n=>'<button data-rift-mine="'+n+'" '+(invalid||!miningSelection(n)||marchPoolFull('support')?'disabled':'')+'>Send '+n+' viruses</button>').join(' ');
+  box.innerHTML=modalTitle(t.name,'CONTESTED MINING · PERSONAL HQ '+p.rank)+
+   '<p>Up to '+costText(loot)+' per full extraction. You keep the portion mined if a rival beats your squad.</p>'+
+   '<p>Extract for 2 minutes. A simulated rival may challenge your squad after 45 seconds (defence needed: '+Math.round(p.defense*.078)+').</p>'+
+   (m?'<p>'+htmlText(m.worldMining?.reason||'Squad deployed')+' · Returns '+clock(m.end)+'</p>':
+    (invalid?'<p>'+htmlText(invalid)+'</p>':'<div class="aw-actions">'+buttons+'</div>'));
+  box.onclick=e=>{
+   const b=e.target.closest('[data-rift-mine]');if(!b)return;
+   const error=launchRiftMining(t,Number(b.dataset.riftMine));if(error){notice(error);return;}
+   box.close();notice('Mining squad dispatched.');
+  };
+  if(!box.open)box.showModal();
+ }
  function intel(t){
+  if(t.laneMine){miningIntel(t);return;}
+  if(t.laneBoss){dailyRiftIntel(t);return;}
   const box=$('warzoneIntel'),r=record(t),objective=t.worldKind==='nexus'||t.worldKind==='stronghold';
   const now=Date.now(),c=objective?eventClock(t,now):null,at=eventTime(now);
   const invalid=gate(t,now),live=c?.open&&r.won!==c.begin,holding=live&&r.cycle===c.begin&&r.occupier;
@@ -840,10 +1296,10 @@ const allianceWorld=(()=>{
   const standings=Object.entries(r.scores||{}).sort((a,b)=>score(b[1])-score(a[1])||a[0].localeCompare(b[0]));
   const rankList=rows=>rows.slice(0,8).map(([id,v],i)=>'<li>'+htmlText(team(id)?.name||(id==='operator:'+own()?save.name:commands().agents?.[id.slice(10)]?.name||'Field operator'))+' · '+score(v)+' pts · '+Math.floor(v.hold/60000)+'m held</li>').join('');
   const owner=r.owner?htmlText(team(r.owner)?.name||'Unknown'):'Unclaimed';
-  box.innerHTML=modalTitle(t.name,t.worldKind==='facility'?'STRATEGIC FACILITY':objective?'WARFARE OBJECTIVE':'HOSTILE SIGNAL')+
+  box.innerHTML=modalTitle(t.name,t.laneBoss?'ELITE RIFT BOSS':t.worldKind==='facility'?'STRATEGIC FACILITY':objective?'WARFARE OBJECTIVE':'HOSTILE SIGNAL')+
    '<div class="aw-structure-hero"><img src="assets/alliance-world/'+t.art+'.webp" alt=""><div><span class="aw-status">'+owner+
     (r.owner?(access(t,network(r.owner))?' · Connected':' · Disconnected'):'')+'</span><strong>Level '+t.level+'</strong><span>'+defence(t)+' defence</span></div></div>'+
-   (t.metric?'<p>Connected benefit: '+(t.metric==='protect'||t.metric==='materials'?t.amount:Math.round(t.amount*100)+'%')+' '+t.metric+'</p>':'')+
+   (t.metric?'<p>Connected benefit: '+benefitText(t)+'</p>':'')+
    (near?'<p>Nearest connected staging point: '+Math.round(near.x)+' / '+Math.round(near.y)+'</p><button data-world-stage-point>Show relocation point</button>':'')+
    (c?'<p>'+(live?'Contested · '+clock(now+(c.end-at)):'Shielded · Opens in '+clock(now+(c.next-at)))+'</p>':'')+
    (holding?'<p>Occupied by '+htmlText(team(holding)?.name||'Unknown')+' · Hold '+clock(now+Math.max(0,r.since+c.hold-at))+' · Garrison '+r.guard+'</p>':'')+
@@ -862,20 +1318,16 @@ const allianceWorld=(()=>{
   if(!box.open)box.showModal();
  }
  function draw(now,at){
-  ctx.fillStyle='#0a1222';ctx.fillRect(0,0,view.width,view.height);
+  rect(ctx,0,0,view.width,view.height,'#101a2b');
   const m=mapScale(),a=mapPoint({x:0,y:0}),b=mapPoint({x:view.width,y:view.height});
-  for(let row=Math.max(0,Math.floor(a.y/H));row<=Math.min(worldRows-1,Math.floor(b.y/H));row++)
-   for(let col=Math.max(0,Math.floor(a.x/W));col<=Math.min(worldCols-1,Math.floor(b.x/W));col++){
-    const p=screenPoint({x:col*W,y:row*H}),w=W*m,h=H*m,r=Math.max(Math.abs(col-centerCol),Math.abs(row-centerRow));
-    ctx.fillStyle=central(col,row)?'#211a35':r%2?'#111e31':'#152137';ctx.fillRect(p.x,p.y,w,h);
-    if(central(col,row)){ctx.strokeStyle='#73548c';ctx.strokeRect(p.x+1,p.y+1,w-2,h-2);}
-    if(m>.25){
-     ctx.strokeStyle='#6c9bc114';ctx.beginPath();ctx.moveTo(p.x+w*.10,p.y+h*.34);ctx.lineTo(p.x+w*.44,p.y+h*.34);ctx.lineTo(p.x+w*.63,p.y+h*.58);ctx.lineTo(p.x+w*.88,p.y+h*.58);ctx.stroke();
-    }
-   }
+  const id=own(),hq=network()?.hq?.level||1;
+  const locked=index=>levelAt(index%worldCols,Math.floor(index/worldCols),id)>hq;
+  const minCol=Math.max(centerCol-inner,Math.floor(a.x/W)),maxCol=Math.min(centerCol+inner,Math.floor(b.x/W));
+  const minRow=Math.max(centerRow-inner,Math.floor(a.y/H)),maxRow=Math.min(centerRow+inner,Math.floor(b.y/H));
+  drawMeridianMap(screenPoint({x:0,y:0}),minCol,minRow,maxCol,maxRow,[...targets(),...structures()],now,locked,'alliance:'+cornerOf(id)+':'+hq,(col,row)=>central(col,row)?1:laneAt(col,row)?2:0);
   drawTerritory(now);allianceCommand.draw(now);
   for(const t of targets()){
-   const p=screenPoint(t),large=t.worldKind==='nexus'||t.worldKind==='stronghold',facility=t.worldKind==='facility',size=Math.min(190,Math.max(large?48:facility?42:23,(large?205:facility?163:105)*m));
+   const p=screenPoint(t),large=t.worldKind==='nexus'||t.worldKind==='stronghold',facility=t.worldKind==='facility',size=Math.min(190,Math.max(t.laneBoss?61:t.laneMine?51:large?48:facility?42:23,(t.laneBoss?220:t.laneMine?175:large?205:facility?163:105)*m));
    if(p.x+size<0||p.y+size<0||p.x-size>view.width||p.y-size>view.height)continue;
    const r=state().sites[t.id],c=large?eventClock(t,at):null,shield=c&&(!c.open||r?.won===c.begin);
    if(c||r?.owner){const color=r?.owner===own()?'#6cf8ee':shield?'#a994ff':'#ff9b69';circle(ctx,p.x,p.y,size*(.38+.035*Math.sin(now/330)),color+'32');}
@@ -886,6 +1338,8 @@ const allianceWorld=(()=>{
     const beam=ctx.createLinearGradient(p.x,p.y-size*.74,p.x,p.y);beam.addColorStop(0,'#8ef0ff00');beam.addColorStop(1,'#8ef0ff53');
     ctx.fillStyle=beam;ctx.fillRect(p.x+Math.sin(now/680)*size*.15,p.y-size*.74,Math.max(1,size*.018),size*.68);
    }
+   if(t.laneBoss)circle(ctx,p.x,p.y,size*.39,'#ff7d5449');
+   if(t.laneMine)circle(ctx,p.x,p.y,size*.39,'#53f4e66d');
    sprite(t.art,p,size,r?.respawn>at?.30:1);
   }
   for(const [owner,n] of Object.entries(state().networks)){
@@ -898,7 +1352,23 @@ const allianceWorld=(()=>{
     if(targetPoint){const {from}=n.raid,p=screenPoint({x:from.x+(targetPoint.x-from.x)*f,y:from.y+(targetPoint.y-from.y)*f});circle(ctx,p.x,p.y,5,'#ff839c');}
    }
   }
-  if(deployed()){const p=screenPoint(home());drawSiteMarker(hideout,p,'home',hqActive().color,now,false);}
+  for(const r of laneRivals())if(r.hp){
+   const p=screenPoint(r),size=Math.min(115,Math.max(59,170*m));circle(ctx,p.x,p.y,size*.40,'#ff6d4b66');sprite(0,p,size);
+  }
+  if(deployed()){
+   const currentLane=laneOf(home()),sentinel=currentLane&&targets().find(t=>t.laneBoss===currentLane);
+   const draft=sentinel&&draftFor(sentinel,at);
+   for(const ally of draft?.points||[])if(covers(network(),ally)){
+    const marker=screenPoint(ally);circle(ctx,marker.x,marker.y,14,'#6ef7fc51');sprite(0,marker,33,.72);
+   }
+   const p=screenPoint(home()),raid=state().laneRaid;
+   if(laneOf(home()))circle(ctx,p.x,p.y,21,'#ff6d4b55');
+   drawSiteMarker(hideout,p,'home',hqActive().color,now,false);
+   const rival=raid&&state().laneRivals?.[raid.lane];
+   if(rival&&raid.end>at){const from=screenPoint(rival),f=clamp((at-raid.start)/(raid.end-raid.start),0,1);
+    path(ctx,[[from.x,from.y],[p.x,p.y]],'#f3845a7a',false,1.4);circle(ctx,from.x+(p.x-from.x)*f,from.y+(p.y-from.y)*f,5,'#ff725a');
+   }
+  }
   for(const march of save.marches.filter(m=>m.layer===layer)){
    const p=screenPoint(marchPosition(march,at));
    const skin=marchSkinFor(march);drawFlowingRoute(march,at,march.reinforce?escortRoute:activeRouteStyle('attack'),at>=march.depart,skin);
@@ -908,13 +1378,14 @@ const allianceWorld=(()=>{
  function status(){
   let rail=document.getElementById('allianceOperationRail');
   if(!rail){rail=document.createElement('div');rail.id='allianceOperationRail';rail.className='ac-operation-rail';document.getElementById('mapStatus').parentElement.appendChild(rail);}
-  const jobs=allianceCommand.operationJobs(),now=Date.now();
+  const jobs=[...allianceCommand.operationJobs(),...laneRaidJobs()],now=Date.now();
   const markup=jobs.map(j=>'<div><span>'+htmlText(j.name)+'</span><b>'+clockText(j.end-now)+'</b></div>').join('');
   if(rail.innerHTML!==markup)rail.innerHTML=markup;
   rail.hidden=!jobs.length;
   $('mapStatus').hidden=false;
   const n=network(),nexus=targets().at(-1),c=eventClock(nexus,Date.now());
-  const text=allianceCommand.placementHint()||info(view)+' · '+(n?.hq?'Beacons '+used(n)+'/'+capacity(n)+' · ':'')+(c.open?'Nexus contested · ':'Nexus in ')+clockText((c.open?c.end:c.next)-eventTime(Date.now()));
+  const exposure=laneOf(state().relocation?.position)&&state().relocation?.id===own()?' · Forward HQ '+(state().relocation.laneIntegrity??240)+'/240':'';
+  const text=allianceCommand.placementHint()||info(view)+exposure+' · '+(n?.hq?'Districts '+n.hq.level+'/'+maxHQ+' · Beacons '+used(n)+'/'+capacity(n)+' · ':'')+(c.open?'Nexus contested · ':'Nexus in ')+clockText((c.open?c.end:c.next)-eventTime(Date.now()));
   if($('mapStatus').textContent!==text)$('mapStatus').textContent=text;
   $('mapAction').hidden=true;
   $('warzoneMenu').hidden=false;
@@ -959,7 +1430,7 @@ const allianceWorld=(()=>{
    for(const b of connected){
     const p=screenPoint(b),r=radius(b)*m;
     if(!visible(p,r+6))continue;
-    ctx.beginPath();ctx.arc(p.x,p.y,r,0,Math.PI*2);ctx.strokeStyle=ink+'85';ctx.lineWidth=1;ctx.stroke();
+    ctx.beginPath();ctx.arc(p.x,p.y,r,0,Math.PI*2);ctx.strokeStyle=id===own()?'#80e7a6be':ink+'85';ctx.lineWidth=1;ctx.stroke();
    }
    for(const b of all(n)){
     if(b.dismantled)continue;
@@ -985,14 +1456,16 @@ const allianceWorld=(()=>{
  function tap(point){
   const p=mapPoint(point);
   if(allianceCommand.hasPlacement()){allianceCommand.confirmPlacement(p);return;}
+  const rival=laneRivals().find(b=>b.hp&&distance(screenPoint(b),point)<31);
+  if(rival){intel(structureTarget(rival));return;}
   const support=supportStructures().find(b=>distance(screenPoint(b),point)<25);
   if(support){showStructure(support);return;}
   const building=structures().filter(b=>!b.dismantled&&distance(screenPoint(b),point)<25).sort((a,b)=>distance(a,p)-distance(b,p))[0];
-  const found=targets().filter(t=>distance(screenPoint(t),point)<25).sort((a,b)=>distance(a,p)-distance(b,p))[0];
+  const found=targets().filter(t=>distance(screenPoint(t),point)<(t.laneBoss||t.laneMine?31:25)).sort((a,b)=>distance(a,p)-distance(b,p))[0];
   if(!building&&found){selected=found;intel(found);return;}
   if(!building&&!found&&deployed()&&distance(screenPoint(home()),point)<24){openMainTab('hideout');return;}
   if(building){showStructure(building);return;}
   show(p);
  }
- return {layer,name,state,home,draw,status,tap,show,localDev,district,protectedAt,middle,distance,network,connectivity,construct,beaconPlanner,inspectNetwork,showStructure,frontierIssue,infrastructureHit,abandon,beginPlacement,cancelPlacement:()=>{chosenConstruction=null;},buildOverview,buildingJobs,networkBuildings,storeLegacy,supportPlacementIssue,coversPoint:(p,id)=>covers(network(id),p),relocate,deployed,gate,target,supportTarget,prepareBeaconRally,launchBeaconRally,rallyDispatchIssue,beaconRallyPanel,cancelBeaconRally,repulse,recall,defence,bonuses,collectReward,startMarch,returnRally,processArrivals,targets,eventClock,intel,completeConstruction,issue,capacity,used,repair,tick};
+ return {dailyLaneStatus,openDailyLane,dailyLanes,dailyRiftGate,stageRiftAllies,launchDailyRift,riftProfile,launchRiftMining,deliverRiftMining,laneOf,laneCombatIssue,tickLaneRaid,relocationIssue,maxHQ,hqCost,cornerPoint,districtOpen,required,layer,name,state,home,draw,status,tap,show,localDev,district,protectedAt,middle,distance,network,connectivity,construct,beaconPlanner,inspectNetwork,showStructure,frontierIssue,infrastructureHit,abandon,beginPlacement,cancelPlacement:()=>{chosenConstruction=null;},buildOverview,buildingJobs,networkBuildings,storeLegacy,supportPlacementIssue,coversPoint:(p,id)=>covers(network(id),p),relocate,deployed,gate,target,supportTarget,prepareBeaconRally,launchBeaconRally,rallyDispatchIssue,beaconRallyPanel,cancelBeaconRally,repulse,recall,defence,bonuses,collectReward,startMarch,returnRally,processArrivals,targets,eventClock,intel,completeConstruction,issue,capacity,used,repair,tick};
 })();

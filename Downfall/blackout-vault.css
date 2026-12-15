@@ -1,0 +1,56 @@
+#vaultMapEntry,.vault-event-entry{color:#e8feff!important;background:linear-gradient(115deg,#151833,#102936)!important;border:1px solid #66e8f1!important;border-radius:10px!important;box-shadow:0 0 20px #43e7f238;min-height:44px;text-align:left}
+#vaultMapEntry{position:absolute;right:max(10px,env(safe-area-inset-right));top:58px;z-index:8;padding:6px 12px;line-height:1.25}#vaultMapEntry small,#vaultMapEntry b,.vault-event-entry>*{display:block}.vault-event-entry{width:100%;padding:10px 13px}.vault-event-entry span,#vaultMapEntry small{font-size:12px;color:#abe2e8}
+#vaultDialog{padding:0;width:min(94vw,460px);max-height:min(87dvh,780px);overflow:auto;color:#e9f8ff;background:#101622;border:1px solid #58c8df;border-radius:15px;box-shadow:0 0 40px #67bff343}#vaultDialog::backdrop{background:#020811c9}#vaultDialog .vault-body{padding:15px;display:grid;gap:12px}#vaultDialog p,#vaultDialog h2,#vaultDialog h3{margin:0}
+#vaultDialog .vault-top,#vaultDialog .vault-row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+#vaultDialog .vault-status{color:#8cf1f4;font-size:12px;letter-spacing:.07em;font-weight:800}
+#vaultDialog .vault-banner{min-height:135px;padding:15px;display:grid;align-content:end;background:linear-gradient(90deg,#081523 5%,#08152335),url(assets/events/briefings/boss.webp) center 49%/cover,#182842;border:1px solid #47617a;border-radius:10px}
+#vaultDialog .vault-card{padding:12px;background:#151f32;border:1px solid #425572;border-radius:10px;display:grid;gap:8px}#vaultDialog small{color:#c2d9e3}
+#vaultDialog button{min-height:44px;padding:7px 10px;font-size:14px;border-radius:8px;background:#223650;color:white;border:1px solid #59829f;touch-action:manipulation}
+#vaultDialog button.vault-hot{background:#8deaef;color:#081627;font-weight:800}#vaultDialog button:disabled{opacity:.55}#vaultDialog .vault-pieces{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}.vault-pieces span{display:grid;place-items:center;min-height:36px;border:1px dashed #63869b;border-radius:6px;color:#c0d6e0}.vault-pieces .lit{background:#b363ef;color:#fff;border:1px solid #e3baff;box-shadow:0 0 12px #b363ef70;font-weight:bold}#vaultDialog progress{width:100%;height:10px;accent-color:#86e9ef}
+@media(max-height:550px){#vaultDialog .vault-banner{min-height:85px}}
+#vaultMapEntry{top:62px;right:auto;left:max(10px,env(safe-area-inset-left));padding:4px 9px;font-size:12px;min-height:44px}
+#vaultMapEntry small{font-size:10px}.vault-gear-card{padding:10px 12px;margin:8px 0;border:1px solid #78badd;background:#142839;border-radius:8px;color:#e3ffff}
+.vault-gear-card p{margin:4px 0}.vault-gear-card button{min-height:42px}.vault-gear-chip{width:70px;height:70px;object-fit:contain;filter:drop-shadow(0 0 10px #4ff2ef)}
+#vaultDialog .vault-hits{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}#vaultDialog .vault-hits span{padding:8px 3px;text-align:center;background:#1f3551;border-radius:6px}
+#vaultDialog table{width:100%;text-align:left;font-size:13px;border-collapse:collapse}#vaultDialog th,#vaultDialog td{padding:5px 4px;border-bottom:1px solid #354961}
+#world #vaultMapEntry{position:static;left:auto;top:auto;right:auto;min-height:44px;min-width:44px;width:44px;height:44px;padding:0;text-align:center;font-size:20px;color:#ffdc8f!important;background:#172333!important;border-color:#d9bb70!important;box-shadow:0 0 10px #e8c36355}
+#world[data-realm]:not([data-realm=city]) #vaultMapEntry{display:none}
+.vault-inv-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:6px 0}.vault-inv-row small{display:block;color:#cae4ee}
+#deck .hero-loadout-slot .vault-slot-chip{display:inline-flex;align-items:center;gap:3px;margin:3px 0 0;padding:2px 4px;color:#cbd9ed;background:#111926;border:1px solid #526075;border-radius:4px;font-size:9px;line-height:1.15}
+#deck .hero-loadout-slot .vault-slot-chip.has-chip{color:#ffe1a0;border-color:#bd9b5b;background:#302636}
+/* The event tile is the size reference for the right-hand world-map controls. */
+#world .map-tools>button,#world .map-action>#marchButton,#world .map-action>#scanButton{
+ box-sizing:border-box!important;width:44px!important;min-width:44px!important;max-width:44px!important;height:44px!important;min-height:44px!important;max-height:44px!important;padding:3px!important;border-radius:8px!important
+}
+#world .map-tools>button[hidden]{display:none!important}
+#world #vaultMapEntry img{display:block;width:36px;height:36px;border-radius:5px;object-fit:cover;pointer-events:none}
+.vault-chip-icon{width:17px;height:17px;object-fit:cover;border-radius:3px;flex:0 0 auto;vertical-align:middle}
+#deck .vault-slot-chip:not(.has-chip) .vault-chip-icon{opacity:.5}
+.vault-chip-detail{width:39px;height:39px;object-fit:cover;border-radius:6px;flex:0 0 auto}
+.vault-chip-heading{display:flex;align-items:center;gap:8px}
+#vaultDialog .vault-drop{display:inline-flex;align-items:center;text-align:left;gap:6px;flex:1 1 145px}
+#deck .vault-gear-level{display:inline-flex;align-items:center;justify-content:flex-end;gap:6px;flex-shrink:0}
+#deck .hero-dossier-banner .vault-gear-toggle{display:grid;place-items:center;box-sizing:border-box;width:44px;height:44px;min-width:44px;min-height:44px;padding:4px;margin:0;background:#111b27;border:1px solid #506072;border-radius:8px;transition:border-color .16s,box-shadow .16s}
+#deck .vault-toggle-icon{width:32px;height:32px;object-fit:contain;border-radius:4px;opacity:.48;filter:saturate(.45);transition:opacity .18s,filter .18s}
+#deck .vault-gear-toggle[aria-pressed=true]{border-color:#86edf6;box-shadow:0 0 10px #69eaff80}
+#deck .vault-gear-toggle[aria-pressed=true] .vault-toggle-icon{opacity:1;filter:saturate(1.05) brightness(1.15)}
+#deck .vault-gear-toggle:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){#deck .vault-gear-toggle,#deck .vault-toggle-icon{transition:none}}
+#vaultDialog .vault-lockart{display:block;width:100%;max-height:84px;overflow:visible}
+#vaultDialog .vault-circuit-rail{fill:none;stroke:#304865;stroke-width:1.5;stroke-dasharray:3 4}
+#vaultDialog .vault-fragment polygon{fill:#101a2b;stroke:#3d5974;stroke-width:1.4;stroke-linejoin:round}
+#vaultDialog .vault-fragment text{fill:#92a5b9;font:700 12px ui-monospace,monospace;text-anchor:middle;dominant-baseline:middle}
+#vaultDialog .vault-fragment.is-lit polygon{fill:color-mix(in srgb,var(--fragment-color) 22%,#111b2e);stroke:var(--fragment-color);filter:drop-shadow(0 0 4px var(--fragment-color))}
+#vaultDialog .vault-fragment.is-lit text{fill:#f3fcff}
+#vaultDialog .vault-lockart.is-complete .vault-circuit-rail{stroke:#ffce76;stroke-dasharray:none;filter:drop-shadow(0 0 3px #ffce76)}
+#vaultDialog .vault-scan{display:grid;gap:7px;padding:10px;border:1px solid #395c7b;border-radius:8px;background:repeating-linear-gradient(0deg,#101a2d 0 3px,#132039 4px 5px)}
+#vaultDialog .vault-scan-count{font:700 12px ui-monospace,monospace;color:#adc5db}
+#vaultDialog .vault-damage-total{font:800 clamp(24px,9vw,40px)/1 ui-monospace,monospace;letter-spacing:-.05em;color:#dafeff;text-shadow:0 0 9px #65ceff75}
+#vaultDialog .vault-scan.is-done .vault-damage-total{color:#ffdb91;text-shadow:0 0 9px #ffba6580}
+#vaultDialog .vault-signal-meter{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+#vaultDialog .vault-signal-meter i{height:5px;background:#7ce8f9;box-shadow:0 0 9px #58d0ef;clip-path:polygon(5px 0,100% 0,calc(100% - 5px) 100%,0 100%)}
+#vaultDialog .vault-signal-meter i.is-spent{background:#263b55;box-shadow:none}
+#vaultDialog .vault-hit{padding:5px;text-align:center;border:1px solid #354a63;background:#17263d;border-radius:5px;min-width:0}
+#vaultDialog .vault-hit small,#vaultDialog .vault-hit b{display:block;font:700 clamp(10px,2.9vw,14px) ui-monospace,monospace}
+#vaultDialog .vault-hit b{margin-top:3px;color:#a7bdd2}
+#vaultDialog .vault-hit.is-landed b{color:#8ef7ff}

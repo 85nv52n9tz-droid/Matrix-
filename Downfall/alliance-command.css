@@ -179,3 +179,30 @@
   mask-image:linear-gradient(#000 0%,#000 52%,transparent 93%);
  }
 }
+
+/* Destination panels; the district art, map, research and exchange layouts stay untouched. */
+.ac-panel-lead {display:grid;grid-template-columns:50px minmax(0,1fr);align-items:center;gap:8px;padding:10px;border:1px solid #5a879b;border-radius:11px;background:linear-gradient(125deg,#123a49,#152342 68%,#0d1827)}
+.ac-panel-lead .ac-art {width:50px;height:46px;filter:drop-shadow(0 0 7px #60dcfc60)}
+.ac-panel-lead h2 {font-size:clamp(17px,4.5vw,23px);line-height:1.1;margin:0;color:#f0fdff}
+.ac-panel-lead p {font-size:12px;line-height:1.3;margin:3px 0 0}
+/* Panel leads are not game HUD headers: size them to their contents. */
+.ac-panel-lead {height:auto;min-height:72px;min-width:0;box-sizing:border-box;}
+.ac-panel-copy {min-width:0;overflow-wrap:anywhere;white-space:normal;}
+.ac-panel-lead-actions {grid-template-columns:40px minmax(0,1fr) auto;}
+.ac-panel-lead-actions .ac-art {width:40px;}
+.ac-panel-lead > button {grid-column:3;justify-self:end;min-height:44px;margin:0;padding:5px 7px;color:#d5ffe8;border-color:#5cca9d;font-size:11px;white-space:nowrap;}
+.ac-activity-feed li {min-width:0;overflow-wrap:anywhere;}
+.ac-panel-card {display:grid;grid-template-columns:42px minmax(0,1fr);gap:8px}
+.ac-panel-card > .ac-art {float:none;width:42px;height:42px;margin:0}
+.ac-panel-card h3 {font-size:15px;line-height:1.18;margin:0}
+.ac-panel-card p {font-size:12px;margin:4px 0}
+.ac-panel-card-top {display:flex;align-items:flex-start;justify-content:space-between;gap:5px;flex-wrap:wrap}
+.ac-panel-card-top > span {font:700 9px/1.2 'Chakra Petch',system-ui;padding:3px 5px;border:1px solid #507789;border-radius:5px;color:#b2d8ef;white-space:nowrap}
+.ac-panel-ready {border-color:#76d7a0}
+.ac-panel-ready .ac-panel-card-top > span {color:#b5fed4;border-color:#5caa81}
+.ac-panel-progress {height:7px;display:block;margin:6px 0;accent-color:#66debd}
+.ac-activity-feed {margin:0;padding:0;display:grid;gap:5px;list-style:none}
+.ac-activity-feed li {display:grid;gap:3px;border-left:2px solid #5da7be;border-radius:6px;background:#111e34;padding:8px 10px}
+.ac-activity-feed time {font-size:11px;color:#9cbfd0}
+
+.ac .ac-deployed-timer{padding:6px 8px;border-left:2px solid #65dfaf;border-radius:5px;background:#173f43;color:#e1fff3}

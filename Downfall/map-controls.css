@@ -1,0 +1,22 @@
+/* Art enriches the current controls; the overlaid symbols remain functional with no image. */
+#world .map-tools > button[data-vice-map-control] {
+  display:grid;
+  place-items:center;
+  color:#f7ffff!important;
+  background-color:#132337!important;
+  background-image:radial-gradient(ellipse at center,#02090c91 3%,transparent 64%),var(--vice-control-art)!important;
+  background-size:cover;
+  background-position:center;
+  border-color:#6ca3ae!important;
+}
+#world .map-tools > button[data-vice-map-control="zoomin"] {--vice-control-art:url(assets/map-controls/zoomin.webp)}
+#world .map-tools > button[data-vice-map-control="zoomout"] {--vice-control-art:url(assets/map-controls/zoomout.webp)}
+#world .map-tools > button[data-vice-map-control="center"] {--vice-control-art:url(assets/map-controls/center.webp)}
+#world .map-tools > button[data-vice-map-control="boss"] {--vice-control-art:url(assets/map-controls/boss.webp)}
+#world .map-tools > button[data-vice-map-control="terminal"] {--vice-control-art:url(assets/map-controls/terminal.webp)}
+#world .map-tools > button[data-vice-map-control] > svg {
+  width:21px;
+  height:21px;
+  pointer-events:none;
+  filter:drop-shadow(0 1px 2px #000) drop-shadow(0 0 3px #000);
+}
