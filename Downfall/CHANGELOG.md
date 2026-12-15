@@ -1,5 +1,9 @@
 # VICE changelog
 
+## Loading performance
+
+- Artwork and fonts load as separately cacheable assets, with deferred collection images and on-demand HQ and march sprites.
+
 ## District roads
 
 - District roads use varied curves and aligned border crossings. The permanent network and new march itineraries share the same geometry.
