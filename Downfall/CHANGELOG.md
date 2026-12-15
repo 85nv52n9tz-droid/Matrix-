@@ -1,5 +1,9 @@
 # VICE changelog
 
+## Map travel
+
+- March trails round road junctions and spread into distinct lanes, with thinner glows and independent pulse timing. Vehicles follow their curved routes on both maps.
+
 ## Alliance World 2.2.8
 
 - Restored thin territory circles on the Alliance Map, with blue for allied coverage. Electrical links still animate.

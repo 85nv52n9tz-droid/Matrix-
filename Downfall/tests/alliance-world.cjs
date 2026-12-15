@@ -12,6 +12,17 @@ await p.evaluate(()=>{
  $('ac-name').value='Phase Test';$('ac-tag').value='PHS';allianceCommand.action({ac:'create'});
  const {guilds,id}=allianceCommand.worldAccess(),g=guilds[id],w=allianceWorld,n=w.network(),now=Date.now();
  const check=(c,m)=>{if(!c)throw Error(m);};
+ {
+ const stops=[{x:100,y:200,length:0},{x:600,y:200,length:500},{x:600,y:650,length:950}];
+ const first={id:'first',start:now,arrive:now+1000,depart:now+2000,end:now+3000,stops,length:950};
+ const second={...first,id:'second',start:now+17};
+ const curve=marchCurve(first);
+ check(curve===marchCurve(first)&&curve.points.length>stops.length,'march geometry is sampled and cached');
+ check(curve.points.some(p=>Math.abs(p.x-600)>1&&Math.abs(p.y-200)>1),'road corner is rounded');
+ check(JSON.stringify(curve.points)!==JSON.stringify(marchCurve(second).points),'simultaneous marches can separate on shared roads');
+ check(marchPosition(first,now).x===100&&marchPosition(first,now+1000).y===650&&marchPosition(first,now+3000).x===100,'outbound, holding and returning paths preserve their endpoints');
+ check(marchPosition(first,now+500).x===marchCurvePoint(first,.5).x,'vehicle follows the same curve as its trail');
+ }
  g.funds=5000;g.materials=5000;
  const point={x:5.23*W,y:1.5*H};
  check(w.issue('hq',w.middle()).includes('reserved'),'protected placement');

@@ -8039,8 +8039,8 @@ function drawEnergyPulse(g,x,y,angle,color,length,width,opacity=1){
 function drawCyberverseTrail(g,points,color,offset,mode){
  const mining=mode==='gather',pulse=.5+.5*Math.sin(offset*.035);
  g.save();g.lineCap='round';g.lineJoin='round';
- path(g,points,color+'21',false,mining?6:8);
- path(g,points,color+'37',false,3.1);
+ path(g,points,color+'21',false,mining?4.5:5.5);
+ path(g,points,color+'37',false,2.4);
  g.globalAlpha=.55+.24*pulse;
  path(g,points,color+'82',false,1.25);
  g.restore();
@@ -8058,15 +8058,66 @@ function drawCyberverseLink(g,x,y,angle,size,style){
 function marchIsHolding(march,time){
  return Number.isFinite(march.arrive)&&Number.isFinite(march.depart)&&time>=march.arrive&&time<march.depart;
 }
+// Keep saved roads and travel times authoritative. Use one visual path for
+// the trail, vehicle position, and heading so they stay aligned at bends.
+const marchCurves=new WeakMap();
+function marchCurve(march){
+ const cached=marchCurves.get(march);
+ if(cached?.source===march.stops)return cached;
+ const stops=march.stops.filter((p,i,all)=>!i||Math.hypot(p.x-all[i-1].x,p.y-all[i-1].y)>.01);
+ const key=`${march.id??march.boss??''}:${march.start??0}`;
+ let seed=0;
+ for(const character of key)seed=(Math.imul(seed,31)+character.charCodeAt(0))>>>0;
+ const tangents=stops.map((p,i)=>{
+  const a=stops[i-1]||p,b=stops[i+1]||p;
+  const span=Math.hypot(b.x-a.x,b.y-a.y)||1;
+  const reach=Math.min(Math.hypot(p.x-a.x,p.y-a.y)||span,Math.hypot(b.x-p.x,b.y-p.y)||span)*.7;
+  return {x:(b.x-a.x)/span*reach,y:(b.y-a.y)/span*reach};
+ });
+ const points=[{...stops[0],length:0}];
+ let length=0;
+ for(let i=1;i<stops.length;i++){
+  const a=stops[i-1],b=stops[i],u=tangents[i-1],v=tangents[i];
+  const dx=b.x-a.x,dy=b.y-a.y,span=Math.hypot(dx,dy);
+  const lane=((seed>>>0)%17-8)/8;
+  const bend=Math.min(span*.23,310)*(lane*.8+.2*Math.sin(i*1.7+seed%23));
+  const samples=clamp(Math.ceil(span/100),8,32);
+  for(let j=1;j<=samples;j++){
+   const t=j/samples,k=1-t,mix=t*t*(3-2*t);
+   const arc=Math.sin(Math.PI*t)**2*bend/span;
+   const x=a.x+dx*mix+u.x*t*k*k-v.x*t*t*k-dy*arc;
+   const y=a.y+dy*mix+u.y*t*k*k-v.y*t*t*k+dx*arc;
+   const prev=points.at(-1);
+   length+=Math.hypot(x-prev.x,y-prev.y);
+   points.push({x,y,length});
+  }
+ }
+ const curve={source:march.stops,points,length,seed};
+ marchCurves.set(march,curve);
+ return curve;
+}
+function marchCurvePoint(march,fraction){
+ const {points,length}=marchCurve(march);
+ if(fraction<=0||!length)return points[0];
+ if(fraction>=1)return points.at(-1);
+ const distance=fraction*length;
+ let lo=1,hi=points.length-1;
+ while(lo<hi){
+  const mid=(lo+hi)>>1;
+  if(points[mid].length<distance)lo=mid+1;else hi=mid;
+ }
+ const a=points[lo-1],b=points[lo],t=(distance-a.length)/(b.length-a.length);
+ return {x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t};
+}
 function drawFlowingRoute(march,now,style,reverse=false,skin=null){
  if(marchIsHolding(march,now))return;
  const moving=!reducedEffects.matches,direction=reverse?-1:1;
  const skinTrail=skinTrails[skin?.id],spacing=skinTrail?.[1]||34;
- const points=march.stops.map(screenPoint);
+ const curve=marchCurve(march),points=curve.points.map(screenPoint);
  const glow=skinTrail?(reverse?skin.returning:skin.color):style.color;
  const line=points.map(({x,y})=>[x,y]);
  drawCyberverseTrail(ctx,line,style.color,moving?-direction*now*.095:0,style.mode);
- const stagger=style.mode==='gather'?spacing*.5:style.mode==='escort'?spacing*.25:0;
+ const stagger=(curve.seed%97)/97*spacing;
  const flow=moving?((direction*now*.085+stagger)%spacing+spacing)%spacing:spacing/2;
  let traveled=0;
  for(let i=1;i<points.length;i++){
@@ -9091,11 +9142,7 @@ function sendReinforcement(site){
  persist();$('brief').close();sync();
 }
 function raidLocation(raid,now){
- const traveled=clamp((now-raid.start)/(raid.end-raid.start),0,1)*raid.length;
- const i=raid.stops.findIndex(p=>p.length>=traveled);
- if(i<=0)return i===0?raid.stops[0]:raid.stops.at(-1);
- const a=raid.stops[i-1],b=raid.stops[i],t=(traveled-a.length)/(b.length-a.length);
- return {x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t};
+ return marchCurvePoint(raid,clamp((now-raid.start)/(raid.end-raid.start),0,1));
 }
 function drawHostileRaid(raid,now){
  const boss=siteById(raid.boss),p=screenPoint(raidLocation(raid,Date.now())),tint=bossColor(boss);
@@ -9924,11 +9971,7 @@ function marchPhase(m){
 function marchPosition(m,now){
  const fraction=now<m.arrive?legProgress(m,'outbound',now,m.start,m.arrive):
   now<m.depart?1:1-legProgress(m,'returning',now,m.depart,m.end);
- const distance=fraction*m.length;
- const i=m.stops.findIndex(p=>p.length>=distance);
- if(i<=0)return i===0?m.stops[0]:m.stops.at(-1);
- const a=m.stops[i-1],b=m.stops[i],t=(distance-a.length)/(b.length-a.length);
- return {x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t};
+ return marchCurvePoint(m,fraction);
 }
 $('beginHack').onclick=()=>{sync();dispatchAttack(battleNode);};
 let dispatchingStage=null;
@@ -11505,7 +11548,7 @@ function drawGridRallyHelpers(job,outpost,now,wall,slot){
 function territoryConvoy(road,progress,now){
  if(!road.length)return;
  const t=clamp(progress,0,1),motion={...road,start:0,end:1};
- const course=road.stops.map(p=>{const q=screenPoint(p);return [q.x,q.y];});
+ const course=marchCurve(motion).points.map(p=>{const q=screenPoint(p);return [q.x,q.y];});
  const {x,y}=screenPoint(raidLocation(motion,t));
  const from=screenPoint(raidLocation(motion,Math.max(0,t-.003))),to=screenPoint(raidLocation(motion,Math.min(1,t+.003)));
  ctx.save();ctx.setLineDash([4,8]);ctx.lineDashOffset=reducedEffects.matches?0:-now/62;
