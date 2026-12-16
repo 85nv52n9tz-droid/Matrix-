@@ -3841,8 +3841,8 @@ img.full-class,img.signature-pose{object-fit:contain;background:none!important}
 <script src="vice-prestige-story.js?v=vice-live-20261216-1"></script>
 <script src="vice-helix-age.js?v=vice-live-20261216-1"></script>
 <script src="vice-chapter-flow.js?v=vice-live-20261216-1"></script>
-<script src="vice-obsidian-campus.js?v=vice-live-20261216-1"></script>
-<link rel="stylesheet" href="vice-obsidian-campus.css?v=vice-live-20261216-1">
+<script src="vice-obsidian-campus.js?v=vice-hq-motion-2"></script>
+<link rel="stylesheet" href="vice-obsidian-campus.css?v=vice-hq-motion-2">
 <link rel="stylesheet" href="vice-chapter-flow.css?v=vice-live-20261216-1">
 <link rel="stylesheet" href="vice-achievements.css?v=vice-live-20261216-1">
 <link rel="stylesheet" href="vice-building-headers.css?v=vice-live-20261216-1">
@@ -4014,7 +4014,7 @@ img.full-class,img.signature-pose{object-fit:contain;background:none!important}
  <form method="dialog" class="vice-map-settings">
   <header><div><small>VICE / PREFERENCES</small><h2 id="gameSettingsTitle">Settings</h2></div><button value="close" autofocus aria-label="Close settings">×</button></header>
   <section aria-labelledby="mapDisplayTitle"><h3 id="mapDisplayTitle">World Map</h3>
-   <div class="vice-map-setting"><div><strong id="meridianMotionLabel">Map Motion</strong><p id="meridianMotionHelp">Animate your HQ skin, blue road pulses in unlocked districts, and the red border. This does not change march trails.</p></div>
+   <div class="vice-map-setting"><div><strong id="meridianMotionLabel">Map Motion</strong><p id="meridianMotionHelp">Animate HQ vehicles, waves, lava and building effects, plus the World Map’s HQ skin and signals. This does not change march trails.</p></div>
     <button type="button" id="meridianMotion" role="switch" aria-checked="false" aria-labelledby="meridianMotionLabel" aria-describedby="meridianMotionHelp"><span aria-hidden="true">Off</span></button>
    </div>
   </section>
@@ -4026,7 +4026,7 @@ img.full-class,img.signature-pose{object-fit:contain;background:none!important}
      <div><dt>HQ &amp; campaign</dt><dd>Explore the animated Breakwater harbour and Obsidian lava campus. Buildings open on-map cards. Progress carries across Obsidian at HQ 11 and Helix at HQ 21; the optional Null Stage follows the HQ 30 finale.</dd></div>
      <div><dt>Events &amp; Contracts</dt><dd>Follow the Weekly Circuit through Signal Sweep, District Clash and the Deep Haul finale. Daily, Weekly and Monthly Contracts have separate reward tracks. Blackout Vault rotates its bosses, and Blackglass Eclipse adds a timed challenge.</dd></div>
      <div><dt>Operators &amp; upgrades</dt><dd>Updated research, building costs and timers, Operator and gear screens, achievements, resource controls and event mail.</dd></div>
-     <div><dt>World Map &amp; cosmetics</dt><dd>Refined HQ and march visuals, map motion, ranked podiums and navigation. Local campaign rankings use simulated rivals.</dd></div>
+     <div><dt>World Map &amp; cosmetics</dt><dd>Refined HQ and march visuals, ranked podiums and navigation. Settings → Map Motion also controls HQ vehicles, surf, lava and building effects. Local campaign rankings use simulated rivals.</dd></div>
     </dl>
    </section>
   </details>
@@ -8821,6 +8821,7 @@ const extraTrails=[
 ];
 let cosmeticPage='supplies',hqCollection='year-round',marchCollection='standard';
 const reducedEffects=matchMedia('(prefers-reduced-motion: reduce)');
+window.ViceReadMotionPreference=()=>save.meridianMotion;
 const meridianMotionActive=()=>typeof save.meridianMotion==='boolean'?save.meridianMotion:!reducedEffects.matches;
 const meridianMotionShift=(now,dash,gap,speed)=>meridianMotionActive()?-(now*speed%(dash+gap)):0;
 function refreshMeridianMotion(){
@@ -8835,6 +8836,7 @@ $('hudSettings').onclick=()=>{
 $('meridianMotion').onclick=()=>{
  save.meridianMotion=!meridianMotionActive();
  persist();refreshMeridianMotion();
+ document.dispatchEvent(new Event('vice:map-motion'));
 };
 reducedEffects.addEventListener?.('change',refreshMeridianMotion);
 const chipIndex=id=>/^chip[0-5]$/.test(id)?Number(id.slice(4)):-1;

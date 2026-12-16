@@ -320,10 +320,8 @@ function chooseShift(options,previous,rng=Math.random){
  const pool=alternatives.length?alternatives:options;
  return pool[Math.floor(rng()*pool.length)];
 }
+const campusMotionEnabled=(preference,reduced)=>typeof preference==='boolean'?preference:!reduced;
 function enableHarbour(doc){
- // Explicit opt-in for the motion-test link, limited to the private Breakwater rehearsal.
- const forceMotion=false;
- if(forceMotion)doc.documentElement.dataset.hqMotion='on';
  const content=doc.getElementById('content');if(!content)return;
  const reduced=root.matchMedia('(prefers-reduced-motion: reduce)');
  const shortLandscape=root.matchMedia('(orientation:landscape) and (max-height:490px)');
@@ -346,7 +344,8 @@ function enableHarbour(doc){
  let scene=null,stop=null;
  const refresh=()=>{
   refreshLabels();
-  const on=!doc.hidden&&(forceMotion||!reduced.matches)&&!shortLandscape.matches;
+  const on=!doc.hidden&&campusMotionEnabled(root.ViceReadMotionPreference?.(),reduced.matches)&&!shortLandscape.matches;
+  doc.documentElement.dataset.hqMotion=on?'on':'off';
   const traffic=on?content.querySelector('.oc-traffic'):null,surf=on?content.querySelector('[data-harbour-surf]'):null;
   const next=traffic||surf;
   if(next===scene)return;
@@ -427,8 +426,9 @@ function enableHarbour(doc){
  }
  new root.MutationObserver(refresh).observe(content,{childList:true});
  doc.addEventListener('visibilitychange',refresh);
+ doc.addEventListener('vice:map-motion',refresh);
  reduced.addEventListener?.('change',refresh);shortLandscape.addEventListener?.('change',refresh);refresh();
 }
-const api={lots,breakwater,breakwaterBuilding,obsidianBuildingArt,render,jitter,chooseShift,harbourRoadMask,swashProfile,swashNoise,shoreSpots,obsidianCurrents,obsidianLots};
+const api={lots,breakwater,breakwaterBuilding,obsidianBuildingArt,render,jitter,chooseShift,harbourRoadMask,swashProfile,swashNoise,campusMotionEnabled,shoreSpots,obsidianCurrents,obsidianLots};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else {root.ViceObsidianCampus=Object.freeze(api);root.document?.addEventListener('DOMContentLoaded',()=>enableHarbour(root.document),{once:true});}
 })(globalThis);

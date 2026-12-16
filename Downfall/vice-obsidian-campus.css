@@ -570,3 +570,9 @@ body #deck[data-section=hideout]:has(.oc-campus[data-chapter=obsidian]) #content
 #deck #content .oc-campus[data-chapter=obsidian] .oc-lot:is([data-facility=lab],[data-facility=yard]) .oc-art{
  width:89%;height:76%;inset:5% 5.5% auto;
 }
+
+/* A deliberate in-game Off disables all ambient motion even with OS motion enabled. */
+html[data-hq-motion=off] #content .oc-campus :is(.oc-building-fx,.oc-foundry-art,.oc-lava-basin,.oc-traffic) *{
+ animation:none!important;
+}
+html[data-hq-motion=off] #content .oc-campus :is(.oc-traffic,.oc-foundry-smoke){display:none}
