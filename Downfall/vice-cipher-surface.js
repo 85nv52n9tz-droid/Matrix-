@@ -128,7 +128,7 @@ window.ViceCipherSurface=(()=>{
   if(typeof document==='undefined')return false;
   if(!tile){tile=document.createElement('canvas');tctx=tile.getContext('2d');}
   if(!tctx)return false;
-  const n=poster?256:size>=100?304:128;
+  const n=poster===2?448:poster?256:size>=100?304:128;
   if(res!==n){
    res=n;tile.width=tile.height=n;raster=tctx.createImageData(n,n);
    depth=new Float32Array(n*n);
@@ -214,7 +214,7 @@ window.ViceCipherSurface=(()=>{
    if(!state){disabled=true;return cpu(ctx,mesh,p,size,lift,yaw,bank,pitch,tilt,rise,poster);}
    const {canvas,g,program,params,attrs,cache}=state;
    if(g.isContextLost())return cpu(ctx,mesh,p,size,lift,yaw,bank,pitch,tilt,rise,poster);
-   const pixels=poster||size>=100?448:208;
+   const pixels=poster===2?576:poster||size>=100?448:208;
    if(canvas.width!==pixels||canvas.height!==pixels){canvas.width=pixels;canvas.height=pixels;}
    g.viewport(0,0,pixels,pixels);g.useProgram(program);g.enable(g.DEPTH_TEST);g.depthFunc(g.LEQUAL);
    g.clearColor(0,0,0,0);g.clear(g.COLOR_BUFFER_BIT|g.DEPTH_BUFFER_BIT);

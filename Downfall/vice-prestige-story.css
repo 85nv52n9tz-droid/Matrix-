@@ -1,0 +1,13 @@
+.vod-board{color:#edf4ff;display:grid;gap:.65rem;min-width:0;margin:.6rem 0 1rem}
+.vod-board>header{display:flex;position:static;gap:.65rem;align-items:start;justify-content:space-between;padding:.9rem;background:linear-gradient(120deg,#263451eb,#161c32),url(assets/vice-redesign/ghostlight.webp) center/cover;border:1px solid #8f85c67a;border-radius:12px}
+.vod-board header h2{font-size:1.24rem;margin:.15rem 0}.vod-board p{font-size:.86rem;color:#cad7ed;margin:.3rem 0;line-height:1.45}
+.vod-board small{font:700 .65rem/1.2 ui-monospace,monospace;color:#b7edee;letter-spacing:.09em}
+.vod-board>header>b{white-space:nowrap;padding:.33rem .45rem;background:#131b31;border-radius:8px;color:#e3c8ff;font-size:.78rem}
+.vod-chapters{display:grid;gap:.5rem}.vod-chapter{min-width:0;background:#1b253b;border:1px solid #65778c85;border-radius:10px}
+.vod-chapter>summary{min-height:51px;cursor:pointer;padding:.65rem .68rem;display:flex;align-items:center;justify-content:space-between;gap:.5rem;list-style:none}
+.vod-chapter>summary::-webkit-details-marker{display:none}.vod-chapter>summary span b,.vod-chapter>summary span small{display:block}
+.vod-chapter>summary strong{font-size:.72rem;white-space:nowrap;color:#baf8df}.vod-inner{padding:0 .65rem .65rem}
+.vod-inner ul{list-style:none;padding:0;margin:.45rem 0;display:grid;gap:.35rem}.vod-inner li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.25rem .5rem;align-items:center;border-top:1px solid #8dabc038;padding-top:.35rem}
+.vod-inner li>b{font-size:.76rem;color:#b5e9f2}.vod-inner li>span{font-size:.82rem}
+.vod-inner button,.vod-launch button{min-height:44px;font-size:.8rem;white-space:normal}.vod-inner li button{grid-column:1/-1;justify-self:start}.vod-choice{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem}.vod-launch{display:flex;justify-content:flex-end;gap:.45rem;flex-wrap:wrap}
+.vod-research-advice{margin:.65rem 0;border-radius:9px;border:1px solid #6379a5;padding:.7rem;background:#14243a}.vod-research-advice b{display:block;color:#d8f4ff}.vod-research-advice p{font-size:.83rem;margin:.35rem 0}.vod-research-advice button{min-height:44px}

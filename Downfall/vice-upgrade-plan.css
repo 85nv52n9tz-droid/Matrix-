@@ -1,0 +1,20 @@
+.vp-upgrade{margin:.78rem 0;border:1px solid #739ad45e;border-radius:13px;background:linear-gradient(135deg,#1b2a46,#151f31);color:#eef4ff;overflow:hidden}
+.vp-upgrade>summary{display:flex;align-items:center;justify-content:space-between;gap:.65rem;padding:.8rem .85rem;cursor:pointer;min-height:54px;list-style:none}
+.vp-upgrade>summary small{display:block;color:#a9dcea;font-size:.68rem;letter-spacing:.1em}
+.vp-upgrade>summary strong{font-size:1rem;line-height:1.25;display:block}
+.vp-upgrade>summary>b{border:1px solid #82dce364;border-radius:8px;padding:.23rem .45rem;flex:none;font-size:.75rem;color:#b9fff3}
+.vp-upgrade>summary::marker,.vp-upgrade>summary::-webkit-details-marker{display:none}
+.vp-upgrade-body{padding:0 .85rem .8rem}
+.vp-upgrade-body h3{margin:.75rem 0 .4rem;font-size:.94rem}
+.vp-upgrade-body p{color:#d3dcef;margin:.35rem 0 .7rem;font-size:.88rem}
+.vp-upgrade-body dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.35rem;margin:0}
+.vp-upgrade-body dl>div{padding:.38rem .5rem;border-radius:7px;background:#10192a;overflow-wrap:anywhere}
+.vp-upgrade-body dt{color:#bdcce7;font-size:.78rem}.vp-upgrade-body dd{margin:0;font-size:.85rem}.vp-upgrade-body dd span{display:block;color:#ffd092;font-size:.75rem}
+.vp-upgrade-body ul{list-style:none;margin:0;padding:0;display:grid;gap:.3rem}
+.vp-upgrade-body ul button{display:flex;width:100%;align-items:center;justify-content:space-between;gap:.45rem;background:#101a2c;border:1px solid #5368877c;border-radius:8px;padding:.45rem .55rem;min-height:47px;color:#eaf1ff;text-align:left}
+.vp-upgrade-body ul button small{display:block;color:#bbcae4;font-size:.75rem}
+.vp-upgrade-body [data-plan-state]{font-size:.7rem;white-space:nowrap;color:#ffd49a}
+.vp-upgrade-body [data-plan-state=ready]{color:#a1efc7}.vp-upgrade-body [data-plan-state=working]{color:#9bdcff}
+.vp-upgrade-ready{margin-top:.6rem;color:#bcf4df}.vp-upgrade-ready summary{cursor:pointer;padding:.36rem 0;min-height:40px;font-size:.83rem}
+
+.vp-upgrade-supply{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .65rem;margin:.6rem 0}.vp-upgrade-supply button{min-height:44px;font-size:.84rem}.vp-upgrade-supply small{font-size:.77rem;color:#bbcae4}

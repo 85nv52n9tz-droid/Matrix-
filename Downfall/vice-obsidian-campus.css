@@ -1,0 +1,572 @@
+#content .oc-campus{width:min(100%,680px);margin:0 auto;color:#f2e9fa;font-family:ViceEventCopy,system-ui,sans-serif}
+#content .oc-top{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:8px 9px 2px}
+#content .oc-top small,#content .oc-power span{font:500 .61rem/1.1 ViceEventMeta,ui-monospace,monospace;letter-spacing:.09em;color:#d7b9ed;text-transform:uppercase}
+#content .oc-top h2{margin:3px 0 0;font:400 clamp(18px,6.1vw,34px)/1.07 ViceEventDisplay,system-ui,sans-serif;color:#f5e8ff}
+#content .oc-power{display:grid;grid-template-columns:auto auto;align-items:center;gap:3px 7px;white-space:nowrap}
+#content .oc-power span{letter-spacing:0}
+#content .oc-power b{color:#efffd7;font-size:.75rem}
+#content .oc-power progress{grid-column:1/-1;width:100%;height:4px;accent-color:#bfec96}
+#content .oc-map{position:relative;height:clamp(490px,152vw,670px);overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 32% 18%,#322044 0%,transparent 54%),radial-gradient(ellipse at 74% 68%,#21424a66,transparent 63%),#0c101f;border-radius:12px 12px 8px 8px}
+#content .oc-campus[data-chapter=helix] .oc-map{background:radial-gradient(ellipse at 48% 11%,#19415a,transparent 65%),radial-gradient(ellipse at 80% 70%,#49236c61,transparent 63%),#0b1122}
+#content .oc-ground{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#content .oc-lot{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);width:calc(29% - 2px);height:15.6%;min-width:0;min-height:54px;margin:0;padding:0;display:grid;align-content:end;justify-items:center;gap:1px;border:0;border-radius:8px;white-space:normal;text-align:center;background:none;color:#f6edfb;clip-path:none}
+#content .oc-lot[data-elite=true]{width:42%;height:17%}
+#content .oc-lot[data-facility=core]{width:53%;height:23%}
+#content .oc-lot .oc-pad{position:absolute;left:50%;top:63%;width:75%;height:31%;transform:translate(-50%,-50%) rotate(-8deg) skewX(-13deg);border:1px solid color-mix(in srgb,var(--ink) 44%,#382847);border-radius:16%;background:radial-gradient(ellipse at 50% 60%,color-mix(in srgb,var(--ink) 23%,#1f1831),#181624);box-shadow:0 7px 12px #05060ba3}
+#content .oc-lot img{position:absolute;width:90%;height:78%;inset:0 5% auto;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 7px 7px #070510e0);pointer-events:none}
+#content .oc-lot[data-facility=core] img{height:82%}
+#content .oc-lot strong,#content .oc-lot>span:last-child,#content .oc-lot time{z-index:1;padding:0 4px;background:#111022e8;border-radius:4px;line-height:1.14}
+#content .oc-lot strong{font-size:clamp(10px,3.05vw,14px);font-weight:750;overflow-wrap:normal}
+#content .oc-lot>span:last-child,#content .oc-lot time{font:600 .64rem/1.15 ViceEventMeta,monospace;color:var(--ink)}
+#content .oc-lot[data-locked=true] img{filter:saturate(.34) brightness(.55) drop-shadow(0 7px 7px #070510e0)}
+#content .oc-lot[data-locked=true]>span:last-child{color:#e2ccd0}
+#content .oc-lot:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+#content .oc-actions{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px;margin:7px 4px 12px}
+#content .oc-actions .prestige-entry{position:relative;inset:auto;transform:none;width:100%;min-height:44px;margin:0;max-width:none}
+#content .oc-actions .oc-brief{min-height:44px;font-size:.75rem;padding:4px 8px;white-space:normal}
+#deck[data-section="hideout"]:has(.oc-campus) #content{width:100%;max-width:none;padding:0}
+#content .oc-campus{width:min(100%,720px);padding:0}
+#content .oc-map{min-height:clamp(502px,145vw,680px);height:max(clamp(502px,145vw,680px),calc(100dvh - 175px));max-height:780px;border-radius:0}
+#content .oc-actions{display:block;padding:5px max(11px,env(safe-area-inset-left)) 12px;margin:0;background:#0e0f1d}
+#content .oc-actions .hqr-entry{border-radius:8px}
+#content .oc-wallet{margin:10px 0;padding:8px 10px;border:1px solid #8c70a069;border-radius:8px;background:#171123}
+
+/* The terrain is static art; existing sprites and hit targets sit above it. */
+#content .oc-campus{width:min(100%,540px)}
+#content .oc-campus .oc-map{background:linear-gradient(180deg,#0d071813 0%,transparent 84%,#0d0b1d75 100%),url(assets/prestige/obsidian-campus-terrain.webp) center / 100% 100% no-repeat,#171227}
+#content .oc-campus[data-chapter=helix] .oc-map{background-image:linear-gradient(180deg,#103b5155,#37205432 78%,#0d0b1d75),url(assets/prestige/obsidian-campus-terrain.webp)}
+#content .oc-campus .oc-ground{display:none}
+#content .oc-campus .oc-pad{box-shadow:0 7px 9px #05060b8a;border-color:color-mix(in srgb,var(--ink) 29%,transparent);opacity:.7}
+#content .oc-campus .oc-lot strong{background:#0c0a18eb}
+#content .oc-campus[data-chapter=breakwater] .oc-map{background:linear-gradient(180deg,#0b1a2409 0%,transparent 83%,#08141f5c 100%),url(assets/cyberverse-ui/breakwater-campus-terrain.webp) center / 100% 100% no-repeat,#0c1d29}
+#content .oc-campus[data-chapter=breakwater] .oc-lot{width:42%;height:17%}
+#content .oc-campus[data-chapter=breakwater] .oc-lot[data-facility=core]{width:55%;height:24%}
+#content .oc-campus[data-chapter=breakwater] .oc-lot .oc-pad{border-radius:20%;background:radial-gradient(ellipse at 50% 60%,color-mix(in srgb,var(--ink) 19%,#142631),#14222c)}
+#content .oc-room-back{position:absolute;top:8px;left:8px;z-index:2;width:44px;min-height:44px;border-radius:8px}
+#content .oc-campus[data-chapter=breakwater] .oc-map{height:clamp(440px,calc(100svh - 150px),670px);min-height:0}
+#content .oc-campus[data-chapter=breakwater] .oc-lot{width:38%;height:18%;isolation:isolate}
+#content .oc-campus[data-chapter=breakwater] .oc-lot[data-facility=core]{width:49%;height:23%}
+#content .oc-campus[data-chapter=breakwater] .oc-lot::before{content:"";position:absolute;width:63%;height:16%;left:18.5%;top:65%;background:radial-gradient(ellipse,#0b0d15aa,transparent 71%);pointer-events:none}
+#content .oc-campus[data-chapter=breakwater] .oc-lot img{width:96%;inset:0 2% auto;height:79%;filter:drop-shadow(0 4px 4px #090a13a3)}
+#content .oc-campus[data-chapter=breakwater] .oc-lot[data-facility=core] img{height:80%}
+#content .oc-campus[data-chapter=breakwater] .oc-lot strong{color:#fffaf0;background:#111a25df;padding:2px 5px;font-size:clamp(11px,3.25vw,15px);line-height:1.1;text-shadow:0 1px 1px #080a12}
+#content .oc-campus[data-chapter=breakwater] .oc-lot>span:last-child,#content .oc-campus[data-chapter=breakwater] .oc-lot time{color:var(--ink);padding:1px 5px;background:#111824df;letter-spacing:.03em}
+#content .oc-campus[data-chapter=breakwater] .oc-actions{padding:4px 11px 7px;background:#0b1420}
+#content .oc-requirements{display:grid;grid-template-columns:auto 1fr auto;align-items:center;width:min(100%,350px);margin:auto;min-height:44px;padding:6px 13px;border:1px solid #d09f577a;border-radius:8px;background:linear-gradient(115deg,#30251b,#111b29 52%,#25202a);color:#ffeed0;font-size:.86rem;text-align:center;clip-path:none}
+#content .oc-req-mark,#content .oc-req-next{color:#f8c777}
+#content .oc-req-next{font-size:1.25rem;line-height:1}
+#content .oc-requirements:focus-visible{outline:2px solid #f8c777;outline-offset:2px}
+#content .oc-campus[data-chapter=breakwater] .oc-actions{display:flex;justify-content:flex-end;min-height:54px;padding-inline:max(10px,env(safe-area-inset-left)) max(10px,env(safe-area-inset-right))}
+#content .oc-requirements{width:auto;min-width:0;max-width:calc(100% - 65px);margin:0;gap:7px;padding-inline:8px 10px;font-size:.76rem}
+#content .oc-req-mark{font-size:.7rem}
+body:has(#deck .oc-campus,#deck .hq-facility-detail) #gameNavigation{top:auto;bottom:max(7px,env(safe-area-inset-bottom));left:max(7px,env(safe-area-inset-left));transform:none}
+body:has(#deck .oc-campus,#deck .hq-facility-detail) #gameBack{width:auto;min-width:51px;min-height:44px;padding:2px 6px;border-radius:8px;animation:none}
+
+/* Breakwater is a single camera view. Room interiors are separate scrollable screens. */
+body:has(#deck:not([hidden]) .oc-campus[data-chapter=breakwater]){overflow:hidden;overscroll-behavior:none}
+body #deck[data-section=hideout]:has(.oc-campus[data-chapter=breakwater]){
+ inset:var(--head) 0 0;overflow:hidden;overscroll-behavior:none;touch-action:manipulation;
+ box-sizing:border-box;padding:0;border:0;background:#091721;
+}
+body #deck[data-section=hideout]:has(.oc-campus[data-chapter=breakwater])::before,
+body #deck[data-section=hideout]:has(.oc-campus[data-chapter=breakwater]) #content::after{content:none}
+body #deck[data-section=hideout]:has(.oc-campus[data-chapter=breakwater]) #content{
+ display:block;box-sizing:border-box;width:100%;height:100%;min-height:0;margin:0;padding:0;
+}
+#deck #content .oc-campus[data-chapter=breakwater]{
+ position:relative;height:100%;overflow:hidden;box-sizing:border-box;touch-action:manipulation;
+ width:min(100%,620px);background:radial-gradient(ellipse at 48% 64%,#102d37,#081821 76%);
+}
+#deck #content .oc-campus[data-chapter=breakwater] .oc-map{
+ position:absolute;inset:59px 0 calc(8px + env(safe-area-inset-bottom));
+ height:auto;min-height:0;max-height:none;background:none;overflow:visible;
+}
+#deck #content .oc-campus[data-chapter=breakwater] .oc-lot{min-height:44px;touch-action:manipulation}
+#deck #content .oc-campus[data-chapter=breakwater] img{-webkit-user-drag:none;user-select:none}
+#deck #content .oc-campus[data-chapter=breakwater] .oc-requirements{
+ position:absolute;z-index:2;top:6px;right:max(9px,env(safe-area-inset-right));
+ display:grid;gap:8px;grid-template-columns:30px auto 10px;max-width:calc(100% - 22px);min-height:48px;padding:5px 11px 5px 7px;
+ text-align:left;white-space:nowrap;color:#fff0d8;border:1px solid #be8d5b;border-radius:11px 2px 11px 2px;
+ background:repeating-linear-gradient(129deg,#ffc08000 0 19px,#ffc08015 19px 20px,#ffc08000 20px 35px),linear-gradient(120deg,#4f3627,#182334 50%,#2f2228);
+ box-shadow:inset 0 1px #ffd38a66,inset 0 -3px #090b1799,0 4px 15px #080c1aaa;touch-action:manipulation;
+}
+.oc-requirements svg{width:30px;height:30px;filter:drop-shadow(0 2px 2px #04081088)}
+.oc-req-copy{display:grid;gap:2px}
+.oc-req-copy small{font:700 .55rem/1 ViceEventMeta,monospace;text-transform:uppercase;letter-spacing:.12em;color:#f6c888}
+.oc-req-copy strong{font:750 clamp(.72rem,3.18vw,.92rem)/1.1 'Chakra Petch',system-ui;color:#fff4dc}
+#content .oc-requirements:active{filter:brightness(1.18)}
+@media (orientation:landscape) and (max-height:490px){
+ #deck #content .oc-campus[data-chapter=breakwater] .oc-map{overflow:hidden}
+ #deck #content .oc-campus[data-chapter=breakwater] .oc-lot{left:var(--lx);top:var(--ly);width:23%;height:46%}
+ #deck #content .oc-campus[data-chapter=breakwater] .oc-lot[data-facility=core]{--lx:16%;--ly:26%}
+ #deck #content .oc-campus[data-chapter=breakwater] .oc-lot[data-facility=salvage]{--lx:39%;--ly:26%}
+ #deck #content .oc-campus[data-chapter=breakwater] .oc-lot[data-facility=server]{--lx:62%;--ly:26%}
+ #deck #content .oc-campus[data-chapter=breakwater] .oc-lot[data-facility=cells]{--lx:85%;--ly:26%}
+ #deck #content .oc-campus[data-chapter=breakwater] .oc-lot[data-facility=lab]{--lx:27%;--ly:75%}
+ #deck #content .oc-campus[data-chapter=breakwater] .oc-lot[data-facility=bunks]{--lx:50%;--ly:75%}
+ #deck #content .oc-campus[data-chapter=breakwater] .oc-lot[data-facility=yard]{--lx:73%;--ly:75%}
+}
+
+/* Terrain and traffic use exactly the same uncropped projection. Fade the outer
+   water margins into the viewport instead of ending the artwork at a hard edge. */
+#deck #content .oc-campus[data-chapter=breakwater] .oc-map::before{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:url(assets/cyberverse-ui/breakwater-campus-terrain.webp) center / 100% 100% no-repeat;
+ mask-image:linear-gradient(to right,transparent,#000 2%,#000 98%,transparent),linear-gradient(to bottom,transparent,#000 2%,#000 97%,transparent);
+ mask-composite:intersect;
+}
+#deck #content .oc-campus[data-chapter=breakwater] .oc-traffic{
+ position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:hidden;
+}
+#deck #content .oc-campus[data-chapter=breakwater] .oc-lot img{
+ filter:saturate(.81) brightness(.9) drop-shadow(0 4px 4px #090a13a3);
+}
+#deck #content .oc-campus[data-chapter=breakwater] .oc-lot[data-locked=true] img{
+ filter:saturate(.35) brightness(.56) drop-shadow(0 4px 4px #090a13a3);
+}
+@media(prefers-reduced-motion:reduce){
+ html:not([data-hq-motion=on]) #deck #content .oc-campus[data-chapter=breakwater] .oc-traffic{display:none}
+}
+@media(orientation:landscape) and (max-height:490px){
+ #deck #content .oc-campus[data-chapter=breakwater] .oc-traffic{display:none}
+}
+#content .oc-traffic .oc-lamp circle{transition:opacity .26s ease}
+#content .oc-traffic .oc-lamp[data-flicker=true] circle:first-child{opacity:.05}
+#content .oc-traffic .oc-lamp[data-flicker=true] .oc-lamp-dark{opacity:.82}
+
+/* Framing: one continuous water layer behind the HUD, controls and island. */
+body:has(#deck:not([hidden]) .oc-campus[data-chapter=breakwater]){
+ background:#0d2836;
+}
+body:has(#deck:not([hidden]) .oc-campus[data-chapter=breakwater])::before{
+ content:"";position:fixed;inset:-1px;z-index:0;pointer-events:none;
+ background:#0d2836 url(assets/cyberverse-ui/breakwater-open-sea.svg?v=shoreline) center / 100% 100% no-repeat;
+}
+body #deck[data-section=hideout]:has(.oc-campus[data-chapter=breakwater]),
+#deck #content .oc-campus[data-chapter=breakwater]{background:transparent}
+body:has(#deck:not([hidden]) .oc-campus[data-chapter=breakwater]) #topHud{
+ background:linear-gradient(180deg,#07111ddd,#081b2666);box-shadow:none;
+}
+#deck #content .oc-campus[data-chapter=breakwater] .oc-map{
+ inset:54px clamp(4px,2.1vw,12px) calc(12px + env(safe-area-inset-bottom));
+}
+#deck #content .oc-campus[data-chapter=breakwater] .oc-map::before{
+ mask-image:linear-gradient(to right,transparent,#000 8%,#000 92%,transparent),linear-gradient(to bottom,transparent,#000 8%,#000 92%,transparent);
+ -webkit-mask-composite:source-in;
+}
+#deck #content .oc-campus[data-chapter=breakwater] .oc-lot .oc-art{
+ position:absolute;width:96%;inset:0 2% auto;height:79%;pointer-events:none;overflow:visible;
+ filter:saturate(.86) brightness(.93) drop-shadow(0 4px 4px #090a13a3);
+}
+#deck #content .oc-campus[data-chapter=breakwater] .oc-lot[data-facility=core] .oc-art{height:80%}
+#deck #content .oc-traffic [data-vehicle-path]{fill:none;stroke:none}
+#deck #content .oc-traffic [data-hauler]{filter:drop-shadow(0 2px 2px #02080ebf)}
+#deck #content .oc-traffic .oc-lamp[data-flicker=true] circle:first-child{opacity:0}
+#deck #content .oc-traffic .oc-lamp[data-flicker=true] .oc-lamp-dark{opacity:1}
+#content .oc-building-fx .oc-spin{
+ transform-box:fill-box;transform-origin:center;animation:oc-rotate var(--spin) linear var(--delay) infinite;
+}
+#content .oc-building-fx .oc-data-row{animation:oc-rack-lights 2.7s ease-in-out var(--delay) infinite}
+#content .oc-building-fx .oc-tower-row{animation-duration:3.7s}
+#content .oc-building-fx :is(.oc-window-pulse,.oc-lab-light,.oc-core-sweep){animation:oc-building-pulse 3s ease-in-out infinite}
+#content .oc-building-fx .oc-lab-light{animation-duration:4.7s;filter:drop-shadow(0 0 10px #dfbcff)}
+#content .oc-building-fx .oc-core-sweep{animation-duration:2.9s;filter:drop-shadow(0 0 8px #ffd69d)}
+@keyframes oc-rotate{to{transform:rotate(360deg)}}
+@keyframes oc-rack-lights{0%,27%,100%{opacity:.11}53%{opacity:.92}76%{opacity:.18}}
+@keyframes oc-building-pulse{0%,100%{opacity:.19}48%{opacity:.87}72%{opacity:.55}}
+@media(prefers-reduced-motion:reduce){
+ html:not([data-hq-motion=on]) #content .oc-building-fx :is(.oc-spin,.oc-data-row,.oc-window-pulse,.oc-lab-light,.oc-core-sweep){animation:none;opacity:.42}
+}
+
+/* The label switch changes only the captions; it never moves the buildings. */
+#deck #content .oc-campus[data-chapter=breakwater] .oc-labels{
+ position:absolute;z-index:2;top:6px;left:max(9px,env(safe-area-inset-left));
+ display:flex;align-items:center;gap:5px;min-height:44px;padding:4px 8px;
+ color:#d4f4f6;border:1px solid #729ea38c;border-radius:2px 9px 2px 9px;
+ background:linear-gradient(135deg,#243b47d6,#0e1c2ce8);clip-path:none;
+ font:700 .68rem/1 ViceEventMeta,monospace;letter-spacing:.035em;text-transform:uppercase;
+}
+#deck #content .oc-campus[data-chapter=breakwater] .oc-labels svg{width:16px;height:16px;flex:none}
+#deck #content .oc-campus[data-chapter=breakwater] .oc-labels[aria-pressed=false]{color:#8aa6b3;border-color:#57727d64}
+#deck #content .oc-campus[data-chapter=breakwater] .oc-labels:focus-visible{outline:2px solid #b4ffff;outline-offset:2px}
+#deck #content .oc-campus[data-chapter=breakwater] .oc-lot strong{
+ background:none;font:700 clamp(10px,3.08vw,15px)/1.07 'Chakra Petch',ViceEventCopy,system-ui;
+ text-transform:uppercase;letter-spacing:.045em;padding:1px 2px;
+ text-shadow:0 1px 1px #05080d,0 2px 2px #05080d,0 0 4px #010407,1px 1px #03060b,-1px 1px #03060b;
+}
+#deck #content .oc-campus[data-chapter=breakwater] .oc-lot>span:last-child,
+#deck #content .oc-campus[data-chapter=breakwater] .oc-lot time{
+ background:none;font-size:clamp(9px,2.6vw,12px);letter-spacing:.1em;text-transform:uppercase;
+ text-shadow:0 1px 1px #02050d,0 1px 4px #02050d,0 0 4px #02050d;
+}
+#deck #content .oc-campus[data-chapter=breakwater][data-labels=off] .oc-lot :is(strong,span,time){visibility:hidden}
+#content .oc-building-fx .oc-lan-beacon{animation:oc-lan-beacon 2.4s ease-out infinite;transform-origin:116px 50px}
+#content .oc-building-fx .oc-lan-data{fill:#c8ff84;filter:drop-shadow(0 0 5px #afff51)}
+#content .oc-building-fx .oc-sandbox-core{animation:oc-sandbox-core 2.8s ease-in-out infinite;filter:drop-shadow(0 0 7px #ffca60)}
+#content .oc-building-fx .oc-sandbox-ring{animation:oc-building-pulse 2.1s ease-in-out infinite}
+#content .oc-building-fx .oc-lab-light{animation:oc-lab-pulse 3.6s ease-in-out infinite;filter:drop-shadow(0 0 11px #dfbcff)}
+#content .oc-building-fx .oc-lab-scan{animation:oc-lab-scan 3.6s ease-in-out infinite}
+#content .oc-building-fx .oc-ssd-row{animation:oc-readable-row 1.8s ease-in-out var(--delay) infinite;filter:drop-shadow(0 0 5px #f091ff)}
+#content .oc-building-fx .oc-tower-row{animation:oc-readable-row 2.6s ease-in-out var(--delay) infinite;filter:drop-shadow(0 0 7px #ffd562)}
+#content .oc-building-fx :is(.oc-tower-beacon,.oc-tower-halo){animation:oc-building-pulse 1.9s ease-in-out infinite;filter:drop-shadow(0 0 8px #7debff)}
+@keyframes oc-lan-beacon{0%{transform:scale(.66);opacity:0}50%{opacity:.99}100%{transform:scale(1.32);opacity:0}}
+@keyframes oc-sandbox-core{0%,100%{transform:translateY(4px) scale(.79);opacity:.4}48%{transform:translateY(-8px) scale(1.04);opacity:1}}
+@keyframes oc-lab-pulse{0%,100%{opacity:.06}25%,70%{opacity:.98}51%{opacity:.33}}
+@keyframes oc-lab-scan{0%,100%{transform:translateY(14px);opacity:0}56%{transform:translateY(-34px);opacity:.93}}
+@keyframes oc-readable-row{0%,30%,100%{opacity:.11}55%{opacity:1}77%{opacity:.26}}
+@media(prefers-reduced-motion:reduce){
+ html:not([data-hq-motion=on]) #content .oc-building-fx *{animation:none!important}
+}
+
+/* Painted open water, with an irregular shoreline stencil instead of a rectangular fade. */
+body:has(#deck:not([hidden]) .oc-campus[data-chapter=breakwater])::before{
+ background:#091e29 url(assets/cyberverse-ui/breakwater-night-sea.webp) center / cover no-repeat;
+}
+#deck #content .oc-campus[data-chapter=breakwater] .oc-map::before{
+ -webkit-mask:url(assets/cyberverse-ui/breakwater-shoreline-mask.svg) center / 100% 100% no-repeat;
+ mask:url(assets/cyberverse-ui/breakwater-shoreline-mask.svg) center / 100% 100% no-repeat;
+}
+
+/* Independent shore-break crests, tied to the existing coast, not the viewport. */
+#deck #content .oc-campus[data-chapter=breakwater] .oc-surf{
+ position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;fill:none;stroke-linecap:round;
+}
+#content .oc-surf-wash{animation:oc-shore-wash var(--wave-time) ease-in-out var(--wave-delay) infinite}
+#content .oc-surf-left{animation-name:oc-left-wash}
+#content .oc-building-fx .oc-tower-bank{
+ animation:oc-bank-wave 2.9s ease-in-out var(--delay) infinite;filter:drop-shadow(0 0 6px #ffc252);
+}
+#content .oc-building-fx .oc-radar-ring{animation:oc-radar-ring 2.6s ease-out infinite;filter:drop-shadow(0 0 5px #73efff)}
+#content .oc-building-fx .oc-radar-second{animation-delay:-1.3s}
+@keyframes oc-shore-wash{0%{transform:translate(0,18px);opacity:0}37%{opacity:.77}72%,100%{transform:translate(0,-11px);opacity:0}}
+@keyframes oc-left-wash{0%{transform:translate(-24px,0);opacity:0}40%{opacity:.58}84%,100%{transform:translate(4px,0);opacity:0}}
+@keyframes oc-bank-wave{0%,26%,100%{opacity:.12}51%{opacity:1}67%{opacity:.54}80%{opacity:.24}}
+@keyframes oc-radar-ring{0%{transform:scale(.6);opacity:0}40%{opacity:.95}100%{transform:scale(1.4);opacity:0}}
+@media(prefers-reduced-motion:reduce){
+ html:not([data-hq-motion=on]) #content .oc-surf-wash{animation:none;opacity:.23}
+}
+
+#content .oc-vehicle-art{filter:brightness(1.23) contrast(1.06)}
+#deck #content .oc-traffic [data-hauler=salvage] .oc-vehicle-art{filter:brightness(1.27) saturate(1.47)}
+
+/* Quiet lettering lets the buildings stay the focal point. */
+#deck #content .oc-campus[data-chapter=breakwater] .oc-lot strong{
+ font:600 clamp(10px,2.72vw,14px)/1.1 'Chakra Petch',ViceEventCopy,system-ui;
+ text-transform:none;letter-spacing:.012em;color:#d9e7e8;
+ text-shadow:0 1px 2px #02050c,0 0 3px #02050c;
+}
+#deck #content .oc-campus[data-chapter=breakwater] .oc-lot>span:last-child,
+#deck #content .oc-campus[data-chapter=breakwater] .oc-lot time{
+ font:500 clamp(8px,2.25vw,11px)/1.18 'Chakra Petch',ViceEventCopy,system-ui;
+ text-transform:none;letter-spacing:.045em;color:color-mix(in srgb,var(--ink) 72%,#b2bac5);
+ text-shadow:0 1px 2px #02050c,0 0 3px #02050c;
+}
+#deck #content .oc-traffic [data-hauler]{filter:none}
+#content .oc-building-fx :is(.oc-ssd-bank,.oc-tower-blue){animation:oc-bank-wave 2.7s ease-in-out var(--delay) infinite}
+#content .oc-building-fx .oc-ssd-bank{filter:drop-shadow(0 0 5px #d189ff)}
+#content .oc-building-fx .oc-tower-blue{filter:drop-shadow(0 0 5px #5bdcff)}
+#content .oc-building-fx .oc-diamond-core{animation:oc-diamond-pulse 3.3s ease-in-out infinite}
+#content .oc-building-fx .oc-diamond-glint{animation:oc-diamond-glint 3.3s ease-in-out infinite}
+#content .oc-sea-foam{animation:oc-shore-wash var(--wave-time) ease-in-out var(--wave-delay) infinite}
+#content .oc-sea-foam.oc-surf-left{animation-name:oc-left-wash}
+@keyframes oc-diamond-pulse{0%,100%{opacity:.46;filter:drop-shadow(0 0 2px #4ebfff)}48%{opacity:1;filter:drop-shadow(0 0 9px #72f1ff)}73%{opacity:.76}}
+@keyframes oc-diamond-glint{0%,20%,100%{transform:translate(-2px,3px);opacity:0}47%{opacity:1}67%{transform:translate(6px,10px);opacity:0}}
+@media(prefers-reduced-motion:reduce){
+ html:not([data-hq-motion=on]) #content .oc-sea-foam{animation:none;opacity:.3}
+}
+
+#content .oc-surf .oc-breaker{
+ transform-box:fill-box;transform-origin:center;
+ animation:oc-natural-breaker var(--wave-time) cubic-bezier(.21,.55,.37,1) var(--wave-delay) infinite;
+}
+#content .oc-surf .oc-breaker .oc-sea-foam{
+ animation:oc-dispersing-foam var(--wave-time) ease-out var(--wave-delay) infinite;
+}
+@keyframes oc-natural-breaker{
+ 0%{transform:translate(0,17px) scale(.82,.72);opacity:0}
+ 34%{opacity:.73}
+ 57%{transform:translate(0,0) scale(1.04,1);opacity:.78}
+ 78%{opacity:.29}
+ 100%{transform:translate(0,-8px) scale(1.19,1.9);opacity:0}
+}
+@keyframes oc-dispersing-foam{
+ 0%,28%{opacity:0;transform:translate(0,0)}
+ 57%{opacity:.88}
+ 100%{opacity:0;transform:translate(4px,12px)}
+}
+@media(prefers-reduced-motion:reduce){
+ html:not([data-hq-motion=on]) #content .oc-surf .oc-breaker,
+ html:not([data-hq-motion=on]) #content .oc-surf .oc-breaker .oc-sea-foam{animation:none;opacity:.28}
+}
+#deck #content .oc-campus[data-chapter=breakwater] .oc-requirements{
+ background:linear-gradient(113deg,#463122,#202432 61%,#151d2e);border-color:#d0a877;
+ box-shadow:inset 0 1px #ffe4a959,inset 0 -3px #0b101b99,0 3px 7px #080a12a8;
+}
+#deck #content .oc-campus[data-chapter=breakwater] .oc-req-copy strong{
+ font:750 clamp(.71rem,3.15vw,.96rem)/1.1 'Chakra Petch',system-ui;text-transform:uppercase;letter-spacing:.045em;
+}
+
+/* Individual puffs overlap at two different rates; only transform and opacity animate. */
+#content .oc-building-fx .oc-smoke-puff{
+ opacity:0;transform-origin:0 0;pointer-events:none;
+ animation:oc-stack-exhaust var(--smoke-life) linear var(--smoke-delay) infinite;
+}
+@keyframes oc-stack-exhaust{
+ 0%{transform:translate(0,1px) rotate(-4deg) scale(.36,.46);opacity:0}
+ 13%{transform:translate(-2px,-10px) rotate(4deg) scale(.54,.70);opacity:.66}
+ 33%{transform:translate(-1px,-25px) rotate(-8deg) scale(.84,.94);opacity:.62}
+ 58%{transform:translate(calc(var(--smoke-drift)*.29),-49px) rotate(13deg) scale(1.21,1.03);opacity:.40}
+ 82%{transform:translate(calc(var(--smoke-drift)*.72),calc(var(--smoke-rise)*.88)) rotate(24deg) scale(1.48,1.27);opacity:.15}
+ 100%{transform:translate(var(--smoke-drift),var(--smoke-rise)) rotate(33deg) scale(1.68,1.5);opacity:0}
+}
+@media(prefers-reduced-motion:reduce){
+ html:not([data-hq-motion=on]) #content .oc-building-fx .oc-smoke-puff{display:none}
+}
+#content .oc-building-fx .oc-miner-row{
+ animation:oc-bank-wave 2.9s ease-in-out var(--delay) infinite;
+ filter:drop-shadow(0 0 4px #b9ff59);
+}
+
+#content .oc-building-fx .oc-coolant-flow{
+ animation:oc-coolant-stream 1.6s linear infinite;
+ filter:drop-shadow(0 0 2px #a5fb59);
+}
+#content .oc-building-fx .oc-coolant-bubbles{animation:oc-coolant-bubbles 2.1s linear infinite;opacity:.88}
+@keyframes oc-coolant-stream{to{stroke-dashoffset:-26}}
+@keyframes oc-coolant-bubbles{to{stroke-dashoffset:-34}}
+
+#content .oc-building-fx .oc-lab-window{
+ animation:oc-bank-wave 4.35s ease-in-out var(--delay) infinite;
+ filter:drop-shadow(0 0 4px #e5abff);
+}
+#content .oc-building-fx .oc-lan-window{
+ animation:oc-bank-wave 3.3s ease-in-out var(--delay) infinite;
+ filter:drop-shadow(0 0 4px #a3ef69);
+}
+
+/* Chapter camps keep their own terrain. Reserve a narrow, illustrated western
+   shoulder while keeping all inherited buildings registered to the original lots. */
+#deck #content .oc-campus:not([data-chapter=breakwater]){
+ position:relative;box-sizing:border-box;padding-top:55px;
+}
+#deck #content .oc-campus:not([data-chapter=breakwater]) .oc-map{
+ background:linear-gradient(120deg,#14182214,#11182736),url(assets/prestige/obsidian-western-cliff.webp) left center / auto 100% no-repeat,#171d28;
+ background-size:auto,44% 100%,auto;
+}
+#deck #content .oc-campus:not([data-chapter=breakwater]) .oc-map::before{
+ content:"";position:absolute;inset:0 0 0 7%;
+ background:var(--oc-chapter-tint,linear-gradient(#141b2109,#0a162434)),url(assets/prestige/obsidian-campus-terrain.webp) center/100% 100% no-repeat;
+ background-size:auto,100% 100%;pointer-events:none;
+ mask-image:linear-gradient(to right,transparent,#000 6%);
+ -webkit-mask-image:linear-gradient(to right,transparent,#000 6%);
+}
+#deck #content .oc-campus[data-chapter=helix] .oc-map{--oc-chapter-tint:linear-gradient(180deg,#103b5155,#37205432 78%,#0d0b1d75)}
+#deck #content .oc-campus:not([data-chapter=breakwater]) .oc-lot[data-carried=true] .oc-art{
+ position:absolute;width:94%;height:81%;inset:0 3% auto;overflow:visible;
+ filter:saturate(.94) brightness(.97) drop-shadow(0 5px 5px #060810a6);pointer-events:none;
+}
+#deck #content .oc-campus:not([data-chapter=breakwater]) .oc-lot[data-carried=true] strong{
+ background:none;text-shadow:0 1px 2px #03060d,0 0 4px #03060d;
+ font:650 clamp(10px,2.8vw,14px)/1.12 'Chakra Petch',ViceEventCopy,system-ui;
+}
+#deck #content .oc-campus:not([data-chapter=breakwater]) .oc-lot[data-carried=true]>span:last-child{
+ background:none;text-shadow:0 1px 3px #04060d;
+}
+#deck #content .oc-campus:not([data-chapter=breakwater]) .oc-requirements{
+ position:absolute;z-index:3;top:5px;right:max(9px,env(safe-area-inset-right));
+ grid-template-columns:27px auto 10px;gap:7px;min-height:44px;width:auto;
+ text-align:left;white-space:nowrap;padding:5px 9px 5px 7px;
+ border:1px solid #d0a877;border-radius:10px 2px 10px 2px;
+ background:linear-gradient(113deg,#463122,#202432 61%,#151d2e);
+ box-shadow:inset 0 1px #ffe4a959,inset 0 -3px #0b101b99;
+}
+#deck #content .oc-campus:not([data-chapter=breakwater]) .oc-req-copy strong{
+ font:750 clamp(.70rem,3.15vw,.96rem)/1.1 'Chakra Petch',system-ui;text-transform:uppercase;letter-spacing:.04em;
+}
+#deck #content .oc-campus:not([data-chapter=breakwater]) .oc-labels{
+ position:absolute;z-index:3;top:5px;left:max(9px,env(safe-area-inset-left));display:flex;
+ align-items:center;gap:5px;min-height:44px;padding:4px 8px;
+ color:#d4f4f6;border:1px solid #729ea38c;border-radius:2px 9px 2px 9px;
+ background:linear-gradient(135deg,#243b47d6,#0e1c2ce8);clip-path:none;
+ font:700 .68rem/1 ViceEventMeta,monospace;letter-spacing:.035em;text-transform:uppercase;
+}
+#deck #content .oc-campus:not([data-chapter=breakwater]) .oc-labels svg{width:16px;height:16px;flex:none}
+#deck #content .oc-campus:not([data-chapter=breakwater]) .oc-labels[aria-pressed=false]{color:#8aa6b3;border-color:#57727d64}
+#deck #content .oc-campus:not([data-chapter=breakwater])[data-labels=off] .oc-lot :is(strong,span:not(.oc-pad),time){visibility:hidden}
+
+/* Obsidian fills its own screen: no unrelated deck background above or below. */
+body #deck[data-section=hideout]:has(.oc-campus[data-chapter=obsidian]){
+ background:#1c1114;
+ border:0;
+}
+body #deck[data-section=hideout]:has(.oc-campus[data-chapter=obsidian])::before,
+body #deck[data-section=hideout]:has(.oc-campus[data-chapter=obsidian])::after,
+body #deck[data-section=hideout]:has(.oc-campus[data-chapter=obsidian]) #content::after{content:none}
+body #deck[data-section=hideout]:has(.oc-campus[data-chapter=obsidian]) #content{padding:0;min-height:100%;background:none}
+#deck #content .oc-campus[data-chapter=obsidian]{
+ width:min(100%,620px);padding-top:49px;
+ background:linear-gradient(180deg,#0710197d,transparent 39px),url(assets/prestige/obsidian-western-cliff.webp) left top/38% 100% no-repeat;
+}
+#deck #content .oc-campus[data-chapter=obsidian] .oc-map{
+ min-height:0;height:max(clamp(604px,161vw,820px),calc(100dvh - var(--head) - 49px));
+ max-height:none;background:linear-gradient(90deg,transparent 30%,#0b1f2800);
+}
+#deck #content .oc-campus[data-chapter=obsidian] .oc-map::before{
+ inset:0 0 0 5%;mask-image:linear-gradient(to right,transparent,#000 4%);-webkit-mask-image:linear-gradient(to right,transparent,#000 4%);
+}
+#deck #content .oc-campus[data-chapter=obsidian] .oc-obsidian-roads{
+ position:absolute;inset:0 0 0 5%;width:95%;height:100%;pointer-events:none;
+ fill:none;stroke-linejoin:round;stroke-linecap:round;
+}
+#deck #content .oc-campus[data-chapter=obsidian] .oc-lot[data-facility=core]{width:55%;height:25%}
+#deck #content .oc-campus[data-chapter=obsidian] .oc-lot[data-facility=core] .oc-art{
+ width:106%;height:88%;inset:-2% -3% auto;
+}
+#deck #content .oc-campus[data-chapter=obsidian] .oc-lot strong{
+ background:none;text-shadow:0 1px 2px #03060d,0 0 4px #03060d;
+ font:650 clamp(10px,2.8vw,14px)/1.12 'Chakra Petch',ViceEventCopy,system-ui;
+}
+#deck #content .oc-campus[data-chapter=obsidian] .oc-lot>span:last-child,
+#deck #content .oc-campus[data-chapter=obsidian] .oc-lot time{
+ background:none;text-shadow:0 1px 3px #04060d;letter-spacing:0;
+}
+#content .oc-art[data-tower-grade=obsidian] .oc-radar-ring{filter:drop-shadow(0 0 5px #cb82ff)}
+#content .oc-art[data-tower-grade=obsidian] .oc-tower-blue{filter:drop-shadow(0 0 5px #a166ff)}
+#content .oc-art[data-tower-grade=obsidian] .oc-diamond-core{animation-name:oc-obsidian-diamond}
+@keyframes oc-obsidian-diamond{0%,100%{opacity:.47;filter:drop-shadow(0 0 2px #a776fc)}48%{opacity:1;filter:drop-shadow(0 0 8px #d3a3ff)}73%{opacity:.74}}
+
+/* Keep Back out of the lowest building row. Tall phones fit the whole site;
+   short screens can still scroll instead of losing their tap areas. */
+#deck #content .oc-campus[data-chapter=obsidian]{
+ padding-bottom:calc(49px + env(safe-area-inset-bottom));
+}
+#deck #content .oc-campus[data-chapter=obsidian] .oc-map{
+ height:max(510px,calc(100dvh - var(--head) - 98px - env(safe-area-inset-bottom)));
+}
+#deck #content .oc-campus[data-chapter=obsidian] .oc-lot[data-new-design=true] .oc-foundry-art{
+ filter:drop-shadow(0 4px 6px #070910b8);width:97%;height:82%;inset:0 1.5% auto;
+}
+#deck #content .oc-campus[data-chapter=obsidian] .oc-lot[data-facility=core] .oc-foundry-art{
+ width:104%;height:94%;inset:-4% -2% auto;
+}
+#deck #content .oc-campus[data-chapter=obsidian] .oc-lot[data-locked=true] .oc-foundry-art{
+ filter:saturate(.37) brightness(.59) drop-shadow(0 4px 6px #070910b8);
+}
+
+/* Obsidian uses one complete painting, from the HUD edge through the Back area. */
+#deck #content .oc-campus[data-chapter=obsidian]{
+ padding:0;background:none;
+}
+#deck #content .oc-campus[data-chapter=obsidian] .oc-map{
+ height:max(565px,calc(100dvh - var(--head)));background:none;
+}
+#deck #content .oc-campus[data-chapter=obsidian] .oc-map::before{
+ inset:0;background:url(assets/prestige/obsidian-lava-basin.webp) center/100% 100% no-repeat;
+ filter:brightness(.76) saturate(.69);
+ mask:none;-webkit-mask:none;
+}
+#deck #content .oc-campus[data-chapter=obsidian] .oc-ocean-swells{
+ position:absolute;inset:0;width:100%;height:100%;pointer-events:none;
+}
+#deck #content .oc-campus[data-chapter=obsidian] .oc-lot[data-elite=true]{height:14.4%;width:35%}
+#deck #content .oc-campus[data-chapter=obsidian] .oc-lot[data-facility=core]{height:23%;width:51%}
+#deck #content .oc-campus[data-chapter=obsidian] .oc-lot[data-elite=false]:not([data-facility=core]){height:14.5%;width:27%}
+
+/* Each glow is registered to the source sprite, not the screen. */
+#deck #content .oc-campus[data-chapter=obsidian] .oc-foundry-art{
+ position:absolute;pointer-events:none;overflow:visible;
+}
+.oc-keep-light{opacity:.13;mix-blend-mode:screen;animation:oc-keep-reactor 6.8s ease-in-out var(--delay) infinite}
+@keyframes oc-keep-reactor{0%,100%{opacity:.11}42%{opacity:.74}65%{opacity:.24}}
+.oc-foundry-pulse,.oc-foundry-flow{fill:none;stroke:var(--fx);stroke-width:1.05;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 1.6px var(--fx));opacity:.15}
+.oc-foundry-pulse{animation:oc-foundry-pulse 4.7s ease-in-out var(--delay) infinite}
+.oc-foundry-flow{stroke-dasharray:19 81;opacity:.78;animation:oc-foundry-flow 2.35s linear var(--delay) infinite}
+.oc-foundry-lava{opacity:.38;animation:oc-foundry-heat 3.85s ease-in-out var(--delay) infinite}
+.oc-foundry-smoke{opacity:0;transform-box:fill-box;transform-origin:center;filter:blur(.65px);fill:#b9a29c;animation:oc-foundry-smoke 5.75s linear var(--delay) infinite}
+@keyframes oc-foundry-pulse{0%,100%{opacity:.13}36%{opacity:.42}47%{opacity:1}71%{opacity:.3}}
+@keyframes oc-foundry-flow{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+@keyframes oc-foundry-heat{0%,100%{opacity:.27}45%{opacity:.91}66%{opacity:.56}}
+@keyframes oc-foundry-smoke{0%{transform:translate(0,0) scale(.5);opacity:0}18%{opacity:.62}57%{opacity:.27}100%{transform:translate(8px,-21px) scale(2.9);opacity:0}}
+@media(prefers-reduced-motion:reduce){
+ html:not([data-hq-motion=on]) .oc-foundry-art *{animation:none!important}
+}
+#deck #content .oc-campus[data-chapter=obsidian] .oc-lot:is([data-facility=salvage],[data-facility=server]) strong{
+ max-width:100%;padding:0 2px;font-size:clamp(9px,2.45vw,13px);text-wrap:balance;
+}
+
+/* Molten currents are separate from Breakwater's ocean renderer. */
+#deck #content .oc-campus[data-chapter=obsidian] .oc-lava-basin{
+ position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen;
+}
+.oc-lava-basin g{opacity:.27;animation:oc-lava-heat 9s ease-in-out var(--flash) infinite}
+.oc-lava-basin path{fill:none;stroke-linecap:round;animation:oc-lava-travel var(--period) linear var(--phase) infinite}
+.oc-lava-bloom{stroke:#ff481c;stroke-width:18;stroke-dasharray:19 81;filter:url(#oc-heat-bloom);opacity:.76}
+.oc-lava-current{stroke:#db411b;stroke-width:4.5;stroke-dasharray:8 6 3 83;opacity:.82}
+.oc-lava-thread{stroke:#ffa544;stroke-width:1.7;stroke-dasharray:4 9 2 85;opacity:.84}
+@keyframes oc-lava-travel{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+@keyframes oc-lava-heat{0%,100%{opacity:.18}38%{opacity:.48}62%{opacity:.28}}
+@media(prefers-reduced-motion:reduce){
+ html:not([data-hq-motion=on]) .oc-lava-basin :is(g,path){animation:none}
+ html:not([data-hq-motion=on]) .oc-lava-basin{opacity:.38}
+}
+#deck #content .oc-campus[data-chapter=obsidian] .oc-lot[data-elite=false]:not([data-facility=core]){width:28%}
+
+.oc-fixture-glow{opacity:.16;mix-blend-mode:screen;animation:oc-fixture-brighten 4.9s ease-in-out var(--delay) infinite}
+@keyframes oc-fixture-brighten{0%,100%{opacity:.12}36%{opacity:.26}51%{opacity:.89}73%{opacity:.32}}
+
+/* The visible HQ deck and overscroll area share a volcanic ground, never the ocean. */
+body:has(#deck:not([hidden])[data-section=hideout] .oc-campus[data-chapter=obsidian]){
+ background:#1c1114;overflow:hidden;overscroll-behavior:none;
+}
+body:has(#deck:not([hidden])[data-section=hideout] .oc-campus[data-chapter=obsidian])::before{
+ background:#1c1114;
+}
+body #deck[data-section=hideout]:has(.oc-campus[data-chapter=obsidian]){
+ /* Explicit CSS viewport height, not a percentage of Safari's grid track. */
+ --oc-viewport-height:calc(100vh - var(--head));
+ --oc-viewport-height:calc(100dvh - var(--head));
+ position:fixed;inset:var(--head) 0 auto;
+ width:100%;min-width:0;max-width:none;height:var(--oc-viewport-height);min-height:0;max-height:none;
+ overflow:hidden;overscroll-behavior:none;padding:0;margin:0;border:0;
+}
+body #deck[data-section=hideout]:has(.oc-campus[data-chapter=obsidian]) #content{
+ position:absolute;display:block;inset:0;margin:0;padding:0;width:auto;max-width:none;
+ height:auto;min-height:0;max-height:none;overflow:hidden;box-sizing:border-box;
+}
+#deck #content .oc-campus[data-chapter=obsidian]{
+ position:absolute;inset:0;margin:0;padding:0;width:auto;max-width:none;
+ height:auto;min-height:0;max-height:none;overflow:hidden;touch-action:none;
+}
+#deck #content .oc-campus[data-chapter=obsidian] .oc-map{
+ position:absolute;inset:0;margin:0;width:auto;height:auto;min-height:0;max-height:none;border-radius:0;overflow:hidden;
+}
+#deck #content .oc-campus[data-chapter=obsidian] .oc-requirements{
+ grid-template-columns:19px auto 6px;gap:4px;min-height:38px;
+ top:6px;right:max(9px,env(safe-area-inset-right));padding:3px 6px;
+}
+#deck #content .oc-campus[data-chapter=obsidian] .oc-requirements::after{
+ content:"";position:absolute;inset:-3px;
+}
+#deck #content .oc-campus[data-chapter=obsidian] .oc-requirements svg{width:18px;height:18px}
+#deck #content .oc-campus[data-chapter=obsidian] .oc-req-copy small{display:none}
+#deck #content .oc-campus[data-chapter=obsidian] .oc-req-copy strong{font-size:clamp(.57rem,2.45vw,.77rem);letter-spacing:.025em}
+#deck #content .oc-campus[data-chapter=obsidian] .oc-req-next{font-size:.91rem}
+#deck #content .oc-campus[data-chapter=obsidian] .oc-lot:is([data-facility=salvage],[data-facility=cells]) .oc-art{
+ width:80%;height:68%;inset:12% 10% auto;
+}
+
+#deck #content .oc-campus[data-chapter=obsidian] .oc-lot[data-facility=server] .oc-art{
+ width:89%;height:76%;inset:5% 5.5% auto;
+}
+#deck #content .oc-campus[data-chapter=obsidian] .oc-lot[data-facility=yard]:not([data-facility=core]){
+ width:24%;
+}
+#deck #content .oc-campus[data-chapter=obsidian] .oc-lot[data-facility=salvage] .oc-art{
+ width:76%;height:65%;inset:15% 12% auto;
+}
+#deck #content .oc-campus[data-chapter=obsidian] .oc-lot[data-facility=server] .oc-art{
+ width:85%;height:72%;inset:9% 7.5% auto;
+}
+#deck #content .oc-campus[data-chapter=obsidian] .oc-lot:is([data-facility=lab],[data-facility=yard]) .oc-art{
+ width:89%;height:76%;inset:5% 5.5% auto;
+}

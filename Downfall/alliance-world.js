@@ -361,7 +361,7 @@ const allianceWorld=(()=>{
   return targets().find(t=>t.id===id)||null;
  }
  const record=t=>state().sites[t.id]??={owner:null,respawn:0};
- const localDev=()=>['localhost','127.0.0.1','[::1]'].includes(location.hostname)&&new URLSearchParams(location.search).get('allianceDev')==='1';
+ const localDev=()=>false;
  const schedule=(t,at)=>{
   const weekly=t.worldKind==='nexus';
   const period=weekly?7*day:75*hour;
@@ -460,7 +460,8 @@ const allianceWorld=(()=>{
   if(![5,10,20].includes(count)||!t?.laneMine)return 'Choose a valid mining squad.';
   const invalid=miningIssue(t,at);
   if(invalid)return invalid;
-  if(marchPoolFull('support'))return 'No mining march slot available.';
+  const seat=marchSeatOffer('support','gather',at);
+  if(!seat.ok)return 'No mining march slot available.';
   const assigned=miningSelection(count);
   if(!assigned)return 'Train more ready viruses to send this squad.';
   const sent=virusTierSquad(assigned);
@@ -468,7 +469,7 @@ const allianceWorld=(()=>{
   const path=itinerary(t,home()),leg=marchTravelTime(path.length),profile=riftProfile();
   for(const x of sent)changeReadyVirusTier(bots.find(b=>b.id===x.id),x.tier,-x.count);
   const arrive=at+leg,finish=arrive+extractTime,payout=mineReward(profile.rank);
-  save.marches.push({id:t.id,layer,pool:'support',worldAlliance:own(),skin:nextMarchSkin(),bots:assigned,survivors:assigned,
+  save.marches.push({id:t.id,layer,pool:'support',...(seat.lane?{classMarchLane:seat.lane}:{}),worldAlliance:own(),skin:nextMarchSkin(),bots:assigned,survivors:assigned,
    tierSent:sent,tierSurvivors:sent,losses:0,start:at,arrive,depart:finish,end:finish+leg,...path,
    worldMining:{lane:t.laneMine,ready:arrive,contest:arrive+45000,finish,guard,
     pressure:Math.round(profile.defense*.078),payout,haul:[0,0,0]}});
@@ -770,6 +771,7 @@ const allianceWorld=(()=>{
   const r=record(t),n=network(id),valid=t.worldKind==='pve'?r.respawn<=at&&(!t.laneBoss||!laneCombatIssue(t.laneBoss,id)):access(t,n);
   if(t.worldKind==='pve'||t.worldKind==='facility'){
    if(!valid||!m.win||t.worldKind==='facility'&&r.owner===id)return;
+   globalThis.ViceEclipse?.activity('alliance',at);
    if(t.worldKind==='pve'){
     r.respawn=at+45*60000;
     const today=Math.floor(at/day);if(g.worldFarm?.day!==today)g.worldFarm={day:today,count:0};
@@ -790,6 +792,7 @@ const allianceWorld=(()=>{
   m.survivors=Object.fromEntries(bots.map(v=>[v.id,m.tierSurvivors.filter(row=>row.id===v.id).reduce((n,row)=>n+row.count,0)]));
   if(!win){if(enemy)stats(r,enemy).defences++;return;}
   occupy(t,r,id,key,m.power,now,Boolean(m.worldRally),enemy);
+  globalThis.ViceEclipse?.activity('alliance',at);
  }
  function occupy(t,r,id,key,power,now,rally,enemy){
   accrue(r,now);
@@ -1270,7 +1273,7 @@ const allianceWorld=(()=>{
  function miningIntel(t){
   const now=Date.now(),box=$('warzoneIntel'),m=save.marches.find(m=>m.id===t.id);
   const invalid=miningIssue(t,now),p=riftProfile(),loot=mineReward(p.rank);
-  const buttons=[5,10,20].map(n=>'<button data-rift-mine="'+n+'" '+(invalid||!miningSelection(n)||marchPoolFull('support')?'disabled':'')+'>Send '+n+' viruses</button>').join(' ');
+  const buttons=[5,10,20].map(n=>'<button data-rift-mine="'+n+'" '+(invalid||!miningSelection(n)||!marchSeatOffer('support','gather').ok?'disabled':'')+'>Send '+n+' viruses</button>').join(' ');
   box.innerHTML=modalTitle(t.name,'CONTESTED MINING · PERSONAL HQ '+p.rank)+
    '<p>Up to '+costText(loot)+' per full extraction. You keep the portion mined if a rival beats your squad.</p>'+
    '<p>Extract for 2 minutes. A simulated rival may challenge your squad after 45 seconds (defence needed: '+Math.round(p.defense*.078)+').</p>'+
@@ -1294,7 +1297,15 @@ const allianceWorld=(()=>{
   ]).filter(p=>!protectedAt(p)&&!targets().some(target=>distance(p,target)<100)&&!structures().some(b=>b.hp>0&&distance(p,b)<85))
    .sort((a,b)=>distance(a,t)-distance(b,t))[0]:null;
   const standings=Object.entries(r.scores||{}).sort((a,b)=>score(b[1])-score(a[1])||a[0].localeCompare(b[0]));
-  const rankList=rows=>rows.slice(0,8).map(([id,v],i)=>'<li>'+htmlText(team(id)?.name||(id==='operator:'+own()?save.name:commands().agents?.[id.slice(10)]?.name||'Field operator'))+' · '+score(v)+' pts · '+Math.floor(v.hold/60000)+'m held</li>').join('');
+  const rankList=(rows,isTeam)=>{
+   const ownId=isTeam?own():'operator:'+own();
+   const ranks=rows.map(([id,v],i)=>{
+    const name=team(id)?.name||(id===ownId?save.name:commands().agents?.[id.slice(10)]?.name||'Field operator');
+    const meta={rank:i+1,score:num(score(v)),detail:Math.floor(v.hold/60000)+'m held'};
+    return isTeam?{name,mine:id===ownId,mark:team(id)?.tag,...meta}:podiumOperator({name,you:id===ownId,identitySeed:id},meta);
+   });
+   return VicePodium.render(ranks,{title:isTeam?'Alliance standings':'Individual standings',subject:isTeam?'Alliance':'Operator',metric:'Points',rows:ranks.slice(3,8),ownLabel:isTeam?'Your alliance standing':'Your standing'});
+  };
   const owner=r.owner?htmlText(team(r.owner)?.name||'Unknown'):'Unclaimed';
   box.innerHTML=modalTitle(t.name,t.laneBoss?'ELITE RIFT BOSS':t.worldKind==='facility'?'STRATEGIC FACILITY':objective?'WARFARE OBJECTIVE':'HOSTILE SIGNAL')+
    '<div class="aw-structure-hero"><img src="assets/alliance-world/'+t.art+'.webp" alt=""><div><span class="aw-status">'+owner+
@@ -1305,7 +1316,7 @@ const allianceWorld=(()=>{
    (holding?'<p>Occupied by '+htmlText(team(holding)?.name||'Unknown')+' · Hold '+clock(now+Math.max(0,r.since+c.hold-at))+' · Garrison '+r.guard+'</p>':'')+
    (invalid?'<p>'+htmlText(invalid)+'</p>':'<button data-world-attack>Scout / attack</button>'+(objective?'<button data-world-rally>Lead alliance rally</button>':''))+
    (holding===own()&&deployed()?'<button data-world-reinforce>Send reinforcement</button>':'')+
-   (objective?'<h3>Alliance standings</h3><ol>'+rankList(standings.filter(([id])=>team(id)))+'</ol><h3>Individual standings</h3><ol>'+rankList(standings.filter(([id])=>id.startsWith('operator:')||id.startsWith('simulated:')))+'</ol>':'')+
+   (objective?'<h3>Alliance standings</h3>'+rankList(standings.filter(([id])=>team(id)),true)+'<h3>Individual standings</h3>'+rankList(standings.filter(([id])=>id.startsWith('operator:')||id.startsWith('simulated:')),false):'')+
    (t.worldKind==='nexus'?state().history.map(row=>'<p>'+new Date(row.cycle).toISOString().slice(0,10)+' · '+htmlText(team(row.owner)?.name||'Unclaimed')+
     (row.scores['operator:'+own()]&&!row.claimed?'<button data-world-claim="'+row.cycle+'">Claim</button>':'')+'</p>').join(''):'');
   box.onclick=e=>{

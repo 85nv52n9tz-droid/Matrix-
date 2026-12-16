@@ -1,55 +1,204 @@
-#content [data-vice-hero]{position:relative;isolation:isolate;min-height:clamp(186px,51vw,250px);border:1px solid #8662c8;border-radius:12px;overflow:hidden;background-color:#141326;text-align:left}
-#content [data-vice-hero]::after{content:"";position:absolute;z-index:2;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(8,7,24,.96),rgba(10,8,28,.86) 40%,transparent 85%)}
-#content .vice-bld-copy{position:relative;z-index:3;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-height:inherit;gap:6px;padding:17px 13px;width:72%;box-sizing:border-box;pointer-events:none}
-#content .vice-bld-role{font-size:10px;color:#d8bcff;font-weight:800;letter-spacing:.12em}
-#content .vice-bld-title{font-size:clamp(23px,6vw,37px);line-height:1.02;color:#f6f4ff;margin:0;max-width:100%;text-wrap:balance}
-#content .vice-bld-status,#content .vice-bld-detail{font-size:11px;color:#e2d6f8}
-#content .vice-bld-status{padding:4px 7px;background:#241b3e;border-left:2px solid #b47aff}
-#content .vice-bld-action{pointer-events:auto;margin-top:4px;min-height:44px;max-width:100%;background:#18e1f9;color:#081521;border-color:#18e1f9;font-weight:800}
-#content .vice-bld-action:disabled{opacity:.65}
-#content .vice-bld-old-title{display:none}
-#content [data-vice-hero]>.stage-tools,#content [data-vice-hero]>.solo-room-timer{z-index:4}
-#content .solo-room-art[data-vice-hero]>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right center}
-#content [data-vice-hero]>.building-portrait,#content [data-vice-hero]>.bot-portrait{position:absolute;left:32%;width:68%;right:0;top:0;bottom:0;transform:none}
-#content [data-vice-hero]>.building-portrait :is(img,video),#content [data-vice-hero]>.bot-portrait img{width:100%;height:100%;object-fit:contain;object-position:center right}
+:is(#content,#breakwaterFacilityBody) [data-vice-hero]{position:relative;isolation:isolate;min-height:clamp(186px,51vw,250px);border:1px solid #8662c8;border-radius:12px;overflow:hidden;background-color:#141326;text-align:left}
+:is(#content,#breakwaterFacilityBody) [data-vice-hero]::after{content:"";position:absolute;z-index:2;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(8,7,24,.96),rgba(10,8,28,.86) 40%,transparent 85%)}
+:is(#content,#breakwaterFacilityBody) .vice-bld-copy{position:relative;z-index:3;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-height:inherit;gap:6px;padding:17px 13px;width:72%;box-sizing:border-box;pointer-events:none}
+:is(#content,#breakwaterFacilityBody) .vice-bld-role{font-size:10px;color:#d8bcff;font-weight:800;letter-spacing:.12em}
+:is(#content,#breakwaterFacilityBody) .vice-bld-title{font-size:clamp(23px,6vw,37px);line-height:1.02;color:#f6f4ff;margin:0;max-width:100%;text-wrap:balance}
+:is(#content,#breakwaterFacilityBody) .vice-bld-status,:is(#content,#breakwaterFacilityBody) .vice-bld-detail{font-size:11px;color:#e2d6f8}
+:is(#content,#breakwaterFacilityBody) .vice-bld-status{padding:4px 7px;background:#241b3e;border-left:2px solid #b47aff}
+:is(#content,#breakwaterFacilityBody) .vice-bld-action{pointer-events:auto;margin-top:4px;min-height:44px;max-width:100%;background:#18e1f9;color:#081521;border-color:#18e1f9;font-weight:800}
+:is(#content,#breakwaterFacilityBody) .vice-bld-action:disabled{opacity:.65}
+:is(#content,#breakwaterFacilityBody) .vice-bld-old-title{display:none}
+:is(#content,#breakwaterFacilityBody) [data-vice-hero]>.stage-tools,:is(#content,#breakwaterFacilityBody) [data-vice-hero]>.solo-room-timer{z-index:4}
+:is(#content,#breakwaterFacilityBody) .solo-room-art[data-vice-hero]>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right center}
+:is(#content,#breakwaterFacilityBody) [data-vice-hero]>.building-portrait,:is(#content,#breakwaterFacilityBody) [data-vice-hero]>.bot-portrait{position:absolute;left:32%;width:68%;right:0;top:0;bottom:0;transform:none}
+:is(#content,#breakwaterFacilityBody) [data-vice-hero]>.building-portrait :is(img,video),:is(#content,#breakwaterFacilityBody) [data-vice-hero]>.bot-portrait img{width:100%;height:100%;object-fit:contain;object-position:center right}
 
 /* Full-bleed facility scenes with tier and controls still rendered by the game. */
-#deck #content .hq-facility-detail [data-vice-facility]{--cut:13px;position:relative;display:block;flex:none;width:100%;height:auto;min-height:clamp(220px,61vw,310px);max-height:none;margin:0;border-radius:0;border-color:var(--vice-fac-accent);padding:0;clip-path:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut));background-color:#0d1128;background-image:var(--vice-fac-art);background-size:200% 200%;background-position:var(--vice-fac-pos);background-repeat:no-repeat}
-#deck #content .hq-facility-detail [data-vice-facility]::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(135deg,transparent calc(50% - .6px),var(--vice-fac-accent) calc(50% - .6px),var(--vice-fac-accent) calc(50% + .6px),transparent calc(50% + .6px)) top left/var(--cut) var(--cut) no-repeat,linear-gradient(135deg,transparent calc(50% - .6px),var(--vice-fac-accent) calc(50% - .6px),var(--vice-fac-accent) calc(50% + .6px),transparent calc(50% + .6px)) bottom right/var(--cut) var(--cut) no-repeat}
-#deck #content .hq-facility-detail [data-vice-facility]::after{background:linear-gradient(90deg,#060a1aeb 0%,#090a1dcc 31%,#0b0f216e 59%,#09112303 98%);z-index:1}
-#deck #content [data-vice-facility]>.building-portrait,#deck #content [data-vice-facility]>img{visibility:hidden}
-#deck #content [data-vice-facility] .vice-bld-copy{min-height:inherit;width:100%;max-width:390px;padding:20px 18px;gap:8px}
-#deck #content [data-vice-facility] .vice-bld-title{font-family:ViceEventDisplay,'Russo One',sans-serif;font-size:clamp(25px,7vw,46px);font-weight:400;line-height:1.02;letter-spacing:-.02em;max-width:min(66vw,360px);text-wrap:balance}
-#deck #content [data-vice-facility] .vice-bld-role{font-family:ViceEventMeta,monospace;font-size:clamp(9px,2.6vw,12px);font-weight:400;text-transform:uppercase;color:var(--vice-fac-accent)}
-#deck #content [data-vice-facility] .vice-bld-status{color:var(--vice-fac-accent);border-color:var(--vice-fac-accent);background:#11132be0;font-size:13px;padding:5px 8px}
-#deck #content [data-vice-facility] .vice-bld-action{height:auto;padding:8px 12px;min-height:44px;border-radius:0;clip-path:polygon(7px 0,100% 0,100% calc(100% - 7px),calc(100% - 7px) 100%,0 100%,0 7px);text-align:left}
-#deck #content [data-vice-facility] .vice-bld-action:disabled{opacity:1;color:#eadabf;background:#2b2333;border-color:#a18262}
-#deck #content [data-vice-facility] .vice-bld-action:not(:disabled){background:linear-gradient(90deg,#90f7ff,#34ddec);color:#091624}
-#deck #content .hq-facility-detail.solo-room{min-height:0}
-#deck #content [data-vice-facility]{place-items:start;justify-items:start}
-#deck #content [data-vice-facility]>.vice-bld-copy{justify-self:start;align-self:start;margin-inline:0 auto}
-#deck #content [data-vice-facility] .vice-bld-summary{margin:0;max-width:min(66vw,300px);font-family:ViceEventCopy,system-ui,sans-serif;color:#deebff;font-size:clamp(11px,3vw,14px);line-height:1.3}
-#deck #content [data-vice-facility] .vice-bld-secondary{display:flex;flex-wrap:wrap;gap:6px;max-width:100%;pointer-events:auto}
-#deck #content [data-vice-facility] .vice-bld-secondary button{min-height:44px;background:#101c35ed;border:1px solid var(--vice-fac-accent);border-radius:0;color:#e5f0ff;clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px)}
+#deck :is(#content,#breakwaterFacilityBody) .hq-facility-detail [data-vice-facility]{--cut:13px;position:relative;display:block;flex:none;width:100%;height:auto;min-height:clamp(220px,61vw,310px);max-height:none;margin:0;border-radius:0;border-color:var(--vice-fac-accent);padding:0;clip-path:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut));background-color:#0d1128;background-image:var(--vice-fac-art);background-size:200% 200%;background-position:var(--vice-fac-pos);background-repeat:no-repeat}
+#deck :is(#content,#breakwaterFacilityBody) .hq-facility-detail [data-vice-facility]::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(135deg,transparent calc(50% - .6px),var(--vice-fac-accent) calc(50% - .6px),var(--vice-fac-accent) calc(50% + .6px),transparent calc(50% + .6px)) top left/var(--cut) var(--cut) no-repeat,linear-gradient(135deg,transparent calc(50% - .6px),var(--vice-fac-accent) calc(50% - .6px),var(--vice-fac-accent) calc(50% + .6px),transparent calc(50% + .6px)) bottom right/var(--cut) var(--cut) no-repeat}
+#deck :is(#content,#breakwaterFacilityBody) .hq-facility-detail [data-vice-facility]::after{background:linear-gradient(90deg,#060a1aeb 0%,#090a1dcc 31%,#0b0f216e 59%,#09112303 98%);z-index:1}
+#deck :is(#content,#breakwaterFacilityBody) [data-vice-facility]>.building-portrait,#deck :is(#content,#breakwaterFacilityBody) [data-vice-facility]>img{visibility:hidden}
+#deck :is(#content,#breakwaterFacilityBody) [data-vice-facility] .vice-bld-copy{min-height:inherit;width:100%;max-width:390px;padding:20px 18px;gap:8px}
+#deck :is(#content,#breakwaterFacilityBody) [data-vice-facility] .vice-bld-title{font-family:ViceEventDisplay,'Russo One',sans-serif;font-size:clamp(25px,7vw,46px);font-weight:400;line-height:1.02;letter-spacing:-.02em;max-width:min(66vw,360px);text-wrap:balance}
+#deck :is(#content,#breakwaterFacilityBody) [data-vice-facility] .vice-bld-role{font-family:ViceEventMeta,monospace;font-size:clamp(9px,2.6vw,12px);font-weight:400;text-transform:uppercase;color:var(--vice-fac-accent)}
+#deck :is(#content,#breakwaterFacilityBody) [data-vice-facility] .vice-bld-status{color:var(--vice-fac-accent);border-color:var(--vice-fac-accent);background:#11132be0;font-size:13px;padding:5px 8px}
+#deck :is(#content,#breakwaterFacilityBody) [data-vice-facility] .vice-bld-action{height:auto;padding:8px 12px;min-height:44px;border-radius:0;clip-path:polygon(7px 0,100% 0,100% calc(100% - 7px),calc(100% - 7px) 100%,0 100%,0 7px);text-align:left}
+#deck :is(#content,#breakwaterFacilityBody) [data-vice-facility] .vice-bld-action:disabled{opacity:1;color:#eadabf;background:#2b2333;border-color:#a18262}
+#deck :is(#content,#breakwaterFacilityBody) [data-vice-facility] .vice-bld-action[data-build]:not(:disabled){
+ --build-accent:var(--vice-fac-accent,#ab96ea);
+ background:linear-gradient(106deg,color-mix(in srgb,var(--build-accent) 19%,#18182a),#141a2b 82%);
+ color:#f4f6ff;border:1px solid color-mix(in srgb,var(--build-accent) 77%,#252b42);border-left:3px solid var(--build-accent);
+ box-shadow:inset 0 0 16px color-mix(in srgb,var(--build-accent) 13%,transparent);white-space:normal}
+#deck :is(#content,#breakwaterFacilityBody) [data-vice-facility] .vice-bld-action[data-build]:not(:disabled) .action-price{
+ background:#101420de;color:#e6e8f3;border-color:color-mix(in srgb,var(--build-accent) 46%,#303444);white-space:normal}
+#deck :is(#content,#breakwaterFacilityBody) [data-vice-facility] .vice-bld-action[data-build]:focus-visible{outline:2px solid var(--vice-fac-accent,#ab96ea);outline-offset:-5px}
+#deck :is(#content,#breakwaterFacilityBody) .hq-facility-detail.solo-room{min-height:0}
+#deck :is(#content,#breakwaterFacilityBody) [data-vice-facility]{place-items:start;justify-items:start}
+#deck :is(#content,#breakwaterFacilityBody) [data-vice-facility]>.vice-bld-copy{justify-self:start;align-self:start;margin-inline:0 auto}
+#deck :is(#content,#breakwaterFacilityBody) [data-vice-facility] .vice-bld-summary{margin:0;max-width:min(66vw,300px);font-family:ViceEventCopy,system-ui,sans-serif;color:#deebff;font-size:clamp(11px,3vw,14px);line-height:1.3}
+#deck :is(#content,#breakwaterFacilityBody) [data-vice-facility] .vice-bld-secondary{display:flex;flex-wrap:wrap;gap:6px;max-width:100%;pointer-events:auto}
+#deck :is(#content,#breakwaterFacilityBody) [data-vice-facility] .vice-bld-secondary button{min-height:44px;background:#101c35ed;border:1px solid var(--vice-fac-accent);border-radius:0;color:#e5f0ff;clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px)}
 /* Keep production controls on the hero; keep HQ requirements separate. */
-#deck #content [data-vice-facility] .vice-bld-crew{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 8px;width:fit-content;max-width:100%;margin:1px 0 0;padding:3px 5px 3px 9px;border:1px solid color-mix(in srgb,var(--vice-fac-accent) 65%,#354865);border-left:3px solid var(--vice-fac-accent);border-radius:0;background:#0a162cee;color:#e4efff;font:600 clamp(11px,2.9vw,13px)/1.2 ViceEventCopy,system-ui;pointer-events:auto}
-#deck #content [data-vice-facility] .vice-bld-crew>span:has(button){display:flex;gap:5px}
-#deck #content [data-vice-facility] .vice-bld-crew [data-crew]{width:44px;min-width:44px;min-height:44px;padding:4px;line-height:1;border-radius:0;border:1px solid var(--vice-fac-accent);background:#172e48;color:var(--vice-fac-accent);font-size:18px;font-weight:700}
-#deck #content [data-vice-facility] .vice-bld-crew [data-crew]:disabled{opacity:.52}
-#deck #content .vice-bld-req{--req-edge:#c696ed;display:block;border:1px solid var(--req-edge);border-radius:0;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);background:linear-gradient(108deg,#14172c,#1c1936);padding:0;margin:8px 0;color:#e3eafa}
-#deck #content .vice-bld-req>summary{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:12px;margin:0;min-height:44px;font-family:ViceEventDisplay,system-ui;font-size:clamp(14px,4vw,18px);font-weight:400;cursor:pointer}
-#deck #content .vice-bld-req>summary::after{content:'+';color:#e2c6ff}
-#deck #content .vice-bld-req[open]>summary::after{content:'−'}
-#deck #content .vice-bld-req>summary small{margin-left:auto;color:#d8b8f5;font:400 11px ViceEventMeta,monospace}
-#deck #content .vice-bld-req>ul,#deck #content .vice-bld-req .required-buildings{display:grid;grid-template-columns:1fr;gap:7px;padding:0 9px 9px;margin:0;list-style:none}
-#deck #content .vice-bld-req-row{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:2px 8px;border:1px solid color-mix(in srgb,var(--req-ink) 44%,#303d56);border-left:3px solid var(--req-ink);border-radius:0;background:color-mix(in srgb,var(--req-ink) 9%,#101a30);color:#e9efff;min-width:0}
-#deck #content .vice-bld-req-row button,#deck #content button.vice-bld-req-row b{color:var(--req-ink)}
-#deck #content .vice-bld-req-row button{background:transparent;border:0;box-shadow:none;min-height:40px;text-align:left;padding:0 3px;margin:0;white-space:normal}
-#deck #content .vice-bld-req-row>b{font:400 11px ViceEventMeta,monospace;text-align:right;color:#f2f4ff}
-#deck #content .hq-prereqs.vice-bld-req>b,#deck #content .hq-prereqs.vice-bld-req>small{display:block;margin:8px 10px}
-#deck #content .solo-room-requirements li.vice-bld-req-row{display:block;padding:0}
-#deck #content .solo-room-requirements li.vice-bld-req-row>button{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;max-width:none;min-height:44px;padding:5px 8px;text-align:left;cursor:pointer}
-#deck #content .solo-room-requirements li.vice-bld-req-row>button>b{font:400 11px ViceEventMeta,monospace;text-align:right;color:#f2f4ff;flex:none}
-#deck #content .solo-room-requirements li.vice-bld-req-row>button:focus-visible{outline:2px solid var(--req-ink);outline-offset:-3px}
-#deck #content .solo-room-requirements li.vice-bld-req-row{border:0;background:none}
-#deck #content .solo-room-requirements li.vice-bld-req-row>button{border:1px solid color-mix(in srgb,var(--req-ink) 44%,#303d56);border-left:3px solid var(--req-ink);border-radius:0;background:color-mix(in srgb,var(--req-ink) 9%,#101a30)}
+#deck :is(#content,#breakwaterFacilityBody) [data-vice-facility] .vice-bld-crew{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 8px;width:fit-content;max-width:100%;margin:1px 0 0;padding:3px 5px 3px 9px;border:1px solid color-mix(in srgb,var(--vice-fac-accent) 65%,#354865);border-left:3px solid var(--vice-fac-accent);border-radius:0;background:#0a162cee;color:#e4efff;font:600 clamp(11px,2.9vw,13px)/1.2 ViceEventCopy,system-ui;pointer-events:auto}
+#deck :is(#content,#breakwaterFacilityBody) [data-vice-facility] .vice-bld-crew>span:has(button){display:flex;gap:5px}
+#deck :is(#content,#breakwaterFacilityBody) [data-vice-facility] .vice-bld-crew [data-crew]{width:44px;min-width:44px;min-height:44px;padding:4px;line-height:1;border-radius:0;border:1px solid var(--vice-fac-accent);background:#172e48;color:var(--vice-fac-accent);font-size:18px;font-weight:700}
+#deck :is(#content,#breakwaterFacilityBody) [data-vice-facility] .vice-bld-crew [data-crew]:disabled{opacity:.52}
+#deck :is(#content,#breakwaterFacilityBody) .vice-bld-req{--req-edge:#c696ed;display:block;border:1px solid var(--req-edge);border-radius:0;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);background:linear-gradient(108deg,#14172c,#1c1936);padding:0;margin:8px 0;color:#e3eafa}
+#deck :is(#content,#breakwaterFacilityBody) .vice-bld-req>summary{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:12px;margin:0;min-height:44px;font-family:ViceEventDisplay,system-ui;font-size:clamp(14px,4vw,18px);font-weight:400;cursor:pointer}
+#deck :is(#content,#breakwaterFacilityBody) .vice-bld-req>summary::after{content:'+';color:#e2c6ff}
+#deck :is(#content,#breakwaterFacilityBody) .vice-bld-req[open]>summary::after{content:'−'}
+#deck :is(#content,#breakwaterFacilityBody) .vice-bld-req>summary small{margin-left:auto;color:#d8b8f5;font:400 11px ViceEventMeta,monospace}
+#deck :is(#content,#breakwaterFacilityBody) .vice-bld-req>ul,#deck :is(#content,#breakwaterFacilityBody) .vice-bld-req .required-buildings{display:grid;grid-template-columns:1fr;gap:7px;padding:0 9px 9px;margin:0;list-style:none}
+#deck :is(#content,#breakwaterFacilityBody) .vice-bld-req-row{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:2px 8px;border:1px solid color-mix(in srgb,var(--req-ink) 44%,#303d56);border-left:3px solid var(--req-ink);border-radius:0;background:color-mix(in srgb,var(--req-ink) 9%,#101a30);color:#e9efff;min-width:0}
+#deck :is(#content,#breakwaterFacilityBody) .vice-bld-req-row button,#deck :is(#content,#breakwaterFacilityBody) button.vice-bld-req-row b{color:var(--req-ink)}
+#deck :is(#content,#breakwaterFacilityBody) .vice-bld-req-row button{background:transparent;border:0;box-shadow:none;min-height:40px;text-align:left;padding:0 3px;margin:0;white-space:normal}
+#deck :is(#content,#breakwaterFacilityBody) .vice-bld-req-row>b{font:400 11px ViceEventMeta,monospace;text-align:right;color:#f2f4ff}
+#deck :is(#content,#breakwaterFacilityBody) .hq-prereqs.vice-bld-req>b,#deck :is(#content,#breakwaterFacilityBody) .hq-prereqs.vice-bld-req>small{display:block;margin:8px 10px}
+#deck :is(#content,#breakwaterFacilityBody) .solo-room-requirements li.vice-bld-req-row{display:block;padding:0}
+#deck :is(#content,#breakwaterFacilityBody) .solo-room-requirements li.vice-bld-req-row>button{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;max-width:none;min-height:44px;padding:5px 8px;text-align:left;cursor:pointer}
+#deck :is(#content,#breakwaterFacilityBody) .solo-room-requirements li.vice-bld-req-row>button>b{font:400 11px ViceEventMeta,monospace;text-align:right;color:#f2f4ff;flex:none}
+#deck :is(#content,#breakwaterFacilityBody) .solo-room-requirements li.vice-bld-req-row>button:focus-visible{outline:2px solid var(--req-ink);outline-offset:-3px}
+#deck :is(#content,#breakwaterFacilityBody) .solo-room-requirements li.vice-bld-req-row{border:0;background:none}
+#deck :is(#content,#breakwaterFacilityBody) .solo-room-requirements li.vice-bld-req-row>button{border:1px solid color-mix(in srgb,var(--req-ink) 44%,#303d56);border-left:3px solid var(--req-ink);border-radius:0;background:color-mix(in srgb,var(--req-ink) 9%,#101a30)}
+
+
+/* Keep the full AI-painted scene and grade only the lighting layer, not the copy. */
+#deck :is(#content,#breakwaterFacilityBody) .oc-matched-room [data-oc-palette]{background:#101526}
+#deck :is(#content,#breakwaterFacilityBody) .oc-palette-scene,#deck :is(#content,#breakwaterFacilityBody) .oc-palette-scene::after{
+ position:absolute;inset:0;z-index:0;pointer-events:none;
+ background:var(--vice-fac-art) var(--vice-fac-pos) / 200% 200% no-repeat;
+ filter:var(--oc-scene-grade,saturate(1.22) brightness(1.1));
+}
+#deck :is(#content,#breakwaterFacilityBody) [data-oc-palette=core]{--oc-scene-grade:hue-rotate(-53deg) saturate(1.3) brightness(1.14)}
+#deck :is(#content,#breakwaterFacilityBody) [data-oc-palette=core] .oc-palette-scene{filter:none}
+#deck :is(#content,#breakwaterFacilityBody) [data-oc-palette=core] .oc-palette-scene::before{
+ content:"";position:absolute;inset:0;
+ background:var(--vice-fac-art) var(--vice-fac-pos) / 200% 200% no-repeat;
+ filter:var(--oc-scene-grade);
+}
+#deck :is(#content,#breakwaterFacilityBody) [data-oc-palette=core] .oc-palette-scene::after{
+ content:"";filter:hue-rotate(123deg) saturate(1.45) brightness(1.23);
+ mask-image:radial-gradient(ellipse 16% 56% at 76% 62%,#000 38%,transparent 98%);
+}
+#deck :is(#content,#breakwaterFacilityBody) [data-oc-palette=server]{--oc-scene-grade:hue-rotate(40deg) saturate(1.28) brightness(1.13)}
+#deck :is(#content,#breakwaterFacilityBody) [data-oc-palette=salvage]{--oc-scene-grade:hue-rotate(60deg) saturate(1.16) brightness(1.1)}
+#deck :is(#content,#breakwaterFacilityBody) [data-oc-palette=bunks]{--oc-scene-grade:hue-rotate(-38deg) saturate(1.15) brightness(1.12)}
+#deck :is(#content,#breakwaterFacilityBody) [data-oc-palette=yard]{--oc-scene-grade:hue-rotate(-52deg) saturate(1.17) brightness(1.12)}
+
+/* Breakwater's existing facility banner, centred over the still-running island. */
+#breakwaterFacility{
+ width:min(89vw,440px);max-width:none;max-height:min(80dvh,560px);padding:0;
+ border:1px solid transparent;border-radius:12px;background:#14171c;color:#edf6ff;
+ box-shadow:0 17px 52px #000b;overflow:auto;overscroll-behavior:contain;
+}
+#breakwaterFacility::backdrop{background:#03050672}
+#deck #breakwaterFacilityBody .solo-room [data-vice-facility]::before{content:none}
+#breakwaterFacility .oc-card-dismiss{position:sticky;top:0;display:flex;justify-content:flex-end;height:0;z-index:10;margin:0;pointer-events:none}
+#breakwaterFacility .oc-card-dismiss button{margin:5px 6px 0 0;pointer-events:auto}
+#deck #breakwaterFacilityBody .solo-room{width:100%;gap:0;margin:0}
+#deck #breakwaterFacilityBody .solo-room [data-vice-facility]{min-height:clamp(205px,60vw,262px);clip-path:none;border:0}
+#deck #breakwaterFacilityBody [data-vice-facility] .vice-bld-copy{padding:18px 49px 15px 13px;gap:5px;min-height:inherit}
+#deck #breakwaterFacilityBody [data-vice-facility] .vice-bld-title{font-size:clamp(20px,6.1vw,31px);max-width:100%}
+#deck #breakwaterFacilityBody [data-vice-facility] .vice-bld-summary{font-size:clamp(11px,3.3vw,13px)}
+#deck #breakwaterFacilityBody .solo-room-dock{padding:0 9px 8px}
+#deck #breakwaterFacilityBody .solo-room-dock[hidden],#breakwaterFacility:not([open]){display:none!important}
+
+/* Upgrade commands stay legible on the narrow illustrated cards. */
+#deck #breakwaterFacilityBody .oc-build-panel{
+ width:100%;min-width:0;display:grid;gap:5px;pointer-events:auto;
+ container-type:inline-size;
+}
+#deck #breakwaterFacilityBody [data-vice-facility] .oc-upgrade[data-build]{
+ display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:9px;
+ width:100%;min-width:0;min-height:49px;margin:0;padding:7px 10px 7px 12px;
+ border:1px solid color-mix(in srgb,var(--vice-fac-accent) 78%,#e3ffff);border-left:3px solid var(--vice-fac-accent);
+ background:linear-gradient(105deg,color-mix(in srgb,var(--vice-fac-accent) 42%,#163044),#112b3e 75%);
+ box-shadow:inset 0 1px #e4faff44,inset 0 -3px #07101d8c;
+ color:#fbfffe;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px));
+}
+#deck #breakwaterFacilityBody [data-vice-facility] .oc-upgrade[data-build]:disabled{
+ background:linear-gradient(110deg,#243041,#142433);border-color:#6c8494;color:#ccdce2;box-shadow:none;opacity:1;
+}
+#deck #breakwaterFacilityBody .oc-upgrade .action-name{
+ display:block;font:750 clamp(14px,4.5vw,23px)/1.1 'Chakra Petch',ViceEventCopy,system-ui;white-space:normal;
+ text-transform:uppercase;letter-spacing:.065em;
+}
+.oc-upgrade-chevron{font-size:1.55rem;font-weight:700;line-height:1;color:#dff9f9}
+#deck #breakwaterFacilityBody .oc-upgrade-quote{
+ display:grid;gap:4px;padding:6px 8px;background:#091724e8;border:1px solid #476270a6;border-radius:5px;min-width:0;
+}
+.oc-cost-kicker,.oc-upgrade-time{font:600 .59rem/1.2 ViceEventMeta,monospace;letter-spacing:.04em;color:#afc7d4}
+.oc-cost-kicker{text-transform:uppercase}
+#deck #breakwaterFacilityBody .oc-upgrade-cost{display:grid;grid-template-columns:repeat(auto-fit,minmax(58px,1fr));gap:4px;list-style:none;margin:0;padding:0}
+#deck #breakwaterFacilityBody .oc-upgrade-cost li{display:grid;gap:1px;line-height:1.08;min-width:0;padding:4px 5px;background:#192d3be8;border-radius:3px;box-shadow:inset 0 1px #b4e1e018}
+#deck #breakwaterFacilityBody .oc-upgrade-cost li b{font:700 clamp(12px,3.8vw,17px)/1 'Chakra Petch',system-ui;color:#e7fbff;white-space:nowrap}
+#deck #breakwaterFacilityBody .oc-upgrade-cost li span{font:600 .64rem/1.1 ViceEventCopy,system-ui;color:#bcd7e0}
+#deck #breakwaterFacilityBody .oc-upgrade-cost li[data-short=true] b{color:#ffc698}
+#deck #breakwaterFacilityBody .oc-build-blocker{font:650 .72rem/1.25 ViceEventCopy,system-ui;margin:0;padding:4px 7px;background:#2e2216e8;color:#ffdfac;border-left:2px solid #e6a855}
+#deck #breakwaterFacilityBody .oc-build-blocker[hidden]{display:none}
+#deck #breakwaterFacilityBody .oc-card-clearance{
+ display:flex;align-items:center;justify-content:space-between;gap:5px;width:100%;min-height:44px;
+ padding:4px 9px;text-align:left;white-space:normal;font:700 .77rem/1.12 'Chakra Petch',system-ui;letter-spacing:.045em;
+ color:#fbe5bd;background:linear-gradient(105deg,#3a2a23,#1e222e);border:1px solid #bc925f;border-radius:5px;
+}
+#deck #breakwaterFacilityBody .oc-card-clearance:focus-visible{outline:2px solid #ffdfaa;outline-offset:2px}
+#deck #breakwaterFacilityBody [data-vice-facility] .vice-bld-copy:has(.oc-build-panel){
+ padding-right:15px;
+}
+#deck #breakwaterFacilityBody [data-vice-facility] .vice-bld-copy:has(.oc-build-panel) .vice-bld-title{max-width:calc(100% - 37px)}
+
+/* Never treat the wrapper for several controls as a coloured action button. */
+#deck #breakwaterFacilityBody [data-vice-facility] .oc-build-panel{
+ background:none;border:0;box-shadow:none;clip-path:none;padding:7px 10px;margin-top:4px;color:inherit;
+}
+
+#deck #breakwaterFacilityBody .oc-advanced-card{display:block;margin:0;padding:0}
+#deck #breakwaterFacilityBody .oc-advanced-card [data-vice-facility]{min-height:clamp(234px,64vw,284px);clip-path:none;border:0}
+#deck #breakwaterFacilityBody .oc-advanced-card [data-vice-facility]::before{content:none}
+#deck #breakwaterFacilityBody .oc-advanced-card [data-oc-chapter-art]{
+ background:var(--oc-room-art) 97% 15% / auto clamp(148px,46vw,225px) no-repeat,
+ radial-gradient(ellipse at 78% 30%,#403342,#101722 71%);
+}
+#deck #breakwaterFacilityBody .oc-advanced-card [data-oc-chapter-art]::after{
+ background:linear-gradient(90deg,#0b111fe8,#0e16219c 48%,transparent 80%),linear-gradient(0deg,#0b111f 0%,transparent 64%);
+}
+#deck #breakwaterFacilityBody .oc-advanced-card>.facility{margin:0 8px 8px;box-shadow:none}
+#deck #breakwaterFacilityBody .oc-advanced-card>[data-recruit]{margin:0 8px 8px;width:calc(100% - 16px)}
+#deck #breakwaterFacilityBody .oc-advanced-card>.actions,
+#deck #breakwaterFacilityBody .oc-advanced-card>.oc-wallet,
+#deck #breakwaterFacilityBody .oc-advanced-card>p{margin:0 8px 8px}
+
+/* One Obsidian card: shared substrate, typography and controls from artwork to footer. */
+#deck #breakwaterFacilityBody .oc-advanced-card{
+ --oc-card-edge:#a683584f;--oc-card-ink:#e3c28e;--oc-card-base:#13121a;
+ background:linear-gradient(155deg,#23202b,var(--oc-card-base) 72%);
+ padding-bottom:10px;color:#eeedf3;font-family:ViceEventCopy,system-ui,sans-serif;
+}
+#deck #breakwaterFacilityBody .oc-advanced-card [data-vice-facility]::after{
+ background:linear-gradient(90deg,#13121ae8,#171622a0 49%,transparent 83%),
+ linear-gradient(0deg,var(--oc-card-base),#13121a00 60%);
+}
+#deck #breakwaterFacilityBody .oc-advanced-card [data-vice-facility] .vice-bld-copy{padding-bottom:9px}
+#deck #breakwaterFacilityBody .oc-advanced-card>.facility,
+#deck #breakwaterFacilityBody .oc-advanced-card>.facility :is(.support-detail,.reward,.facility-material),
+#deck #breakwaterFacilityBody .oc-advanced-card .oc-wallet{
+ background:none;border:0;box-shadow:none;border-radius:0;
+}
+#deck #breakwaterFacilityBody .oc-advanced-card>.facility{margin:0;padding:0 14px;display:grid;gap:0;color:inherit}
+#deck #breakwaterFacilityBody .oc-advanced-card>.facility>.split:first-child,
+#deck #breakwaterFacilityBody .oc-advanced-card>.facility>.actions:empty,
+#deck #breakwaterFacilityBody .oc-advanced-card>.oc-core-command:has(.vice-bld-old-title){display:none}
+#deck #breakwaterFacilityBody .oc-advanced-card>.facility :is(.support-detail,.reward,.facility-material),
+#deck #breakwaterFacilityBody .oc-advanced-card>.oc-wallet{
+ margin:0;padding:9px 0;border-top:1px solid var(--oc-card-edge);color:#eee9df;font-size:.77rem;
+}
+#deck #breakwaterFacilityBody .oc-advanced-card .support-detail small{color:#c4becc;line-height:1.35}
+#deck #breakwaterFacilityBody .oc-advanced-card>.oc-wallet{margin:0 14px}
+#deck #breakwaterFacilityBody .oc-advanced-card>.oc-briefing-row{margin:2px 14px 0}
+#deck #breakwaterFacilityBody .oc-briefing-launch{
+ display:flex;width:100%;min-height:46px;align-items:center;justify-content:space-between;
+ padding:8px 12px;color:#f8dfb2;border:1px solid #917350;border-radius:4px;
+ background:linear-gradient(105deg,#493528,#251e29 73%);font:700 .83rem/1.1 'Chakra Petch',ViceEventCopy,system-ui;
+ letter-spacing:.06em;text-transform:uppercase;clip-path:polygon(0 0,calc(100% - 7px) 0,100% 7px,100% 100%,0 100%);
+}
+#deck #breakwaterFacilityBody .oc-briefing-launch::after{content:'›';font-size:1.15rem}

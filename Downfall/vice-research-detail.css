@@ -72,3 +72,22 @@
 #deck #content .research-console .vice-research-storage-grid .research-node{display:grid;place-items:center;align-content:center;min-height:80px;height:auto;width:100%;padding:4px;border:1px solid #9f8ec8;background:linear-gradient(155deg,#2e294c,#131c32 82%);color:#eff5ff}
 #deck #content .research-console .vice-research-storage-grid .research-node:last-child{grid-column:1/-1;justify-self:center;max-width:calc((100% - 6px)/2)}
 #deck #content .research-console .vice-research-storage-grid .research-node[data-state=locked]{border-style:dashed}
+
+/* Illustrated branches, scrollable tree, then optional jobs: each gets its own row. */
+#deck #content .research-console{grid-template-rows:46px minmax(0,1fr);row-gap:6px;min-width:0}
+#deck #content .research-console[data-has-jobs]{grid-template-rows:46px minmax(0,1fr) auto}
+#deck #content .research-console .research-tabs{display:flex;flex-wrap:nowrap;align-items:stretch;gap:4px;min-width:0;min-height:0;height:46px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;grid-template-rows:none;padding:0 0 2px}
+#deck #content .research-console .research-tabs::-webkit-scrollbar{display:none}
+#deck #content .research-console .research-tabs button[data-research-theme]{flex:1 0 50px;width:auto;height:44px;min-width:50px;min-height:44px;padding:3px 1px 5px;align-self:start}
+#deck #content .research-console .research-tabs button strong{font-size:clamp(8px,2.7vw,12px)}
+#deck #content .research-console [data-research-theme=helix]{--research-backdrop:url("assets/prestige/network.webp")}
+#deck #content .research-console .vice-research-jobs{margin:0;min-width:0;border:1px solid #526081;border-radius:7px;background:#172139;color:#e6f1ff}
+#deck #content .research-console .vice-research-jobs summary{box-sizing:border-box;display:flex;align-items:center;gap:7px;min-height:44px;padding:5px 8px;list-style:none;cursor:pointer;touch-action:manipulation}
+#deck #content .research-console .vice-research-jobs summary::-webkit-details-marker{display:none}
+#deck #content .research-console .vice-research-jobs summary::after{content:'▾';margin-inline-start:auto;color:#baccff}
+#deck #content .research-console .vice-research-jobs[open] summary::after{content:'▴'}
+#deck #content .research-console .vice-research-jobs summary b{font-size:12px}
+#deck #content .research-console .vice-research-jobs summary small{font-size:10px;color:#c8bfeb}
+#deck #content .research-console .vice-research-jobs .class-research-queues{margin:0;padding:4px 8px 7px;border:0;border-top:1px solid #3b4964;max-height:145px;overflow:auto;background:none}
+#deck #content .research-console .vice-research-jobs .class-research-queues p{flex:0 0 100%;margin:0;color:#c8bfeb;font-size:11px}
+#deck #content .research-console .vice-research-jobs .class-research-queues button{min-height:44px}

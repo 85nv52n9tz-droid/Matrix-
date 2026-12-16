@@ -1,0 +1,23 @@
+#deck #content .vfg-board{display:grid;gap:7px;min-width:0;margin:7px 0;padding:8px;border:1px solid #7063a0;background:linear-gradient(126deg,#231942,#111a31 64%);clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);color:#edf3ff}
+#deck #content .vfg-head,#deck #content .vfg-top{display:flex;align-items:center;justify-content:space-between;gap:5px}
+#deck #content .vfg-head h2{font:400 clamp(17px,5vw,24px)/1.08 ViceEventDisplay,'Russo One',system-ui;margin:2px 0 4px}
+#deck #content .vfg-head small{letter-spacing:.11em;font-size:9px;color:#c7a4ff}
+#deck #content .vfg-head>span,#deck #content .vfg-chip{padding:3px 5px;border:1px solid #5976ab;color:#b8e3ff;background:#182644;font-size:.68rem;white-space:nowrap}
+#deck #content .vfg-task{padding:7px;background:#101a2e;border:1px solid #4f4b82;min-width:0}
+#deck #content .vfg-task[data-vfg-state=blocked] .vfg-chip{color:#ffd0a0;border-color:#ab865f}
+#deck #content .vfg-task:is([data-vfg-state=claim],[data-vfg-state=ready],[data-vfg-state=complete]) .vfg-chip{color:#8df3ca;border-color:#528d80}
+#deck #content .vfg-task h3{margin:4px 0 2px;font-size:.98rem;line-height:1.1;overflow-wrap:anywhere}
+#deck #content .vfg-task p,#deck #content .vfg-task time{display:block;color:#ccd4e8;margin:3px 0;font-size:.75rem;line-height:1.2}
+#deck #content .vfg-pinned{color:#adfcf1;text-transform:uppercase;font-size:.63rem}
+#deck #content .vfg-actions{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+#deck #content .vfg-board button{min-height:42px;padding:3px 7px;white-space:normal;font-size:.72rem;border-radius:0}
+#deck #content .vfg-board button[data-menu],#deck #content .vfg-board button[data-open-gear-goal]{background:#42d4e8;color:#091828;border-color:#91f8ff;font-weight:bold}
+#deck #content .vfg-board button[aria-pressed=true]{color:#bff9ec;border-color:#73a9b8}
+#deck #content .vfg-board button:focus-visible,#deck #content .vfg-board summary:focus-visible{outline:2px solid #8cf6ff;outline-offset:-2px}
+#deck #content .vfg-meter{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;color:#c3d5ed;gap:5px;margin:4px 0}
+#deck #content .vfg-meter progress{width:100%;accent-color:#54deee}
+#deck #content .vfg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,156px),1fr));gap:5px}
+#deck #content .vfg-board summary{padding:4px 0 6px;color:#c8ccfa;cursor:pointer;font-size:.73rem}
+#deck #content .vfg-missing button{margin-left:4px}
+
+.vfg-launch{display:flex;justify-content:flex-end;margin:.45rem 0 .8rem}.vfg-launch>button{min-height:44px;color:#c9fff6;border:1px solid #489b9a;background:#132a39;border-radius:8px;padding:.4rem .7rem;font-size:.85rem}

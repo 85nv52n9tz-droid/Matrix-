@@ -1,7 +1,8 @@
 'use strict';
 window.ViceEventsPreview=(()=>{
+ const rotationPaused=()=>globalThis.ViceCalendarRotation?.enabled===false;
  const DAY=86400000, HOUR=3600000, DAY0=Date.UTC(2026,11,14);
- const art={boss:'assets/vice-redesign/ghostlight.webp',salvage:'assets/vice-redesign/salvage.webp',rush:'assets/vice-redesign/signal.webp'};
+ const art={boss:'assets/vice-redesign/ghostlight.webp',salvage:'assets/vice-redesign/salvage.webp',rush:'assets/vice-redesign/signal.webp',eclipse:'assets/blackglass-eclipse/hero.webp'};
  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const fmt=n=>new Intl.NumberFormat('en-GB').format(n);
  const day=n=>Math.floor(n/DAY)*DAY;
@@ -25,6 +26,7 @@ window.ViceEventsPreview=(()=>{
   {id:'district',name:'Defeat a World Map district boss',p:35,when:()=>nodes.some(n=>layerOf(n)==='city'&&n.boss&&Boolean(save.cleared[n.id]))}
  ];
  function begin(n=Date.now(),explicit=false){
+  if(rotationPaused())return false;
   const s=state();
   if(!save.classId||s.rush)return false;
   // First Signal is written by the existing onboarding flow. Its start also
@@ -32,10 +34,13 @@ window.ViceEventsPreview=(()=>{
   const first=Number(save.firstSignal?.start);
   if(!explicit&&(!Number.isFinite(first)||first>n||n-first>=72*HOUR))return false;
   const started=explicit?n:first;
-  s.rush={start:started,end:started+72*HOUR,marks:{},supply:false,wave:false};
+  const sim=globalThis.ViceSimPlayers?.roster(save,started)?.slice(0,8);
+  s.rush={start:started,end:started+72*HOUR,marks:{},supply:false,wave:false,
+   ...(sim?.length===8?{rivals:sim.map(({id,name,portrait})=>({id,name,portrait}))}:{})};
   persist();return true;
  }
  function refreshRush(n=Date.now()){
+  if(rotationPaused())return false;
   begin(n);
   const r=state().rush;
   if(!r||!inWindow(n,r.start,r.end))return false;
@@ -52,10 +57,16 @@ window.ViceEventsPreview=(()=>{
  function ladder(r,n){
   const elapsed=Math.max(0,Math.min(72,(n-r.start)/HOUR));
   const rivals=rivalTimes.map((times,i)=>({
-   name:commandRoster[i]?.name||'Rookie '+(i+1),
-   pts:milestones.reduce((sum,m,k)=>sum+(elapsed>=times[k]?m.p:0),0),you:false
+   name:r.rivals?.[i]?.name||commandRoster[i]?.name||'Rookie '+(i+1),
+   identitySeed:r.rivals?.[i]?.id,portrait:r.rivals?.[i]?.portrait,
+   pts:milestones.reduce((sum,m,k)=>sum+(elapsed>=times[k]?m.p:0),0),
+   reached:r.start+Math.max(0,...times.filter(t=>elapsed>=t))*HOUR,you:false
   }));
-  return [...rivals,{name:save.name||'You',pts:points(r),you:true}].sort((a,b)=>b.pts-a.pts||Number(a.you)-Number(b.you));
+  const stamps=milestones.map(m=>r.marks[m.id]).filter(Boolean);
+  const reached=stamps.every(t=>Number.isFinite(t)&&t>=r.start&&t<=r.end)
+   ?Math.max(r.start,...stamps):Infinity;
+  return [...rivals,{name:save.name||'You',pts:points(r),reached,you:true}].sort((a,b)=>
+   b.pts-a.pts||a.reached-b.reached||Number(a.you)-Number(b.you));
  }
  function firstWave(){
   const r=state().rush;
@@ -63,53 +74,98 @@ window.ViceEventsPreview=(()=>{
  }
  const rewardText=values=>values.map((n,i)=>fmt(n)+' '+['Parts','Data','Cells'][i]).join(' · ');
  const eventBtn=(action,label,opts='')=>'<button type="button" data-vxp="'+action+'" '+opts+'>'+label+'</button>';
+ const badge=(n,plain=false)=>n?'<span class="vx-claim'+(plain?' vx-claim-compact':'')+'" aria-label="'+n+' reward'+(n===1?'':'s')+' ready"><i aria-hidden="true"></i>'+n+(plain?'':' ready')+'</span>':'';
+ const claimReady=n=>{
+  if(rotationPaused())return {rush:0,salvage:0};
+  const run=runAt(n),salvage=save.eventsRedesign?.salvage?.[run.start],r=save.eventsRedesign?.rush;
+  const p=r?points(r):0;
+  const rush=Number(Boolean(r&&!r.supply&&p>=25))+Number(Boolean(r&&!r.wave&&n>=r.end&&p>0&&ladder(r,n).findIndex(row=>row.you)<3));
+  return {rush,salvage:Number(Boolean(level('core')>=8&&inWindow(n,run.start,run.end)&&salvage?.scouted&&!salvage.route))};
+ };
  const bg=name=>'--vxp-art:url('+art[name]+')';
  const vaultDoor=()=>document.getElementById('vaultMapEntry')?.click();
- function featured(now){
-  const ending=week(now)+7*DAY;
-  const name=typeof ViceVault.featuredBossName==='function'?ViceVault.featuredBossName(level('core')):'Ghostlight Sentinel';
-  return '<article class="vxp-hero" style="'+bg('boss')+'"><span class="vxp-kicker">Weekly boss · Blackout Vault</span><h2>'+esc(name)+'</h2><p>Ends '+date(ending-1)+'</p><div class="vxp-reward"><img alt="" src="assets/blackout-vault/chip-0.webp"><span><small>Featured reward</small><b>Gear chip</b></span></div>'+eventBtn('vault','Open Blackout Vault')+'</article>';
+ function specialEvents(n){
+  const hq=level('core'), ready=eventClaimSnapshot(n).special;
+  const edition=globalThis.ViceVault?.featuredWeek?.(hq,n);
+  const ending=edition?.end??(week(n)+7*DAY);
+  const boss=edition?.title??globalThis.ViceVault?.featuredBossName?.(hq)??'Ghostlight Sentinel';
+  const bossTitle=esc(boss).replace(' ','<br> ');
+  const eclipse=globalThis.ViceEclipse?.status?.();
+  const eclipseStatus=!eclipse?.unlocked?'Unlocks at HQ 5':eclipse.active?'Scoring ends '+date(eclipse.end):'Claim week · ends '+date(eclipse.next);
+  const vault='<article class="vxp-signature vx-special-vault" '+(edition?'data-vault-theme="'+edition.id+'"':'style="'+bg('boss')+'"')+'><div class="vx-signature-copy"><span class="vx-kicker">BLACKOUT VAULT · WEEKLY BOSS</span><h2>'+bossTitle+'</h2>'+badge(edition?.preview?0:ready.vault)+'<p>'+esc(edition?.copy??'Record your best daily damage and earn a gear module.')+'</p><span class="vx-status">'+(edition?.preview?'Design preview · Week '+edition.week:'Resets '+date(ending)+' · 00:00 UTC')+'</span><div class="vx-preview-tools">'+eventBtn('vault',edition?.preview?'Open preview':'Open Blackout Vault')+(edition?.previewEnabled?eventBtn('vault-next','Next week ›'):'')+'</div></div></article>';
+  const eclipseCard=eclipse?'<article class="vxp-signature vx-special-eclipse" style="'+bg('eclipse')+'"><div class="vx-signature-copy"><span class="vx-kicker">FLAGSHIP EVENT · EVERY OTHER WEEK</span><h2 class="eclipse-wordmark"><img src="assets/blackglass-eclipse/wordmark.webp" alt="Blackglass Eclipse" decoding="async"></h2>'+badge(ready.eclipse)+'<p>Earn exclusive skins, avatars and an Operator through the reward vault.</p><span class="vx-status">'+eclipseStatus+'</span><button type="button" data-eclipse="open">'+(eclipse.unlocked?'Open Eclipse':'View Eclipse briefing')+'</button></div></article>':'';
+  return '<section class="vx-specials" aria-label="Special Events">'+vault+eclipseCard+'</section>';
  }
  function salvageSchedule(n,run){
   const starts=n<run.start,target=starts?run.start:run.end;
   const dateLabel=new Intl.DateTimeFormat('en-GB',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'}).format(target);
   return '<dl class="vxp-schedule"><div class="vxp-schedule-hq"><dt>Requirement</dt><dd>HQ 8 required</dd></div><div class="vxp-schedule-date"><dt>'+(starts?'Starts':'Ends')+'</dt><dd>'+dateLabel+'</dd></div><div class="vxp-schedule-time"><dt>Time</dt><dd>'+time(target)+'</dd></div></dl>';
  }
- function salvageCard(n,at,run){
-  const locked=level('core')<8,s=state().salvage[run.start];
-  return '<article class="vxp-card"><img alt="" src="'+art.salvage+'"><div><span class="vxp-kicker vxp-gold">Solo operation · 2 days</span><h3>Salvage Run</h3>'+salvageSchedule(n,run)+(s?.route?'<small>Route complete</small>':'')+'<small>Scout a downed convoy. Choose safe supplies or a guarded chassis recovery.</small>'+(locked?'<p class="vxp-locked">Unlocks at HQ 8</p>':'')+eventBtn('salvage',locked||n<run.start?'Operation briefing':'Open operation')+'</div></article>';
+ function briefDate(n){
+  const d=new Date(n);return {short:new Intl.DateTimeFormat('en-GB',{weekday:'short',timeZone:'UTC'}).format(d),number:d.getUTCDate(),month:new Intl.DateTimeFormat('en-GB',{month:'short',timeZone:'UTC'}).format(d)};
  }
- function rushCard(n){
-  const r=state().rush;
-  if(!r)return '';
-  if(n>=r.end&&r.supply&&r.wave)return '';
-  const rank=ladder(r,n).findIndex(x=>x.you)+1;
-  return '<article class="vxp-card"><img alt="" src="'+art.rush+'"><div><span class="vxp-kicker">Rookie competition · 72 hours</span><h3>Signal Rush</h3><p>'+(n<r.end?'Ends '+date(r.end)+' · '+time(r.end):'Entry closed · results ready')+'</p><small>Rank '+rank+' · '+points(r)+' points · Simulated rookies</small>'+eventBtn('rush',n<r.end?'View standings':'View results')+'</div></article>';
+ function briefButton(attr,title,copy,symbol,src='',ready=0){
+  return '<button type="button" class="vx-event-row" '+attr+'>'+(src?'<img src="'+src+'" alt="" loading="lazy" decoding="async">':'<span class="vx-row-symbol" aria-hidden="true">'+esc(symbol)+'</span>')+'<span><b>'+esc(title)+'</b><small>'+esc(copy)+'</small></span>'+badge(ready,true)+'<i aria-hidden="true">›</i></button>';
  }
  function calendar(n){
-  const base=day(n), at=base+selected*DAY, run=runAt(n),r=state().rush;
-  const days=Array.from({length:4},(_,i)=>base+i*DAY);
-  const strip=(a,b,label,more='')=>{
-   const first=days.findIndex(t=>active(t,a,b));
-   if(first<0)return '';
-   const count=days.slice(first).filter(t=>active(t,a,b)).length;
-   return '<div class="vxp-strip '+more+'" style="grid-column:'+(first+1)+' / span '+count+'">'+label+'</div>';
-  };
-  const old=Object.keys(eventSeries).filter(id=>id!=='foundry').map(id=>eventWindow(id,at)).filter(q=>active(at,q.start,q.end));
-  const oldList=old.map(q=>'<button type="button" data-event-open="'+q.id+'" data-event-start="'+q.start+'" data-event-date="'+at+'" class="vxp-legacy"><img alt="" loading="lazy" src="assets/events/briefings/'+q.id+'.webp"><span><b>'+esc(eventSeries[q.id].title)+'</b><small>'+date(q.start)+' – '+date(q.end-1)+'</small></span></button>').join('');
-  return '<section class="vxp-calendar"><div class="vxp-heading"><h2>Next four days</h2><small>UTC</small></div><div class="vxp-grid" aria-label="Event days">'+days.map((t,i)=>eventBtn('day'+i,i===0?'Today':i===1?'Tomorrow':date(t).split(' ')[0], 'aria-pressed="'+(i===selected)+'" aria-label="'+(i===0?'Today, ':'')+date(t)+'"')).join('')+
-  strip(week(n),week(n)+7*DAY,'Blackout Vault')+strip(run.start,run.end,'Salvage Run','vxp-gold')+(r?strip(r.start,r.end,'Signal Rush','vxp-cyan'):'')+'</div></section>'+
-  '<section class="vxp-agenda"><div class="vxp-heading"><h2>'+(selected===0?'Today &amp; upcoming':date(at))+'</h2></div>'+
-  ((selected===0||active(at,run.start,run.end))?salvageCard(n,at,run):'')+
-  ((selected===0||r&&active(at,r.start,r.end))?rushCard(n):'')+
-  (oldList?'<details class="vxp-extra"><summary>More scheduled operations · '+old.length+'</summary><div>'+oldList+'</div></details>':'')+'</section>';
+  if(rotationPaused()){
+   const rewards=eventClaimSnapshot(n);
+   if(globalThis.ViceContractsHubEnabled)return '<div class="vx-calendar-stack">'+(globalThis.ViceWeeklyCalendar?.calendar(save,n,level('core'))||'')+'<section class="vx-other" aria-label="Current events"><div class="vxp-box"><h3>Contracts</h3><p>Daily, Weekly and Monthly goals for your HQ.</p>'+eventBtn('contracts','Open Contracts')+'</div></section></div>';
+   const convoy=globalThis.ViceEventIntel?.card(n,false)||'';
+   const winter=globalThis.ViceWinterSignalEnabled===false?'':(window.viceWinter?.card()||'');
+   const field=rewards.extra.field?briefButton('data-vxp="claim-field"','District Daily Contracts','Completed Field Dispatches','◇','',rewards.extra.field):'';
+   return '<div class="vx-calendar-stack"><section class="vx-other" aria-label="Current events">'+convoy+winter+field+'</section></div>';
+  }
+  const base=day(n),at=base+selected*DAY,run=runAt(n),r=state().rush,days=Array.from({length:7},(_,i)=>base+i*DAY);
+  const rewards=eventClaimSnapshot(n);
+  const recentRush=r&&n>=r.end&&!(r.supply&&r.wave);
+  const normal=t=>Object.keys(eventSeries).map(id=>eventWindow(id,t)).filter(q=>active(t,q.start,q.end));
+  const count=t=>normal(t).length+Number(active(t,run.start,run.end))+Number(Boolean(r&&active(t,r.start,r.end)));
+  const specialCount=1+Number(Boolean(globalThis.ViceEclipse?.enabled));
+  const weekday=days.map((t,i)=>{
+   const b=briefDate(t),q=count(t),ready=i===0?Object.values(rewards.byRound).reduce((a,b)=>a+b,0)+rewards.extra.rush+rewards.extra.salvage:0;
+   return eventBtn('day'+i,'<span>'+(i===0?'Today':b.short)+'</span><strong>'+b.number+'</strong><i aria-hidden="true" '+(!q?'hidden':'')+'></i>','aria-pressed="'+(i===selected)+'" '+(ready?'data-ready="true" ':'')+'aria-label="'+(i===0?'Today, ':'')+date(t)+' · '+q+' scheduled operations'+(ready?' · '+ready+' ready to claim':'')+'"');
+  }).join('');
+  // Highlight claimable / in-progress play without changing any event windows.
+  const rows=normal(at).map(q=>{
+   const config=eventSeries[q.id],live=q.start<=n&&n<q.end;
+   const entry=save.circuitSeries?.[q.key],ready=live?(rewards.byRound[q.key]||0):0;
+   const period=ready?'Reward ready · ends '+date(q.end-1):live?'Live · ends '+date(q.end-1):n<q.start?'Starts '+date(q.start):'Ended '+date(q.end-1);
+   return {ready,priority:ready?0:live&&entry?.points>0?2:q.id==='daily'?3:4,deadline:q.end,html:briefButton('data-event-open="'+q.id+'" data-event-start="'+q.start+'" data-event-date="'+at+'"',config.title,period,'','assets/events/briefings/'+q.id+'.webp',ready)};
+  });
+  if(active(at,run.start,run.end)||(selected===0&&rewards.extra.salvage)){
+   const locked=level('core')<8,done=state().salvage[run.start]?.route;
+   const title=locked?'HQ 8 required':done?'Route complete':n<run.start?'Starts '+date(run.start):'Live · ends '+date(run.end-1);
+   const ready=rewards.extra.salvage;
+   rows.push({ready,priority:ready?0:locked||done?7:5,deadline:run.end,html:briefButton('data-vxp="salvage"','Salvage Run',ready?'Safe haul ready':title,'',art.salvage,ready)});
+  }
+  if(r&&(active(at,r.start,r.end)||(selected===0&&(recentRush||rewards.extra.rush)))){
+   const ready=rewards.extra.rush;
+   rows.push({ready,priority:ready?0:1,deadline:r.end,html:briefButton('data-vxp="rush"','Signal Rush',n<r.end?'Rookie standings · ends '+date(r.end):'Results and claims','',art.rush,ready)});
+  }
+  rows.sort((a,b)=>a.priority-b.priority||a.deadline-b.deadline);
+  const shortlist=rows.slice(0,2).map(r=>r.html).join(''),rest=rows.slice(2).map(r=>r.html).join('');
+  const tucked=rows.slice(2).reduce((acc,r)=>acc+(r.ready||0),0);
+  const expansion=rest?'<details class="vx-more-events" data-vxp-more '+(agendaExpanded?'open':'')+'><summary>All scheduled events <span>'+rows.length+'</span>'+badge(tucked)+'</summary><div class="vx-event-list">'+rest+'</div></details>':'';
+  const convoy=selected===0?(globalThis.ViceEventIntel?.card(n,false)||''):'';
+  const winter=(selected===0||rewards.extra.winter)?(window.viceWinter?.card()||''):'';
+  const prestige=(selected===0||rewards.extra.prestige)?(globalThis.VicePrestigeRotation?.card(n)||''):'';
+  const extra=(html,title,note,id='',ready=0)=>html?'<details class="vx-extra" '+(id?'data-vxp-extra="'+id+'" '+(expandedExtra.has(id)?'open':''):'')+'><summary><span><b>'+title+'</b><small>'+note+'</small></span>'+badge(ready)+'<i aria-hidden="true">›</i></summary>'+html+'</details>':'';
+  const entryBanner=(attr,kind,title,caption,ready)=>'<button type="button" class="vx-entry-banner vx-entry-'+kind+'" '+attr+'><span><b>'+title+'</b><small>'+caption+'</small></span>'+badge(ready)+'<i aria-hidden="true">›</i></button>';
+  const specials=entryBanner('data-vxp="special"','special','Special Events',specialCount===2?'Blackout Vault &amp; Blackglass Eclipse':'Blackout Vault weekly boss',rewards.specialCount);
+  const archive=entryBanner('data-event-view="results"','archive','Past Event Rewards','Claim prizes from completed events',rewards.past);
+  const field=rewards.extra.field?briefButton('data-vxp="claim-field"','District Daily Contracts','Completed Field Dispatches','◇','',rewards.extra.field):'';
+  const relay=rewards.extra.relay?briefButton('data-vxp="claim-relay"','Relay Circuit','Completed relay route','◇','',rewards.extra.relay):'';
+  return '<div class="vx-calendar-stack">'+specials+'<section class="vxp-calendar vx-calendar"><header class="vx-calendar-head"><div><small class="vx-kicker">OPERATIONS CALENDAR</small><h2>'+briefDate(base).month+' '+new Date(base).getUTCFullYear()+'</h2></div><span>UTC</span></header><div class="vx-days" role="group" aria-label="Select an event date">'+weekday+'</div>'+
+   '<section class="vx-agenda" aria-label="Scheduled events"><header><h3>'+date(at)+'</h3><span>'+count(at)+' scheduled</span></header><div class="vx-event-list">'+(shortlist||'<p>No operations scheduled for this date.</p>')+'</div>'+expansion+'</section></section>'+
+   '<section class="vx-other" aria-label="Other event entries">'+archive+field+relay+extra(convoy,'Ghost Convoy','World Map operation','convoy')+extra(winter,'Winter Signal','Seasonal missions and HQ skin','winter',rewards.extra.winter)+extra(prestige,'Obsidian Rotation','Weekly Prestige objectives','prestige',rewards.extra.prestige)+'</section></div>';
  }
  function renderRush(n){
   const r=state().rush;
   if(!r)return '';
   const ranks=ladder(r,n), rank=ranks.findIndex(x=>x.you)+1, eligible=points(r)>=25,done=n>=r.end;
   return '<section class="vxp-detail" aria-label="Signal Rush">'+eventBtn('back','‹ Events')+'<article class="vxp-hero vxp-rush" style="'+bg('rush')+'"><span class="vxp-kicker">Rookie competition · 72 hours</span><h2>Signal Rush</h2><p>'+(done?'Results locked':'Ends '+date(r.end)+' · '+time(r.end))+'</p><p>One entry. Score each milestone once.</p></article><article class="vxp-box"><h3>Your milestones</h3><ul>'+milestones.map(m=>'<li>'+esc(m.name)+' <b>'+(r.marks[m.id]?'Done · ':'+')+m.p+' pts</b></li>').join('')+'</ul></article>'+
-   '<article class="vxp-box"><h3>Rookie standings</h3><p>Same milestones, same 72-hour window. Other operators shown are simulated.</p><ol>'+ranks.map(x=>'<li'+(x.you?' class="vxp-you"':'')+'>'+esc(x.name)+(x.you?' · You':' · Simulated')+' <b>'+x.pts+'</b></li>').join('')+'</ol></article>'+
+   '<article class="vxp-box"><h3>Rookie standings</h3><p>Same milestones, same 72-hour window. Other operators shown are simulated.</p>'+VicePodium.render(ranks.map((x,i)=>podiumOperator(x,{rank:i+1,score:x.pts,detail:x.you?'You':'Simulated'})),{title:'Rookie standings',metric:'Points'})+'</article>'+
    '<article class="vxp-box"><h3>Rewards</h3><p><b>Rookie supplies</b> · earn 25 points</p>'+(r.supply?'<p>Supply reward claimed</p>':eventBtn('supplies','Claim rookie supplies',eligible?'':'disabled'))+'<p><b>First Wave</b> · finish in the top three. Permanent cosmetic profile badge.</p>'+
    (r.wave?'<p>First Wave earned.</p>':eventBtn('wave','Claim First Wave',done&&rank<=3&&points(r)>0?'':'disabled'))+'</article></section>';
  }
@@ -132,16 +188,50 @@ window.ViceEventsPreview=(()=>{
   (!live||locked?'':s?.route?'<article class="vxp-box" role="status"><h3>Operation resolved</h3><p>'+esc(s.report)+'</p></article>':!s?.scouted?'<article class="vxp-box"><h3>Convoy signal received</h3><p>Verify what survived before choosing your route.</p>'+eventBtn('scout','Scout the convoy')+'</article>':
   '<article class="vxp-box"><h3>Open cargo</h3><p>Guaranteed '+rewardText([450,320,30])+'. No squad losses.</p>'+eventBtn('safe','Take the safe haul')+'</article><article class="vxp-box"><h3>Guarded transport</h3><p>Winning pays '+rewardText([620,420,34])+' and recovers an eligible chassis if you are missing one.</p><p>'+(sq.count?sq.count+' viruses ready · '+winChance(sq)+'% win chance. Lose up to 2 units on a failed raid.':'Train a virus squad to attempt this route.')+'</p>'+eventBtn('guarded','Attempt chassis recovery',sq.count?'':'disabled')+'</article>')+'</section>';
  }
- let selected=0, detail='',oldRender=renderEvents;
+ let selected=0, detail='',tab='calendar',agendaExpanded=false,oldRender=renderEvents;
+ const expandedExtra=new Set();
+ const top=()=>{const deck=document.getElementById('deck');if(deck)deck.scrollTop=0;};
+ function back(){
+  if(detail){const focus=detail;detail='';top();render();if(focus.startsWith('circuit-'))document.querySelector('[data-vxp="'+focus+'"]')?.focus({preventScroll:true});return true;}
+  if(tab==='special'){tab='calendar';top();render();return true;}
+  return false;
+ }
  renderEvents=function(){
   if(eventView!=='calendar')return oldRender();
-  const now=Date.now();eventRenderKey=eventScreenStamp(now);
-  refreshRush(now);
-  return '<section class="vxp-events" aria-label="Events">'+
-   (detail==='rush'?renderRush(now):detail==='salvage'?renderSalvage(now):featured(now)+calendar(now)+'<footer class="vxp-reward-footer"><button data-event-view="results" type="button">Past event rewards</button></footer>')+'</section>';
+  const now=Date.now();refreshRush(now);eventRenderKey=eventScreenStamp(now);
+  if(detail.startsWith('circuit-')&&globalThis.ViceWeeklyCalendar){
+   const w=globalThis.ViceWeeklyCalendar.week(circuitWeek).find(q=>'circuit-'+q.id===detail);
+   requestAnimationFrame(circuitBoard);
+   return globalThis.ViceWeeklyCalendar.detail(save,w,now,level('core'));
+  }
+  if(detail==='rush'||detail==='salvage')return '<section class="vxp-events" aria-label="Events">'+(detail==='rush'?renderRush(now):renderSalvage(now))+'</section>';
+  const r=eventClaimSnapshot(now);
+  const viewTab=(id,label,ready)=>eventBtn(id,'<span class="vx-tab-title">'+label+'</span>'+badge(ready,true),'class="vx-tab vx-tab-'+id+'" aria-pressed="'+(tab===id)+'"');
+  const navigation='<div class="vx-sticky">'+eventBtn('exit','‹','class="vx-back" aria-label="Back"')+'<div class="vx-nav" role="group" aria-label="Events views">'+viewTab('calendar','Calendar',r.calendar)+viewTab('special','Special Events',r.specialCount)+'</div></div>';
+  return '<section class="vxp-events vx-hub" aria-label="Events">'+navigation+(tab==='special'?specialEvents(now):calendar(now))+'</section>';
  };
+ let circuitWeek=0,circuitPaint='';
+ function circuitBoard(){
+  if(screen!=='events'||!detail.startsWith('circuit-'))return;
+  const target=document.querySelector('[data-wc-leader]');
+  if(!target)return;
+  const model=globalThis.ViceWeeklyCalendar,now=Date.now();
+  const w=model.week(circuitWeek).find(q=>'circuit-'+q.id===detail);
+  const standings=model.rankings(save,w,now,level('core'),save.name);
+  const mine=standings.find(row=>row.you),top=standings.slice(0,10);
+  const identity=row=>podiumOperator(row,{rank:row.rank,score:fmt(row.points),detail:row.you?'You':'HQ '+row.hq});
+  const snapshot=JSON.stringify([w.key,top.map(r=>[r.id,r.points,r.rank,r.name]),mine?.rank,mine?.points]);
+  if(target.innerHTML&&circuitPaint===snapshot)return;
+  circuitPaint=snapshot;
+  const safePodium=new Set(top.filter(r=>r.rank<=3).map(r=>r.rank)).size===top.filter(r=>r.rank<=3).length;
+  const row=r=>'<li'+(r.you?' class="wc-me"':'')+'><b>#'+r.rank+'</b><span>'+esc(r.name)+'</span><strong>'+fmt(r.points)+' pts</strong></li>';
+  target.innerHTML=!standings.length?'<p>No scores posted yet.</p>':safePodium&&globalThis.VicePodium?
+   VicePodium.render(top.map(identity),{title:w.name+' rankings',metric:'Points',mine:mine?identity(mine):undefined}):
+   '<ol class="wc-rows" aria-label="Rankings">'+top.map(row).join('')+'</ol>'+(mine&&!top.includes(mine)?'<ol class="wc-rows" aria-label="Your rank">'+row(mine)+'</ol>':'');
+ }
+ setInterval(circuitBoard,4000);
  const originalOpen=openMainTab;
- openMainTab=function(next){if(next==='events'){selected=0;detail='';}return originalOpen(next);};
+ openMainTab=function(next){if(next==='events'){selected=0;detail='';tab='calendar';agendaExpanded=false;}return originalOpen(next);};
  const originalStart=FirstSignal.start;
  FirstSignal.start=function(rank){const result=originalStart(rank);if(result)begin(Date.now(),true);return result;};
  function resolveRun(route,n){
@@ -171,14 +261,33 @@ window.ViceEventsPreview=(()=>{
   }else note='Safe haul recovered · '+rewardText(pack)+'.';
   slot.route=route;slot.report=note;give(pack);persist();
  }
+ window.addEventListener?.('vice:vault-edition-preview',()=>{if(screen==='events'&&eventView==='calendar'&&tab==='special')render();});
+ document.addEventListener('toggle',e=>{
+  if(!e.target.isConnected)return;
+  if(e.target.matches?.('[data-vxp-more]'))agendaExpanded=e.target.open;
+  const id=e.target.dataset?.vxpExtra;
+  if(id){if(e.target.open)expandedExtra.add(id);else expandedExtra.delete(id);}
+ },true);
  document.addEventListener('click',e=>{
   const b=e.target.closest('[data-vxp]');
   if(!b||b.disabled||screen!=='events')return;
   const a=b.dataset.vxp,n=Date.now();
+  if(a==='exit'){goGameBack();return;}
   if(a==='vault'){vaultDoor();return;}
+  if(a==='circuit-map'){openMainTab('map');if(mapLayer!=='city')changeMapLayer('city');return;}
+  if(/^circuit-(recon|combat|mining)$/.test(a)&&globalThis.ViceWeeklyCalendar){circuitWeek=n;detail=a;top();render();document.querySelector('.wc-detail [data-vxp="back"]')?.focus({preventScroll:true});return;}
+  if(a==='back'&&detail.startsWith('circuit-')){back();return;}
+  if(a==='contracts'&&globalThis.ViceContractsHub){globalThis.ViceContractsHub.open();return;}
+  if(rotationPaused()&&(/^(day[0-6]|rush|salvage|scout|safe|guarded|supplies|wave|claim-relay)$/.test(a)))return;
+  if(a==='vault-next'){if(globalThis.ViceVault?.previewWeek?.(1)){render();document.querySelector('[data-vxp="vault-next"]')?.focus({preventScroll:true});}return;}
+  if((a==='claim-field'||a==='claim-relay')&&globalThis.ViceDistrictContracts){
+   openMainTab('map');if(mapLayer!=='city')changeMapLayer('city');
+   globalThis.ViceDistrictContracts.open(a==='claim-relay'?'relay':'contracts');return;
+  }
+  if(a==='calendar'||a==='special'){tab=a;detail='';top();render();document.querySelector('.vx-nav [data-vxp="'+a+'"]')?.focus({preventScroll:true});return;}
   if(a==='rush'||a==='salvage'){detail=a;document.getElementById('deck').scrollTop=0;}
   if(a==='back'){detail='';document.getElementById('deck').scrollTop=0;}
-  if(/^day[0-3]$/.test(a))selected=Number(a[3]);
+  if(/^day[0-6]$/.test(a)){selected=Number(a[3]);agendaExpanded=false;render();document.querySelector('.vx-days [data-vxp="'+a+'"]')?.focus({preventScroll:true});return;}
   if(a==='scout'){
    const run=runAt(n);
    if(level('core')>=8&&inWindow(n,run.start,run.end)){state().salvage[run.start]??={scouted:true};persist();}
@@ -192,5 +301,12 @@ window.ViceEventsPreview=(()=>{
   render();
  });
  setInterval(()=>{const changed=refreshRush();if(changed&&screen==='events'&&eventView==='calendar')render();},4000);
- return {hasFirstWave:firstWave,snapshot:()=>structuredClone(state()),calendar,runAt,ladder};
+ const retiredMail=n=>{
+  const r=save.eventsRedesign?.rush;if(!r)return [];
+  const mail=[];
+  if(!r.supply&&points(r)>=25)mail.push({key:'rush:'+r.start+':supply',title:'Signal Rush · Rookie supplies',body:'Earned milestone reward.',reward:[180,120,10]});
+  if(!r.wave&&n>=r.end&&points(r)>0&&ladder(r,r.end).findIndex(row=>row.you)<3)mail.push({key:'rush:'+r.start+':wave',title:'Signal Rush · First Wave',body:'Your earned First Wave badge.',attachment:{kind:'first-wave'}});
+  return mail;
+ };
+ return {hasFirstWave:firstWave,retiredMail,snapshot:()=>structuredClone(state()),calendar,runAt,ladder,back,claimReady};
 })();

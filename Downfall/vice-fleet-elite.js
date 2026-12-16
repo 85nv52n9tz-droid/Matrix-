@@ -43,6 +43,12 @@
    if(detail){
     for(const s of [-1,1]){
      const p=(x,y,z)=>[x,s*y,z];
+     const hinge=(x,w,h,z,y)=>round(x,w,h,z,s*y,TAU,14,TAU/28);
+     loft([hinge(-.192,.036,.041,.095,.279),hinge(-.137,.065,.057,.103,.266),
+           hinge(-.008,.058,.062,.118,.226),hinge(.083,.043,.044,.115,.184),
+           hinge(.131,.025,.027,.105,.159)],['edge','steel','nacelle']);
+     face([p(-.126,.257,.159),p(-.053,.220,.180),p(.024,.195,.174),
+           p(-.048,.209,.177),p(-.126,.239,.162)],'emitter',true);
      sheared(face,[p(.24,.16,.089),p(.03,.325,.096),p(-.14,.548,.129),p(-.306,.562,.117),
                    p(-.210,.490,.117),p(.012,.291,.090)],.018,'steel');
      face([p(.14,.220,.105),p(-.109,.505,.134),p(-.196,.530,.132),p(-.093,.420,.123)],'emitter',true);
@@ -55,6 +61,17 @@
      loft([e(-.619,.26,.056,.059,.016),e(-.558,.266,.076,.075,.015),e(-.412,.263,.071,.079,.013),e(-.214,.214,.035,.041,.022)],['dark']);
      const shell=e(-.639,.26,.053,.053,.016),lip=e(-.645,.26,.041,.044,.016),inner=e(-.575,.26,.026,.028,.016);
      loft([shell,lip,inner],['steel','edge','vent']);face(inner,'emitter',true);
+     loft([e(-.578,.272,.038,.044,.064),e(-.52,.284,.061,.059,.073),
+           e(-.377,.29,.062,.058,.076),e(-.275,.276,.033,.033,.07)],['nacelle']);
+     face([p(-.529,.252,.131),p(-.381,.255,.134),p(-.337,.291,.130),p(-.502,.304,.131)],'glassDark');
+     face([p(-.492,.270,.135),p(-.399,.267,.137),p(-.371,.289,.134),p(-.479,.292,.135)],'glass',true);
+     // Jade's stepped petal tip: a swept upturned spar and a separate exposed rim.
+     loft([r(-.462,.484,.025,.025,.092),r(-.403,.525,.057,.044,.124),
+           r(-.299,.554,.066,.042,.138),r(-.211,.555,.040,.055,.181),
+           r(-.134,.520,.012,.025,.229)],['nacelle','glassDark','steel','edge','dark']);
+     sheared(face,[p(-.431,.508,.133),p(-.296,.597,.151),p(-.214,.571,.198),p(-.196,.557,.218),
+                   p(-.269,.540,.182),p(-.352,.538,.15)],.027,'steel');
+     face([p(-.407,.519,.144),p(-.30,.584,.155),p(-.229,.569,.198),p(-.244,.558,.185)],'emitter',true);
      loft([e(-.31,.334,.031,.027,-.035),e(-.186,.298,.051,.052,-.065),
            e(.052,.195,.039,.04,-.067),e(.178,.139,.017,.020,-.037)],['steel']);
     }
@@ -91,6 +108,12 @@
    if(detail){
     for(const s of [-1,1]){
      const p=(x,y,z)=>[x,s*y,z];
+     const shoulder=(x,w,h,z,y)=>round(x,w,h,z,s*y,TAU,14,TAU/28);
+     loft([shoulder(-.353,.038,.036,.106,.184),shoulder(-.259,.071,.059,.139,.181),
+           shoulder(-.101,.067,.060,.153,.172),shoulder(.048,.052,.049,.135,.155),
+           shoulder(.139,.030,.024,.108,.133)],['steel','edge','dark']);
+     face([p(-.247,.172,.199),p(-.109,.160,.214),p(-.044,.153,.204),
+           p(-.118,.138,.204),p(-.240,.146,.193)],'glass',true);
      // Floating lightning rails follow the existing squared-off shoulders.
      sheared(face,[p(.404,.151,.104),p(.305,.320,.094),p(.074,.338,.098),p(-.108,.463,.132),
                    p(-.218,.437,.125),p(-.025,.309,.092),p(.271,.293,.087)],.034,'steel');
@@ -103,11 +126,27 @@
      const sump=[p(-.442,.214,.159),p(-.288,.261,.173),p(-.111,.235,.143),p(-.196,.191,.147),p(-.376,.174,.152)];
      sheared(face,sump,.032,'dark');
      face([p(-.398,.213,.164),p(-.282,.243,.175),p(-.143,.226,.15),p(-.208,.201,.154),p(-.37,.188,.156)],'glassDark');
+     // Forward rams each carry a broad dark tunnel visible head-on.
+     loft([r(.13,.237,.066,.076,.091),r(.273,.230,.090,.082,.072),
+           r(.415,.197,.078,.073,.049),r(.496,.163,.047,.047,.053)],['steel','nacelle','edge','dark']);
+     const mouth=r(.502,.164,.043,.036,.052), rimLip=r(.488,.165,.055,.05,.053), inlet=r(.466,.165,.034,.026,.054);
+     for(let j=0;j<mouth.length;j++){
+      const n=(j+1)%mouth.length;
+      face([mouth[j],mouth[n],rimLip[n],rimLip[j]],'seam');
+      face([mouth[j],mouth[n],inlet[n],inlet[j]],j%2?'nacelle':'edge');
+     }
+     face(inlet,'vent');
+     face([p(.491,.132,.064),p(.491,.196,.064),p(.483,.189,.075),p(.483,.137,.075)],'emitter',true);
      const b=(x,y,w,h,z)=>round(x,w,h,z,s*y,TAU,14,TAU/28);
      loft([b(-.618,.164,.071,.063,.01),b(-.527,.177,.092,.086,-.016),b(-.374,.188,.103,.098,-.028),
            b(-.113,.184,.081,.074,-.042),b(.177,.141,.038,.046,-.035)],['steel']);
      const shell=b(-.637,.164,.069,.06,.01),lip=b(-.639,.164,.053,.045,.01),inner=b(-.576,.164,.037,.030,.010);
      loft([shell,lip,inner],['edge','vent','vent']);face(inner,'emitter',true);
+     loft([b(-.574,.189,.048,.034,-.071),b(-.507,.222,.073,.067,-.091),
+           b(-.344,.235,.078,.071,-.108),b(-.21,.214,.038,.045,-.106)],['glassDark']);
+     loft([b(-.488,.222,.052,.046,-.126),b(-.416,.231,.065,.059,-.13),
+           b(-.321,.229,.056,.052,-.133),b(-.285,.223,.032,.026,-.129)],['edge']);
+     face([p(-.427,.191,-.184),p(-.33,.191,-.181),p(-.314,.242,-.182),p(-.427,.250,-.183)],'glass',true);
      face([p(-.314,.144,-.128),p(-.174,.131,-.127),p(.055,.103,-.104),p(-.114,.081,-.108)],'glass',true);
     }
     sheared(face,[[.546,0,.101],[.445,-.073,.103],[.282,-.089,.123],[.207,0,.144],[.282,.089,.123],[.445,.073,.103]],.028,'edge');
@@ -193,6 +232,14 @@
     else skin(rear,lip,'cipher-chrome');
     skin(lip,throat,'cipher-chrome');skin(throat,inside,'cipher-dark');
     if(detail){
+     // Small metallic stator fins stand in the dark exhaust recess.
+     const stator=r(-.630,.049,.052,.413,.054),root=r(-.571,.035,.038,.410,.054);
+     for(let i=1;i<segments;i+=4){
+      const j=(i+1)%segments,k=(i+2)%segments;
+      face([stator[i],stator[j],root[k],root[j]],'cipher-chrome');
+     }
+     const seam=r(-.575,.040,.045,.410,.054),mount=r(-.567,.039,.044,.410,.054);
+     skin(seam,mount,'relay-collar');
      const inner=r(-.558,.027,.031,.410,.054);
      skin(inside,inner,'cipher-lit');
      face(r(-.554,.023,.027,.410,.054),'cipher-prism');
@@ -265,6 +312,17 @@
      }
      const latch=(x,w,h)=>pod(x,w,h,.145,.128);
      face(latch(-.524,.013,.013),'relay-inlay',true);
+     // Small rail-mounted status windows and shaped cable boots follow the
+     // curved coupler, away from the violet glass and the exhaust rims.
+     const q=(x,y,z)=>[x,s*y,z];
+     const backplane=bevel([q(-.476,.171,.199),q(-.427,.188,.209),
+        q(-.324,.188,.207),q(-.336,.158,.220),q(-.450,.149,.215)],
+        .014,.028,'cipher-dark','cipher-chrome');
+     const at=(u,w,d)=>backplane[0].map((n,k)=>n+(backplane[1][k]-n)*u+(backplane[3][k]-n)*w+(k===2?d:0));
+     for(let i=0;i<3;i++){
+      const w=.18+i*.18;
+      face([at(.20,w,.004),at(.45,w,.004),at(.45,w+.095,.004),at(.20,w+.095,.004)],i===1?'relay-inlay':'cipher-lit',true);
+     }
     }
    }
    // Rounded ceramic-glass relay vessel, nested into two dark retaining
@@ -375,6 +433,12 @@
     // Recessed heat channels and bright ceramic fins on either side of the core.
     for(const side of [-1,1]){
      const p=(x,y,z)=>[x,y*side,z];
+     const collar=(x,w,h,z,y)=>round(x,w,h,z,side*y,TAU,14,TAU/28);
+     loft([collar(-.530,.032,.031,.125,.219),collar(-.432,.071,.055,.154,.230),
+           collar(-.287,.074,.059,.147,.215),collar(-.141,.058,.047,.127,.184),
+           collar(-.032,.028,.024,.112,.146)],['amber','steel','edge']);
+     face([p(-.429,.207,.208),p(-.299,.190,.208),p(-.199,.171,.184),
+           p(-.288,.161,.197),p(-.417,.178,.198)],'emitter',true);
      const cooling=[p(-.545,.315,.151),p(-.465,.393,.163),p(-.241,.333,.142),
                     p(-.089,.244,.130),p(-.262,.218,.127),p(-.471,.252,.145)];
      sheared(face,cooling,.025,'steel');
@@ -389,6 +453,27 @@
            b(-.099,.211,.063,.060,-.080),b(.164,.140,.033,.039,-.050)],['steel']);
      const rim=b(-.652,.209,.051,.045,-.048),throat=b(-.655,.209,.040,.036,-.048),deep=b(-.603,.209,.025,.022,-.048);
      loft([rim,throat,deep],['edge','vent','vent']);face(deep,'emitter',true);
+     loft([b(-.585,.248,.034,.030,-.077),b(-.515,.274,.061,.055,-.094),
+           b(-.321,.275,.072,.064,-.104),b(-.169,.230,.043,.046,-.097)],['dark']);
+     loft([b(-.513,.281,.051,.050,-.098),b(-.46,.312,.061,.057,-.103),
+           b(-.344,.312,.065,.061,-.105),b(-.308,.286,.042,.043,-.101)],['amber']);
+     face([p(-.462,.355,-.142),p(-.347,.363,-.146),p(-.327,.367,-.111),p(-.451,.370,-.112)],'emitter',true);
+     // Split gold breech collars: an open luminous cylinder within each swept shoulder.
+     const bells=[b(-.682,.333,.061,.062,.05),b(-.635,.335,.087,.088,.062),
+       b(-.53,.332,.087,.085,.072),b(-.376,.302,.05,.055,.076)];
+     loft(bells,['amber','steel','edge','dark']);
+     const lipO=b(-.686,.333,.055,.056,.05), lipI=b(-.684,.333,.037,.039,.05);
+     for(let i=0;i<lipO.length;i++){const j=(i+1)%lipO.length;face([lipO[i],lipO[j],lipI[j],lipI[i]],i%3?'vent':'seam');}
+     face(lipI,'emitter',true);
+     // Broad radiator bank makes the thermal flagship's upper hull readable in profile.
+     const heatFoot=[p(-.466,.113,.189),p(-.516,.220,.186),p(-.498,.263,.174),
+       p(-.218,.232,.181),p(-.125,.165,.191),p(-.19,.103,.204)];
+     sheared(face,heatFoot,.042,'vent');
+     for(let i=0;i<5;i++){
+      const x=-.434+i*.052,y=.235-i*.016,a=.209+Math.sin((i+1)*.53)*.021;
+      sheared(face,[p(x-.015,y-.104,a),p(x+.011,y-.103,a),p(x+.029,y,a-.020),p(x+.006,y+.019,a-.025)],.027,i%2?'amber':'steel');
+      face([p(x-.009,y-.088,a+.002),p(x+.005,y-.087,a+.002),p(x+.019,y-.004,a-.014),p(x+.008,y+.001,a-.016)],'emitter',true);
+     }
      sheared(face,[p(-.54,.44,.143),p(-.35,.416,.158),p(-.16,.345,.149),p(-.42,.389,.146)],.024,'edge');
      face([p(.224,.093,.151),p(.37,.073,.125),p(.53,.027,.093),p(.31,.05,.141)],'amber');
     }

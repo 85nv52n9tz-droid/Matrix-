@@ -1,6 +1,6 @@
 (()=>{
 'use strict';
-const content=document.getElementById('content');
+const content=document.getElementById('content'),facilityBody=document.getElementById('breakwaterFacilityBody');
 const atlas={
   core:['city',0,0,'#b783ff'],salvage:['city',100,0,'#ffb75c'],server:['city',0,100,'#75c9ff'],cells:['city',100,100,'#62f4ed'],
   lab:['campus',0,0,'#be83ff'],bunks:['campus',100,0,'#6df1e9'],yard:['campus',0,100,'#cce878'],synapse:['campus',100,100,'#ff7d85'],
@@ -30,20 +30,29 @@ function add(stage,role,title,status,detail,action){
   if(!value)continue;
   const el=document.createElement(tag);el.className=cls;el.textContent=value;copy.append(el);
  }
- if(action){action.classList.add('vice-bld-action');copy.append(action);}
+ if(action){if(action.matches('button'))action.classList.add('vice-bld-action');copy.append(action);}
  stage.append(copy);return true;
 }
 function render(){
- for(const room of content.querySelectorAll('.hq-facility-detail')){
+ for(const room of [...content.querySelectorAll('.hq-facility-detail'),...(facilityBody?.querySelectorAll('.hq-facility-detail')||[])]){
   const solo=room.matches('.solo-room'),stage=one(room,solo?'.solo-room-art':'.interior-stage');
   const source=one(room,solo?'.solo-room-caption':'.facility-title'),button=one(room,'[data-build]');
+  const action=one(room,'.oc-build-panel')||button;
   if(!source||!stage||stage.dataset.viceHero)continue;
   const role=t(room,solo?'.solo-room-caption small':'.facility .eyebrow'),state=t(room,solo?'.solo-room-caption > b':'.facility .tag');
   const req=room.querySelector('.facility .warning,.solo-room-spec .warning')?.textContent.trim()||'';
-  if(add(stage,role?'HQ BUILDING / '+role:'HQ BUILDING',t(source,'h2'),state,req,button)){
-   source.classList.add('vice-bld-old-title');setArt(stage,atlas[room.dataset.room||stage.dataset.move]);
+  if(add(stage,role?'HQ BUILDING / '+role:'HQ BUILDING',t(source,'h2'),state,req,action)){
+   source.classList.add('vice-bld-old-title');
+   const id=room.dataset.room||stage.dataset.move;
+   setArt(stage,atlas[id]);
+   if(room.dataset.chapterArt){stage.dataset.ocChapterArt='1';stage.style.setProperty('--vice-fac-accent','var(--oc-room-accent)');}
+   if(room.matches('.oc-matched-room')&&atlas[id]){
+    stage.dataset.ocPalette=id;
+    stage.style.setProperty('--vice-fac-accent',room.style.getPropertyValue('--room-ink'));
+    const scene=document.createElement('span');scene.className='oc-palette-scene';scene.setAttribute('aria-hidden','true');stage.prepend(scene);
+   }
    const copy=one(stage,'.vice-bld-copy'), desc=one(room,solo?'.solo-room-controls>p':'.facility-title small');
-   if(desc){desc.classList.add('vice-bld-summary');copy.insertBefore(desc,button||null);}
+   if(desc){desc.classList.add('vice-bld-summary');copy.insertBefore(desc,action||null);}
    const extras=[...room.querySelectorAll('[data-power],.solo-room-extra button')];
    if(extras.length){const row=document.createElement('div');row.className='vice-bld-secondary';for(const control of extras)row.append(control);copy.append(row);}
    const crew=one(room,solo?'.solo-room-production':'.crew.split');
@@ -72,5 +81,7 @@ function render(){
   }
  }
 }
-new MutationObserver(render).observe(content,{childList:true,subtree:true});render();
+const observer=new MutationObserver(render);observer.observe(content,{childList:true,subtree:true});
+if(facilityBody)observer.observe(facilityBody,{childList:true,subtree:true});
+render();
 })();

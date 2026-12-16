@@ -1,0 +1,16 @@
+.vc-campaign{--cam-rgb:121,237,251;display:grid;gap:.8rem;color:#edf8fd;min-width:0}
+.vc-campaign[data-color=violet]{--cam-rgb:206,166,255}.vc-campaign[data-color=gold]{--cam-rgb:255,209,132}
+.vc-campaign-hero,.vc-campaign-card,.vc-campaign-intro,.vc-campaign-log,.vc-campaign-note{min-width:0;border:1px solid rgba(var(--cam-rgb),.32);border-radius:14px;background:#121a2b;padding:.85rem;margin:0}
+.vc-campaign-hero{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;min-height:98px;background:linear-gradient(100deg,#111928 35%,#17203b)}
+.vc-campaign-hero h2,.vc-campaign h3{margin:.2rem 0;font-weight:800}.vc-campaign p{margin:.38rem 0;color:#d7e1ed;overflow-wrap:anywhere}
+.vc-campaign small{font-size:.77rem;font-weight:800;color:rgb(var(--cam-rgb))}
+.vc-campaign-mark{width:82px;height:82px;flex:0 0 82px;margin-inline-start:auto;background:radial-gradient(ellipse at center,rgba(var(--cam-rgb),.61),rgba(var(--cam-rgb),.1) 42%,transparent 68%);position:relative}
+.vc-campaign-mark:after,.vc-campaign-mark:before{content:"";position:absolute;inset:19%;border:1px solid rgb(var(--cam-rgb));border-radius:21%;transform:rotate(45deg) scaleX(.79);box-shadow:0 0 14px rgba(var(--cam-rgb),.55)}
+.vc-campaign-mark:after{inset:32%;transform:rotate(68deg)}
+.vc-campaign-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.35rem}
+.vc-campaign button{min-height:40px;white-space:normal}.vc-campaign-tabs button{min-width:0;padding:.36rem .1rem}.vc-campaign-tabs b,.vc-campaign-tabs small{display:block}
+.vc-campaign button[aria-pressed=true]{border-color:rgb(var(--cam-rgb));background:rgba(var(--cam-rgb),.1)}
+.vc-campaign progress{width:100%;accent-color:rgb(var(--cam-rgb))}
+.vc-campaign fieldset{border:0;margin:0;padding:.35rem 0}.vc-campaign legend{font-weight:bold;padding:0 0 .35rem}.vc-campaign fieldset button{margin-bottom:.3rem}
+.vc-campaign-log ol{padding-left:1.25rem;margin:.75rem 0 0}.vc-campaign-log li{padding-bottom:.55rem}.vc-campaign-log small{display:block}
+@media(max-width:360px){.vc-campaign-mark{flex-basis:58px;height:58px}.vc-campaign-tabs b{font-size:.79rem}}

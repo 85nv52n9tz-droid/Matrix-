@@ -1,0 +1,10 @@
+.vice-campaign-next,.vice-battle-readiness{display:grid;gap:.55rem;background:linear-gradient(140deg,#213448,#111b2d);padding:.7rem .8rem;border:1px solid #709ca877;border-radius:10px;margin:.7rem 0;color:#e5f2f9}
+.vice-campaign-next{grid-template-columns:minmax(0,1fr) auto;align-items:center}
+.vice-campaign-next small{display:block;font-size:.72rem;font-weight:700;color:#a8e8dc;letter-spacing:.08em}
+.vice-campaign-next strong{display:block;font-size:.93rem}
+.vice-campaign-next span span,.vice-battle-readiness li span{display:block;font-size:.8rem;color:#c8d9ec}
+.vice-campaign-next button,.vice-battle-readiness button{min-height:44px;white-space:normal;text-wrap:balance}
+.vice-battle-readiness h3,.vice-battle-readiness p,.vice-battle-readiness ul{margin:0}
+.vice-battle-readiness h3{font-size:1rem}.vice-battle-readiness ul{padding-left:1.15rem}
+.vice-battle-readiness p{font-size:.84rem}.vice-battle-readiness button{justify-self:start}
+.vice-field-glass ul{list-style:none;padding-left:0;display:grid;gap:.32rem}.vice-field-glass li{font-size:.87rem}.vice-field-glass li b{display:inline-block;min-width:3rem;color:#aff2e8}.vice-field-glass button{min-height:44px}

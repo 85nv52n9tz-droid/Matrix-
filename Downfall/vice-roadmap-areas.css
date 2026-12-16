@@ -1,0 +1,41 @@
+/* Functional existing controls, refreshed campaign/dossier/packet surfaces. */
+.vra-banner,.vra-sector-banner{isolation:isolate;position:relative;overflow:hidden}
+.vra-banner{display:grid;align-items:center;min-height:clamp(116px,32vw,192px);margin-bottom:10px;padding:14px;border:1px solid #8365ba;background:radial-gradient(ellipse at 84% 23%,#432a66 0%,#13152c 58%,#0c1222 91%);box-shadow:inset 3px 0 #bc93ff;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,10px 100%,0 calc(100% - 10px))}
+.vra-banner-unit{background:radial-gradient(ellipse at 80% 32%,#215470 0%,#171638 55%,#0d1426 95%);border-color:#7193b6;box-shadow:inset 3px 0 #6ee4ff}
+.vra-illustration{position:absolute;z-index:-1;inset:0;overflow:hidden;pointer-events:none}
+.vra-illustration::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0c1224 6%,#0d1427e8 39%,#0d142730 75%,transparent)}
+.vra-illustration img{display:block;position:absolute;right:0;top:0;width:60%;height:100%;object-fit:cover;object-position:center 34%;mask-image:linear-gradient(90deg,transparent,#000 44%)}
+.vra-banner-unit .vra-illustration img:first-child{right:13%;width:54%;opacity:.52;object-position:center 31%}
+.vra-banner-unit .vra-illustration img:nth-child(2){right:0;width:46%;object-position:center 30%}
+.vra-banner-copy{max-width:64%}
+.vra-banner-copy span,.vra-kicker,.vra-packet-head>span{display:block;font-size:9px;letter-spacing:.14em;color:#d2bcff;font-weight:900;line-height:1.2}
+.vra-banner-copy h2{margin:3px 0;color:#f4f6ff;font-size:clamp(23px,6.5vw,35px);font-weight:900;line-height:1;letter-spacing:.015em;text-shadow:0 2px 9px #071124}
+.vra-banner-copy p{font-size:12px;line-height:1.24;margin:6px 0 0;color:#dbe9ff}
+#deck .vra-class .class-status,#deck .vra-class .class-dossier{border-radius:3px 12px 3px 12px}
+#deck .vra-class .class-dossier{background:linear-gradient(115deg,color-mix(in srgb,var(--class) 24%,#101429),#131830 65%,#0b1222);border-color:color-mix(in srgb,var(--class) 58%,#41527a)}
+#deck .vra-class :is(.class-slots,.class-roster) button{min-width:0;border-radius:3px 9px 3px 9px}
+#deck .vra-class :is(.class-slots,.class-roster) button[aria-pressed=true]{border-color:#a4f4fe;box-shadow:inset 2px 0 #9befff}
+#deck .vra-data .vra-help{border-radius:3px 10px 3px 10px;margin:0 0 10px;background:#131d31;padding:7px 9px}
+.vra-help summary{cursor:pointer;color:#d4e9fc;font-size:12px;font-weight:800;min-height:26px;align-content:center}
+#deck .vra-data .packet-group{--vra-ink:#e29be5;--vra-rgb:95 33 105;margin:10px 0;padding:0 8px 8px;border-color:#86619d;border-radius:3px 12px 3px 12px;background:#121a2d;overflow:hidden}
+#deck .vra-data .vra-mining{--vra-ink:#8cf4dc;--vra-rgb:25 92 78;border-color:#497f7d}
+.vra-packet-head{position:static;display:block;height:auto;min-height:0;box-shadow:none;text-align:left;margin:0 -8px 7px;padding:8px 10px 7px;background:linear-gradient(108deg,rgb(var(--vra-rgb) / .77),#162035);border:0;border-bottom:1px solid rgb(var(--vra-rgb) / .88)}
+.vra-packet-head>span{color:var(--vra-ink)}
+.vra-packet-head h3{margin:3px 0 1px;color:#f4f3ff;font-size:17px;font-weight:900;line-height:1}
+.vra-packet-head p{margin:0;color:#c7d6e8;font-size:10px}
+#deck .vra-data .hero-directory{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+#deck .vra-data .hero-directory button{border-radius:2px 9px 2px 9px;min-width:0}
+#deck .vra-data .hero-directory button:focus-visible,#deck .vra-class button:focus-visible{outline:2px solid #9ce9ff;outline-offset:1px}
+#deck .vra-data .hero-directory .hero-directory-label{min-width:0;overflow-wrap:anywhere}
+#deck .vra-unit-detail .hero-dossier{border-radius:3px 12px 3px 12px}
+#deck .vra-unit-detail .hero-dossier-banner{background:linear-gradient(108deg,#2d204b,#131a31);border-radius:3px 9px 3px 9px}
+#deck .vra-unit-detail.vra-mining .hero-dossier-banner{background:linear-gradient(108deg,#1b3c41,#131a31)}
+.vra-unit-detail.vra-mining .vra-kicker{color:#8cf4dc}
+.sectors-screen #deck .sector-chapter.vra-sector-banner{min-height:51px;width:min(100%,376px);padding:5px 9px;border-color:color-mix(in srgb,var(--chapter-ink) 75%,#7795c6);border-radius:2px 12px 2px 12px;box-shadow:inset 2px 0 var(--chapter-ink);background:linear-gradient(90deg,#111a31ef,#131831af)}
+.vra-sector-art{pointer-events:none;position:absolute;z-index:-1;inset:0;overflow:hidden}
+.sectors-screen #deck .vra-sector-art img{display:block;width:68%;height:135%;position:absolute;right:0;top:-18%;object-fit:cover;object-position:center;opacity:.6;filter:none;mask-image:linear-gradient(90deg,transparent 0%,black 57%)}
+.vra-sector-banner .vra-kicker{color:var(--chapter-ink);font-size:8px}
+.sectors-screen #deck .vra-sector-banner h2{margin:1px 0;color:#f3f6ff;font-weight:900;font-size:clamp(15px,4vw,23px);line-height:1.04;text-shadow:0 2px 6px #090e20}
+.sectors-screen #deck .vra-sector-banner small{color:#d6e8ff}
+.sectors-screen #deck .sector-flyout{border-radius:2px 12px 2px 12px}
+@media(min-width:620px){#deck .vra-data .hero-directory{grid-template-columns:repeat(3,minmax(0,1fr))}}

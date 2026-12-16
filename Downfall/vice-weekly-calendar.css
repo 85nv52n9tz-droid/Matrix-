@@ -1,0 +1,54 @@
+.wc-calendar,.wc-detail{min-width:0;color:#eff3ff}
+.wc-calendar{display:grid;gap:10px}
+.wc-banner,.wc-card,.wc-detail>header{isolation:isolate;background-color:#191127;background-size:cover;background-repeat:no-repeat;background-position:right center}
+.wc-banner{padding:21px 15px 16px;border:1px solid #be9ff673;border-radius:15px;background-image:linear-gradient(90deg,#191023 28%,#291533b5 64%,#29153336),url(assets/vice-redesign/signal.webp)}
+.wc-banner h2,.wc-detail h2{font-size:clamp(24px,7vw,42px);letter-spacing:-.045em;line-height:1.03;margin:4px 0}
+.wc-banner p,.wc-box p,.wc-note{margin:7px 0 0;color:#d3cce3;font-size:.83rem;line-height:1.45}
+.wc-banner small,.wc-card small,.wc-detail header small,.wc-box small{font:700 .64rem/1.2 ui-monospace,monospace;letter-spacing:.07em;text-transform:uppercase;color:var(--wc-ink,#d8bcff)}
+.wc-banner>span{display:inline-block;margin-top:10px;padding:4px 8px;border-radius:6px;background:#26133bbf;color:#e6ccff;font-size:.75rem}
+.wc-rounds,.wc-body{display:grid;gap:8px}
+.wc-card{width:100%;min-height:87px;display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;padding:9px 12px;border:1px solid color-mix(in srgb,var(--wc-ink) 37%,#211c2b);border-radius:11px;color:#fff;background-image:linear-gradient(90deg,#101019 27%,#171120d9 55%,#1711204d),var(--wc-art)}
+.wc-card[data-phase="Live"]{border-color:var(--wc-ink);box-shadow:inset 2px 0 var(--wc-ink)}
+.wc-card span{display:grid;gap:4px}
+.wc-card strong{font-size:clamp(16px,5.5vw,24px);line-height:1.05}
+.wc-card em{color:#ebdfed;font-size:.72rem;font-style:normal}
+.wc-card>b{color:var(--wc-ink);font-size:1.4rem}
+.wc-note{padding:0 4px}
+body:has(#deck[data-section="events"] .wc-detail) #gameNavigation{display:none}
+#deck[data-section="events"]:has(.wc-detail) #content{width:min(100%,800px);min-width:0;max-width:none;padding:0 0 max(16px,env(safe-area-inset-bottom))}
+.wc-detail>header{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;min-height:148px;padding:max(20px,env(safe-area-inset-top)) 14px 18px;background-image:linear-gradient(90deg,#151021 0%,#151021be 54%,#15102130),var(--wc-art);border-bottom:1px solid var(--wc-ink)}
+.wc-detail>header button{flex:0 0 44px;min-height:44px;font-size:1.23rem}
+.wc-body{padding:10px}
+.wc-box{min-width:0;border:1px solid color-mix(in srgb,var(--wc-ink) 29%,#25202f);background:#15101dec;border-radius:12px;padding:10px}
+.wc-box h3{margin:4px 0 0;color:#fff}
+.wc-box button{margin-top:9px;min-height:44px;color:var(--wc-ink)}
+.wc-payout,.wc-rows{list-style:none;display:grid;gap:5px;padding:0;margin:9px 0}
+.wc-payout>div,.wc-rows>li{display:flex;gap:8px;align-items:center;justify-content:space-between;background:#272031;padding:6px 8px;border-radius:6px;font-size:.8rem}
+.wc-rows>li span{margin-inline-end:auto;overflow-wrap:anywhere}
+.wc-rows>li.wc-me{outline:1px solid var(--wc-ink)}
+.wc-payout b{color:var(--wc-ink)}
+.wc-card:focus-visible,.wc-box button:focus-visible{outline:2px solid var(--wc-ink);outline-offset:2px}
+.wc-rotation ul{padding:0;margin:8px 0 0;list-style:none;display:grid;gap:4px}
+.wc-rotation li{display:flex;justify-content:space-between;gap:8px;background:#272031;padding:5px 8px;border-radius:6px;font-size:.75rem}
+.wc-rotation li b{color:#e0cee9}
+.wc-card[data-slot="mining"]{min-height:104px;background-image:linear-gradient(90deg,#20150e 15%,#21170ed9 52%,#38291228),var(--wc-art)}
+.wc-scoring{padding:0;margin:9px 0;list-style:none;display:grid;gap:4px}
+.wc-scoring li{display:grid;gap:3px;padding:7px 8px;background:#272031;border-radius:6px;font-size:.8rem}
+#content .wc-calendar,#content .wc-detail{font-family:ViceEventCopy,system-ui,sans-serif}
+#content .wc-calendar{gap:14px}
+#content .wc-banner{display:flex;flex-direction:column;justify-content:flex-end;min-height:clamp(116px,35vw,158px);padding:14px 16px;background-position:68% center;background-image:linear-gradient(90deg,#171022 1%,#171022b3 51%,#17102215 100%),url(assets/vice-redesign/signal.webp)}
+#content .wc-banner h2,#content .wc-detail h2,#content .wc-card strong{font-family:ViceEventDisplay,system-ui,sans-serif;font-weight:400;letter-spacing:-.015em;line-height:1.13;margin:0;color:#fff5ed;text-shadow:0 2px 7px #110e16}
+#content .wc-banner h2,#content .wc-detail h2{font-size:clamp(24px,7.4vw,36px)}
+#content .wc-banner p{font:500 .78rem/1.25 ViceEventCopy,system-ui,sans-serif;margin:7px 0 0;color:#e7dbf5}
+#content .wc-rounds{gap:9px}
+#content .wc-card{min-height:80px;padding:11px 14px;clip-path:none;background-position:70% center;background-image:linear-gradient(90deg,#100d18 0%,#100d18bd 56%,#100d1826 100%),var(--wc-art)}
+#content .wc-card span{min-width:0;display:grid;gap:5px;text-align:left}
+#content .wc-card strong{font-size:clamp(19px,5.6vw,25px)}
+#content .wc-card small,#content .wc-detail>header small{font:400 .62rem/1.3 ViceEventMeta,monospace;letter-spacing:.04em;color:var(--wc-ink)}
+#content .wc-card em{font:500 .72rem/1.15 ViceEventCopy,system-ui,sans-serif}
+#content .wc-card[data-phase=Live]{box-shadow:inset 2px 0 var(--wc-ink)}
+#content .wc-card[data-slot=mining]{min-height:113px;border-color:#eab865a0;background-image:linear-gradient(90deg,#1d130c 0%,#1d130ca6 52%,#1d130c12 100%),var(--wc-art)}
+#content .wc-detail>header{min-height:clamp(144px,47vw,190px);padding:max(12px,env(safe-area-inset-top)) 12px 16px 16px;align-items:flex-end;background-position:70% center;background-image:linear-gradient(90deg,#130e1d 0%,#130e1db3 53%,#130e1d20 100%),var(--wc-art)}
+#content .wc-detail>header div{display:grid;min-width:0;gap:7px}
+#content .wc-detail>header small{max-width:27ch;color:#f2dfff}
+#content .wc-detail>header button{align-self:flex-start;flex-basis:44px}

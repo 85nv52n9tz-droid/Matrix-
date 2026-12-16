@@ -1,0 +1,124 @@
+/* District operations: map art remains isolated from all other shortcuts. */
+#world .map-tools > #vdcMapEntry{position:relative;place-items:center;width:44px;height:44px;min-width:44px;min-height:44px;padding:1px;border:1px solid #aa8a6877;background:radial-gradient(ellipse at 55% 45%,#37304e,#171626 74%);box-shadow:0 2px 9px #100915,inset 0 1px 0 #e9b98935;border-radius:8px}
+#world .map-tools > #vdcMapEntry:not([hidden]){display:grid}
+#world .map-tools > #vdcMapEntry[hidden]{display:none}
+#vdcMapEntry img{width:35px;height:35px;object-fit:contain;filter:drop-shadow(0 0 4px #ba90ec48);pointer-events:none}
+#vdcMapEntry .vdc-map-ready{display:none;position:absolute;right:3px;top:3px;width:8px;height:8px;border-radius:50%;border:1px solid #fff3c6;background:#ffd27b;box-shadow:0 0 7px #ffc462;pointer-events:none}
+#vdcMapEntry[data-ready=true] .vdc-map-ready{display:block}
+#vdcDialog,#vdcDialog *{box-sizing:border-box}
+#vdcDialog{display:none;position:fixed;inset:0;width:min(100%,700px);height:100vh;height:100dvh;max-height:none;max-width:none;margin:0 auto;padding:0;border:0;background:#100f1b;color:#f6effc;overflow:hidden;overscroll-behavior:none}
+#vdcDialog[open]{display:grid;grid-template-rows:auto auto minmax(0,1fr)}
+#vdcDialog::backdrop{background:#080611e8}
+#vdcDialog .vdc-head{--archive-art:url(assets/district-command/command.webp);--archive-pos:65% 47%;min-width:0;isolation:isolate;min-height:155px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end;padding:calc(16px + env(safe-area-inset-top)) max(13px,env(safe-area-inset-right)) 13px max(14px,env(safe-area-inset-left));
+ background:linear-gradient(90deg,#120e1ee6 0%,#171125a0 53%,#110d2630 100%),linear-gradient(0deg,#0f0d18,transparent 56%),var(--archive-art) var(--archive-pos) / cover no-repeat,#231a35;border-bottom:1px solid #7a597b}
+#vdcDialog[data-active=relay] .vdc-head{--archive-art:url(assets/vice-redesign/signal.webp);--archive-pos:72% 46%}
+#vdcDialog[data-active=convoy] .vdc-head{--archive-art:url(assets/vice-redesign/ghostlight.webp);--archive-pos:59% 67%}
+#vdcDialog .vdc-header-text{min-width:0;max-width:27em}
+#vdcDialog .vdc-head small,#vdcDialog .vdc-job small{display:block;font:750 .69rem/1.25 system-ui;letter-spacing:.085em;text-transform:uppercase;color:#f1d797}
+#vdcDialog h2{font:800 clamp(26px,8vw,42px)/1.03 ViceEventDisplay,Oxanium,system-ui;margin:5px 0 4px;color:#fff3f8;text-shadow:0 2px 10px #100719}
+#vdcDialog .vdc-head p{margin:0;font:500 .83rem/1.25 system-ui;color:#f1dff3;text-wrap:pretty;max-width:24ch;text-shadow:0 1px 4px #110717}
+#vdcDialog .vdc-head form{margin:0;padding:0;align-self:start;background:none}
+#vdcDialog button{border:1px solid #916da3;background:linear-gradient(155deg,#31233e,#201a2c 76%);color:#f9edff;border-radius:7px 7px 7px 2px;padding:8px 10px;min-height:44px;min-width:44px;white-space:normal;overflow-wrap:anywhere;touch-action:manipulation;line-height:1.2}
+#vdcDialog button:disabled{opacity:.5}
+#vdcDialog button:focus-visible{outline:2px solid #f4cb88!important;outline-offset:-2px}
+#vdcDialog .vdc-head button{width:44px;height:44px;padding:0;font-size:25px;line-height:1;background:#171021dc;color:#fff1e2;border-color:#a97e83}
+#vdcDialog .vdc-tabs{position:static;inset:auto;transform:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:7px max(8px,env(safe-area-inset-right)) 8px max(8px,env(safe-area-inset-left));margin:0;border-bottom:1px solid #59435f;background:#171320;z-index:auto}
+#vdcDialog .vdc-tabs button{display:grid;justify-items:center;align-content:center;gap:3px;width:100%;min-width:0;min-height:54px;margin:0;padding:4px 3px;line-height:1.12;font:750 clamp(10px,3.35vw,13px)/1.14 system-ui;text-align:center;background:#211a2d;border-color:#544160;color:#e0d2ee}
+#vdcDialog .vdc-tabs button img{width:24px;height:24px;object-fit:contain;pointer-events:none}
+#vdcDialog .vdc-tabs button[aria-pressed=true]{color:#fff2d2;border-color:#c6a474;background:linear-gradient(150deg,#413145,#28202e);box-shadow:inset 0 -2px #d5ad75}
+#vdcDialog .vdc-body{min-height:0;overflow:auto;overflow-x:hidden;overscroll-behavior:contain;padding:10px max(11px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(11px,env(safe-area-inset-left));scrollbar-gutter:stable}
+#vdcDialog .vdc-contract-progress{display:grid;gap:6px;margin-bottom:9px;padding:8px 10px;border:1px solid #68506a;border-radius:7px 7px 7px 3px;background:linear-gradient(110deg,#342541,#21192c)}
+#vdcDialog .vdc-contract-progress div{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:3px 8px}
+#vdcDialog .vdc-contract-progress b{font-size:.88rem;color:#fff2de}
+#vdcDialog .vdc-contract-progress small{color:#dfcfe2;font-size:.72rem}
+#vdcDialog progress{width:100%;height:5px;appearance:none;-webkit-appearance:none;border:0;background:#151121;border-radius:8px;overflow:hidden}
+#vdcDialog progress::-webkit-progress-bar{background:#151121}
+#vdcDialog progress::-webkit-progress-value{background:linear-gradient(90deg,#9979c2,#f6cb8c)}
+#vdcDialog progress::-moz-progress-bar{background:linear-gradient(90deg,#9979c2,#f6cb8c)}
+#vdcDialog .vdc-cards{display:grid;gap:7px}
+#vdcDialog :is(.vdc-job,.vdc-result,.vdc-archive,.vrs-card){min-width:0;border:1px solid #68516a;border-inline-start:2px solid color-mix(in srgb,var(--job-ink,#bf9dd8) 60%,#63506a);border-radius:9px 11px 9px 3px;padding:9px;background:linear-gradient(120deg,#271e32,#20192b 75%)}
+#vdcDialog .vdc-job{display:grid;grid-template-columns:46px minmax(0,1fr);gap:4px 8px;overflow:hidden}
+#vdcDialog .vdc-job-icon{display:grid;place-items:center;align-self:start;width:46px;height:49px;padding:2px;background:radial-gradient(ellipse at 50% 60%,color-mix(in srgb,var(--job-ink) 17%,#201825),transparent 77%)}
+#vdcDialog .vdc-job-icon img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 2px 4px #100a13)}
+#vdcDialog .vdc-job-copy{min-width:0}
+#vdcDialog .vdc-job-meta{display:flex;align-items:center;justify-content:space-between;gap:4px;flex-wrap:wrap}
+#vdcDialog .vdc-job small{color:var(--job-ink)}
+#vdcDialog .vdc-job-meta span{font-size:.68rem;color:#f0dfef;background:#17111e;border:1px solid #6a526a;border-radius:6px;padding:1px 5px}
+#vdcDialog [data-job-state=ready] .vdc-job-meta span{color:#ffe1a9;border-color:#b38962}
+#vdcDialog h3{margin:.18rem 0 .2rem;font:800 1rem/1.1 system-ui;color:#f8f1ff;overflow-wrap:anywhere}
+#vdcDialog :is(.vdc-job,.vdc-result,.vdc-hint,.vdc-archive,.vrs-card) p{margin:3px 0;color:#ddd2e7;font-size:.81rem;line-height:1.33;text-wrap:pretty}
+#vdcDialog .vdc-job .vdc-target{font-weight:690;color:var(--job-ink)}
+#vdcDialog .vdc-job .vdc-reward{margin-top:4px;color:#f1d5aa;font-size:.75rem}
+#vdcDialog .vdc-reward strong{margin-right:2px;color:#f8e6cd}
+#vdcDialog .vdc-job footer{grid-column:1/-1;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+#vdcDialog .vdc-job footer button{flex:1 1 110px}
+#vdcDialog .vdc-job footer span{font-size:.75rem;color:#bbdcca}
+#vdcDialog .vdc-secondary{background:#181521;color:#ded0e6;border-color:#68546c}
+#vdcDialog .vdc-claim:not(:disabled){color:#211823;background:linear-gradient(155deg,#f1d7a8,#d1a575);border-color:#f0c99b;font-weight:800}
+#vdcDialog .vdc-result{margin:0 0 7px}
+#vdcDialog .vdc-route,#vdcDialog .vdc-past-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 8px;align-items:center}
+#vdcDialog .vdc-past-row{padding:6px 0;border-top:1px solid #57435d}
+#vdcDialog .vdc-past-row small{display:block;color:#e2c991}
+#vdcDialog .vdc-archive{margin-top:8px}
+#vdcDialog summary{padding:6px 0;cursor:pointer}
+#vdcDialog summary b{float:right;color:#f7d69e}
+@media(max-width:359px){#vdcDialog .vdc-head{min-height:139px}#vdcDialog .vdc-route{grid-template-columns:1fr}#vdcDialog .vdc-job{grid-template-columns:40px minmax(0,1fr)}#vdcDialog .vdc-job-icon{width:40px;height:45px}}
+#vdcDialog .vdc-tabs button{position:relative}
+#vdcDialog .vdc-tab-ready:not([hidden]){position:absolute;right:3px;top:3px;display:grid;place-items:center;min-width:15px;min-height:15px;padding:1px 3px;border-radius:8px;background:#f2c878;color:#2a1925;font:850 9px/1 system-ui;pointer-events:none}
+
+/* Bring the heading to the top and reserve a separate close rail outside the portrait. */
+#vdcDialog .vdc-head{align-items:start;padding-top:max(10px,env(safe-area-inset-top))}
+#vdcDialog[data-active=contracts] .vdc-head{
+ position:relative;overflow:hidden;--vdc-close-rail:clamp(47px,15%,78px);background:linear-gradient(90deg,#1d152c,#1a1427 82%,#221935)
+}
+#vdcDialog[data-active=contracts] .vdc-head::before{
+ content:"";position:absolute;z-index:-1;inset:0 var(--vdc-close-rail) 0 0;
+ background:linear-gradient(90deg,#130e20e8 1%,#17112593 44%,#100e1b15 82%,#1a1427),
+            linear-gradient(0deg,#0e0c18ad 1%,transparent 59%),
+            var(--archive-art) 88% 47% / cover no-repeat;
+}
+#vdcDialog[data-active=contracts] .vdc-head form{justify-self:end}
+#vdcDialog .vdc-tabs{grid-template-columns:repeat(auto-fit,minmax(0,1fr))}
+
+/* Extend the original art canvas, not its crop. The original 1200px stays registered. */
+#vdcDialog .vdc-hero-art{display:none}
+#vdcDialog[data-active=contracts] .vdc-hero-art{
+ display:block;position:absolute;inset:0;container-type:size;overflow:hidden;z-index:-1;pointer-events:none
+}
+#vdcDialog[data-active=contracts] .vdc-head::before{content:none}
+#vdcDialog[data-active=contracts] .vdc-hero-art img{
+ position:absolute;--vdc-original-box:calc(100cqw - var(--vdc-close-rail));--vdc-original-image:max(var(--vdc-original-box),250cqh);
+ left:calc((var(--vdc-original-box) - var(--vdc-original-image))* .88);
+ top:calc((100cqh - var(--vdc-original-image) * .4)* .47);
+ width:calc(var(--vdc-original-image) * 1.2);height:auto;max-width:none;display:block
+}
+#vdcDialog[data-active=contracts] .vdc-hero-art::after{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(90deg,#130e20e8 1%,#17112593 41%,#100e1b15 76%,#1a14274a),
+ linear-gradient(0deg,#0e0c18ad 1%,transparent 59%)
+}
+
+/* Illustrated district dispatches: copy on the left, a different scene on the right. */
+#vdcDialog[data-active=convoy] .vdc-head{
+ --archive-art:url(assets/district-command/scene-convoy.webp);--archive-pos:76% 51%;
+ background-image:linear-gradient(90deg,#100b1ff5 0%,#201230c9 36%,#1c152533 71%,#17102129),linear-gradient(0deg,#110d1bdd,transparent 57%),var(--archive-art)
+}
+#vdcDialog .vdc-tabs [data-vdc-tab="contracts"]{--vdc-tab-scene:url(assets/district-command/command-outpaint.webp);--vdc-tab-pos:84% 53%}
+#vdcDialog .vdc-tabs [data-vdc-tab="convoy"]{--vdc-tab-scene:url(assets/district-command/scene-convoy.webp);--vdc-tab-pos:81% 55%}
+#vdcDialog .vdc-tabs :is([data-vdc-tab="contracts"],[data-vdc-tab="convoy"]){
+ display:grid;justify-items:start;text-align:left;padding:8px;min-height:60px;isolation:isolate;
+ background:linear-gradient(90deg,#181224f8 3%,#201429c8 43%,#17101e15 92%),var(--vdc-tab-scene) var(--vdc-tab-pos)/cover no-repeat;
+ text-shadow:0 1px 3px #12091b
+}
+#vdcDialog .vdc-tabs :is([data-vdc-tab="contracts"],[data-vdc-tab="convoy"])>img{display:none}
+#vdcDialog .vdc-tabs :is([data-vdc-tab="contracts"],[data-vdc-tab="convoy"])[aria-pressed="true"]{border-color:#e8c890}
+#vdcDialog .vdc-job[data-job-kind="recon"]{--vdc-scene:url(assets/district-command/scene-recon.webp)}
+#vdcDialog .vdc-job[data-job-kind="intercept"]{--vdc-scene:url(assets/district-command/scene-intercept.webp)}
+#vdcDialog .vdc-job[data-job-kind="salvage"]{--vdc-scene:url(assets/district-command/scene-salvage.webp)}
+#vdcDialog .vdc-job[data-job-kind]{
+ grid-template-columns:minmax(0,1fr);min-height:145px;padding:10px;align-content:space-between;
+ background:linear-gradient(90deg,#191121fc 0%,#20192dce 39%,#21172a31 78%,#18101b1b),linear-gradient(0deg,#160f1df5 1%,transparent 63%),var(--vdc-scene) 74% 51% / cover no-repeat,#21172c
+}
+#vdcDialog .vdc-job[data-job-kind] .vdc-job-copy{max-width:min(90%,330px);text-shadow:0 1px 4px #090513}
+#vdcDialog .vdc-job[data-job-kind] .vdc-job-meta{justify-content:flex-start;gap:7px}
+#vdcDialog .vdc-job[data-job-kind] footer{justify-self:start;width:min(100%,290px)}

@@ -1,0 +1,84 @@
+#vchDialog{position:fixed;inset:0;width:min(100%,680px);height:100dvh;max-width:none;max-height:none;margin:0 auto;padding:0;border:0;overflow:hidden;color:#fff0fd;background:#130f20}
+#vchDialog[open]{display:grid;grid-template-rows:auto auto minmax(0,1fr)}
+#vchDialog::backdrop{background:#0c091aef}
+#vchDialog .vch-header{--vch-art:url(assets/district-command/scene-recon.webp);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;min-height:134px;padding:max(10px,env(safe-area-inset-top)) 13px 10px;align-items:start;background:linear-gradient(90deg,#121022eb,#1b142cc0 35%,#150e2630 84%),var(--vch-art) 77% 50%/cover no-repeat;border-bottom:1px solid #846389}
+#vchDialog[data-contract-period=weekly] .vch-header{--vch-art:url(assets/district-command/scene-intercept.webp)}
+#vchDialog[data-contract-period=monthly] .vch-header{--vch-art:url(assets/district-command/scene-salvage.webp)}
+#vchDialog .vch-header small{font:700 .73rem "Chakra Petch",system-ui;letter-spacing:.12em;color:#ffdcab}
+#vchDialog h2{margin:3px 0;font:800 clamp(27px,8vw,43px)/1.02 Cinzel,Georgia,serif;text-shadow:0 2px 6px #0b0713}
+#vchDialog .vch-header p{max-width:27ch;margin:5px 0;font:600 12px/1.33 system-ui;color:#f3e1ef;text-shadow:0 1px 4px #0b0713}
+#vchDialog button{min-height:44px;padding:5px 7px;color:#fae6f4;background:#35263f;border:1px solid #8b698b;border-radius:5px;font:700 12px/1.1 "Chakra Petch",system-ui;min-width:44px}
+#vchDialog button:disabled{opacity:.55}
+#vchDialog button:focus-visible{outline:2px solid #ffdcab;outline-offset:-2px}
+#vchDialog .vch-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:7px 8px;background:#291c36}
+#vchDialog .vch-tabs button{min-width:0;font-size:14px}
+#vchDialog .vch-tabs button[aria-pressed=true]{color:#ffedcf;background:linear-gradient(110deg,#654252,#34283e);border-color:#d3ad80}
+#vchDialog .vch-pip{padding:1px 4px;border-radius:9px;background:#f5d18f;color:#27172a}
+#vchDialog .vch-body{min-width:0;min-height:0;overflow:auto;padding:8px 9px max(10px,env(safe-area-inset-bottom))}
+#vchDialog .vch-reset,.vch-task{display:grid;gap:4px;padding:8px;margin-bottom:6px;min-width:0;border:1px solid #5d4665;border-radius:7px;background:linear-gradient(110deg,#2b2137,#21182c);font:600 12px/1.25 system-ui}
+#vchDialog .vch-reset{grid-template-columns:1fr auto}
+#vchDialog .vch-reset small{grid-column:1/-1;color:#eed0aa}
+#vchDialog .vch-reset span,#vchDialog .vch-task small{color:#d7bed9}
+#vchDialog .vch-task{grid-template-columns:minmax(0,1fr) auto;align-items:center}
+#vchDialog .vch-task h3{font:750 14px/1.2 system-ui;margin:0 0 4px;color:#fff2fb}
+#vchDialog .vch-task button{grid-column:2;grid-row:1/3;min-width:68px}
+#vchDialog .vch-task progress{width:100%;height:6px;accent-color:#d6b0e3}
+#vchDialog .vch-track{margin-bottom:8px;padding:8px;background:#21172f;border:1px solid #795b80;border-radius:7px}
+#vchDialog .vch-track-title{display:flex;align-items:center;justify-content:space-between;gap:6px;color:#ffe6c0;font:800 13px "Chakra Petch",system-ui}
+#vchDialog .vch-caches{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;margin-top:4px}
+#vchDialog .vch-caches button{display:grid;justify-items:center;gap:1px;min-width:0;min-height:44px;padding:3px 0;font:700 11px "Chakra Petch",system-ui}
+#vchDialog .vch-caches button img{width:30px;height:24px;object-fit:contain;pointer-events:none}
+#vchDialog .vch-caches button[data-cache-state=ready]{color:#ffedbb;border-color:#e5ba76;background:#4a3243}
+/* Keep the dialog's own period tabs out of the map's fixed navigation rail. */
+#vchDialog .vch-tabs{position:static;inset:auto;width:auto;min-width:0;height:auto;margin:0;transform:none;z-index:auto;overflow:visible}
+
+/* No frames or printed thresholds under the chest art. Each chest previews its contents. */
+#vchDialog .vch-caches button[data-vch-cache]{
+ width:100%;min-width:0;min-height:56px;padding:0;place-items:center;background:none;
+ border:0;border-radius:5px;box-shadow:none;clip-path:none
+}
+#vchDialog .vch-caches button[data-vch-cache] .vch-chest-art{
+ width:min(100%,67px);height:auto;max-height:65px;aspect-ratio:1;object-fit:contain;
+ filter:saturate(1.34) brightness(1.1) drop-shadow(0 3px 2px #090612a6);transition:transform .18s ease,filter .18s ease
+}
+#vchDialog .vch-caches button[data-cache-state="locked"] img{filter:saturate(1.25) brightness(1.08) drop-shadow(0 3px 2px #090612a6)}
+#vchDialog .vch-caches button[data-cache-state="ready"] img{filter:saturate(1.42) brightness(1.2) drop-shadow(0 0 5px #ffc279bf)}
+#vchDialog .vch-caches button[data-cache-state="opened"] img{filter:saturate(.92) brightness(.91) drop-shadow(0 3px 2px #090612a6)}
+#vchDialog .vch-caches button[data-vch-cache]:active img{transform:translateY(2px) scale(.95)}
+#vchCacheDialog{width:min(calc(100% - 28px),372px);max-height:calc(100dvh - 28px);margin:auto;padding:12px;border:1px solid #ac879f;border-radius:12px;overflow:auto;background:linear-gradient(155deg,#382746,#1a1425 70%);color:#fff2fc;box-shadow:0 18px 50px #0a0611c4}
+#vchCacheDialog::backdrop{background:#080612b2}
+#vchCacheDialog header{display:flex;align-items:flex-start;justify-content:space-between;gap:6px;background:none;position:static;margin:0;padding:0}
+#vchCacheDialog h2{font:800 clamp(17px,5.7vw,24px)/1.12 Cinzel,Georgia,serif;margin:3px 0;color:#fff0d6}
+#vchCacheDialog header small{font:700 12px/1.15 "Chakra Petch",system-ui;letter-spacing:.1em;color:#e8c4a2}
+#vchCacheDialog header form,#vchCacheDialog>form{margin:0}
+#vchCacheDialog button{min-height:44px;min-width:44px;background:#3d2a46;color:#ffebd3;border:1px solid #a7809f;border-radius:6px;font:750 13px/1.15 "Chakra Petch",system-ui}
+#vchCacheDialog .vch-popup-art{display:grid;place-items:center;min-height:104px;background:radial-gradient(ellipse at 50% 64%,#c1787155,transparent 65%);margin:3px 0}
+#vchCacheDialog .vch-popup-art img{width:105px;height:105px;aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 4px 5px #140719);display:block}
+#vchCacheDialog .vch-cache-meta{font:650 13px/1.3 system-ui;color:#e8cfe4;margin:0 0 8px}
+#vchCacheDialog .vch-popup-rewards{margin:0 0 9px;display:grid;gap:4px}
+#vchCacheDialog .vch-popup-rewards>div{display:flex;justify-content:space-between;padding:5px 8px;background:#291d37;border-radius:4px;color:#ffe6ce;font:700 13px/1.2 system-ui}
+#vchCacheDialog .vch-popup-rewards dd{margin:0;font-variant-numeric:tabular-nums}
+#vchCacheDialog .vch-cache-confirm{width:100%;background:linear-gradient(105deg,#714f4b,#453350)}
+@media(prefers-reduced-motion:reduce){#vchDialog .vch-chest-art{transition:none}}
+
+/* The active period carries one palette through its tab, task cards and receipt. */
+:is(#vchDialog,#vchCacheDialog)[data-contract-period="daily"]{--contract-ink:#c4ffed;--contract-edge:#6ac7af;--contract-panel:#25423f;--contract-deep:#122725;--contract-gem:#55d3af;--contract-glow:#57d2a779}
+:is(#vchDialog,#vchCacheDialog)[data-contract-period="weekly"]{--contract-ink:#ffdae8;--contract-edge:#d27fa7;--contract-panel:#54304c;--contract-deep:#271729;--contract-gem:#eb79af;--contract-glow:#ea72b57a}
+:is(#vchDialog,#vchCacheDialog)[data-contract-period="monthly"]{--contract-ink:#ffe8ad;--contract-edge:#cca775;--contract-panel:#52402a;--contract-deep:#2c2219;--contract-gem:#ffc36b;--contract-glow:#ffbe6484}
+#vchDialog .vch-tabs [data-vch-tab="daily"]{--tab-ink:#c4ffed;--tab-panel:#294a43;--tab-edge:#679387}
+#vchDialog .vch-tabs [data-vch-tab="weekly"]{--tab-ink:#ffdae8;--tab-panel:#56334f;--tab-edge:#a676a1}
+#vchDialog .vch-tabs [data-vch-tab="monthly"]{--tab-ink:#ffe8ad;--tab-panel:#55412c;--tab-edge:#a78759}
+#vchDialog .vch-tabs button{color:var(--tab-ink);background:var(--tab-panel);border-color:var(--tab-edge)}
+#vchDialog .vch-tabs button[aria-pressed="true"]{color:var(--contract-ink);background:linear-gradient(115deg,var(--contract-panel),var(--contract-deep));border-color:var(--contract-edge);box-shadow:inset 0 -2px var(--contract-gem)}
+#vchDialog[data-contract-period]{background:var(--contract-deep)}
+#vchDialog .vch-header small,#vchDialog .vch-track-title{color:var(--contract-ink)}
+#vchDialog .vch-track,#vchDialog .vch-reset,#vchDialog .vch-task{border-color:color-mix(in srgb,var(--contract-edge) 59%,var(--contract-deep));background:linear-gradient(120deg,var(--contract-panel),var(--contract-deep))}
+#vchDialog progress{accent-color:var(--contract-gem)}
+#vchDialog progress::-webkit-progress-value{background:linear-gradient(90deg,var(--contract-edge),var(--contract-gem))}
+#vchDialog progress::-moz-progress-bar{background:linear-gradient(90deg,var(--contract-edge),var(--contract-gem))}
+#vchDialog .vch-caches button[data-cache-state="ready"] img{filter:saturate(1.42) brightness(1.2) drop-shadow(0 0 5px var(--contract-glow))}
+#vchCacheDialog[data-contract-period]{border-color:var(--contract-edge);background:linear-gradient(150deg,var(--contract-panel),var(--contract-deep) 73%)}
+#vchCacheDialog[data-contract-period] :is(h2,header small,.vch-popup-rewards>div){color:var(--contract-ink)}
+#vchCacheDialog[data-contract-period] .vch-popup-rewards>div{background:var(--contract-panel)}
+#vchCacheDialog[data-contract-period] .vch-popup-art{background:radial-gradient(ellipse at 50% 64%,var(--contract-glow),transparent 65%)}
+#vchCacheDialog[data-contract-period] .vch-cache-confirm{border-color:var(--contract-edge);background:var(--contract-panel);color:var(--contract-ink)}

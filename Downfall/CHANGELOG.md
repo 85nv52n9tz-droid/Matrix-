@@ -1,3 +1,11 @@
+## 2026-12-16: Breakwater, Obsidian and the Weekly Circuit
+
+- New tappable HQ campuses, full-screen terrain and building artwork.
+- Chapter continuity at HQ 11 and 21, with the optional Null Stage after HQ 30.
+- Daily, weekly and monthly Contracts, themed Vault rewards, Blackglass Eclipse and the Weekly Circuit.
+- Updated research, profiles, rankings, gear, controls and map presentation.
+- Existing game and Vault saves are retained. Rollback checkpoint: c3da324.
+
 # VICE changelog
 
 ## Loading performance

@@ -32,3 +32,5 @@
 #deck #content .vice-formation-save-dock{position:sticky;bottom:0;z-index:4;display:grid;grid-template-columns:minmax(61px,.45fr) minmax(0,1fr);align-items:center;gap:6px;padding:4px 5px;background:#121a30f8;border:1px solid #675689;border-radius:8px 2px 8px 2px;box-shadow:0 -3px 10px #080b1e59}
 #deck #content .vice-formation-save-dock .actions{display:flex;flex-wrap:nowrap;gap:4px;margin:0;min-width:0}
 #deck #content .vice-formation-save-dock .actions button{flex:1 1 90px;min-width:0;padding-inline:4px;font-size:11px;line-height:1.1}
+
+#deck #content .vice-formation .formation-back{min-height:32px;padding:4px 10px;border:1px solid #9b81cf;border-radius:6px;background:#272044;color:#f2e8ff;line-height:1.1;font-size:12px}

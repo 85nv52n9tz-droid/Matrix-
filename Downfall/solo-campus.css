@@ -10,9 +10,6 @@
 .solo-campus-signal i {position:absolute;left:var(--window-x);top:var(--window-y);width:9%;height:4%;background:var(--ink);border-radius:2px;box-shadow:0 0 5px var(--ink);transform:rotate(-15deg);animation:solo-window 3s var(--window-delay) ease-in-out infinite alternate}
 @keyframes solo-window {from{opacity:.48}to{opacity:.98}}
 @media(prefers-reduced-motion:reduce){.solo-campus-signal i{animation:none}}
-.solo-campus-prestige summary {font-size:11px;padding:5px 8px;background:#0e1e35ec;border:1px solid #5da8c6;color:#e7f9ff;border-radius:6px}
-.solo-campus-prestige {position:absolute;bottom:52px;right:12px;left:12px;max-height:55%;overflow:auto;color:#eef9ff}
-.solo-campus-prestige summary {width:max-content;margin-left:auto;cursor:pointer}
 .solo-room {width:min(100%,620px);margin:auto;display:grid;gap:7px;color:#eef8ff}
 .solo-room-timer {position:absolute;right:8px;bottom:8px;padding:4px 7px;background:#09192dee;border-radius:5px;color:#ffdf9c;font-size:11px}
 .solo-room-controls,.solo-room-requirements {padding:8px;border:1px solid #50708b88;border-radius:8px;background:#0b192ce8}
@@ -68,3 +65,8 @@
  opacity:1;background:linear-gradient(114deg,color-mix(in srgb,var(--room-ink) 12%,#101921),#101825 80%);
  color:#c0cddd;box-shadow:none;border-left-color:color-mix(in srgb,var(--room-ink) 45%,#3b4657)
 }
+
+/* Active permits are a short status strip, not a column beside the building. */
+#deck #content:has(.solo-room){flex-direction:column;align-items:stretch}
+#deck #content:has(.solo-room) > .boost-status{flex:none;display:flex;flex-wrap:wrap;gap:4px;width:min(100%,620px);min-width:0;margin:0 auto 6px}
+#deck #content:has(.solo-room) > .solo-room{flex:1 0 auto}

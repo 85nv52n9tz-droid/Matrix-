@@ -22,7 +22,7 @@ body #topHud :is(#hudAvatar,#hudFormations,#hudSettings):focus-visible{outline:2
 #viceAvatarDialog .va-avatar-head small{color:#d3abff;font-size:.65rem;font-weight:800;letter-spacing:.14em}
 #viceAvatarDialog .va-avatar-head h2{margin:0;font-size:1.25rem}
 #viceAvatarDialog .va-avatar-head button{min-height:44px;min-width:44px;font-size:1.2rem}
-#viceAvatarDialog .va-avatar-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-content:start;gap:5px;padding:.65rem;overflow:auto}
+#viceAvatarDialog .va-avatar-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-content:start;gap:5px;}
 #viceAvatarDialog .va-avatar-choice{display:grid;place-items:center;gap:3px;min-width:0;min-height:54px;height:auto;padding:2px 1px;color:#e4dfff;background:#1b2240;border:1px solid #665685;border-radius:5px;font-size:clamp(8px,2.35vw,11px);line-height:1.1}
 #viceAvatarDialog .va-avatar-choice[aria-pressed=true]{border-color:#6ef0ff;box-shadow:inset 0 0 0 1px #6ef0ff;background:#18465b}
 #viceAvatarDialog .va-avatar-thumb{display:block;width:clamp(38px,10.8vw,46px);height:auto;aspect-ratio:1;object-fit:cover;border:1px solid #a998d88c;border-radius:4px;pointer-events:none}
@@ -33,3 +33,21 @@ body #topHud :is(#hudAvatar,#hudFormations,#hudSettings):focus-visible{outline:2
 #deck #content .vice-formation-back{min-height:44px;padding:4px 9px;border:1px solid #9a7ad0;border-radius:8px 2px 8px 2px;background:linear-gradient(120deg,#352451,#171d37);color:#f0e7ff}
 
 @media(max-width:360px){body #topHud[data-section=operator] .area-title{font-size:10px}}
+
+#viceAvatarDialog .va-avatar-body{min-height:0;overflow:auto;padding:.55rem .65rem;display:grid;align-content:start;gap:.6rem}
+#viceAvatarDialog .va-avatar-body h3{margin:0 0 .3rem;font:750 11px/1.2 system-ui;letter-spacing:.055em;color:#d8cbea}
+#viceAvatarDialog .va-avatar-event{border-top:1px solid #846745;padding-top:.55rem}
+#viceAvatarDialog .va-avatar-event h3{color:#ffe3a8}
+#viceAvatarDialog .va-avatar-event p{margin:0;color:#c7bad3;font-size:11px}
+
+/* Native frame animation is shared by the HUD and picker; HUD refreshes do not restart it. */
+.va-harbinger-frame{display:block;position:relative;isolation:isolate;overflow:hidden;aspect-ratio:1;box-sizing:border-box;background:#1a1325;border:1px solid #bd9df6;box-shadow:inset 0 0 4px #8952f0;border-radius:4px;pointer-events:none}
+#viceAvatarDialog .va-harbinger-frame{width:clamp(38px,10.8vw,46px)}
+#viceAvatarDialog .va-harbinger-frame .va-avatar-thumb{width:100%;height:100%;border:0;border-radius:0;object-fit:cover}
+body #topHud .area-identity #hudProfile[data-vice-avatar="22"]::before,body #topHud .area-identity #hudProfile[data-vice-avatar="22"]::after{display:none}
+body #topHud .area-identity #hudProfile[data-vice-avatar="22"] .va-harbinger-frame{display:block;position:absolute;left:50%;top:50%;width:var(--vice-profile-art,38px);height:var(--vice-profile-art,38px);transform:translate(-50%,-50%);z-index:1}
+body #topHud .area-identity #hudProfile[data-vice-avatar="22"] .va-harbinger-portrait{display:block;position:absolute;inset:0;width:100%;height:100%;max-width:none;opacity:1;clip-path:none;object-fit:cover}
+@media(prefers-reduced-motion:no-preference){
+ #content .eclipse-showcase img[src$="/harbinger.webp"]{transform-origin:50% 60%;animation:viceHarbingerShift 2.25s ease-in-out infinite}
+}
+@keyframes viceHarbingerShift{0%,100%{transform:scale(1.04) translate3d(-3%,1%,0)}52%{transform:scale(1.22) translate3d(4%,-3%,0)}}

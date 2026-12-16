@@ -1,13 +1,13 @@
 /* Profile-only tab deck: preserve the original buttons and save handlers. */
 #deck.operator-deck #content:has(.va-profile){--op-cut:10px;--op-angle:polygon(var(--op-cut) 0,100% 0,100% calc(100% - var(--op-cut)),calc(100% - var(--op-cut)) 100%,0 100%,0 var(--op-cut));--op-line:#665589}
-#deck.operator-deck #content > .va-profile + .segmented,
+#deck.operator-deck #content > .va-profile + .segmented:not(.op-menu-tabs),
 #deck.operator-deck #content .segmented:has([data-module-index]){
  display:grid;grid-template-columns:repeat(auto-fit,minmax(64px,1fr));gap:4px;padding:4px;margin:4px 0 7px;background:#10162b;border:1px solid #4e426c;clip-path:var(--op-angle)
 }
-#deck.operator-deck #content .segmented :is([data-profile-page],[data-module-index]){
+#deck.operator-deck #content .segmented:not(.op-menu-tabs) :is([data-profile-page],[data-module-index]){
  min-width:0;min-height:43px;white-space:normal;line-height:1.1;padding:3px;color:#e1d9ee;background:#1b223c;border-color:#57517d;border-radius:0;font-size:.72rem;font-weight:750
 }
-#deck.operator-deck #content .segmented :is([data-profile-page],[data-module-index]):is([aria-pressed=true],.active){color:#071523;background:#4de2f3;border-color:#7ff0fa}
+#deck.operator-deck #content .segmented:not(.op-menu-tabs) :is([data-profile-page],[data-module-index]):is([aria-pressed=true],.active){color:#071523;background:#4de2f3;border-color:#7ff0fa}
 #deck.operator-deck #content :is(.gear-find,.profile-stats .stat-cell,.gear-focus,.operator-console .operator-banner,.card:has([data-mod],[data-unmount],[data-mod-up])){
  border:1px solid var(--op-line);border-radius:0;clip-path:var(--op-angle);background:linear-gradient(128deg,#2a2047,#151d35 58%,#11182c);box-shadow:none
 }

@@ -1,0 +1,98 @@
+/* Scoped to the in-game Credits and Prism shops. Economy and action hooks are unchanged. */
+#deck #content .vice-shop{--shop-ink:#8df2d4;--shop-line:#69d9ba;--shop-panel:#132c32;--shop-wash:#19483f;display:grid;min-width:0;gap:9px}
+#deck #content .vice-prism-shop{--shop-ink:#e3b5ff;--shop-line:#a076ca;--shop-panel:#26263e;--shop-wash:#473160}
+#deck #content .vice-shop-hero{position:relative;isolation:isolate;overflow:hidden;display:grid;align-content:space-between;min-height:122px;padding:11px;gap:7px;border:1px solid var(--shop-line);border-radius:6px 16px 6px 6px;background:linear-gradient(104deg,#111d2b 15%,var(--shop-panel) 50%,transparent),radial-gradient(ellipse at 85% 62%,var(--shop-wash),#151b29 72%);box-shadow:inset 0 1px 0 #fff2}
+#deck #content .vice-shop-hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:repeating-linear-gradient(125deg,transparent 0 17px,#e5fff90d 17px 18px,transparent 18px 35px);mask-image:linear-gradient(90deg,transparent 15%,black)}
+#deck #content .vice-shop-identity{display:grid;gap:3px;align-content:start;max-width:67%;min-width:0}
+#deck #content .vice-shop-identity small{color:var(--shop-ink);font:700 9px/1.25 ViceEventMeta,monospace;letter-spacing:.075em}
+#deck #content .vice-shop-identity h2{margin:0;color:#f4fcff;font:800 clamp(21px,5.5vw,31px)/1.05 ViceEventDisplay,system-ui;overflow-wrap:anywhere}
+#deck #content .vice-shop-identity p{margin:0;color:#c6d4e4;font:500 12px/1.25 Barlow,system-ui}
+#deck #content .vice-shop-illustration{position:absolute;z-index:-1;right:1px;bottom:4px;width:clamp(105px,37%,166px);height:auto;color:var(--shop-ink);filter:drop-shadow(0 0 8px color-mix(in srgb,var(--shop-line),transparent 60%))}
+#deck #content .vice-shop-wallet{display:flex;align-items:center;gap:6px;max-width:100%;justify-self:start;flex-wrap:wrap;border:1px solid color-mix(in srgb,var(--shop-line),transparent 52%);border-radius:4px 7px 4px 4px;padding:4px 7px;background:#0c1524;color:#c6d4e4;font:700 10px/1.2 Barlow,system-ui}
+#deck #content .vice-shop-wallet strong{color:var(--shop-ink);font:700 12px/1.2 ViceEventMeta,monospace}
+#deck #content .vice-shop-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;min-width:0}
+#deck #content .vice-shop-tabs button{display:flex;align-items:center;justify-content:center;gap:4px;min-height:44px;min-width:0;padding:4px 2px;background:#151e2d;border:1px solid #425767;border-radius:5px;font:700 12px/1.15 Barlow,system-ui;color:#d3e6f1;overflow-wrap:anywhere;box-shadow:inset 0 1px 0 #fff1}
+#deck #content .vice-shop-tabs button[aria-pressed=true]{border-color:var(--shop-line);background:linear-gradient(135deg,var(--shop-wash),var(--shop-panel));color:var(--shop-ink)}
+#deck #content .vice-shop-tabs button :is(.art,.premium-art){flex:0 0 23px;min-width:23px;width:23px;height:23px}
+#deck #content .vice-shop-list-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px}
+#deck #content .vice-shop-list-heading h3{margin:0;font:700 15px/1.15 ViceEventDisplay,system-ui;color:#f3fbff}
+#deck #content .vice-shop-list-heading span{font:700 10px/1 ViceEventMeta,monospace;color:var(--shop-ink)}
+#deck #content .vice-shop-catalog{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
+#deck #content .vice-shop-item{display:grid;grid-template-columns:44px minmax(0,1fr) minmax(56px,auto);gap:7px;align-items:center;min-width:0;padding:7px;border:1px solid #496071;border-left:2px solid var(--shop-line);border-radius:5px 10px 5px 5px;background:linear-gradient(130deg,var(--shop-panel),#141c2b);box-shadow:inset 0 1px 0 #fff1}
+#deck #content .vice-shop-art{display:grid;place-items:center;min-width:0;width:44px;aspect-ratio:1;border:1px solid #627b895c;border-radius:4px 8px 4px 4px;background:radial-gradient(ellipse at 42% 42%,var(--shop-wash),#111c28)}
+#deck #content .vice-shop-art :is(.art,.premium-art){display:block;min-width:0;width:36px;height:36px;max-width:100%;margin:0;filter:drop-shadow(0 1px 4px #0007)}
+#deck #content .vice-shop-copy{display:grid;gap:3px;min-width:0;overflow-wrap:anywhere}
+#deck #content .vice-shop-copy h3{margin:0;font:750 14px/1.12 Barlow,system-ui;color:#f0faff}
+#deck #content .vice-shop-copy p{margin:0;font:500 12px/1.22 Barlow,system-ui;color:#c6d5e5}
+#deck #content .vice-shop-stock{color:var(--shop-ink);font:700 10px/1.15 Barlow,system-ui}
+#deck #content .vice-shop-actions{display:grid;justify-items:stretch;text-align:center;gap:3px;max-width:99px;min-width:0;overflow-wrap:anywhere}
+#deck #content .vice-shop-price{align-self:center;color:var(--shop-ink);font:700 13px/1.05 ViceEventMeta,monospace}
+#deck #content .vice-shop-price small{display:inline;margin:0;font-size:10px;color:inherit}
+#deck #content .vice-shop-actions button{min-width:0;max-width:100%;min-height:36px;padding:4px;font:700 11px/1.1 Barlow,system-ui;--action-ink:#f5faff;--action-line:var(--shop-line);--action-bg:var(--shop-wash);border-radius:4px 8px 4px 4px}
+#deck #content .vice-shop-actions .vice-shop-status{margin:0;color:#d5ccba;font:650 9px/1.15 Barlow,system-ui}
+#deck #content .vice-shop-empty{padding:11px;margin:0;border:1px solid #495665;border-radius:6px;background:#182332;color:#cfdfef}
+@media(max-width:350px){#deck #content .vice-shop-item{grid-template-columns:37px minmax(0,1fr) minmax(54px,auto);gap:5px;padding:6px}#deck #content .vice-shop-art{width:37px}#deck #content .vice-shop-art :is(.art,.premium-art){width:30px;height:30px}#deck #content .vice-shop-tabs button{font-size:11px}}
+@media(min-width:700px){#deck #content .vice-shop-catalog{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* The old fixed mid-screen Back rail reserved 44px only on the left.
+   Use the same bottom Back affordance as HQ and center the full catalog. */
+body:has(#deck[data-section=shop],#deck[data-section=premium]) #gameNavigation{
+ left:max(8px,env(safe-area-inset-left));top:auto;bottom:max(8px,env(safe-area-inset-bottom));transform:none
+}
+body:has(#deck[data-section=shop],#deck[data-section=premium]) #gameNavigation button{
+ width:auto;min-width:63px;min-height:44px;padding:4px 10px;border-radius:8px;animation:none
+}
+body:has(#deck[data-section=shop],#deck[data-section=premium]) #gameNavigation button::before{
+ display:inline;font-size:18px;margin-right:4px;vertical-align:-1px
+}
+#deck:is([data-section=shop],[data-section=premium]) #content{
+ padding-inline:max(9px,env(safe-area-inset-left)) max(9px,env(safe-area-inset-right));
+ padding-bottom:calc(65px + env(safe-area-inset-bottom))
+}
+#deck #content .vice-shop-actions button{min-height:44px}
+#deck #content .vice-shop .premium-quest{
+ display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:6px
+}
+#deck #content .vice-shop .premium-quest .art-heading{min-width:0;gap:6px}
+#deck #content .vice-shop .premium-quest .art-heading>div{flex:1;min-width:0;overflow-wrap:anywhere}
+#deck #content .vice-shop .premium-goals li{
+ display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:5px;row-gap:2px
+}
+#deck #content .vice-shop .premium-goals li progress{
+ grid-column:1/-1;min-width:0;width:100%;max-width:100%
+}
+#deck #content .vice-shop .premium-quest button{min-height:44px}
+
+/* Keep all six Prism categories visible and usable above the scrollable stock. */
+#deck #content .vice-prism-shop .vice-shop-hero{min-height:104px;background:linear-gradient(104deg,#15152d 22%,#242040 60%,transparent),radial-gradient(ellipse at 77% 60%,#643a95,#191b34 74%)}
+#deck #content .vice-prism-shop .vice-shop-illustration{z-index:0;right:4px;bottom:1px;width:clamp(112px,34%,151px);pointer-events:none}
+#deck #content .vice-prism-shop :is(.vice-shop-identity,.vice-shop-wallet){position:relative;z-index:1}
+#deck #content .vice-prism-shop .vice-shop-tabs{position:sticky;inset:0 auto auto;height:auto;grid-auto-rows:auto;justify-content:stretch;z-index:3;padding:5px;gap:5px;background:#141326;border:1px solid #716294;border-radius:10px}
+#deck #content .vice-prism-shop .vice-shop-tabs button{min-height:44px;padding:5px 3px;border-color:#796b9a;border-radius:7px;background:#23203b;color:#f6edff;font-size:clamp(12px,3.5vw,14px);letter-spacing:0;white-space:normal}
+#deck #content .vice-prism-shop .vice-shop-tabs button[aria-pressed=true]{border-color:#e4baff;background:linear-gradient(145deg,#694293,#423168);color:#fff;box-shadow:inset 0 -2px #e4baff}
+#deck #content .vice-prism-shop .vice-shop-tabs button:focus-visible{outline:2px solid #baf2ff;outline-offset:-3px}
+
+/* Compact controls with distinct instrument glyphs and solid item colour plates. */
+#deck #content .vice-prism-shop .vice-shop-illustration{width:clamp(122px,42%,171px);right:1px;bottom:0}
+#deck #content .vice-prism-shop .vice-shop-tabs{padding:3px;gap:4px}
+#deck #content .vice-prism-shop .vice-shop-tabs button{min-height:38px;padding:3px 4px;gap:4px;font-size:clamp(11px,3.25vw,13px);border-radius:6px}
+#deck #content .vice-prism-shop .vice-shop-tabs svg{flex:0 0 15px;width:15px;height:15px;fill:none;stroke:#b3eeff;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+#deck #content .vice-prism-shop .vice-shop-tabs button[aria-pressed=true] svg{stroke:#fff3ff}
+#deck #content .vice-prism-shop .vice-shop-art{background:radial-gradient(circle at 43% 36%,#766293,#38345e 58%,#201e3c);border:1px solid #998fc4;box-shadow:inset 0 1px #d3c9ff72}
+#deck #content .vice-prism-shop .vice-shop-art .premium-art{width:100%;height:100%;padding:2px;object-fit:contain;opacity:1;mix-blend-mode:normal;filter:saturate(1.36) contrast(1.07) brightness(1.2) drop-shadow(0 2px 2px #12112a)}
+
+/* Illustrated Prism identity: the exact HUD renders, with a VICE city backdrop. */
+#deck #content .vice-prism-shop .vice-shop-hero{min-height:118px;background:linear-gradient(90deg,#101526 4%,#16152ee8 38%,#201b4650 76%,#14162f24),url("assets/vice-redesign/signal.webp") right 51%/cover no-repeat;border-color:#a182d0}
+#deck #content .vice-prism-shop .vice-shop-hero::before{display:none}
+#deck #content .vice-prism-shop .vice-shop-identity{max-width:64%}
+#deck #content .vice-prism-shop .prism-hud-art{display:block;aspect-ratio:1;background:url("assets/vice-hud/actions.webp") var(--prism-art-x,0%) center / 300% 100% no-repeat}
+#deck #content .vice-prism-shop .prism-banner-art{position:absolute;right:0;top:50%;width:clamp(112px,38%,138px);transform:translateY(-50%);pointer-events:none;filter:drop-shadow(0 0 12px #ca48fa8a)}
+#deck #content .vice-prism-shop [data-prism-art=chest]{--prism-art-x:50%}
+#deck #content .vice-prism-shop [data-prism-art=vip]{--prism-art-x:100%}
+#deck #content .vice-prism-shop .vice-shop-tabs button{gap:4px;justify-content:flex-start;padding-inline:5px;min-height:39px;background:linear-gradient(125deg,#29203e,#1a1930);text-align:left}
+#deck #content .vice-prism-shop .vice-shop-tabs button[aria-pressed=true]{background:linear-gradient(125deg,#563872,#34234f)}
+#deck #content .vice-prism-shop .vice-shop-tabs .prism-tab-art{display:block;width:23px;height:23px;min-width:23px;flex:0 0 23px;object-fit:contain;margin:0;opacity:1;filter:drop-shadow(0 1px 3px #080717)}
+
+#deck #content .vice-prism-shop .prism-reward-art{width:42px;min-width:42px;flex:0 0 42px;filter:saturate(1.22) brightness(1.17) drop-shadow(0 0 5px #c559f992)}
+#deck #content .vice-prism-shop .prism-tier-gem{width:18px;flex:0 0 18px;filter:saturate(1.15) brightness(1.18) drop-shadow(0 0 3px #d861ff85)}
+#deck #content .vice-prism-shop .core-tiers button{display:flex;align-items:center;justify-content:center;gap:2px;min-height:34px;white-space:nowrap;padding-inline:2px}

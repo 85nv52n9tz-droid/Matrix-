@@ -1,0 +1,72 @@
+/* VICE: profile-grade visual hierarchy for objectives and Breakwater Dispatch. */
+#deck #content .vr-objectives{--vr-ink:#af8cf5;--vr-panel:#201735;--vr-edge:#7760ac;--vr-cut:polygon(11px 0,100% 0,100% calc(100% - 11px),calc(100% - 11px) 100%,0 100%,0 11px);display:grid;gap:7px;min-width:0}
+#deck #content .vr-objectives[data-vr-page=daily]{--vr-ink:#6df2e6;--vr-panel:#102c37;--vr-edge:#4e9f9b}
+#deck #content .vr-objectives[data-vr-page=hq]{--vr-ink:#c1a2ff;--vr-panel:#281d4b;--vr-edge:#8465b7}
+#deck #content .vr-objectives[data-vr-page=contracts]{--vr-ink:#ffc887;--vr-panel:#382234;--vr-edge:#a67565}
+#deck #content .vr-objectives[data-vr-page=milestones]{--vr-ink:#f2caff;--vr-panel:#3a1d43;--vr-edge:#a56bb0}
+#deck #content .vr-objectives:is([data-vr-page=inbox],[data-vr-page=message]){--vr-ink:#96d1ff;--vr-panel:#1c2849;--vr-edge:#6480ae}
+#deck #content .vr-objective-hero{display:block;position:relative;isolation:isolate;height:auto;min-height:clamp(128px,39vw,175px);min-width:0;padding:12px 13px;border:1px solid var(--vr-edge);clip-path:var(--vr-cut);background:linear-gradient(96deg,#0a1021 1%,var(--vr-panel) 33%,#1316279e 53%,transparent 93%),var(--vr-art) right center / cover no-repeat,#0c1328}
+#deck #content .vr-objective-hero>div{max-width:78%;min-width:0}
+#deck #content .vr-objective-hero::before{content:"";display:block;position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(115deg,transparent 0 50px,#c2b2fa12 51px 52px,transparent 53px 85px);pointer-events:none}
+#deck #content .vr-eyebrow{display:block;margin:0 0 3px;color:var(--vr-ink);font:700 .67rem ViceEventMeta,monospace;letter-spacing:.06em;text-transform:uppercase}
+#deck #content .vr-objective-hero h2{margin:0;color:#f4f7ff;font:400 clamp(1.2rem,5.5vw,1.85rem)/1.06 ViceEventDisplay,'Russo One',system-ui;overflow-wrap:anywhere}
+#deck #content .vr-objective-hero p{margin:4px 0 6px;font-size:clamp(.74rem,3vw,.89rem);line-height:1.26;color:#e2e7fa;text-wrap:pretty}
+#deck #content .vr-objective-state{display:inline-block;max-width:100%;padding:3px 6px;border-left:2px solid var(--vr-ink);background:#0a152b;color:var(--vr-ink);font-weight:750;font-size:.73rem}
+#deck #content .vr-objectives .compact-row,#deck #content .vr-objectives :is(.contract-card,.contract-group,.contract-vaults,.daily-status,.mail-message,.mail-attachment){border:1px solid var(--vr-edge);border-radius:0;background:linear-gradient(115deg,var(--vr-panel),#131b30 72%);box-shadow:none}
+#deck #content .vr-objectives .compact-row{padding:7px;gap:7px;min-height:49px;clip-path:var(--vr-cut)}
+#deck #content .vr-objectives :is(.art-heading,.contract-copy){min-width:0;overflow-wrap:anywhere}
+#deck #content .vr-objectives :is(.compact-row b,.contract-copy b){color:#f0edff;font-size:.86rem}
+#deck #content .vr-objectives :is(.compact-row small,.contract-copy small){color:#ced0e7;line-height:1.22}
+#deck #content .vr-objectives button:not(.chest),#deck #content .segmented:has([data-mission-view]) button{min-height:42px;border-radius:0;white-space:normal}
+#deck #content .vr-objectives button:focus-visible,#deck #content [data-mission-view]:focus-visible{outline:2px solid #9cf4ff;outline-offset:-2px}
+#deck #content .segmented:has([data-mission-view]){display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:0 0 6px;padding:4px;border:1px solid #6c548c;background:#15182e;clip-path:polygon(9px 0,100% 0,100% 100%,0 100%,0 9px)}
+#deck #content [data-mission-view]{min-width:0;padding:4px 2px;font-size:clamp(9px,2.6vw,12px);line-height:1.05;color:#ebe5ff}
+#deck #content [data-mission-view][aria-pressed=true],#deck #content .vr-objectives button[aria-pressed=true]{background:#75e3f4;color:#0a1521;border-color:#95f2ff}
+#deck #content .vr-objectives :is(.daily-status,.contract-card,.contract-group,.contract-vaults,.mail-message){padding:8px}
+#deck #content .vr-objectives progress{max-width:100%;accent-color:var(--vr-ink)}
+#deck #content .vr-objectives :is(.contract-group,.contract-vaults) summary{color:var(--vr-ink);padding:5px 2px}
+#deck #content .vr-objectives .contract-filter select{min-height:40px;max-width:100%}
+#deck #content .vr-objectives .mail-folders{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;min-width:0}
+#deck #content .vr-objectives .mail-folders button{min-width:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:3px;padding:3px 2px;font-size:clamp(8px,2.35vw,10px);line-height:1.08}
+#deck #content .vr-objectives .mail-folders button>span:not(.art){overflow-wrap:anywhere}
+#deck #content .vr-objectives .mail-tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}
+#deck #content .vr-objectives :is(.mail-controls,.mail-attachment){display:flex;align-items:center;flex-wrap:wrap;gap:6px;min-width:0}
+#deck #content .vr-objectives .mail-message{font-size:.91rem;line-height:1.42;overflow-wrap:anywhere}
+#deck #content .vr-objectives .mail-message>.art-heading{display:inline-flex;margin-right:7px}
+#deck #content .vr-objectives .mail-message>p{margin:.5rem 0 .7rem}
+#deck #content .vr-objectives .mail-unread{border-left:2px solid #7deaff}
+#deck #content .vr-objectives .mail-reward{border-right:2px solid #ffcb82}
+#deck #content .vr-objectives .mail-row button{min-width:44px;flex:none}
+/* Mail had a legacy flex override. Match the current HUD's grid everywhere. */
+body #topHud.section-heading[data-section=mail] .hud{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) repeat(3,var(--vice-hud-action-hit,35px));align-items:center;min-width:0}
+body #topHud.section-heading[data-section=mail] .hud > :is(div,#premiumHud,#packExchangeShortcut,#hudVip){display:grid}
+@media(max-width:410px){
+ body #topHud.section-heading[data-section=mail] .hud{width:calc(clamp(125px,34vw,151px) + var(--vice-hud-action-hit,35px)*3)}
+ body #topHud.section-heading[data-section=mail] .hud>div b{font-size:clamp(9px,2.55vw,11px);letter-spacing:-.035em}
+}
+/* Folder labels and reward dots occupy consistent rows, even when counts vary. */
+#deck #content .vr-objectives .mail-folders button{position:relative;display:grid;grid-template-rows:17px minmax(17px,auto);align-content:center;align-items:center;justify-items:center;gap:3px;padding:4px 2px;font-size:clamp(8px,2.5vw,10px);line-height:1.05;min-height:50px;text-align:center}
+#deck #content .vr-objectives .mail-folders button .art{width:17px;height:17px;margin:0}
+#deck #content .vr-objectives .mail-folders button .mission-pill{position:absolute;top:2px;right:2px;min-width:10px;font-size:8px;line-height:1.1;padding:1px 2px}
+#deck #content .vr-objectives .mail-folders button>span:not(.art):not(.mission-pill){overflow-wrap:normal;word-break:normal;max-width:100%}
+#deck #content .vr-objectives .mail-row>.art-heading{flex:1;min-width:0}
+#deck #content .vr-objectives .mail-row>.art-heading>div{min-width:0;overflow-wrap:anywhere}
+
+/* Breakwater Dispatch: quiet warm metal, with gold reserved for rewards. */
+#deck #content .vr-objectives:is([data-vr-page=inbox],[data-vr-page=message]){
+ --vr-ink:#e1be95;--vr-panel:#322722;--vr-edge:#675344;
+}
+#deck #content .vr-objectives:is([data-vr-page=inbox],[data-vr-page=message]) :is(.mail-row,.mail-message,.mail-attachment){
+ background:linear-gradient(115deg,#312622,#1d1b1e 76%);box-shadow:none;
+}
+#deck #content .vr-objectives:is([data-vr-page=inbox],[data-vr-page=message]) .vr-objective-state{background:#251e20}
+#deck #content .vr-objectives:is([data-vr-page=inbox],[data-vr-page=message]) button:not(:disabled){
+ color:#e5d4c2;background:#292223;border-color:#735e50;box-shadow:none;text-shadow:none;
+}
+#deck #content .vr-objectives .mail-folders button[aria-pressed=true]{color:#ffe8cb;background:#4b362a;border-color:#ad8058;box-shadow:inset 0 -2px #c38b56}
+#deck #content .vr-objectives:is([data-vr-page=inbox],[data-vr-page=message]) button:focus-visible{outline:2px solid #f0bf88;outline-offset:-2px}
+#deck #content .vr-objectives:is([data-vr-page=inbox],[data-vr-page=message]) button:not(:disabled):active{background:#543e2e}
+#deck #content .vr-objectives .mail-unread{border-left:2px solid #cc9866}
+#deck #content .vr-objectives .mail-message .art-heading{background:#382b26;border-left-color:#bc885c}
+#deck #content .vr-objectives .mail-reward [data-read]:not(:disabled),
+#deck #content .vr-objectives :is([data-mail-collect-all],[data-mail-claim]):not(:disabled){color:#ffe6ac;border-color:#b89a56;background:#3d301f}

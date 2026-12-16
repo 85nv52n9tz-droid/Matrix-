@@ -54,3 +54,163 @@
 #vaultDialog .vault-hit small,#vaultDialog .vault-hit b{display:block;font:700 clamp(10px,2.9vw,14px) ui-monospace,monospace}
 #vaultDialog .vault-hit b{margin-top:3px;color:#a7bdd2}
 #vaultDialog .vault-hit.is-landed b{color:#8ef7ff}
+/* Keep leaderboard, mobile rows and chip choices within the modal. */
+#vaultDialog{box-sizing:border-box;max-width:calc(100vw - 16px);overscroll-behavior:contain}
+#vaultDialog .vault-body,#vaultDialog .vault-card{grid-template-columns:minmax(0,1fr);min-width:0}
+#vaultDialog table{table-layout:fixed}
+#vaultDialog :is(th,td,small,button){overflow-wrap:anywhere}
+#vaultDialog :is(th,td):first-child{width:19%}
+#vaultDialog :is(th,td):last-child{width:32%;text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:365px){#vaultDialog .vault-body{padding:9px;gap:8px}#vaultDialog .vault-card{padding:9px}#vaultDialog .vault-drop{flex-basis:100%}}
+
+.vault-modules header{position:static;inset:auto;display:block;height:auto;background:radial-gradient(ellipse at 100% 0%,#36626d,#152837 64%);padding:10px;border:1px solid #6fd0d270;border-radius:8px}
+.vault-modules header h2,.vault-module h3{margin:2px 0;color:#eefeff}
+.vault-modules header small,.vault-module .vault-module-status{display:block;color:#94fbdd;font-weight:700}
+.vault-module{margin-top:8px;padding:7px;border:1px solid #46647d;border-radius:7px;background:#122133;min-width:0;overflow-wrap:anywhere}
+.vault-module .vault-chip-detail{width:44px;height:44px;flex:0 0 44px}
+.vault-module-actions{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+.vault-module-actions button{min-height:40px;flex:1 1 110px}
+.vault-module-actions>small{display:none}
+
+/* Match the Operator's cut-corner gear cards and let the art blend into the panel. */
+#deck[data-section="operator"] :is(.vault-modules,.vault-modules header,.vault-module,.vault-module-actions button,.vault-gear-toggle){
+ border-radius:0;clip-path:var(--op-angular,polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px));
+}
+#deck[data-section="operator"] .vault-modules{background:linear-gradient(120deg,#211b39,#14182d);border-color:#7160a1;box-shadow:inset 2px 0 #9e7cd9}
+#deck[data-section="operator"] .vault-modules header{background:linear-gradient(106deg,#16182d,#342052 70%,#20273e);border-color:#8d64c9}
+#deck[data-section="operator"] .vault-modules header h2{font:400 clamp(21px,6vw,30px)/1.05 ViceEventDisplay,system-ui}
+#deck[data-section="operator"] .vault-module{background:linear-gradient(105deg,#28203f,#151e32);border-color:#6a5885;box-shadow:inset 2px 0 #8060a5}
+#deck[data-section="operator"] .vault-module-actions button{background:linear-gradient(100deg,#22314b,#28234a);border:1px solid #8574b4;color:#f1eaff}
+#deck[data-section="operator"] :is(.vault-module .vault-chip-detail,.vault-gear-toggle .vault-toggle-icon){border-radius:0;mix-blend-mode:screen;mask-image:radial-gradient(ellipse closest-side,#000 78%,#0000 100%)}
+#deck[data-section="operator"] .hero-dossier-banner .vault-gear-toggle{border-radius:0;background:radial-gradient(ellipse,#444062,#252039);border-color:#7b65a6}
+#deck[data-section="operator"] .hero-dossier-banner .vault-gear-toggle[aria-pressed=true]{border-color:#f4c875;box-shadow:0 0 9px #d1a75870;background:radial-gradient(ellipse,#6b5031,#302636)}
+#deck[data-section="operator"] .vault-slot-chip[data-fitted=true]{border-color:#bd9b5b;background:#302636;color:#ffe1a0}
+
+#deck[data-section="operator"] :is(.vault-modules header small,.vault-module .vault-module-status){color:#ffe1a0}
+
+/* Blackout Vault dispatch: stormsteel, oxidised teal and pale gold. */
+#vaultDialog{--bvd-steel:#76979b;--bvd-teal:#adf3e8;--bvd-gold:#f4d1a1;--bvd-muted:#b6cacd;--bvd-edge:#40646b;width:min(calc(100vw - 28px),680px);max-width:none;max-height:min(91dvh,960px);margin:auto;border:1px solid var(--bvd-edge);border-radius:12px;color:#eaf6f5;background:#0c171c;box-shadow:0 18px 60px #000b;font:500 14px/1.35 system-ui,sans-serif}
+#vaultDialog .vault-body{padding:0 12px 12px;gap:9px}
+#vaultDialog .vault-close{position:sticky;z-index:5;top:max(6px,env(safe-area-inset-top));display:block;width:44px;margin:6px 6px -50px auto;border-radius:5px;background:#0c181edb;padding:0;color:#f3ffff;font:600 26px/1 system-ui}
+#vaultDialog .vault-dossier{position:relative;isolation:isolate;overflow:hidden;display:grid;min-height:232px;align-items:end;flex-shrink:0;margin:0 -12px;border:0;border-bottom:1px solid #65928a;background:#112426 url(assets/blackout-vault/dispatch-ghostlight.webp) 76% 50% / cover no-repeat;box-shadow:inset 0 -12px 24px #0714199f}
+#vaultDialog .vault-dossier::before{content:"";inset:0;position:absolute;pointer-events:none;z-index:-1;background:linear-gradient(90deg,#09181deb 0%,#09181dab 33%,#0b182a00 84%),linear-gradient(0deg,#09181c 4%,#09181c73 43%,transparent 80%)}
+#vaultDialog .vault-dossier-inner{display:grid;justify-items:start;gap:6px;padding:44px 13px 13px;min-width:0}
+#vaultDialog .vault-dossier-kicker{color:var(--bvd-gold);font:700 10px/1.3 "Chakra Petch",system-ui,sans-serif;letter-spacing:.15em}
+#vaultDialog .vault-dossier h2{max-width:12ch;color:#f2fffb;text-shadow:0 2px 5px #000;margin:0;font:800 clamp(28px,8.8vw,54px)/.94 Cinzel,Georgia,serif;overflow-wrap:anywhere}
+#vaultDialog .vault-dossier p{font:650 12px/1.25 system-ui;color:#e4efed;max-width:28ch;text-shadow:0 1px 3px #000}
+#vaultDialog .vault-dossier-meta{display:flex;gap:4px;flex-wrap:wrap;font:700 10px/1.15 "Chakra Petch",system-ui,sans-serif}
+#vaultDialog .vault-dossier-meta span{padding:4px 6px;border:1px solid #86bfac70;background:#0d2228dc;color:#d7f5eb;border-radius:3px;white-space:nowrap}
+#vaultDialog .vault-telemetry{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;min-width:0}
+#vaultDialog .vault-telemetry>div{display:grid;gap:3px;min-width:0;text-align:center;padding:7px 2px 6px;border:1px solid var(--bvd-edge);border-top:2px solid #7cade0;border-radius:3px;background:linear-gradient(155deg,#1f3b41,#112126)}
+#vaultDialog .vault-telemetry span{font:700 9px/1.15 "Chakra Petch",system-ui,sans-serif;text-transform:uppercase;color:var(--bvd-muted);overflow-wrap:anywhere}
+#vaultDialog .vault-telemetry strong{font:700 clamp(13px,4.1vw,21px)/1.15 "Chakra Petch",system-ui,sans-serif;color:var(--bvd-teal);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#vaultDialog .vault-card{background:linear-gradient(131deg,#182e34 0%,#122328 46%,#13232b);border:1px solid var(--bvd-edge);border-radius:7px;padding:10px;gap:7px}
+#vaultDialog .vault-panel-head{display:grid;gap:2px;margin:0;padding:0 0 5px;border-bottom:1px solid #527b824d}
+#vaultDialog .vault-panel-head small{font:700 9px/1.1 "Chakra Petch",system-ui,sans-serif;letter-spacing:.15em;color:var(--bvd-gold)}
+#vaultDialog .vault-card h3{font:700 16px/1.15 "Chakra Petch",system-ui,sans-serif}
+#vaultDialog .vault-card p,#vaultDialog .vault-card small{font-size:11px;line-height:1.35;color:#cedfe0}
+#vaultDialog button:not(.vault-close){background:#172b33;color:#dff5f5;border-color:#62918d;font:700 13px/1.15 "Chakra Petch",system-ui,sans-serif;border-radius:5px}
+#vaultDialog button.vault-hot{background:linear-gradient(115deg,#a1e7db,#78c8c6);border-color:#b5e8dc;color:#0c2829}
+#vaultDialog button:focus-visible{outline:2px solid #fff7db;outline-offset:-3px}
+#vaultDialog .vault-action-secondary{display:flex;flex-wrap:wrap;gap:4px}
+#vaultDialog .vault-action-secondary:empty{display:none}
+#vaultDialog .vault-action-secondary button{flex:1 1 118px;font-size:11px}
+#vaultDialog .vault-reward-heading{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+#vaultDialog .vault-reward-heading>div{display:grid;min-width:0;flex:1 0 110px}
+#vaultDialog .vault-reward-heading strong{font:700 13px/1.2 "Chakra Petch",system-ui,sans-serif;color:var(--bvd-gold)}
+#vaultDialog .vault-reward-emblem{width:36px;height:36px;object-fit:contain;flex:none}
+#vaultDialog .vault-claim-pip{background:#f8d8a7;color:#312324;padding:4px 6px;border-radius:4px;text-align:center;font:700 10px/1 "Chakra Petch",system-ui,sans-serif}
+#vaultDialog .vault-reset,#vaultDialog .vault-notice{padding:6px;color:var(--bvd-muted);font-size:11px}
+#vaultDialog .vault-notice{border:1px solid #b9976e;border-radius:5px;background:#402e27;color:#ffdeb7}
+@media(max-width:540px){
+ #vaultDialog{width:100vw;height:100dvh;max-height:100dvh;min-height:100dvh;margin:0;border:0;border-radius:0}
+ #vaultDialog .vault-body{padding-bottom:max(12px,env(safe-area-inset-bottom))}
+ #vaultDialog .vault-close{position:sticky;margin-top:max(6px,env(safe-area-inset-top))}
+ #vaultDialog .vault-dossier-inner{padding-inline:max(13px,env(safe-area-inset-left)) max(13px,env(safe-area-inset-right))}
+}
+@media(max-width:355px){#vaultDialog .vault-body{padding-inline:8px}#vaultDialog .vault-dossier{margin-inline:-8px;min-height:214px}}
+
+/* Vault heading shares the close control's top row; the illustrated podium stays Vault green. */
+#vaultDialog .vault-dossier{align-items:start}
+#vaultDialog .vault-dossier-inner{padding-top:max(6px,env(safe-area-inset-top));min-height:inherit;grid-template-rows:auto auto auto 1fr;align-content:start}
+#vaultDialog .vault-dossier h2{max-width:none;width:calc(100% - 54px);min-height:44px;display:flex;align-items:center;font-size:clamp(18px,5.5vw,35px);line-height:1.05}
+#vaultDialog .vault-dossier p{margin:0}
+#vaultDialog .vault-dossier-meta{align-self:end}
+#vaultDialog .vp-board{--vp-text:#f0fffa;--vp-muted:#c0d6d1;--vp-edge:#527672}
+#vaultDialog .vp-stage{border-color:#66867b;background-image:linear-gradient(180deg,#173531e5,#0d211a9c 42%,#102622e8),url(assets/podium/ceremony.webp);box-shadow:inset 0 0 18px #081d15,0 8px 18px #07130f55}
+#vaultDialog .vp-stage::before{background:radial-gradient(ellipse at 50% 29%,#79ce9952,transparent 75%)}
+#vaultDialog .vp-stage::after{border-color:#a7dbad44}
+#vaultDialog .vp-row{border-color:var(--vp-edge);background:linear-gradient(105deg,#233b36,#112623)}
+#vaultDialog .vp-row .vp-rank{color:#d4f0da;border-color:#66867b;background:#172d26}
+#vaultDialog .vp-pinned{border-color:#89ac91;background:linear-gradient(115deg,#28433b,#132823);box-shadow:0 -6px 15px #081b13}
+#vaultDialog .vp-board .vp-ident small{color:var(--vp-muted)}
+/* Five daily fragments: bevelled alloy housing with an illuminated crystal circuit. */
+#vaultDialog .vault-puzzle-panel .vault-lockart{max-height:112px;margin-block:4px 1px;padding:3px 2px;border-radius:7px;background:radial-gradient(ellipse at 50% 43%,#345b475c,#0d24296e 69%),repeating-linear-gradient(0deg,#4b8d7910 0 1px,transparent 1px 7px)}
+#vaultDialog .vault-panel-head h3{font:800 clamp(14px,4.5vw,21px)/1.12 Cinzel,Georgia,serif;letter-spacing:.04em;color:#e1f5e5;text-shadow:0 1px 3px #0a1c17}
+#vaultDialog .vault-shard-depth{fill:#0a191f;stroke:#53706b;stroke-width:1}
+#vaultDialog .vault-shard-shell{fill:url(#vault-fragment-alloy);stroke:#73958e;stroke-width:1.15}
+#vaultDialog .vault-shard-core{fill:#18322e;stroke:#5b8d7c;stroke-width:1.3}
+#vaultDialog .vault-shard-facet{fill:url(#vault-fragment-facet);opacity:.27}
+#vaultDialog .vault-shard-halo{fill:var(--fragment-color);opacity:0;filter:blur(6px)}
+#vaultDialog .vault-shard-trace{fill:none;stroke:#83a79b;stroke-width:1}
+#vaultDialog .vault-shard-light{fill:#54766e;stroke:#152922}
+#vaultDialog .vault-shard-day{fill:#afc7c0;font:750 7.5px "Chakra Petch",system-ui;letter-spacing:.08em}
+#vaultDialog .vault-fragment.is-lit .vault-shard-halo{opacity:.26}
+#vaultDialog .vault-fragment.is-lit .vault-shard-core{fill:color-mix(in srgb,var(--fragment-color) 51%,#132b26);stroke:var(--fragment-color)}
+#vaultDialog .vault-fragment.is-lit .vault-shard-facet{opacity:.95}
+#vaultDialog .vault-fragment.is-lit .vault-shard-light{fill:var(--fragment-color);filter:drop-shadow(0 0 3px var(--fragment-color))}
+#vaultDialog .vault-fragment.is-lit .vault-shard-day{fill:var(--fragment-color)}
+
+/* The Vault's four-week art rotation is shared with the Special Events card. */
+[data-vault-theme="blackout"]{--vault-week-art:url(assets/blackout-vault/week-blackout.webp);--vault-week-bg:#211317;--vault-week-panel:#352128;--vault-week-accent:#ff9b8d;--vault-week-edge:#945752;--vault-week-title:Orbitron,system-ui;--vault-week-weight:700}
+[data-vault-theme="ghostlight"]{--vault-week-art:url(assets/blackout-vault/dispatch-ghostlight.webp);--vault-week-bg:#0c171c;--vault-week-panel:#182e34;--vault-week-accent:#adf3e8;--vault-week-edge:#62918d;--vault-week-title:Cinzel,Georgia,serif;--vault-week-weight:800}
+[data-vault-theme="nullwave"]{--vault-week-art:url(assets/blackout-vault/week-nullwave.webp);--vault-week-bg:#0d1929;--vault-week-panel:#1c3352;--vault-week-accent:#a9d9ff;--vault-week-edge:#547eab;--vault-week-title:Rajdhani,system-ui;--vault-week-weight:700}
+[data-vault-theme="glassfire"]{--vault-week-art:url(assets/blackout-vault/week-glassfire.webp);--vault-week-bg:#201713;--vault-week-panel:#3c2b22;--vault-week-accent:#ffdf91;--vault-week-edge:#aa814b;--vault-week-title:"Russo One",system-ui;--vault-week-weight:400}
+#vaultDialog[data-vault-theme]{background:var(--vault-week-bg);--bvd-edge:var(--vault-week-edge);--bvd-teal:var(--vault-week-accent)}
+#vaultDialog[data-vault-theme] .vault-dossier{background-image:var(--vault-week-art);background-color:var(--vault-week-bg);border-color:var(--vault-week-edge)}
+#vaultDialog[data-vault-theme] .vault-dossier::before{background:linear-gradient(90deg,var(--vault-week-bg),color-mix(in srgb,var(--vault-week-bg) 64%,transparent) 36%,transparent 86%),linear-gradient(0deg,var(--vault-week-bg),transparent 49%)}
+#vaultDialog[data-vault-theme] :is(.vault-dossier h2,.vault-panel-head h3){font-family:var(--vault-week-title);font-weight:var(--vault-week-weight);color:var(--vault-week-accent)}
+#vaultDialog[data-vault-theme] :is(.vault-card,.vault-telemetry>div,.vp-row,.vp-pinned){background:linear-gradient(145deg,var(--vault-week-panel),var(--vault-week-bg));border-color:var(--vault-week-edge)}
+#vaultDialog[data-vault-theme] :is(.vp-stage,.vault-close,.vault-dossier-meta span){background-color:var(--vault-week-bg);border-color:var(--vault-week-edge)}
+#vaultDialog[data-vault-theme] .vp-stage{background-image:linear-gradient(175deg,var(--vault-week-panel),transparent 58%,var(--vault-week-bg)),url(assets/podium/ceremony.webp)}
+#vaultDialog[data-vault-theme] button:not(.vault-close){background:var(--vault-week-panel);border-color:var(--vault-week-edge)}
+#vaultDialog[data-vault-theme] button.vault-hot{background:var(--vault-week-accent);color:var(--vault-week-bg)}
+#vaultDialog .vault-preview-controls{display:grid;gap:6px;grid-template-columns:repeat(2,minmax(0,1fr))}
+#vaultDialog .vault-preview-panel label{display:grid;gap:3px;font:700 12px system-ui}
+#vaultDialog .vault-preview-panel select{min-height:44px;padding:4px 9px;border:1px solid var(--vault-week-edge);border-radius:5px;background:var(--vault-week-bg);color:#fff;font:700 14px system-ui}
+
+/* One distinctive wordmark treatment per edition, used on the card and inside. */
+[data-vault-theme="blackout"]{--vault-logo-top:#fff4e5;--vault-logo-bottom:#f18471;--vault-logo-stroke:#793a32;--vault-logo-glow:#ae3829;--vault-logo-spacing:.015em;--vault-logo-font:Orbitron,system-ui}
+[data-vault-theme="ghostlight"]{--vault-logo-top:#f8fff3;--vault-logo-bottom:#8de6c2;--vault-logo-stroke:#397768;--vault-logo-glow:#319d7c;--vault-logo-spacing:.04em;--vault-logo-font:Cinzel,Georgia,serif}
+[data-vault-theme="nullwave"]{--vault-logo-top:#f9ffff;--vault-logo-bottom:#75bcff;--vault-logo-stroke:#365d87;--vault-logo-glow:#3686da;--vault-logo-spacing:.055em;--vault-logo-font:"Audiowide",system-ui}
+[data-vault-theme="glassfire"]{--vault-logo-top:#fff6bb;--vault-logo-bottom:#edac54;--vault-logo-stroke:#8c5c2d;--vault-logo-glow:#aa712d;--vault-logo-spacing:.035em;--vault-logo-font:"Russo One",system-ui}
+#vaultDialog[data-vault-theme] .vault-dossier h2,#content .vx-special-vault[data-vault-theme] .vx-signature-copy h2{
+ display:block;font-family:var(--vault-logo-font);font-size:clamp(25px,7vw,49px);line-height:.98;
+ font-weight:var(--vault-week-weight);letter-spacing:var(--vault-logo-spacing);text-transform:uppercase;
+ color:var(--vault-logo-top);background:linear-gradient(180deg,var(--vault-logo-top) 12%,var(--vault-logo-bottom) 56%,var(--vault-logo-top) 77%,var(--vault-logo-bottom));
+ background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+ -webkit-text-stroke:.55px var(--vault-logo-stroke);text-shadow:none;filter:drop-shadow(0 2px 1px #000) drop-shadow(0 0 5px var(--vault-logo-glow));overflow-wrap:normal
+}
+#vaultDialog[data-vault-theme] .vault-dossier h2{min-height:44px;width:calc(100% - 50px)}
+#vaultDialog[data-vault-theme="nullwave"] .vault-dossier h2,#content .vx-special-vault[data-vault-theme="nullwave"] .vx-signature-copy h2{font-weight:400}
+#vaultDialog .vault-dossier-inner{grid-template-rows:auto auto 1fr;gap:5px;min-height:inherit;padding-bottom:13px}
+#vaultDialog .vault-dossier-summary{display:grid;align-self:end;gap:7px;width:min(100%,34ch)}
+#vaultDialog .vault-dossier-summary p{margin:0;max-width:34ch}
+#vaultDialog[data-vault-theme] .vault-panel-head{padding:6px 8px;background:linear-gradient(115deg,var(--vault-week-panel),var(--vault-week-bg));border-color:var(--vault-week-edge)}
+#vaultDialog[data-vault-theme] .vault-panel-head small{color:var(--vault-week-accent)}
+#vaultDialog[data-vault-theme] .vault-dossier-meta span{color:var(--vault-week-accent)}
+#vaultDialog .vault-puzzle-panel .vault-fragment-art{
+ display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;max-height:none;padding:4px 2px;
+ background:radial-gradient(ellipse at 50% 50%,var(--vault-week-panel),var(--vault-week-bg) 82%)
+}
+#vaultDialog .vault-art-fragment{display:grid;justify-items:center;align-content:end;gap:4px;min-width:0;margin:0;text-align:center}
+#vaultDialog .vault-art-fragment span{display:grid;place-items:center;width:100%;max-width:84px;aspect-ratio:1;border-bottom:1px solid var(--vault-week-edge)}
+#vaultDialog .vault-art-fragment img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain;filter:grayscale(.84) brightness(.55);opacity:.72}
+#vaultDialog .vault-art-fragment.is-lit img{filter:drop-shadow(0 0 4px var(--vault-logo-glow));opacity:1}
+#vaultDialog .vault-art-fragment figcaption{font:700 clamp(8px,2.65vw,12px)/1.2 "Chakra Petch",system-ui,sans-serif;text-transform:uppercase;white-space:nowrap;color:#b7bcc4}
+#vaultDialog .vault-art-fragment.is-lit figcaption{color:var(--vault-week-accent)}
+#deck .vault-voucher-list{margin-bottom:8px}
+#deck .vault-voucher{display:flex;align-items:center;justify-content:space-between;gap:7px;padding:6px 0;flex-wrap:wrap}
+#deck .vault-voucher .vault-chip-heading{min-width:0;flex:1 1 145px}
+#deck .vault-voucher small{display:block;color:#d9c8ac}
+#deck .vault-voucher button{min-height:44px;border-color:#c5a780;background:#342b37;color:#ffe6b7}

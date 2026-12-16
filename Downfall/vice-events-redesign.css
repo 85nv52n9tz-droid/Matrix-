@@ -84,3 +84,124 @@
 #deck #content .vxp-schedule .vxp-schedule-hq{color:#ffda86}
 #deck #content .vxp-schedule .vxp-schedule-date{color:#ddbcff}
 #deck #content .vxp-schedule .vxp-schedule-time{color:#8ff5ff}
+
+/* Event Command: a single dated agenda, with signature artwork on its own tab. */
+#content .vx-hub{--vx-edge:#62475f;--vx-amber:#f3c995;--vx-text:#f5eafa;--vx-quiet:#cbb7ce;gap:10px}
+#content .vx-nav{display:grid;grid-template-columns:1fr 1fr;gap:3px;border:1px solid #5b4565;border-radius:8px;padding:3px;background:#15101e}
+#content .vx-nav button{clip-path:none;margin:0;border-radius:5px;min-width:0;padding:4px;color:var(--vx-quiet);background:transparent;border:1px solid transparent;font-size:13px;font-weight:800}
+#content .vx-nav button[aria-pressed=true]{background:linear-gradient(115deg,#54374e,#2d2038);color:#fff2d7;border-color:#9b705f;box-shadow:inset 0 -2px #d4a669}
+#content .vx-calendar{display:grid;gap:0;padding:10px;border:1px solid var(--vx-edge);border-radius:10px;min-width:0;background:linear-gradient(130deg,#241a30,#14101c 58%,#1e1230)}
+#content .vx-calendar-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:8px;gap:4px}
+#content .vx-calendar-head :is(h2,h3){font-size:19px;line-height:1;margin:2px 0 0}
+#content .vx-calendar-head>span,.vx-agenda>header span{font:750 10px/1.2 ViceEventMeta,monospace;color:var(--vx-quiet)}
+#content .vx-kicker{font:700 9px/1.3 ViceEventMeta,monospace;letter-spacing:.1em;color:var(--vx-amber)}
+#content .vx-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;margin-bottom:10px}
+#content .vx-days button{clip-path:none;display:grid;align-content:center;justify-items:center;gap:1px;min-width:0;min-height:48px;padding:3px 0;margin:0;border:1px solid #4b3b57;border-radius:5px;background:#171020;color:#ebdce9;font-size:9px}
+#content .vx-days button strong{font:800 15px/1.1 ViceEventCopy,system-ui}
+#content .vx-days button i{width:4px;height:4px;border-radius:50%;background:#c89af9;margin:1px auto}
+#content .vx-days button i[hidden]{display:none}
+#content .vx-days button[aria-pressed=true]{border-color:#c49672;color:#fff3db;background:linear-gradient(160deg,#6e4851,#362436);box-shadow:inset 0 -2px #d5ae74}
+#content .vx-days button[aria-pressed=true] i{background:#ffe9a8}
+#content .vx-agenda{border-top:1px solid #4e3a57;padding-top:7px;min-width:0}
+#content .vx-agenda>header{display:flex;justify-content:space-between;align-items:center;gap:7px;margin-bottom:5px}
+#content .vx-agenda h3{margin:0;font-size:14px;line-height:1.2}
+#content .vx-event-list,.vx-other{display:grid;gap:3px;min-width:0}
+#content .vx-other{margin-top:8px;padding-top:7px;border-top:1px solid #5b4265}
+#content :is(.vx-event-row,.vx-extra>summary){display:grid;grid-template-columns:34px minmax(0,1fr) 11px;gap:6px;align-items:center;clip-path:none;text-align:left;min-width:0;min-height:44px;padding:3px 5px;margin:0;border-radius:4px;border:1px solid #503c58;background:linear-gradient(90deg,#291b31,#1b1327);color:var(--vx-text)}
+#content .vx-event-row img{display:block;width:34px;height:32px;object-fit:cover;border-radius:4px;filter:saturate(.9)}
+#content .vx-row-symbol{display:grid;place-items:center;color:#efd5a6;background:#573d53;width:34px;height:32px;font-size:16px;border-radius:3px}
+#content :is(.vx-event-row,.vx-extra>summary)>span:not(.vx-row-symbol){min-width:0;display:grid;gap:1px}
+#content :is(.vx-event-row,.vx-extra>summary) b{font:800 12px/1.12 ViceEventCopy,system-ui;overflow-wrap:anywhere}
+#content :is(.vx-event-row,.vx-extra>summary) small{font:500 10px/1.16 ViceEventCopy,system-ui;color:var(--vx-quiet);overflow-wrap:anywhere}
+#content :is(.vx-event-row,.vx-extra>summary) i{font:normal 700 15px/1 system-ui;color:var(--vx-amber);text-align:center}
+#content .vx-extra>summary{cursor:pointer;list-style:none;grid-template-columns:minmax(0,1fr) 11px;padding:5px 9px}
+#content .vx-extra>summary::-webkit-details-marker{display:none}
+#content .vx-extra[open]>summary i{transform:rotate(90deg)}
+#content .vx-extra[open]>:not(summary){margin:4px 0 6px}
+#content .vx-specials{display:grid;gap:9px;min-width:0}
+#content .vxp-signature{min-width:0;min-height:188px;display:grid;isolation:isolate;position:relative;align-items:end;overflow:hidden;padding:12px;border:1px solid var(--vx-feature-ink);border-radius:9px;background:#140c1c var(--vxp-art) var(--vx-feature-position,72% 50%)/cover no-repeat}
+#content .vxp-signature::before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,var(--vx-fade,#161023) 0%,transparent 85%),linear-gradient(0deg,#120c18e6,transparent 68%)}
+#content .vx-special-vault{--vx-feature-ink:#d6637c;--vx-fade:#240b1a;--vx-feature-position:71% 48%}
+#content .vx-special-eclipse{--vx-feature-ink:#c49565;--vx-fade:#211332;--vx-feature-position:83% 48%}
+#content .vx-signature-copy{min-width:0;display:grid;gap:5px;justify-items:start}
+#content .vxp-signature h2{font-size:clamp(22px,6vw,38px);line-height:1;max-width:13ch;margin:0;color:#fff4e6;text-shadow:0 2px 5px #120c1a}
+#content .vxp-signature p{margin:0;color:#f4e1eb;font:600 11px/1.2 ViceEventCopy,system-ui;max-width:28ch}
+#content .vx-status{font:750 9px/1.25 ViceEventMeta,monospace;color:#f6d0a2;background:#210d22bd;border:1px solid #704857;padding:3px 4px;border-radius:3px}
+#content .vxp-signature button{clip-path:none;min-height:44px;padding:4px 8px;border-color:#cd8c73;border-radius:4px;background:linear-gradient(110deg,#71394b,#473048);color:#fff3dc;font:800 12px/1.1 ViceEventCopy,system-ui}
+#content .vx-special-eclipse button{border-color:#c5a075;background:linear-gradient(100deg,#543251,#3d2535)}
+@media(min-width:620px){#content .vx-specials{grid-template-columns:1fr 1fr}#content .vxp-signature{min-height:225px}}
+/* Keep the calendar's two header rows in the same material as the agenda. */
+#deck #content .vx-hub :is(.vx-calendar-head,.vx-agenda>header){
+ background:linear-gradient(105deg,#2c2037,#211829)!important;color:var(--vx-text);border-color:#674f68;
+}
+#deck #content .vx-hub :is(.vx-nav,.vx-days) button:focus-visible{outline:2px solid #e8c18c!important;outline-offset:-2px}
+
+/* Keep Calendar controls visible, use the whole phone width, and avoid the side Back rail. */
+body:has(#deck[data-section="events"] .vx-hub) #gameNavigation{display:none}
+#deck[data-section="events"]:has(.vx-hub) #content{width:min(100%,760px);max-width:none;min-width:0;padding:0 max(8px,env(safe-area-inset-right)) 14px max(8px,env(safe-area-inset-left))}
+#deck #content>.vx-hub{width:100%;max-width:none;grid-template-columns:minmax(0,1fr);gap:8px;margin:0;align-content:start;overflow:visible}
+#content .vx-sticky{position:sticky;top:0;z-index:6;display:grid;grid-template-columns:44px minmax(0,1fr);align-items:center;gap:5px;padding:5px 0;background:#161120f7}
+#deck #content .vx-sticky .vx-back{width:44px;padding:0;margin:0;font:750 24px/1 system-ui;text-align:center;color:#edcda5;border:1px solid #745774;background:#24182f;border-radius:7px;clip-path:none}
+#deck #content .vx-sticky .vx-nav button{min-height:44px}
+#content .vx-calendar-stack{display:grid;gap:8px;min-width:0}
+#content .vx-calendar-stack .vx-other{margin:0;padding:0;border:0;gap:5px}
+#deck #content .vx-hub .vx-entry-banner{--vx-banner-art:url(assets/event-hub/specials.webp);display:grid;grid-template-columns:minmax(0,1fr) 18px;align-items:center;gap:6px;text-align:left;min-width:0;min-height:74px;margin:0;padding:7px 10px;border:1px solid #9f6ca2;border-radius:8px;clip-path:none;overflow:hidden;color:#fff0ec;background:linear-gradient(90deg,#1d1228f6 0%,#21132bab 51%,#170e2328),var(--vx-banner-art) 76% 51% / cover no-repeat,#1b1025}
+#deck #content .vx-hub .vx-entry-archive{--vx-banner-art:url(assets/event-hub/archive.webp);min-height:65px;border-color:#a98660;background:linear-gradient(90deg,#251723f7 0%,#2c1c26af 53%,#23131e15),var(--vx-banner-art) 76% 51% / cover no-repeat,#1d101b}
+#content .vx-entry-banner>span{display:grid;gap:2px;min-width:0}
+#content .vx-entry-banner b{color:#fff0e8;font:750 clamp(15px,4.2vw,21px)/1.13 ViceEventDisplay,system-ui;text-shadow:0 1px 4px #130a18}
+#content .vx-entry-banner small{color:#f2d7ba;font:650 11px/1.3 system-ui;text-shadow:0 1px 3px #100815}
+#content .vx-entry-banner i{justify-self:end;font:normal 800 19px/1 system-ui;color:#ffdda3}
+#content .vx-more-events{min-width:0;margin-top:5px}
+#content .vx-more-events summary{display:flex;justify-content:space-between;align-items:center;gap:8px;list-style:none;cursor:pointer;min-height:44px;padding:4px 8px;border:1px solid #67516f;border-radius:5px;background:#271c32;color:#f6e5f9;font:700 12px/1.2 system-ui}
+#content .vx-more-events summary::-webkit-details-marker{display:none}
+#content .vx-more-events summary span{display:inline-flex;gap:7px;align-items:center;color:#f7d3a1}
+#content .vx-more-events summary span::after{content:'+';font-size:16px}
+#content .vx-more-events[open] summary span::after{content:'−'}
+#content .vx-more-events .vx-event-list{margin-top:4px}
+
+/* Warm, readable claim markers, attached to their actual reward destinations. */
+#content .vx-claim{display:inline-flex;align-items:center;justify-content:center;gap:3px;white-space:nowrap;max-width:max-content;padding:3px 5px;color:#321c29;background:#ffd290;border:1px solid #e8ad68;border-radius:6px;font:800 9px/1 ViceEventCopy,system-ui;letter-spacing:0;text-transform:none;min-width:0}
+#content .vx-claim i{display:block;width:5px;height:5px;border-radius:1px;background:#7e3760;transform:rotate(45deg);flex:none}
+#content .vx-claim-compact{min-width:14px;padding:3px}
+#content .vx-claim-compact i{display:none}
+#content .vx-nav button .vx-claim{margin-inline-start:4px;vertical-align:middle}
+#content .vx-event-row:has(.vx-claim){grid-template-columns:34px minmax(0,1fr) auto 11px;border-color:#ba825d}
+#content .vx-event-row .vx-claim{display:inline-flex}
+#content .vx-extra>summary:has(.vx-claim){grid-template-columns:minmax(0,1fr) auto 11px;border-color:#ba825d}
+#content .vx-entry-banner .vx-claim{justify-self:end}
+#content .vx-entry-banner:has(.vx-claim){grid-template-columns:minmax(0,1fr) auto 15px}
+#content .vx-more-events summary .vx-claim{margin-inline-start:4px}
+#content .vx-signature-copy .vx-claim{background:#ffd290;color:#321c29}
+#content .vx-days button[data-ready=true] i{background:#ffce85;box-shadow:0 0 4px #ecaa70}
+/* A real badge survives the dock theme's deliberate suppression of button pseudos. */
+body #homeLauncher #nav > [data-screen="events"]::after{content:none!important}
+body #homeLauncher #nav > [data-screen="events"] .vice-event-nav-badge{position:absolute;z-index:3;top:1px;right:2px;display:grid;place-items:center;min-width:15px;height:15px;padding:0 2px;border:1px solid #ffe9ae;background:#ffc976;color:#341b33;border-radius:5px;font:900 9px/1 system-ui;text-align:center;box-shadow:0 1px 5px #1a0819;pointer-events:none}
+body #homeLauncher #nav > [data-screen="events"] .vice-event-nav-badge[hidden]{display:none!important}
+#deck #content .vx-hub .vx-entry-banner:has(.vx-claim){grid-template-columns:minmax(0,1fr) auto 15px}
+#content .vx-more-events summary .vx-claim::after{content:none}
+#deck #content .vx-nav button{display:flex;justify-content:center;align-items:center;gap:4px;white-space:nowrap}
+#deck #content .vx-nav button .vx-claim{flex:none;margin-inline-start:0}
+#content .vx-special-vault[data-vault-theme]{--vxp-art:var(--vault-week-art);--vx-feature-ink:var(--vault-week-edge);--vx-fade:var(--vault-week-bg)}
+#content .vx-special-vault[data-vault-theme] h2{color:var(--vault-week-accent);font-family:var(--vault-week-title);font-weight:var(--vault-week-weight)}
+#content .vx-special-vault[data-vault-theme] :is(button,.vx-status){background:var(--vault-week-panel);border-color:var(--vault-week-edge);color:var(--vault-week-accent)}
+#content .vx-preview-tools{display:flex;gap:5px;flex-wrap:wrap}
+#content .vx-special-vault[data-vault-theme] .vx-signature-copy h2{max-width:none;width:min(100%,20ch);justify-self:start}
+/* Weekly cards reserve the same two title rows and three caption rows. */
+#content .vx-special-vault .vx-signature-copy h2{min-block-size:1.96em}
+#content .vx-special-vault .vx-signature-copy>p{min-block-size:3.6em}
+
+/* Calendar and featured events get different artwork, typography and metalwork. */
+#deck #content .vx-nav{gap:5px;padding:3px;background:#100e19}
+#deck #content .vx-sticky .vx-nav button.vx-tab{position:relative;isolation:isolate;overflow:hidden;justify-content:flex-start;white-space:normal;text-align:left;min-height:46px;padding:4px 7px;line-height:1.05;border:1px solid var(--vx-tab-edge);color:var(--vx-tab-title);box-shadow:inset 0 0 9px #07070b94}
+#deck #content .vx-nav .vx-tab-calendar{--vx-tab-edge:#658aae;--vx-tab-title:#e6f5ff;--vx-tab-shadow:#081928;font:700 clamp(11px,3.5vw,17px)/1.05 "Chakra Petch",system-ui,sans-serif;background:linear-gradient(90deg,#0a1b28 17%,#102233ad 59%,#1022330d),url(assets/events/briefings/daily.webp) 80% 49%/cover}
+#deck #content .vx-nav .vx-tab-special{--vx-tab-edge:#967091;--vx-tab-title:#fff0db;--vx-tab-shadow:#160b24;font:800 clamp(10px,3.2vw,16px)/1.05 Cinzel,Georgia,serif;background:linear-gradient(90deg,#22142c 13%,#291832b3 58%,#2918320a),url(assets/blackglass-eclipse/hero.webp) 83% 36%/cover}
+#deck #content .vx-sticky .vx-nav .vx-tab[aria-pressed="true"]{border-color:var(--vx-tab-title);box-shadow:inset 0 -2px var(--vx-tab-edge),0 0 8px #c59a7756}
+#deck #content .vx-nav .vx-tab-title{max-inline-size:100%;text-shadow:0 2px 2px var(--vx-tab-shadow),0 0 6px var(--vx-tab-shadow)}
+#deck #content .vx-nav .vx-tab .vx-claim{margin-left:auto}
+
+/* Extend the purple ribbon through the same gutters as the viewport header. */
+#deck[data-section="events"] #content .vx-sticky{
+ margin-inline:calc(-1 * max(8px,env(safe-area-inset-left))) calc(-1 * max(8px,env(safe-area-inset-right)));
+ padding-inline:max(8px,env(safe-area-inset-left)) max(8px,env(safe-area-inset-right));
+ background:linear-gradient(100deg,#2b1a3b,#372547 48%,#241732);box-shadow:0 1px #7d5d80,0 4px 8px #130d1c66;
+}

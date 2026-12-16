@@ -219,7 +219,7 @@ const allianceCommand = (() => {
   return true;
  }
  function personalJobs(){
-  return [...constructionProjects().map(({job})=>['build',job,'Construction']),...(save.research?[['research',save.research,'Research']]:[]),
+  return [...constructionProjects().map(({job})=>['build',job,'Construction']),...researchProjects().map(({job})=>['research',job,'Research']),
    ...trainingJobs().filter(job=>!job.ready).map(job=>['training',job,'Virus development']),
    ...(state().recovery||[]).map(job=>['recovery',job,'Unit recovery'])];
  }
@@ -812,7 +812,7 @@ const allianceCommand = (() => {
     allianceWorld.beaconRallyPanel()+eventCards(g,levelInfo,now,true)+card('Standard alliance rally',((g.rally&&!g.rally.event?rallyStatus:'')||line('Spend 40 Funds and dispatch ready viruses. Reports appear in Activity Log.'))+
      button('rally','Launch standard rally','',Boolean(g.rally)||!has(g,'war'))+
      g.reports.slice(0,3).map(r=>line(hex(r.message))).join(''),3);
-   if(page==='rankings')body=card('Member contributions',Object.entries(g.members).sort((a,b)=>b[1].points-a[1].points).map(([id,m],i)=>line((i+1)+'. '+hex(actorName(id))+' · '+m.points)).join(''),11);
+   if(page==='rankings')body=card('Member contributions',VicePodium.render(Object.entries(g.members).sort((a,b)=>b[1].points-a[1].points).map(([id,m],i)=>podiumOperator({name:actorName(id),you:id===playerId,identitySeed:id},{rank:i+1,score:num(m.points),detail:ranks[m.rank-1]})),{title:'Member contributions',metric:'Contribution'}),11);
    if(page==='chat')body=allianceLog(g);
   }
   return '<section class="ac'+(g&&page==='home'?' ac-overview':'')+'">'+(g?'':header)+(page!=='home'?button('page','‹ Overview','home'):'')+body+'</section>';

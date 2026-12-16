@@ -1,0 +1,69 @@
+/* Obsidian Ascension stays separate from the HQ map and from Prestige rules. */
+#deck .solo-campus .prestige-entry{position:absolute;right:max(12px,env(safe-area-inset-right));bottom:max(82px,calc(env(safe-area-inset-bottom) + 66px));z-index:2;display:grid;grid-template-columns:42px minmax(0,1fr) 12px;align-items:center;gap:7px;min-height:51px;padding:3px 11px 3px 6px;text-align:left;color:#f9e9ff;background:linear-gradient(112deg,#1d142d,#492759 52%,#261832);border:1px solid #e2b27c;border-radius:0;clip-path:polygon(9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 9px);box-shadow:inset 0 0 14px #c285d22b,inset 0 2px #ffeab12d}
+#deck .prestige-entry img{display:block;width:42px;height:46px;filter:drop-shadow(0 0 5px #ba70df80)}
+.prestige-entry span{display:grid;gap:2px}
+.prestige-entry strong{font:400 17px/1 ViceEventDisplay,Oxanium,system-ui;letter-spacing:.04em;color:#ffedcf}
+.prestige-entry small{font:700 10px/1.1 ViceEventCopy,system-ui;color:#e0c6fc}
+.prestige-entry i{font-style:normal;font-size:21px;color:#f7c591}
+#deck .prestige-entry:focus-visible{outline:2px solid #ffe2ad;outline-offset:-4px}
+
+#prestigeScreen{position:fixed;inset:0;width:100%;height:100%;width:100dvw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;overflow:hidden;overscroll-behavior:contain;box-shadow:none;color:#f4eaff;background:linear-gradient(180deg,#110d25d9,#17122be4 50%,#100d21f9),url("assets/cyberverse-ui/solo-hq-campus.webp") center 38%/cover no-repeat,#171126}
+#prestigeScreen[open]{display:flex;flex-direction:column}
+#prestigeScreen :is(h2,h3,p){margin:0}
+#prestigeScreen button:focus-visible{outline:2px solid #fbd7a5;outline-offset:2px}
+#prestigeScreen .pa-top{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:53px;padding:max(5px,env(safe-area-inset-top)) max(13px,env(safe-area-inset-right)) 5px max(13px,env(safe-area-inset-left));background:#171128e8;border-bottom:1px solid #b78bc861;font:700 10px/1.2 ViceEventCopy,system-ui;letter-spacing:.14em;color:#dfbaed}
+#prestigeScreen .pa-close{min-height:44px;min-width:57px;padding:4px 9px;border:1px solid #775c8c;border-radius:6px;background:#282039;color:#f7e8fe;font:700 12px/1 ViceEventCopy,system-ui;letter-spacing:0}
+#prestigeScreen .pa-scroll{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:11px max(11px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(11px,env(safe-area-inset-left))}
+#prestigeScreen .pa-content{width:min(100%,560px);margin:auto;display:grid;gap:10px}
+#prestigeScreen .pa-hero{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) minmax(93px,35%);align-items:center;gap:5px;min-height:144px;padding:13px 10px 13px 12px;border:1px solid #b07eae;background:linear-gradient(92deg,#1c112ff2,#2c1748c2 55%,#3c25566b),url("assets/prestige/network.webp") 55% 49%/cover no-repeat;clip-path:polygon(11px 0,100% 0,100% calc(100% - 11px),calc(100% - 11px) 100%,0 100%,0 11px)}
+#prestigeScreen .pa-hero-crest{display:block;width:100%;height:auto;max-height:160px;object-fit:contain;filter:drop-shadow(0 3px 12px #19072ea0)}
+#prestigeScreen .pa-kicker{font:800 10px/1.2 ViceEventCopy,system-ui;letter-spacing:.14em;color:#ffd69f;text-transform:uppercase}
+#prestigeScreen h2{font:400 clamp(23px,7.2vw,39px)/.99 ViceEventDisplay,Oxanium,system-ui;letter-spacing:-.02em;color:#fff1dc;margin:5px 0 7px;text-wrap:balance}
+#prestigeScreen .pa-hero p{font:500 11px/1.4 ViceEventCopy,system-ui;color:#e1d2ee;max-width:31ch}
+#prestigeScreen .pa-req{padding:9px;background:#19152ce0;border:1px solid #69517e}
+#prestigeScreen .pa-req-head{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px}
+#prestigeScreen h3{font:800 14px/1.2 ViceEventCopy,system-ui;color:#f5e4fd}
+#prestigeScreen .pa-count{white-space:nowrap;color:#efd0a5;font:800 10px/1 ViceEventCopy,system-ui}
+#prestigeScreen .pa-list{list-style:none;display:grid;gap:3px;margin:0;padding:0}
+#prestigeScreen .pa-list li{display:grid;grid-template-columns:18px minmax(0,1fr) minmax(52px,auto);align-items:center;gap:6px;padding:4px 6px;background:#251c36de;border-bottom:1px solid #65497577;min-height:39px}
+#prestigeScreen .pa-mark{display:grid;place-items:center;width:16px;height:16px;border:1px solid #b690c5;border-radius:4px;color:#ebccf7;font-size:11px;line-height:1}
+#prestigeScreen .pa-list li[data-met=true] .pa-mark{background:#263a35;border-color:#72ac91;color:#d0f5e2}
+#prestigeScreen .pa-label{display:grid;gap:1px;min-width:0}
+#prestigeScreen .pa-label b{font:800 clamp(11px,3.25vw,14px)/1.14 ViceEventCopy,system-ui;color:#f8eafc}
+#prestigeScreen .pa-label small{font:600 clamp(9px,2.65vw,11px)/1.13 ViceEventCopy,system-ui;color:#cdbbdf}
+#prestigeScreen .pa-value{text-align:right;white-space:nowrap;color:#f5d5a5;font:800 clamp(10px,2.9vw,12px)/1.1 ViceEventCopy,system-ui;font-variant-numeric:tabular-nums}
+#prestigeScreen .pa-actions{display:flex;flex-wrap:wrap;gap:6px}
+#prestigeScreen .pa-actions button{flex:1;min-width:min(124px,100%);min-height:44px;padding:5px 8px;border:1px solid #876695;border-radius:6px;background:#2c213f;color:#f2ddff;font:750 12px/1.2 ViceEventCopy,system-ui;white-space:normal}
+#prestigeScreen .pa-actions .pa-primary:not(:disabled){background:linear-gradient(110deg,#674271,#503057);border-color:#f0c995;color:#fff0d8;box-shadow:inset 0 1px #ffdbaf5e}
+#prestigeScreen .pa-actions .pa-primary:disabled{opacity:1;background:#241d30;border-color:#595065;color:#c1b2cc}
+#prestigeScreen .pa-note{font:500 11px/1.4 ViceEventCopy,system-ui;color:#d7c5e2}
+
+/* Each HQ dossier shares its layout, but has a unique illustrated backdrop and accent. */
+#deck :is(.solo-campus,.hq-control-room) .hqr-entry{right:max(12px,env(safe-area-inset-right));display:grid;grid-template-columns:34px minmax(0,1fr) 12px;align-items:center;gap:8px;min-height:51px;padding:5px 9px;text-align:left;color:#f9e9ff;background:linear-gradient(100deg,#1a1729ef,#241a32bb),var(--hqr-art) center/cover;border:1px solid var(--hqr-ink);border-radius:0;clip-path:polygon(9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 9px)}
+#deck .hq-control-room .hqr-entry{position:fixed;z-index:6;bottom:max(13px,calc(env(safe-area-inset-bottom) + 9px))}
+#deck .hqr-entry .hqr-entry-level{display:grid;place-items:center;width:32px;height:32px;border:1px solid var(--hqr-ink);color:var(--hqr-ink);font:400 15px/1 ViceEventDisplay,system-ui;clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px)}
+#deck .hqr-entry i,#prestigeScreen .hqr-content .pa-kicker,#prestigeScreen .hqr-content .pa-count{color:var(--hqr-ink)}
+#prestigeScreen .hqr-hero{background:linear-gradient(95deg,#161327ed,#1b1531bb 54%,#25193b24),var(--hqr-art) center/cover;border-color:var(--hqr-ink)}
+#prestigeScreen .hqr-hero-rank{place-self:center;color:var(--hqr-ink);font:400 clamp(36px,13vw,88px)/1 ViceEventDisplay,system-ui;text-shadow:0 2px #171126,0 0 16px #20182e;letter-spacing:-.08em}
+#prestigeScreen .hqr-checks li{display:block;padding:0;min-height:0}
+#prestigeScreen .hqr-row{display:grid;grid-template-columns:18px minmax(0,1fr) minmax(52px,auto);gap:6px;align-items:center;width:100%;min-height:42px;padding:4px 6px;text-align:left;border:0;border-radius:0;background:none;color:inherit;box-shadow:none}
+#prestigeScreen .hqr-row:active{background:#6949825c}
+#prestigeScreen .hqr-content .pa-primary{border-color:var(--hqr-ink);color:var(--hqr-ink)}
+#prestigeScreen .hqr-content .vp-upgrade button{white-space:normal}
+@media(max-width:400px){#deck .vice-campaign-next{grid-template-columns:minmax(0,1fr)}#deck .vice-campaign-next button{justify-self:start}}
+
+/* Breakwater-only clearance controls, distinct from the upgrade action. */
+#prestigeScreen.oc-clearance-dossier .hqr-checks li{padding:0;border-radius:5px}
+#prestigeScreen.oc-clearance-dossier .hqr-row{
+ min-height:47px;padding:6px 8px;border:1px solid #82634ccd;border-radius:5px;
+ background:linear-gradient(105deg,#2d2526,#152234 66%);
+}
+#prestigeScreen.oc-clearance-dossier .hqr-row .pa-label b,
+#prestigeScreen.oc-clearance-dossier .pa-actions .pa-primary{
+ font:700 .88rem/1.13 'Chakra Petch',system-ui;letter-spacing:.04em;
+}
+#prestigeScreen.oc-clearance-dossier .hqr-row .pa-value{color:#f2cfa2}
+#prestigeScreen.oc-clearance-dossier .hqr-checks li[data-met=true] .hqr-row .pa-value{color:#aee4c9}
+#prestigeScreen.oc-clearance-dossier .pa-actions .pa-primary{
+ background:linear-gradient(105deg,#483527,#20283d);border-color:#d0a877;color:#ffefd6;
+}

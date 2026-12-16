@@ -1,0 +1,29 @@
+/* Brief resource-strip alerts: no map scrim and no blocked navigation. */
+body #toast.toast{
+ --notice-ink:#a7bdff;position:fixed;inset:var(--notice-top,env(safe-area-inset-top)) var(--notice-right,8px) auto auto;transform:none;
+ box-sizing:border-box;width:min(var(--notice-width,215px),calc(100% - 16px));max-width:none;
+ display:flex;align-items:center;gap:5px;padding:2px 5px 2px 8px;height:34px;min-height:0;
+ border:1px solid #42516e;border-left:2px solid var(--notice-ink);border-radius:10px;
+ background:linear-gradient(115deg,#1a2440,#101728 72%);color:#eef3ff;
+ box-shadow:0 8px 22px #040811ad;pointer-events:none;z-index:12;
+}
+body #toast.toast:empty{display:none}
+body #toast[data-tone=attack]{--notice-ink:#ff9f9e}
+body #toast[data-tone=warning]{--notice-ink:#ffc58e}
+body #toast[data-tone=gather]{--notice-ink:#87efe9}
+body #toast[data-tone=alliance]{--notice-ink:#cbacff}
+body #toast[data-tone=shield]{--notice-ink:#82d8ff}
+body #toast[data-tone=build]{--notice-ink:#f3d292}
+body #toast[data-tone=loot]{--notice-ink:#b2e48f}
+body #toast:not(:empty)::before{
+ content:'';display:block;flex:0 0 5px;width:5px;height:5px;margin-right:1px;
+ transform:rotate(45deg);background:var(--notice-ink);box-shadow:0 0 7px var(--notice-ink)
+}
+body #toast .toast-copy{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px;line-height:1.22;font-weight:650}
+body #toast button{
+ position:relative;isolation:isolate;flex:0 0 auto;max-width:45%;min-height:44px;min-width:44px;padding:3px 7px;
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border:0;border-radius:6px;box-shadow:none;
+ background:transparent;color:#f2f6ff;font-size:12px;font-weight:700;pointer-events:auto;touch-action:manipulation
+}
+body #toast button::before{content:"";position:absolute;inset:8px 0;z-index:-1;border:1px solid #647795;border-radius:6px;background:#202e48}
+body #toast button:focus-visible{outline:2px solid var(--notice-ink);outline-offset:2px}

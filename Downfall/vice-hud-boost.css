@@ -1,0 +1,34 @@
+/* Shared HUD: Prism Cores, boost chest, Packs, VIP. */
+body #topHud:has(#hudBoostButton:not([hidden])) .hud{
+ --vice-hud-action-hit:clamp(31px,9vw,43px);--vice-boost-hit:clamp(28px,8.2vw,37px);--vice-resource-width:clamp(106px,32vw,245px);
+ grid-template-columns:repeat(4,minmax(0,1fr)) var(--vice-hud-action-hit) var(--vice-boost-hit) repeat(2,var(--vice-hud-action-hit));
+ width:calc(var(--vice-resource-width) + var(--vice-hud-action-hit)*3 + var(--vice-boost-hit));
+}
+body #topHud .hud #hudBoostButton[hidden]{display:none}
+body #topHud .hud #hudBoostButton{position:relative;display:grid;place-items:center;isolation:isolate;width:100%;height:44px;min-width:0;min-height:44px;padding:0;border:0;border-radius:0;background:none;box-shadow:none}
+body #topHud .hud #hudBoostButton[data-active="true"]::before{content:"";position:absolute;inset:4px -2px;z-index:-1;pointer-events:none;background:radial-gradient(ellipse,#ffc86e9e,transparent 72%)}
+body #topHud .hud #hudBoostButton img{display:block;width:clamp(25px,7.7vw,32px);height:clamp(25px,7.7vw,32px);object-fit:contain}
+body #topHud .hud #hudBoostButton[data-active="true"] img{filter:drop-shadow(0 0 3px #ffce77c4) drop-shadow(0 0 6px #ffb8498f)}
+body #topHud .hud #hudBoostButton:focus-visible{outline:2px solid #ffe1ff;outline-offset:-1px}
+#hudBoostDialog{position:fixed;inset:var(--boost-popup-top,calc(var(--head) + 46px)) max(7px,env(safe-area-inset-right)) auto auto;width:min(330px,calc(100% - 14px));max-height:calc(100dvh - var(--boost-popup-top,90px) - 12px);margin:0;padding:9px;border-radius:8px;border:1px solid #9d76bd;color:#f4eaff;background:linear-gradient(128deg,#231936,#121525);box-shadow:0 8px 28px #090610a8}
+#hudBoostDialog::backdrop{background:#08091b40;backdrop-filter:none}
+#hudBoostDialog header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0;margin:0 0 6px;background:none;box-shadow:none;border:0}
+#hudBoostDialog h2{margin:0;font:400 18px/1.15 ViceEventDisplay,system-ui}
+#hudBoostClose{min-height:44px;padding:5px 8px}
+#hudBoostList{list-style:none;padding:0;margin:0;display:grid;gap:4px}
+#hudBoostList li{display:grid;grid-template-columns:39px minmax(0,1fr) auto;gap:7px;align-items:center;padding:6px;background:#252038;border:1px solid #644a7d}
+#hudBoostList li{isolation:isolate;--boost-glow:#ba84ff;background:radial-gradient(ellipse at 20px 50%,color-mix(in srgb,var(--boost-glow) 24%,transparent),transparent 52px),#252038}
+#hudBoostList li[data-boost-kind="construction"]{--boost-glow:#ffc37e}
+#hudBoostList li[data-boost-kind="damage"]{--boost-glow:#ff75a3}
+#hudBoostList li[data-boost-kind="defense"]{--boost-glow:#7bf2e1}
+#hudBoostList li[data-boost-kind="march"]{--boost-glow:#80c5ff}
+#hudBoostList li[data-boost-kind="training"]{--boost-glow:#cd8eff}
+#hudBoostList li img{width:38px;height:38px;object-fit:contain;mix-blend-mode:screen;filter:saturate(1.22) brightness(1.13)}
+#hudBoostList b,#hudBoostList small{display:block}
+#hudBoostList b{font-size:12px;color:#f7e4ff}
+#hudBoostList small{font-size:10px;color:#dacbef}
+#hudBoostList time{font-size:11px;color:#ffe1a9;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+#hudBoostList .hud-boost-go{min-width:42px;min-height:37px;color:#f9e4ff;border:1px solid var(--boost-glow);background:linear-gradient(120deg,#412b5b,#2a1d42);border-radius:0;clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px);box-shadow:inset 0 0 8px #e0adfd29;font:800 12px/1 ViceEventCopy,system-ui}
+#hudBoostList .hud-boost-go:focus-visible{outline:2px solid #f7d3ff;outline-offset:-3px}
+#deck #content .boost-offer-highlight{outline:2px solid #df9dff;outline-offset:-2px;box-shadow:0 0 16px #c180fd65}

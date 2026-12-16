@@ -12,3 +12,5 @@
 .cipher-view-actions{grid-column:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.cipher-inspector-controls button{min-height:40px;padding:5px 6px;font-size:11px}.cipher-view-actions :is([data-cipher-front],[data-cipher-rear]){border-color:#9b73c8;color:#f3ddff}
 .cipher-inspector p{margin:8px 0 0;color:#b4c6e9;font-size:11px;line-height:1.35}
 #deck [data-cipher-inspect]{border-color:#ad81d6;color:#efd8ff;background:linear-gradient(110deg,#382659,#222450)}
+
+.cipher-mode{display:flex;gap:8px;align-items:center;margin-top:8px}.cipher-mode button{min-height:41px;padding:5px 9px;color:#d8f9ff;border-color:#5a9cb4;background:#193249;font-size:11px}.cipher-mode button[aria-pressed=true]{box-shadow:inset 0 -2px #80e5ff}.cipher-mode small{font-size:10px;color:#b0beda}

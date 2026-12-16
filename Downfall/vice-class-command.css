@@ -1,0 +1,113 @@
+/* Classes are isolated from the Operator and Modules panels. */
+.cc-command,.cc-command section,.cc-file{min-width:0}
+#deck #content .cc-command{display:grid;gap:12px;color:#e8f1ff}
+.cc-command :is(h2,h3,p),.cc-file :is(h2,h3,p){margin:0}
+#deck #content .cc-banner{box-sizing:border-box;display:flex;align-items:center;min-height:145px;padding:16px 13px;border:1px solid #714995;background:linear-gradient(90deg,#091324ee 0%,#0d112ec7 44%,#17103425 85%),url("assets/vice-classes/command.webp") 66% 50% / cover no-repeat,#131a35;clip-path:polygon(13px 0,100% 0,100% calc(100% - 13px),calc(100% - 13px) 100%,0 100%,0 13px)}
+.cc-banner div{max-width:75%}
+.cc-banner small,.cc-active>div>small,.cc-file-title small,.cc-purpose small{color:#b6c9fd;font-weight:740;letter-spacing:.12em;font-size:10px;text-transform:uppercase}
+#deck #content .cc-banner h2,.cc-file-title h2{margin:.25rem 0;font:400 clamp(27px,8vw,42px)/.98 ViceEventDisplay,Oxanium,system-ui;color:#f8f1ff;letter-spacing:-.02em}
+.cc-banner p{max-width:24ch;font-size:13px;color:#cee0ee;line-height:1.35}
+#deck #content .cc-active{display:grid;grid-template-columns:48px minmax(0,1fr) minmax(62px,25%);align-items:center;gap:8px;padding:6px 8px;background:linear-gradient(108deg,#172843,#15162d 70%);border:1px solid #566a9d}
+.cc-active>img{width:48px;height:48px;object-fit:cover;border:1px solid #9b81ca;object-position:65% 38%}
+.cc-active>div{display:grid;gap:2px;min-width:0}.cc-active strong{font-size:14px;line-height:1.15}.cc-active span,.cc-active .cc-switch small,.cc-active time{font-size:11px;color:#c5d9ed;line-height:1.2}
+.cc-active .cc-switch{min-width:0;text-align:right;overflow-wrap:anywhere;padding-inline-start:6px;border-inline-start:1px solid #70669b}.cc-switch b{font-size:11px;color:#a9f5e5}
+.cc-section-head{display:flex;justify-content:space-between;align-items:baseline;gap:4px;margin-bottom:5px}
+#deck #content .cc-section-head h3,.cc-file-body h3{color:#f0ecff;font-size:16px;line-height:1.2;font-weight:820}.cc-section-head small,.cc-intro,.cc-gate{color:#adbed4;font-size:12px;line-height:1.35}
+#deck #content .cc-intro{margin:-1px 0 7px}
+.cc-slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+#deck #content .cc-slots button{display:grid;justify-items:start;align-content:center;gap:3px;min-width:0;min-height:62px;padding:5px 6px;border-radius:0;background:#17213a;border-color:#51668c;text-align:left;white-space:normal}
+.cc-slots img,.cc-slot-icon{width:22px;height:22px;object-fit:cover;color:#b7a2ff}.cc-slots button>span:last-child{min-width:0;max-width:100%;display:grid;gap:1px}.cc-slots b{font-size:11px;line-height:1.15;overflow-wrap:anywhere;color:#ecf0fe}.cc-slots small{font-size:10px;color:#a9c4ec}
+.cc-roster{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+#deck #content .cc-card{position:relative;isolation:isolate;display:flex;align-items:end;min-width:0;aspect-ratio:1.17;margin:0;padding:7px 6px;border-radius:0;overflow:hidden;border:1px solid color-mix(in srgb,var(--cc-class) 44%,#2a2947);background:#19233f;text-align:left;white-space:normal;color:#fff;border-end-end-radius:9px}
+.cc-card-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:63% 30%;z-index:0}.cc-card::after{position:absolute;content:"";inset:0;z-index:1;pointer-events:none;background:linear-gradient(0deg,#090f20 2%,#080e20d9 33%,#090f2030 68%,transparent)}
+.cc-card:focus-visible,.cc-slots button:focus-visible,.cc-close:focus-visible{outline:2px solid #adf8ff;outline-offset:-3px}
+.cc-card-status{position:absolute;z-index:2;top:5px;left:5px;padding:2px 4px;font-size:9px;line-height:1.2;background:#090e21ed;color:#d0dcf0;border:1px solid #8c9bb761}.cc-card-status.cc-current{color:#a9f5d6;border-color:#82e4bc}
+.cc-card-copy{position:relative;z-index:2;display:grid;gap:2px;min-width:0}.cc-card-copy small{color:var(--cc-class);font-size:10px;font-weight:800}.cc-card-copy strong{color:#f5f2ff;font-size:clamp(12px,3.75vw,17px);line-height:1.04;overflow-wrap:anywhere}.cc-card-copy>span{font-size:10px;color:#dbe9ff}
+#classDossierDialog{padding:0;width:min(465px,calc(100vw - 20px));max-width:none;max-height:calc(100dvh - 25px);overflow:auto;overscroll-behavior:contain;background:#11192b;border:1px solid #7866a8;border-radius:0}
+#classDossierDialog::backdrop{background:#050919c9}
+.cc-file{color:#e6edfc}.cc-file-hero{position:relative;display:grid;align-items:end;min-height:167px;padding:12px;isolation:isolate;overflow:hidden;border-bottom:1px solid var(--cc-class);background:#202442}
+.cc-file-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:65% 33%;z-index:0}
+.cc-file-hero::after{position:absolute;content:"";inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,#0b1127 0%,#0b1127b5 40%,transparent 95%),linear-gradient(0deg,#080d1ce9,transparent 73%)}
+.cc-file-title{position:relative;z-index:2;max-width:85%}.cc-file-title h2{font-size:clamp(26px,7.8vw,38px);overflow-wrap:anywhere}.cc-file-title small,.cc-file-title>span{color:var(--cc-class)}.cc-file-title>span{font-size:13px;font-weight:800}
+#classDossierDialog .cc-close{position:absolute;z-index:3;right:5px;top:5px;width:44px;height:44px;padding:0;font-size:25px;border-radius:0;background:#111729e8;color:#f6f2ff;border:1px solid #8478aa}
+.cc-file-body{display:grid;gap:8px;padding:10px 11px 12px}.cc-purpose{display:grid;gap:2px;padding:6px 8px;border-left:2px solid var(--cc-class);background:#1e2743}.cc-purpose b{font-size:14px;color:#eaf4ff}
+.cc-effects{margin:0;display:grid;gap:3px}.cc-effects>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px;align-items:center;padding:5px 6px;background:#1a233c;border-left:2px solid #556284}.cc-effects dt,.cc-effects dd{margin:0;font-size:12px;line-height:1.25}.cc-effects dd{display:flex;gap:4px;align-items:center;color:#acbfd9}.cc-effects dd strong{color:#eef3ff}.cc-effects [data-delta="gain"]{border-color:#82efc7}.cc-effects [data-delta="gain"] dd strong{color:#aef6db}.cc-effects [data-delta="loss"]{border-color:#ecb183}.cc-effects [data-delta="loss"] dd strong{color:#ffcdac}
+.cc-dossier-actions{display:grid;gap:6px}.cc-dossier-actions button{min-height:44px;font-size:13px;white-space:normal;border-radius:0}.cc-dossier-actions .cc-main-action:not(:disabled){background:var(--cc-class);color:#12182a;border-color:var(--cc-class);font-weight:850}.cc-dossier-actions .cc-upgrade{width:100%}
+
+/* Portrait-sheet crops fill the right side; the approved wide Ghost Runner art is unchanged. */
+.cc-file-art.cc-file-square{left:auto;right:0;width:64%;object-position:50% 29%}
+
+.cc-command time,.cc-file time{display:inline-block;min-width:7ch;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+.cc-unlock-info{padding:7px 8px;border-inline-start:2px solid var(--cc-class);background:#1a2440}
+#classChoices [data-turn][hidden]{display:none}
+
+.cc-effects dt>small{display:block;margin-bottom:1px;color:#b7c5da;font-size:9px;font-weight:740;letter-spacing:.05em;text-transform:uppercase}
+.cc-effects [data-perk-role="0"] dt>small{color:var(--cc-class)}
+.cc-card-copy>span{overflow-wrap:anywhere}
+.class-research-queues{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 7px;padding:6px 8px;border:1px solid #454670;background:#171d34}
+.class-research-queues>div{display:grid;margin-inline-end:auto;align-content:center;gap:2px;color:#e6f1ff;font-size:12px}
+.class-research-queues>div small{color:#c8bfeb;font-size:10px}
+.class-research-queues button{min-height:40px;padding:4px 7px;white-space:normal;font-size:11px;text-align:left}
+.class-research-queues time{color:#a7eef2;white-space:nowrap}
+#deck #content .cc-card[data-class-vip-tier]{
+ border:2px solid #d6aa58;
+ box-shadow:inset 0 0 0 1px #fff0ac80,inset 0 0 14px #b88a441c,0 1px 4px #110a0a;
+}
+.cc-vip-crest{position:absolute;z-index:3;right:4px;top:4px;padding:2px 5px;border:1px solid #f4d282;border-radius:2px;color:#21170a;background:linear-gradient(155deg,#fff0b8,#c79643);font-size:9px;font-weight:900;letter-spacing:.05em}
+#deck #content .cc-card[data-class-vip-tier] .cc-card-status{top:5px}
+.cc-file[data-class-vip-tier] .cc-file-hero{border:2px solid #d8af5d;box-shadow:inset 0 0 0 1px #fce6a47d}
+
+#deck #content .cc-active.cc-active-vip{border-color:#aa854b;background:linear-gradient(110deg,#302522,#1c2037)}
+.cc-active-vip>div>small{color:#f0cb7c}
+.cc-vip-empty{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:6px 8px;border:1px solid #6c5b43;background:#211e29;font-size:12px;color:#f2cf89}
+.cc-vip-empty small{font-size:11px;color:#d5cce2}
+
+.cc-active-hq{font-size:12px;color:#dbeaff;padding:0 6px}
+.cc-active-hq b{color:#a9e9e3}
+
+.cc-swap-list{display:grid;gap:5px}
+.cc-swap-list .cc-main-action{padding:6px 8px;text-align:left}
+
+
+.cc-swap-list{display:grid;gap:5px}
+#classDossierDialog .cc-swap-card{
+ display:grid;grid-template-columns:48px minmax(0,1fr);align-items:center;gap:8px;min-height:47px;width:100%;
+ padding:6px 8px;text-align:left;border:1px solid #665d51;border-left-color:var(--cc-class,#b99a6d);
+ background:linear-gradient(106deg,#292520,#1b1b22 65%);color:#f4efea;box-shadow:inset 0 1px #ffffff0c;
+}
+.cc-swap-card .cc-swap-number{color:#e0c5a0;font-size:10px;font-weight:810;letter-spacing:.045em;text-transform:uppercase}
+.cc-swap-card .cc-swap-copy{display:grid;gap:2px;min-width:0;overflow-wrap:anywhere}
+.cc-swap-copy strong{font-size:13px;line-height:1.12}
+.cc-swap-copy small{font-size:10px;color:#c0b6af;line-height:1.2}
+#classDossierDialog .cc-swap-card[aria-pressed="true"]{border-color:var(--cc-class);background:linear-gradient(107deg,#383323,#222127);box-shadow:inset 0 0 0 1px #ffffff15}
+#classDossierDialog .cc-swap-card:focus-visible{outline:2px solid #e2c096;outline-offset:-2px}
+.cc-pending-swaps{display:grid;gap:5px;padding:6px 8px;margin-top:3px;border:1px solid #6c604d;background:#28241f;color:#f4e6d1;font-size:12px}
+.cc-pending-swaps>div:first-child{display:flex;flex-wrap:wrap;justify-content:space-between;gap:3px}
+.cc-pending-swaps small{color:#c9bbab;font-size:10px}
+.cc-pending-buttons{display:flex;gap:6px;flex-wrap:wrap}
+.cc-pending-buttons button{min-height:44px;padding:4px 7px;flex:1 1 auto;font-size:12px;border-radius:0}
+#classDossierDialog .cc-apply-swap:not(:disabled),#deck #content .cc-apply-swap:not(:disabled){background:#cfb17f;color:#18150f;border-color:#e6c593;font-weight:820}
+
+/* Two compact swap cards per row; instructions and apply controls span both. */
+.cc-swap-list{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:6px}
+.cc-swap-list>:is(h3,p,.cc-pending-swaps),.cc-swap-list>.cc-swap-card:only-of-type{grid-column:1/-1}
+#classDossierDialog .cc-swap-list .cc-swap-card{
+ grid-template-columns:minmax(0,1fr);align-content:center;gap:3px;
+ min-width:0;min-height:56px;padding:6px 8px;
+}
+.cc-swap-card .cc-swap-number{line-height:1.05}
+.cc-swap-card .cc-swap-copy strong,.cc-swap-card .cc-swap-copy small{white-space:normal;overflow-wrap:anywhere}
+
+/* The roster is the first stop in the shared Operator menu. */
+body #deck #content .op-menu-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-bottom:9px}
+#deck.operator-deck #content .op-menu-tabs button{min-width:0;padding-inline:2px;font-size:clamp(11px,3vw,13px);white-space:nowrap}
+#deck.operator-deck #content .op-menu-tabs button:focus-visible{outline:2px solid #d6e7f8;outline-offset:-2px}
+
+/* Keep the navigation in reach, not the artwork. The deck is the scroll container. */
+#deck.operator-deck #content > .op-command-banner{position:relative;isolation:isolate;overflow:hidden;min-height:145px;background:#282047}
+#deck #content .op-command-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:66% 50%;max-width:none;z-index:0}
+#deck #content .op-command-banner::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,#211a46e8 0%,#251d4abf 32%,#24184540 58%,transparent 80%)}
+#deck #content .op-command-banner>div{position:relative;z-index:2}
+body #deck #content .op-menu-tabs{position:sticky;top:0;z-index:6;padding-block:4px;background:none;border:0;box-shadow:none;isolation:isolate}
+#deck #content #ccRoster{scroll-margin-top:58px}

@@ -1,0 +1,32 @@
+#deck #content .cosmetic-card.vice-hq-seasonal{grid-column:1/-1;position:relative;border:1px solid #87d9ce;background:linear-gradient(130deg,#20394b,#182136 58%,#231f34);border-radius:5px 18px 5px 5px}
+#deck #content .vice-hq-seasonal .preview-skin-stage{height:clamp(186px,55vw,292px);min-height:0;background:radial-gradient(ellipse at 48% 37%,#3e6982,#111d35 71%);border:1px solid #53768f}
+#deck #content .vice-hq-seasonal .breakwater-hq-poster{width:100%;height:100%;max-height:none;object-fit:contain}
+#deck #content .vice-hq-seasonal .preview-controls{grid-template-columns:repeat(auto-fit,minmax(90px,1fr));display:grid;gap:6px}
+#deck #content .vice-hq-seasonal [data-frostline-open]{background:linear-gradient(145deg,#264755,#183045);color:#d8fff5;border-color:#7ac9b4}
+#frostlineGallery{position:fixed;inset:0;margin:auto;box-sizing:border-box;width:min(95vw,560px);max-width:none;max-height:94dvh;padding:0;overflow:auto;overscroll-behavior:contain;border:1px solid #6faeb4;border-radius:5px 20px 5px 5px;background:#121e35;color:#f1f9ff}
+#frostlineGallery::backdrop{background:#050c1bdf}
+#frostlineGallery header{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:10px 12px;position:static;width:auto;background:linear-gradient(105deg,#243c51,#15243a);border-bottom:1px solid #54788e}
+#frostlineGallery header h2{margin:3px 0 0;font:800 clamp(20px,6vw,30px)/1.05 ViceEventDisplay,system-ui}
+#frostlineGallery header small{color:#a8ffea;font:700 10px/1.1 ViceEventMeta,system-ui;letter-spacing:.12em}
+#frostlineGallery form{margin:0}
+#frostlineGallery canvas{display:block;width:100%;height:auto}
+#frostlineGallery footer{position:static;inset:auto;padding:9px 12px 12px;background:#101b2c}
+#frostlineGallery footer div{display:flex;flex-wrap:wrap;gap:6px}
+#frostlineGallery footer p{margin:8px 0 0;font-size:12px;color:#c2dbe5;line-height:1.3}
+#frostlineGallery button{min-height:42px;min-width:44px;border:1px solid #648991;border-radius:6px;background:#213a4f;color:#ecf9ff;padding:6px 10px}
+#frostlineGallery button[aria-pressed=true]{border-color:#91efd2;box-shadow:inset 0 -2px #91efd2}
+#frostlineGallery header{height:auto;min-height:58px;box-shadow:none}
+#frostlineGallery .frost-gallery-controls{display:flex;align-items:stretch;justify-content:space-between;gap:8px}
+#frostlineGallery .frost-gallery-controls [role=group]{display:inline-grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}
+#frostlineGallery [data-frost-view]{background:#172e44;font-weight:700}
+#frostlineGallery [data-frost-view][aria-pressed=true]{background:#234b52;color:#e6fff4}
+#frostlineGallery button:focus-visible{outline:2px solid #b8ffed;outline-offset:1px}
+#frostlineGallery .frost-gallery-status{display:block;margin-top:7px;color:#99e5d6;font:700 10px/1.2 ViceEventMeta,system-ui;letter-spacing:.07em}
+@media(max-width:365px){#frostlineGallery footer{padding-inline:8px}#frostlineGallery .frost-gallery-controls{gap:4px}#frostlineGallery .frost-gallery-controls button{padding-inline:6px;font-size:11px}}
+#deck #content .vice-hq-catalogue{display:grid;gap:10px;padding:12px;border:1px solid #518289;border-radius:8px 17px 8px 8px;margin:0 0 11px;background:radial-gradient(ellipse at 95% 0%,#28525c,#171c30 68%)}
+.vice-hq-catalogue small{font-size:10px;letter-spacing:.1em;color:#a8f2de}
+.vice-hq-catalogue h2{margin:3px 0;color:#f1fffb}.vice-hq-catalogue p{margin:5px 0;color:#cce1eb;font-size:12px;line-height:1.4}
+.hq-collection-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+#deck #content .hq-collection-options button{min-width:0;min-height:42px;padding:5px 2px;font-size:11px;white-space:normal;background:#172c41;color:#bcd9e8;border:1px solid #557b88}
+#deck #content .hq-collection-options button[aria-pressed=true]{color:#edfff8;background:#28625f;border-color:#98ffe2;box-shadow:inset 0 -2px #75f6d0}
+.hq-collection-options button span{font-size:10px;opacity:.8;margin-left:1px}

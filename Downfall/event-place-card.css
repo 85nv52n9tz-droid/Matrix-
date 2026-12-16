@@ -1,0 +1,8 @@
+/* New feature events: use data-event-fullscreen on the article and place these
+   classes on its art/title header and accessible Close button. Body sections
+   are intentionally unconstrained; dialogs already hide the HUD natively. */
+body:has(#deck:not([hidden]) [data-event-fullscreen]) :is(#topHud,#gameNavigation,#homeLauncher){display:none}
+body:has(#deck:not([hidden]) [data-event-fullscreen]) #deck{top:0;padding-top:0;border-top:0}
+.event-place-card{position:relative;isolation:isolate;overflow:hidden;background-repeat:no-repeat;background-size:cover}
+.event-place-close{min-width:44px;min-height:44px}
+.event-place-close:focus-visible{outline:2px solid #fff1ce;outline-offset:-3px}

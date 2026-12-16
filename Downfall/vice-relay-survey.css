@@ -1,0 +1,15 @@
+#vdcDialog .vrs-card{margin:0 0 9px;padding:10px;border:1px solid #56778d;border-left:3px solid #85f4f0;border-radius:5px 14px 5px 5px;background:linear-gradient(100deg,#112b39,#162438);min-width:0}
+#vdcDialog .vrs-heading,#vdcDialog .vrs-card footer{display:flex;align-items:center;justify-content:space-between;gap:5px 10px;flex-wrap:wrap}
+#vdcDialog .vrs-heading h3{font-size:17px;margin:2px 0}
+#vdcDialog .vrs-heading small,#vdcDialog .vrs-card footer small{color:#9de9e7;font-size:11px;font-weight:750}
+#vdcDialog .vrs-heading b{color:#b7fff5;font-size:12px}
+#vdcDialog .vrs-card p{margin:5px 0 9px;color:#d5e9ef;font-size:12px}
+#vdcDialog .vrs-card ol{display:grid;gap:3px;padding:0;margin:8px 0;list-style:none}
+#vdcDialog .vrs-card li{display:grid;grid-template-columns:2ch minmax(0,1fr) auto;gap:4px 7px;background:#102030;border:1px solid #7797a851;padding:5px 6px;color:#c4dde4;font-size:11px;overflow-wrap:anywhere}
+#vdcDialog .vrs-card li.vrs-next{border-color:#73e0d8;color:#edfffd}
+#vdcDialog .vrs-card li small{color:#9ee6bd}
+#vdcDialog .vrs-card footer b,#vdcDialog .vrs-card footer span{font-size:11px;color:#c2e5f0}
+@media(max-width:365px){#vdcDialog .vrs-card footer button{flex-basis:100%}}
+
+#vdcDialog .vdc-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}
+#vdcDialog .vdc-tabs button{line-height:1.1;padding-inline:4px}

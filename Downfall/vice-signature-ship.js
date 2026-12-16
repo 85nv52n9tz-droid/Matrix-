@@ -65,8 +65,14 @@ window.ViceSignature=(()=>{
    const rows=[ring(-.656,.062,.064),ring(-.626,.083,.084),ring(-.55,.106,.112),ring(-.26,.102,.105),ring(-.07,.067,.064)];
    const join=(a,b,ink)=>a.forEach((p,i)=>{const n=(i+1)%count;face([p,a[n],b[n],b[i]],ink);});
    for(let i=1;i<rows.length;i++)join(rows[i-1],rows[i],i===1?'seam':'steel');
-   const bore=ring(-.656,.046,.049),well=ring(-.608,.036,.038);
-   join(rows[0],bore,'seam');join(bore,well,'vent');face(well,'emitter',true);
+   const bore=ring(-.656,.048,.051), throat=ring(-.634,.043,.046), well=ring(-.591,.037,.040);
+   join(rows[0],bore,'seam');join(bore,throat,'dark');join(throat,well,'vent');
+   const recess=ring(-.586,.028,.030),glow=ring(-.583,.021,.024);
+   join(well,recess,'amber');join(recess,glow,'nacelle');face(glow,'emitter',true);
+   const ribA=ring(-.642,.047,.050),ribB=ring(-.609,.040,.042);
+   for(let i=1;i<count;i+=3){
+    const j=(i+1)%count;face([ribA[i],ribA[j],ribB[j],ribB[i]],'edge');
+   }
    face(rows.at(-1),'steel');
    for(let i=0;i<3;i++){
     const x=-.18-i*.045,y=.334+i*.036,z=.056-i*.003;
@@ -101,6 +107,29 @@ window.ViceSignature=(()=>{
    const lock=(u,w,h)=>cap[0].map((q,i)=>q+(cap[1][i]-q)*u+(cap[4][i]-q)*w+(i===2?h:0));
    face([lock(.17,.14,.002),lock(.44,.15,.002),lock(.43,.31,.002),lock(.15,.30,.002)],'amber');
    face([lock(.22,.16,.003),lock(.37,.17,.003),lock(.37,.28,.003),lock(.22,.27,.003)],'vent');
+   // Three separate P-port indicators and a machined keeper bar on each hatch.
+   for(let i=0;i<3;i++){
+    const u=.16+i*.10;
+    face([lock(u,.39,.005),lock(u+.051,.39,.005),lock(u+.053,.47,.005),lock(u,.47,.005)],i===2?'amber':'glass',i!==2);
+   }
+   face([lock(.13,.51,.003),lock(.39,.50,.003),lock(.38,.55,.003),lock(.12,.56,.003)],'seam');
+   for(const x of [-.603,-.570]){
+    const band=(px,w,h)=>gasket(px,w,h,.302,.058);
+    loft([band(x-.008,.098,.101),band(x-.004,.101,.105),
+     band(x+.004,.101,.105),band(x+.008,.097,.101)],['edge']);
+   }
+   // Warm guide lamps sit on the cheek of the existing nose plate.
+   const cheek=(x,y,z)=>v(x,y,z);
+   face([cheek(.349,.087,.115),cheek(.435,.071,.100),cheek(.464,.061,.094),cheek(.370,.072,.114)],'vent');
+   face([cheek(.365,.080,.117),cheek(.416,.070,.108),cheek(.426,.066,.106),cheek(.378,.073,.114)],'emitter',true);
+   // A stepped manifold connects the amber coolant pipe to the engine spine.
+   loft([gasket(-.493,.021,.017,.300,.175),gasket(-.448,.030,.027,.313,.188),
+    gasket(-.386,.031,.027,.325,.187),gasket(-.358,.013,.013,.332,.177)],['nacelle']);
+   for(let k=0;k<2;k++){
+    const x=-.451+k*.038;
+    loft([gasket(x-.008,.026,.022,.310+k*.008,.187),gasket(x-.003,.031,.027,.311+k*.008,.189),
+     gasket(x+.003,.031,.027,.312+k*.008,.189),gasket(x+.008,.026,.022,.313+k*.008,.187)],['seam']);
+   }
   }else face([v(-.51,.335,.155),v(-.30,.336,.16),v(-.26,.315,.160),v(-.48,.31,.169)],'seam');
  }
  const glassA=[[-.12,-.105,.146],[-.12,.105,.146],[.27,.082,.122],[.27,-.082,.122]];
@@ -153,14 +182,15 @@ window.ViceSignature=(()=>{
   'exchange-comet':['#72caff','#e1fcff',4,'#4c7a98'],
   'exchange-boreal':['#54e7ad','#d6ff96',5,'#467a58'],
   'exchange-phantom':['#fb74c8','#ffe5fb',7,'#705375'],
-  'exchange-spectral':['#ff9864','#ffe4ae',7,'#8d674b']
+  'exchange-spectral':['#ff9864','#ffe4ae',7,'#8d674b'],
+  'nightglass-comet':['#ba5aff','#e3abff',9,'#352d49']
  };
  const rgbHex=hex=>[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16));
  const blend=(a,b,m)=>a.map((c,i)=>c*(1-m)+b[i]*m);
  const patterns={
   classic:'service',mint:'radial',arc:'circuit',violet:'segmented',crown:'wafer',
   'jade-wing':'circuit',stormbyte:'segmented','rift-wake':'radial','solar-comet':'wafer',
-  'exchange-comet':'radial','exchange-boreal':'service','exchange-phantom':'circuit','exchange-spectral':'segmented'
+  'exchange-comet':'radial','exchange-boreal':'service','exchange-phantom':'circuit','exchange-spectral':'segmented','nightglass-comet':'segmented'
  };
  const plateArea=points=>{
   let area=0;
@@ -170,6 +200,8 @@ window.ViceSignature=(()=>{
   }
   return Math.abs(area)*.5;
  };
+ // The event art mixes cool gunmetal with warm inlays; do not recolor those inlays with the exhaust tint.
+ const nightglassColors={steel:[71,72,91],edge:[121,113,142],nacelle:[57,53,76],dark:[23,21,34],vent:[27,24,42],seam:[105,97,124],amber:[177,133,71],emitter:[205,91,255],glass:[108,29,168],glassDark:[48,19,87],'cipher-chrome':[124,116,149],'cipher-metal':[81,76,104],'cipher-gunmetal':[47,42,62]};
  const meshes=new Map();
  function compile(id,geometry,detail=false){
   const scheme=schemes[id]||schemes.classic;
@@ -178,10 +210,10 @@ window.ViceSignature=(()=>{
   const chrome={amber:a,emitter:blend(a,b,.43),glass:b,glassDark:blend([21,37,63],b,.38)};
   // Engraving follows the biggest upper hull plates, never separate geometry.
   const details=new Map(geometry.map((f,i)=>({f,i,area:plateArea(f.points)}))
-   .filter(({f,area})=>!f.glow&&!f.marking&&area>.013&&f.points.some(p=>p[2]>.035)&&['steel','nacelle','edge','amber'].includes(f.material))
+   .filter(({f,area})=>!f.glow&&!f.marking&&area>.013&&f.points.some(p=>p[2]>.035)&&(['steel','nacelle','edge','amber'].includes(f.material)||id==='nightglass-comet'&&['cipher-metal','cipher-chrome'].includes(f.material)))
    .sort((a,b)=>b.area-a.area).slice(0,3+Math.floor(tier/2)).map(({i},slot)=>[i,slot]));
   return {id,accent,glass,tier,pattern:patterns[id],order:detail?null:window.ViceMeshOrder?.compile(geometry),faces:geometry.map((f,i)=>({
-   ...f,detail:details.get(i),color:chrome[f.material]||blend(palette[f.material]??palette.steel,base,id==='classic'?.17:.39)
+   ...f,detail:details.get(i),color:(id==='nightglass-comet'&&nightglassColors[f.material])||chrome[f.material]||blend(palette[f.material]??palette.steel,base,id==='classic'?.17:.39)
   }))};
  }
  meshes.set('classic',compile('classic',faces));
@@ -192,6 +224,7 @@ window.ViceSignature=(()=>{
   if(!builder)return null;
   faces=[];
   builder({face,loft,armorRing,TAU,detail:key!==id});
+  if(detail)window.ViceFleetFinish?.(id,face,loft);
   const result=compile(id,faces,detail);
   meshes.set(key,result);
   return result;
@@ -241,13 +274,34 @@ window.ViceSignature=(()=>{
   g.fillStyle=rgb([255,177,62],.87+.16*diffuse,9);g.fill();
   strokePath(g,[uv(u0,.43),uv(u1,.43)],'#fff1b9be',.43);
  }
+ // Reuse the inspection hull on the map at small raster size. Cache only
+ // headings and coarse turn banks; flight position, wake and bob stay live.
+ const mapHullTiles=new Map(),mapHullAngle=TAU/72,mapHullPx=128,mapHullOrigin=64;
+ function drawMapHull(g,p,heading,t,animate,tint,bend,id){
+  const bin=Math.round(heading/mapHullAngle);
+  const angle=bin*mapHullAngle,bank=animate?Math.round(clamp(bend*.8,-.36,.36)/.17)*.17:0;
+  const key=id+':'+((bin%72+72)%72)+':'+bank;
+  let c=mapHullTiles.get(key);
+  if(c)mapHullTiles.delete(key);
+  else{
+   c=document.createElement('canvas');c.width=c.height=mapHullPx;
+   const tile=c.getContext('2d');if(!tile)return false;
+   draw(tile,{x:mapHullOrigin,y:mapHullOrigin},angle,0,false,tint,false,0,id,{detail:true,bank});
+  }
+  mapHullTiles.set(key,c);
+  if(mapHullTiles.size>126)mapHullTiles.delete(mapHullTiles.keys().next().value);
+  g.save();g.translate(p.x,p.y+(animate?Math.sin(t*4)*-1.55:0));
+  g.rotate(heading-angle);g.drawImage(c,-mapHullOrigin,-mapHullOrigin);g.restore();return true;
+ }
  function draw(g,p,heading,t,animate,tint,traveling,bend=0,skinId='classic',settings=null){
-  const mesh=meshFor(skinId,settings?.detail);
+  const liveNightglass=Boolean(settings?.onMap&&skinId==='nightglass-comet');
+  if(settings?.onMap&&!liveNightglass&&drawMapHull(g,p,heading,t,animate,tint,bend,skinId))return true;
+  const mesh=meshFor(skinId,settings?.detail&&!liveNightglass);
   if(!mesh)return false;
   const {accent,glass,tier,pattern}=mesh,accentRGB=rgbHex(accent);
   const size=settings?.size||49,tilt=settings?.tilt||.68,rise=Math.sqrt(1-tilt*tilt);
   const yaw=Math.atan2(Math.sin(heading)/tilt,Math.cos(heading));
-  const bank=animate?clamp(bend*.8,-.36,.36)+Math.sin(t*2.6)*.052:0;
+  const bank=settings?.bank??(animate?clamp(bend*.8,-.36,.36)+Math.sin(t*2.6)*.052:0);
   const pitch=animate?.037*Math.sin(t*3.1):0;
   const [cy,sy,cr,sr,cp,sp]=[Math.cos(yaw),Math.sin(yaw),Math.cos(bank),Math.sin(bank),Math.cos(pitch),Math.sin(pitch)];
   const bob=animate?Math.sin(t*4)*1.55:0;
@@ -287,7 +341,7 @@ window.ViceSignature=(()=>{
     g.restore();
    }
   }
-  if((skinId==='rift-wake'||settings?.detail)&&window.ViceCipherSurface?.render(g,mesh,p,size,lift,yaw,bank,pitch,tilt,rise,settings?.poster))return;
+  if((skinId==='rift-wake'||settings?.detail&&!liveNightglass)&&window.ViceCipherSurface?.render(g,mesh,p,size,lift,yaw,bank,pitch,tilt,rise,settings?.still?2:settings?.poster?1:0))return;
   const mapped=mesh.faces.map(({points,color,material,glow,detail,marking})=>{
    const vs=points.map(transform),pts=vs.map(project);
    const [a,b,c]=vs,ux=b[0]-a[0],uy=b[1]-a[1],uz=b[2]-a[2],vx=c[0]-a[0],vy=c[1]-a[1],vz=c[2]-a[2];
@@ -379,7 +433,7 @@ window.ViceSignature=(()=>{
   g.beginPath();g.ellipse(0,0,104,90,0,0,TAU);g.strokeStyle=mesh.accent+'69';g.lineWidth=2.2;g.stroke();
   g.restore();
   g.scale(3.45,3.45);
-  draw(g,{x:47,y:36},-.54,0,false,mesh.accent,false,0,id,{detail:true,poster:true});
+  draw(g,{x:47,y:36},id==='nightglass-comet'?Math.atan2(181,-230):-.54,0,false,mesh.accent,false,0,id,{detail:true,poster:true});
   const url=canvas.toDataURL('image/png');
   posters.set(id,url);
   return url;

@@ -133,7 +133,24 @@ function drawCyberverseRing(g,seconds,front,highlight,ink,orbit,sprite){
  g.restore();
 }
 
-function drawCyberverseHq(g,sprite,x,y,size,seconds,skin){
+function drawCyberverseHq(g,sprite,x,y,size,seconds,skin,settings={}){
+ const still=settings.still??(reducedEffects.matches||seconds===0);
+ const detail=!settings.map||size>=184;
+ if((skin.id==='frostline-relay'||skin.id==='frostline-aurora')&&window.ViceFrostlineHQ){
+  // Map callers already lift the nominal center by .43 × size. The
+  // snow-covered model's base lands at ~.80; anchor its bottom to the site.
+  g.save();g.translate(x-size*.5,y-size*(settings.map?.37:.555));g.scale(size/900,size/900);
+  window.ViceHackingHQ?.deck?.(skin.id,g,still?0:seconds/2.7,detail,false);
+  window.ViceFrostlineHQ.draw(g,seconds/2.7,detail,still,skin.id==='frostline-aurora'?'aurora':'relay');
+  window.ViceHackingHQ?.deck?.(skin.id,g,still?0:seconds/2.7,detail,true);
+  g.restore();return;
+ }
+
+ if(window.ViceHackingHQ?.has(skin.id)){
+  g.save();g.translate(x-size*.5,y-size*.53);g.scale(size/900,size/900);
+  window.ViceHackingHQ.draw(skin.id,g,still?0:seconds/2.7,detail);
+  g.restore();return;
+ }
  const orbit=hqOrbits[skin.id]||hqOrbits.standard,ink=skin.color,spriteRing=hqRingArtwork[skin.id];
  g.save();g.translate(x-size*.5,y-size*.5);g.scale(size/900,size/900);
  const highlight=Math.max(3,550/size);

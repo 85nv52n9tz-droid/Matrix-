@@ -49,3 +49,122 @@
  background-position:var(--hw-top-safe-x,4.167%) 1.25%;
 }
 #deck .chassis-art[data-hardware-slot="1"]{--hw-top-safe-x:95.833%}
+
+/* The paired pauldrons fill the atlas cell width. Crop only the lower row seam. */
+#deck .chassis-art[data-hardware-atlas="true"][data-hardware-slot="1"]::after{
+ inset:4%;background-size:200% 330%;background-position:100% 1.25%;
+}
+
+/* Field Hardware: keep the warm finish local to the selected gear. */
+#deck[data-section="operator"] .rig-inspector>.gear-forge-mast{
+ display:grid;grid-template-columns:minmax(0,1fr) 64px;align-items:center;gap:10px;padding:12px 11px 12px 14px;border-color:#866641;
+ background:radial-gradient(ellipse at 2% 0%,#6541287d,transparent 66%),repeating-linear-gradient(126deg,transparent 0 15px,#ffdb9c0a 16px 17px),linear-gradient(105deg,#2d221c,#181820 72%);
+ box-shadow:inset 3px 0 #e6ab5e;
+}
+#deck[data-section="operator"] #content .rig-inspector>.gear-forge-mast h2{font:400 clamp(22px,7vw,35px)/1 ViceEventDisplay,'Russo One',system-ui;color:#fff0d6;text-shadow:0 2px #37241b;letter-spacing:.005em;margin:5px 0 6px}
+#deck .gear-forge-name{min-width:0}
+#deck .gear-forge-eyebrow,#deck .gear-forge-id{display:block;color:#eac693;font:700 9px/1.25 'IBM Plex Mono',monospace;letter-spacing:.105em;text-transform:uppercase}
+#deck .gear-forge-id{color:#d6c8b7;letter-spacing:.045em}
+#deck .gear-forge-id i{display:inline-block;width:4px;height:4px;margin:0 4px;background:#ebae68;transform:rotate(45deg);vertical-align:2px}
+#deck .gear-forge-level{display:grid;justify-items:center;gap:2px;padding:5px 3px;border:1px solid #896b46;clip-path:polygon(0 0,85% 0,100% 15%,100% 100%,15% 100%,0 85%);background:linear-gradient(160deg,#503823,#241f20);color:#ffe9bf}
+#deck .rig-inspector>.gear-forge-mast .gear-forge-level small,#deck .gear-forge-level span{color:#e7c596;font:700 9px/1.15 'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.07em}
+#deck .gear-forge-level b{font:400 27px/.95 ViceEventDisplay,'Russo One',system-ui}
+#deck .gear-forge-module{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:7px 0;padding:5px 8px;min-height:35px;border:1px solid #544334;background:#211c20}
+#deck .gear-forge-module .vault-slot-chip{display:inline-grid;gap:2px;max-width:100%;white-space:normal}
+#deck .gear-forge-module .gear-forge-empty{color:#c6b9ab;font-size:11px}
+#deck .rig-inspector .gear-forge-module .vault-gear-toggle{flex:none;width:44px;height:44px;padding:4px}
+#deck .gear-forge-workbench{display:grid;gap:7px;margin:7px 0 9px}
+#deck .gear-forge-stats{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 7px;color:#ebded0}
+#deck .gear-forge-stats small{font-size:10px;color:#d7b984}
+#deck[data-section="operator"] .rig-inspector .gear-forge-upgrade{display:flex;align-items:center;justify-content:center;gap:9px;min-height:50px;width:100%;border:1px solid #efbf72;border-radius:0;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px));background:linear-gradient(150deg,#332419,#29201c);color:#e4ccb0;box-shadow:inset 0 1px #fff3ba30;white-space:normal}
+#deck[data-section="operator"] .rig-inspector .gear-forge-upgrade:not(:disabled){background:linear-gradient(173deg,#ffe5a4 0%,#e4ac53 52%,#a36931 100%);color:#28180c;box-shadow:inset 0 2px #fff4be,inset 0 -3px #784923}
+#deck .gear-forge-upgrade strong{display:block;font:400 clamp(13px,4.2vw,19px)/1.1 ViceEventDisplay,'Russo One',system-ui}
+#deck .gear-forge-upgrade small{display:block;margin-top:3px;font:700 10px/1.25 'IBM Plex Mono',monospace;color:inherit}
+#deck .gear-forge-arrow{display:grid;place-items:center;width:24px;height:24px;border:1px solid currentColor;font-size:21px;line-height:1;padding-top:4px}
+#deck .gear-forge-upgrade:disabled .gear-forge-arrow{display:none}
+#deck .gear-forge-upgrade:focus-visible{outline:2px solid #fff0b5;outline-offset:-4px}
+#deck[data-section="operator"] .rig-inspector .gear-forge-module .vault-gear-toggle{display:grid;place-items:center;border:1px solid #806b54;background:#302522;box-shadow:none}
+#deck[data-section="operator"] .rig-inspector .gear-forge-module .vault-gear-toggle[aria-pressed=true]{border-color:#f4c875;background:radial-gradient(ellipse,#67492f,#322423);box-shadow:0 0 8px #d1a75860}
+
+/* Show the next action instead of burying HQ readiness in a text line. */
+#deck[data-section="operator"] .operator-hq-check{
+ --check-ink:#efc08a;display:grid;gap:7px;text-align:left;padding:10px;margin:0;border:1px solid #886346;border-radius:0;clip-path:var(--op-angular);
+ background:repeating-linear-gradient(125deg,transparent 0 25px,#f6bd8910 26px 27px),linear-gradient(125deg,#392820,#1c1b22 76%);
+}
+#deck[data-section="operator"] .operator-hq-check[data-ready=true]{--check-ink:#bde1b0;border-color:#68875b;background:linear-gradient(125deg,#283526,#1b2020)}
+#deck .operator-hq-check header{display:flex;align-items:center;justify-content:space-between;gap:7px;min-width:0}
+#deck .operator-hq-check header span{display:block;color:var(--check-ink);font:700 10px/1.15 ViceEventMeta,monospace;letter-spacing:.095em;text-transform:uppercase}
+#deck .operator-hq-check header h2{font:400 clamp(15px,5.4vw,23px)/1.1 ViceEventDisplay,'Russo One',system-ui;color:#fff1e1;margin:3px 0 0}
+#deck .operator-hq-check header>b{flex:none;padding:5px 6px;color:var(--check-ink);font-size:11px;border:1px solid currentColor}
+#deck .operator-hq-check p{color:#dccdbe;font-size:12px;margin:0;line-height:1.22}
+#deck .operator-hq-checklist{display:grid;gap:5px;min-width:0}
+#deck[data-section="operator"] .operator-hq-checklist button{
+ display:grid;grid-template-columns:44px minmax(0,1fr) 15px;align-items:center;text-align:left;gap:7px;padding:5px 7px;min-height:49px;white-space:normal;
+ border:1px solid #856348;border-radius:0;background:linear-gradient(115deg,#423023,#252022);color:#f3d6b5;
+}
+#deck[data-section="operator"] .operator-hq-checklist button[data-met=true]{border-color:#678260;background:linear-gradient(115deg,#2d3b2a,#242821);color:#cfebbd}
+#deck .operator-hq-checklist .operator-hq-check-copy{display:grid;gap:2px}
+#deck .operator-hq-checklist strong{color:#fff3e3;font:400 14px/1.1 ViceEventDisplay,'Russo One',system-ui}
+#deck .operator-hq-checklist em,#deck .operator-hq-checklist .operator-hq-check-copy>span{font-size:10px;font-style:normal;line-height:1.14}
+#deck .operator-hq-checklist em{font-weight:800}
+#deck .operator-hq-checklist .operator-hq-check-art>.chassis-art{margin:0;width:44px;height:35px}
+#deck .operator-hq-checklist .chassis-plate{display:none}
+#deck .operator-hq-checklist button>i{font:700 16px/1 system-ui;text-align:center}
+
+/* Block atlas neighbours from showing as hard seams on the compact gear cards.
+   Keep the full cell width; only soften pixels right at the cell boundary. */
+#deck[data-section="operator"] .operator-loadout-stage>.hero-loadout-slot>.chassis-art:is([data-hardware-slot="1"],[data-hardware-slot="4"],[data-hardware-slot="5"]){
+ width:min(94px,100%);min-height:50px;overflow:visible;border-radius:0;
+}
+#deck[data-section="operator"] :is(.operator-loadout-stage,.rig-detail-art,.operator-hq-check-art) .chassis-art:is([data-hardware-slot="1"],[data-hardware-slot="4"],[data-hardware-slot="5"])[data-hardware-atlas=true]::after{
+ mask-image:linear-gradient(to right,transparent,#000 3%,#000 97%,transparent),linear-gradient(to bottom,transparent,#000 5%,#000 95%,transparent);
+ mask-composite:intersect;
+}
+#deck[data-section="operator"] .operator-loadout-stage .chassis-art:is([data-hardware-slot="4"],[data-hardware-slot="5"])[data-hardware-atlas=true]::after{
+ inset:3px 2px;background-size:200% 300%;background-position:var(--hw-x,0%) 100%;
+}
+#deck[data-section="operator"] .operator-loadout-stage .chassis-art:is([data-hardware-slot="1"],[data-hardware-slot="4"],[data-hardware-slot="5"])[data-hardware-atlas=false]>img{
+ mask-image:radial-gradient(ellipse farthest-corner,#000 69%,#000d 79%,transparent 100%);
+}
+
+/* Full chassis and module art share the display bay without covering one another. */
+#deck[data-section="operator"] #content .rig-inspector>.gear-forge-mast h2{
+ font:700 clamp(23px,7.4vw,38px)/1.06 'Oxanium','Chakra Petch',system-ui;
+ letter-spacing:.055em;text-transform:uppercase;overflow-wrap:normal;text-wrap:balance;
+ text-shadow:0 1px #392417,0 0 12px #edb56938;
+}
+#deck[data-section="operator"] .rig-inspector[data-hardware-slot] .gear-forge-stage{
+ box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;
+ gap:6px;padding:7px 8px;min-height:150px;overflow:hidden;
+ border:1px solid #705a50;border-radius:0;clip-path:var(--op-angular);
+ background:radial-gradient(ellipse at 61% 70%,#4a3644,#25212c 50%,#1b191f 80%);
+}
+#deck[data-section="operator"] .rig-inspector[data-hardware-slot] .gear-forge-stage[data-has-module=true]{
+ grid-template-columns:clamp(62px,21vw,82px) minmax(0,1fr);
+}
+#deck[data-section="operator"] .rig-inspector[data-hardware-slot] .gear-forge-stage>.chassis-art{
+ box-sizing:border-box;display:block;position:relative;min-width:0;width:min(100%,210px);max-width:100%;min-height:0;height:auto;aspect-ratio:1;
+ border:0;margin:0;padding:0;overflow:hidden;background:none;
+}
+#deck[data-section="operator"] .rig-inspector .gear-forge-stage .chassis-art:after{
+ inset:5%;background-size:200% 300%;background-position:var(--hw-x,0%) var(--hw-y,0%);
+ mask-image:linear-gradient(to right,transparent,#000 3%,#000 97%,transparent),linear-gradient(to bottom,transparent,#000 4%,#000 96%,transparent);
+ mask-composite:intersect;
+}
+#deck[data-section="operator"] .rig-inspector .gear-forge-stage .chassis-art>img{
+ position:absolute;inset:5%;width:90%;height:90%;object-fit:contain;
+}
+#deck[data-section="operator"] .rig-inspector .gear-forge-stage .chassis-art>:is(.chassis-plate,i){display:none}
+#deck[data-section="operator"] .rig-inspector .gear-forge-stage .gear-forge-module{
+ box-sizing:border-box;display:grid;align-self:start;justify-self:stretch;gap:5px;justify-items:start;min-width:0;margin:0;padding:0;border:0;background:none;
+}
+#deck[data-section="operator"] .rig-inspector .gear-forge-stage .vault-gear-toggle{
+ width:52px;height:52px;padding:3px;border-color:#aa8256;background:radial-gradient(ellipse,#715134,#292128 72%);clip-path:var(--op-angular);
+}
+#deck[data-section="operator"] .rig-inspector .gear-forge-stage .vault-gear-toggle[aria-pressed=true]{border-color:#ffd598;background:radial-gradient(ellipse,#99643b,#30232b 75%);}
+#deck[data-section="operator"] .rig-inspector .gear-forge-stage .vault-toggle-icon{
+ display:block;width:44px;height:44px;object-fit:contain;opacity:1;filter:saturate(1.45) brightness(1.3) contrast(1.08);mask-image:radial-gradient(ellipse closest-side,#000 87%,transparent 100%);
+}
+#deck[data-section="operator"] .rig-inspector .gear-forge-stage .vault-slot-chip{
+ box-sizing:border-box;max-width:100%;margin:0;padding:3px 4px;border-radius:0;color:#ffe1ae;font-size:9px;line-height:1.15;overflow-wrap:anywhere;
+}

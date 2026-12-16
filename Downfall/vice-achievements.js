@@ -32,14 +32,25 @@ function snapshot(s){
 }
 const earned=([value,target,tier])=>tier===undefined?value>=target:tier>0;
 const pins=(s,b)=>[...new Set(Array.isArray(data(s).pins)?data(s).pins:[])].filter(id=>Object.hasOwn(b,id)&&earned(b[id])).slice(0,3);
+function pinMedals(chosen){
+ return chosen.map(id=>'<span class="va-inline-medal" role="img" aria-label="'+esc(designs[id][0])+'" title="'+esc(designs[id][0])+'">'+art(id)+'</span>').join('');
+}
+const editPencil='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m14 5 5 5M4 20l4.5-1 11-11a2.3 2.3 0 0 0-3.3-3.3l-11 11L4 20Z"/></svg>';
+function operatorLabel(s){
+ return '<div class="va-operator-label"><span class="va-kicker">Operator</span><button type="button" class="va-rename" data-edit aria-label="Edit operator name: '+esc(s.name||'Operator')+'">'+editPencil+'</button></div>';
+}
 function profile(s,operator,page){
  const chosen=pins(s,snapshot(s));
- const medals=chosen.map(id=>'<span class="va-inline-medal" role="img" aria-label="'+esc(designs[id][0])+'" title="'+esc(designs[id][0])+'">'+art(id)+'</span>').join('');
- return '<section class="va-profile"><div class="va-hero va-operator va-single-card"><div class="va-identity-left"><span class="va-kicker">OPERATOR</span><h2>'+esc(s.name||'Operator')+'</h2><p>HQ '+fmt(s.levels?.core||1)+'</p>'+(s.callsign?'<small>'+esc(s.callsign)+'</small>':'')+'</div><div class="va-profile-actions"><button type="button" class="va-cta" data-profile-page="'+(page==='achievements'?'equipment':'achievements')+'">'+(page==='achievements'?'Back to equipment':'View achievements')+'</button>'+'<div class="va-inline-pins">'+(chosen.length?'<span class="va-inline-pin-medals" aria-label="Pinned badges">'+medals+'</span>':'')+'</div></div></div></section>';
+ const medals=pinMedals(chosen);
+ const art=operator&&window.ViceClassCommand?.portraitPath(operator);
+ const artStyle=art?' data-active-class="'+esc(operator.id)+'" style="--va-class-portrait:url(&quot;'+esc(art)+'&quot;)"':'';
+ return '<section class="va-profile"><div class="va-hero va-operator va-single-card"'+artStyle+'><div class="va-identity-left">'+operatorLabel(s)+'<h2 class="va-name-line">'+esc(s.name||'Operator')+'</h2><p>HQ '+fmt(s.levels?.core||1)+'</p></div><div class="va-profile-actions"><button type="button" class="va-cta" data-profile-page="'+(page==='achievements'?'equipment':'achievements')+'">'+(page==='achievements'?'Back to equipment':'View achievements')+'</button>'+'<div class="va-inline-pins">'+(chosen.length?'<span class="va-inline-pin-medals" aria-label="Pinned badges">'+medals+'</span>':'')+'</div></div></div></section>';
 }
 function view(s){
  const b=snapshot(s), p=pins(s,b),[g,target,tier]=b.gather;
- return '<section class="va-view"><div class="va-hero va-gather">'+art('gather')+'<div><span class="va-kicker">'+(tier===3?'TOP TIER EARNED':'NEXT GATHERING MILESTONE')+'</span><h2>Salvage Veteran</h2><p>'+fmt(g)+' / '+fmt(target)+' gathered</p><progress max="'+target+'" value="'+Math.min(g,target)+'"></progress></div></div><div class="va-rows">'+Object.entries(b).map(([id,score])=>{
+ const badges=pinMedals(p);
+ const preview='<section class="va-pins va-live-pins" aria-label="Profile badge preview"><div class="va-pins-head"><div><h3>Profile badge preview</h3><small>Pin or unpin below to update it.</small></div><b>'+p.length+' / 3</b></div><div class="va-inline-pins" aria-live="polite">'+(badges?'<span class="va-inline-pin-medals" aria-label="Pinned badges">'+badges+'</span>':'<small>No badges pinned yet</small>')+'</div></section>';
+ return '<section class="va-view"><div class="va-hero va-gather">'+art('gather')+'<div><span class="va-kicker">'+(tier===3?'TOP TIER EARNED':'NEXT GATHERING MILESTONE')+'</span><h2>Salvage Veteran</h2><p>'+fmt(g)+' / '+fmt(target)+' gathered</p><progress max="'+target+'" value="'+Math.min(g,target)+'"></progress></div></div>'+preview+'<div class="va-rows">'+Object.entries(b).map(([id,score])=>{
  const [name,desc]=designs[id], [value,goal,t]=score, won=earned(score);
  return '<article class="va-card">'+art(id)+'<div><h3>'+name+'</h3><small>'+desc+'</small><small>'+(t!==undefined?'Tier '+t+' / 3 · ':'')+fmt(Math.min(value,goal))+' / '+fmt(goal)+'</small></div>'+(won?'<button data-va-pin="'+id+'" aria-pressed="'+p.includes(id)+'" '+(!p.includes(id)&&p.length>=3?'disabled title="Unpin an existing badge first"':'')+'>'+ (p.includes(id)?'Unpin':'Pin')+'</button>':'<span class="va-status">Locked</span>')+'</article>';
  }).join('')+'</div></section>';

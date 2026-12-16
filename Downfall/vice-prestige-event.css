@@ -1,0 +1,10 @@
+.vpe-card{padding:14px;margin-block:14px;background:linear-gradient(150deg,#201538,#101824 72%);border:1px solid #675486;color:#f0eaff;border-radius:10px;min-width:0}
+.vpe-card>small{font-size:.7rem;font-weight:800;letter-spacing:.13em;color:#d7baff}
+.vpe-card h2{font-size:1.17rem;margin:.15rem 0 .35rem}
+.vpe-card p{font-size:.8rem;margin:0 0 .7rem;color:#e2d6ec}
+.vpe-card ul{list-style:none;padding:0;margin:0}
+.vpe-card li,.vpe-card footer{display:flex;gap:.5rem;justify-content:space-between;align-items:center;padding:.44rem 0;border-top:1px solid #67548680}
+.vpe-card li small{display:block;color:#d9ccdf;line-height:1.25}
+.vpe-card li strong{font-variant-numeric:tabular-nums;color:#e7c6ff;white-space:nowrap}
+.vpe-card footer{flex-wrap:wrap}
+.vpe-card button{min-height:44px}

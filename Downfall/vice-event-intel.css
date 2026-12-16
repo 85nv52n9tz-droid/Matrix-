@@ -1,0 +1,40 @@
+/* Surface live dates without changing the four-day calendar. */
+#deck #content .vei-watch{
+ min-width:0;display:grid;gap:6px;padding:8px;
+ border:1px solid #66558b;border-left:2px solid #b89af9;
+ background:linear-gradient(114deg,#181932,#10182b);color:#f4edff;
+}
+#deck #content .vei-watch>header{
+ position:static;inset:auto;min-height:0;height:auto;display:block;padding:0;border:0;
+ background:transparent;box-shadow:none;
+}
+#deck #content .vei-watch :is(h2,h3){margin:2px 0;font:400 clamp(14px,4vw,20px)/1.18 ViceEventDisplay,system-ui,sans-serif;color:#f2edff}
+#deck #content .vei-watch small{font:400 9px/1.1 ViceEventMeta,monospace;color:#c6b4e8}
+#deck #content .vei-row{
+ display:grid;grid-template-columns:minmax(0,1fr) fit-content(115px);gap:6px;align-items:center;
+ min-width:0;padding:6px;border:1px solid #485579;background:#11192c;
+}
+#deck #content .vei-row h3{font-size:clamp(12px,3.8vw,16px);overflow-wrap:anywhere}
+#deck #content .vei-row p,#deck #content .vei-recent p{margin:2px 0;color:#d7e2f6;font:400 11px/1.32 ViceEventCopy,system-ui,sans-serif;overflow-wrap:anywhere}
+#deck #content .vei-row button{
+ min-height:44px;min-width:44px;max-width:100%;padding:5px 7px;border:1px solid #7287ae;
+ background:#1c2944;color:#e8f7ff;text-align:center;white-space:normal;overflow-wrap:anywhere;
+ font:650 clamp(10px,3.2vw,13px)/1.15 ViceEventCopy,system-ui,sans-serif;
+}
+#deck #content .vei-row button:focus-visible,#deck #content .vei-recent summary:focus-visible{outline:2px solid #aaeafa;outline-offset:-2px}
+#deck #content .vei-state{display:inline-block;font:650 10px/1.2 ViceEventCopy,system-ui,sans-serif;color:#c8baf3}
+#deck #content .vei-state[data-state=active]{color:#a1fff3}
+#deck #content .vei-state[data-state=locked]{color:#ffe09d}
+#deck #content .vei-state[data-state=done]{color:#b5e9bd}
+#deck #content .vei-recent{padding:0 5px;border:1px solid #44536f;color:#d9e9fb;background:#142039}
+#deck #content .vei-recent summary{
+ min-height:44px;box-sizing:border-box;padding:6px 3px;cursor:pointer;align-content:center;
+ font:550 11px/1.3 ViceEventCopy,system-ui,sans-serif;
+}
+#deck #content .vei-recent p{padding:0 3px 6px}
+@media(max-width:360px){#deck #content .vei-row{grid-template-columns:minmax(0,1fr) fit-content(90px);gap:4px;padding:5px}}
+#deck #content .vei-convoy-scene{
+ min-height:117px;
+ background:linear-gradient(90deg,#151021f5,#20152cca 44%,#19121e32 83%),url(assets/district-command/scene-convoy.webp) 73% 51%/cover no-repeat,#1b1528;
+ border-color:#82638b;text-shadow:0 1px 4px #120a1a
+}

@@ -1,0 +1,12 @@
+.vws-card{margin-block:12px;overflow:hidden;border:1px solid #7693bb;border-radius:12px;background:#101a2f;color:#edf5ff}
+.vws-hero{padding:13px 14px;background:radial-gradient(ellipse at 85% 10%,#287f7977,transparent 63%),linear-gradient(125deg,#28365b,#203252 55%,#402855)}
+.vws-hero>small{color:#c8fff0;font-size:.67rem;font-weight:850;letter-spacing:.12em}
+.vws-card h2{margin:.15rem 0 .3rem;font-size:1.3rem}
+.vws-card p{margin:.2rem 0 .55rem;font-size:.78rem;line-height:1.4}
+.vws-body{padding:12px 14px}
+.vws-prize,.vws-card li{display:flex;justify-content:space-between;gap:.55rem}
+.vws-prize>b,.vws-card li b{white-space:nowrap;color:#b8ffdc}
+.vws-card progress{width:100%;accent-color:#88e5d0}
+.vws-card ul{margin:.3rem 0 .5rem;padding:0;list-style:none}
+.vws-card li{padding:.35rem 0;border-top:1px solid #52648580;font-size:.75rem}
+.vws-card button{min-height:44px}
