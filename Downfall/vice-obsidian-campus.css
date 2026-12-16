@@ -576,6 +576,3 @@ html[data-hq-motion=off] #content .oc-campus :is(.oc-building-fx,.oc-foundry-art
  animation:none!important;
 }
 html[data-hq-motion=off] #content .oc-campus :is(.oc-traffic,.oc-foundry-smoke){display:none}
-
-/* The illustrated starter lots can show idle activity without being built. */
-#content .oc-campus[data-chapter=breakwater] .oc-building-fx[data-ambient-preview]{opacity:.84}

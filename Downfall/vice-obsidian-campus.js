@@ -94,9 +94,9 @@ function facilityFx(id){
  return windows+blueSides+diamond+'<g class="oc-antenna-radar" transform="translate(177 65)" stroke="#8cfaff" fill="none"><ellipse class="oc-radar-ring" rx="29" ry="7" stroke-width="2.5"/><ellipse class="oc-radar-ring oc-radar-second" rx="39" ry="10" stroke-width="2"/><circle r="3" fill="#e5ffff"/></g><path class="oc-tower-beacon" d="M177 13v54m-5-19h10" fill="none" stroke="#9af0ff" stroke-width="3.5" stroke-linecap="round"/>';
 
 }
-function campusArt(id,art,animated,ambientPreview=false){
+function campusArt(id,art,animated){
  const [w,h]=artDimensions[id],motion=animated?facilityFx(id):'';
- const fx=motion?'<g class="oc-building-fx"'+(ambientPreview?' data-ambient-preview':'')+'>'+motion+'</g>':'';
+ const fx=motion?'<g class="oc-building-fx">'+motion+'</g>':'';
  return '<svg class="oc-art" data-fx="'+id+'" aria-hidden="true" focusable="false" viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="xMidYMax meet"><image href="assets/'+art+'" width="'+w+'" height="'+h+'"/>'+fx+'</svg>';
 }
 const reqInsignia='<svg aria-hidden="true" viewBox="0 0 32 32" fill="none"><path fill="#563924" stroke="#f4cd8b" d="M16 1 29 6v12l-5 8-8 5-8-5-5-8V6z"/><path stroke="#ba864c" d="m16 4 10 4v9l-4 7-6 4-6-4-4-7V8z"/><path stroke="#ffe1aa" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M11 20h10m-9 0v-7l4-4 4 4v7m-4-7v4"/></svg>';
@@ -306,7 +306,7 @@ function render({hq,field,dossier='',chapter,maxHq=30}){
   const shiftedX=destination?destination[0]:thermal==='breakwater'?x:8+x*.92,shiftedY=destination?destination[1]:y;
   const locked=a.unlock>hq,job=a.job,s=locked?'HQ '+a.unlock:job?'Upgrading':a.level?'Lv. '+a.level:'Build';
   const timer=job?'<time data-clock="'+job.end+'">'+esc(job.text)+'</time>':'<span>'+s+'</span>';
-  return '<button type="button" class="oc-lot" data-facility="'+id+'" data-elite="'+(a.unlock>1)+'" data-locked="'+locked+'" aria-label="'+esc(name+' · '+(locked?'Unlocks at HQ '+a.unlock:s))+'" data-carried="'+Boolean(carried)+'" data-new-design="'+Boolean(newArt)+'" style="--x:'+shiftedX+'%;--y:'+shiftedY+'%;--ink:'+(newArt?newArt[1]:carried?carried[4]:ink)+'">'+(newArt?foundryArt(id,newArt[0],!locked&&a.level>0&&a.active!==false):carried?campusArt(id,carried[5],!locked&&(Boolean(a.level)||thermal==='breakwater'),!a.level&&thermal==='breakwater'):'<span aria-hidden="true" class="oc-pad"></span><img src="assets/'+art+'" alt="" aria-hidden="true" decoding="async">')+'<strong>'+name+'</strong>'+timer+'</button>';
+  return '<button type="button" class="oc-lot" data-facility="'+id+'" data-elite="'+(a.unlock>1)+'" data-locked="'+locked+'" aria-label="'+esc(name+' · '+(locked?'Unlocks at HQ '+a.unlock:s))+'" data-carried="'+Boolean(carried)+'" data-new-design="'+Boolean(newArt)+'" style="--x:'+shiftedX+'%;--y:'+shiftedY+'%;--ink:'+(newArt?newArt[1]:carried?carried[4]:ink)+'">'+(newArt?foundryArt(id,newArt[0],!locked&&a.level>0&&a.active!==false):carried?campusArt(id,carried[5],Boolean(a.level)&&!locked):'<span aria-hidden="true" class="oc-pad"></span><img src="assets/'+art+'" alt="" aria-hidden="true" decoding="async">')+'<strong>'+name+'</strong>'+timer+'</button>';
  }).join('');
  const labels='<button type="button" class="oc-labels" data-oc-labels aria-label="Building names and levels" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M2 10c5-7 11-7 16 0-5 7-11 7-16 0Z" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="10" r="2.4" fill="currentColor"/></svg><span>Labels</span></button>';
  const clearance='<button type="button" class="oc-requirements" data-hq-requirements-open aria-haspopup="dialog">'+reqInsignia+'<span class="oc-req-copy"><small>'+(hq<maxHq?'Next clearance':'Endgame')+'</small><strong>HQ '+(hq<maxHq?(hq+1)+' Requirements':hq+' Status')+'</strong></span><span aria-hidden="true" class="oc-req-next">›</span></button>';
