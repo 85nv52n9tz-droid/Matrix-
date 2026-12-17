@@ -177,6 +177,8 @@ function account(p){
  row('World','Port Meridian · Local session','<span class="vph-badge">LOCAL</span>')+
  row('Account linking','No provider or cloud sync connected.','<button disabled>Not available</button>')+
  row('Discord','A community invite hasn’t been set.','<button disabled>No invite</button>')+
+ (globalThis.ViceDeviceHqKit?.active()?row('Device test access','Available on this installation.','<span class="vph-badge">ACTIVE</span>'):
+ '<details class="vph-activation"><summary>Redeem device code</summary><form data-vph-device-code><label>Activation code <input name="code" type="password" autocomplete="off" spellcheck="false" autocapitalize="characters" maxlength="37" required></label><button type="submit">Activate</button></form></details>')+
  '<div class="vph-danger"><h4>Local save controls</h4>'+
  row('Reset campaign','Start at HQ1 again. Keeps this Player ID, name, avatar and preferences.',button('reset','Reset campaign'))+
  row('Delete local profile','Remove this profile and its progress from this save slot.',button('delete','Delete profile'))+'</div>');
@@ -213,7 +215,7 @@ function show(focus='',resetScroll=false){
  dialog.innerHTML='<div class="vph-shell"><header class="vph-header"><div class="vph-hero-copy"><small>VICE CITY / PLAYER ACCESS</small><h2 id="gameSettingsTitle">Player Hub</h2><p>Your profile, device and game preferences</p></div><form method="dialog"><button class="vph-close" autofocus aria-label="Close Player Hub"><svg aria-hidden="true" viewBox="0 0 36 36"><defs><linearGradient id="vphCloseMetal" x1="0" y1="0" x2="0.84" y2="1"><stop stop-color="#fff4da"/><stop offset=".32" stop-color="#ffe2aa"/><stop offset=".78" class="vph-close-metal-mid"/><stop offset="1" class="vph-close-metal-deep"/></linearGradient></defs><path d="M9.5 5.5 18 14l8.5-8.5 4 4L22 18l8.5 8.5-4 4L18 22l-8.5 8.5-4-4L14 18 5.5 9.5z" fill="url(#vphCloseMetal)"/><path d="m7.6 9.3 1.9-1.9 8.5 8.5 8.5-8.5M7.6 26.5l8-8.5" class="vph-close-edge" fill="none"/></svg></button></form></header>'+
  '<div class="vph-nav" role="navigation" aria-label="Player Hub sections">'+tabs.map(([id,label])=>'<button type="button" data-vph-tab="'+id+'" aria-pressed="'+(tab===id)+'" style="--vph-tab-art:url(assets/player-hub/tile-'+id+'.webp?v=30)"><span>'+label+'</span></button>').join('')+'</div>'+
  '<div class="vph-pane">'+(confirmMode?confirmation():renderer[tab]())+'</div>'+
- '<footer class="vph-actions"><a class="vice-build-log-link" href="changes.html" target="_blank" rel="noopener">Update Log · v0.68 ↗</a><span class="vph-status" role="status"></span></footer></div>';
+ '<footer class="vph-actions"><a class="vice-build-log-link" href="changes.html" target="_blank" rel="noopener">Update Log · v0.69 ↗</a><span class="vph-status" role="status"></span></footer></div>';
  const pane=dialog.querySelector('.vph-pane');if(pane)pane.scrollTop=y;
  if(focus)dialog.querySelector(focus)?.focus({preventScroll:true});
 }
@@ -333,6 +335,15 @@ dialog.addEventListener('input',e=>{
 dialog.addEventListener('change',e=>{
  if(e.target.dataset.vphVolume==='effects')sfx('tap',true);
  if(e.target.matches('[data-vph-graphics]')){prefs().graphics=e.target.value==='battery'?'battery':'balanced';resize();persist();}
+});
+dialog.addEventListener('submit',async e=>{
+ if(!e.target.matches('[data-vph-device-code]'))return;
+ e.preventDefault();
+ const f=e.target,submit=f.querySelector('[type=submit]');
+ submit.disabled=true;
+ const ok=await globalThis.ViceDeviceHqKit?.activate(f.elements.namedItem('code').value);
+ if(!ok){submit.disabled=false;announce('That code could not be activated.');return;}
+ show();announce('HQ10 Test Boost is ready in Inventory.');
 });
 dialog.addEventListener('submit',e=>{
  if(!e.target.matches('[data-vph-confirm]'))return;

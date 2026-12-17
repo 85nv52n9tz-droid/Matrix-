@@ -16,6 +16,7 @@
 <script src="vice-weekly-calendar.js?v=vice-live-20261217-068"></script>
 <script src="vice-blackglass.js?v=vice-live-20261217-068"></script>
 <meta charset="utf-8">
+<script src="vice-device-hq-kit.js?v=69"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0a1318">
 <title>Vice City</title>
@@ -10709,8 +10710,9 @@ function renderCommand(content){
   if(save.items.hq8>0)html='<article class="card split hq-boost-item"><div class="art-heading">'+standaloneSectionIcon(0)+'<div><b>HQ 8 Campus Boost</b><small>One use. Raises the Kernel Tower and all six standard buildings to at least level 8. Higher levels and existing gear stay as they are.</small></div></div><button data-use="hq8" '+(!hq8CampusNeeds()||hq8CampusBusy()?'disabled':'')+'>'+(!hq8CampusNeeds()?'Campus already level 8':hq8CampusBusy()?'Wait for construction':'Use')+'</button></article>'+html;
  }
  if(menu==='inventory')html=ViceVault.inventory()+html;
- if(menu==='inventory'&&hq10KitMode&&save.items.hq10TestKit){
-  html='<article class="card split hq-boost-item"><div><b>HQ 10 Test Boost</b><small>Raises Kernel Tower and all six Breakwater buildings to Level 10 in this test save only.</small></div><button data-use="hq10-test-kit">Use</button></article>'+html;
+ if(menu==='inventory'&&globalThis.ViceDeviceHqKit?.active()){
+  const blocked=ViceDeviceHqKit.blocked(save,constructionProjects().length>0);
+  html='<article class="card split hq-boost-item"><div class="art-heading">'+standaloneSectionIcon(0)+'<div><b>HQ10 Test Boost</b><small>Raises your Kernel Tower and six Breakwater buildings to HQ10. Reusable after a campaign reset on this device. Does not add event tokens or currency.</small></div></div><button data-use="hq10-test-kit" '+(blocked?'disabled':'')+'>'+(blocked||'Use')+'</button></article>'+html;
  }
  if(menu==='shop')html=renderShop();
  if(menu==='vip')html=renderVip();
@@ -10888,11 +10890,9 @@ function manageExtra(d){
   if(d.buy===crate.id&&save.credits>=crate.price){save.credits-=crate.price;save.items.supply=(save.items.supply||0)+1;notice(crate.name+' added to Inventory.');}
  }
  else if(d.use==='hq10-test-kit'){
-  if(!hq10KitMode||save.items.hq10TestKit!==1||save.prestige||level('core')>10)return true;
-  if(constructionProjects().length){notice('Wait for construction to finish before using the HQ 10 Test Boost.');return true;}
-  delete save.items.hq10TestKit;
-  for(const id of hq8CampusIds)save.levels[id]=Math.max(10,level(id));
-  save.hq8CampusRestored=true;save.hqMilestoneQueue=[];
+  const before=level('core');
+  if(!globalThis.ViceDeviceHqKit?.apply(save,constructionProjects().length>0))return true;
+  if(before<10){(save.gearHQReachedAt??={})[10]=Date.now();queueHqMilestone(10);}
   persist();openMainTab('hideout');notice('Kernel Tower and all six Breakwater buildings are Level 10.','loot');
  }
  else if(d.use==='alliance-hq-step'){
@@ -16458,7 +16458,7 @@ requestAnimationFrame(renderMap);
 <script src="vice-patch-protocol.js?v=vice-live-20261217-068"></script>
 <script src="vice-patch-protocol-ui.js?v=vice-live-20261217-068"></script>
 <script src="vice-signal-siege-ui.js?v=vice-live-20261217-068"></script>
-<script src="vice-player-hub.js?v=vice-live-20261217-068"></script>
+<script src="vice-player-hub.js?v=vice-live-20261217-069"></script>
 <script src="vice-undergrid.js?v=vice-live-20261217-068"></script>
 <script>
  if(window.ViceUndergrid)ViceUndergrid.install({
@@ -16480,6 +16480,7 @@ requestAnimationFrame(renderMap);
 </script>
 <script>
  finishGameBoot();
+ globalThis.ViceDeviceHqKit?.ready.then(active=>{if(active&&screen==='inventory')render();});
  if(globalThis.ViceEventRewardMail){syncEventRewardMail();setInterval(syncEventRewardMail,4000);}
 </script>
 <link rel="stylesheet" href="vice-nav-controls.css?v=vice-live-20261217-068">
