@@ -85,6 +85,15 @@ window.ViceEventsPreview=(()=>{
  };
  const bg=name=>'--vxp-art:url('+art[name]+')';
  const vaultDoor=()=>document.getElementById('vaultMapEntry')?.click();
+ function specialRibbon(title,note=''){
+  return '<div class="pp-lock-band vx-state-ribbon"><span class="pp-lock-text"><strong><span aria-hidden="true" class="pp-no-entry-glyph"></span>'+esc(title)+'</strong>'+(note?'<small>'+esc(note)+'</small>':'')+'</span></div>';
+ }
+ window.ViceSpecialRibbon=specialRibbon;
+ const specialOrder=cards=>{
+  const available=[],unavailable=[];
+  for(const card of cards)if(card)(/^<article\b[^>]*\bdata-vx-inactive="true"/.test(card)?unavailable:available).push(card);
+  return available.join('')+unavailable.join('');
+ };
  function specialEvents(n){
   const hq=level('core'), snapshot=eventClaimSnapshot(n),ready=snapshot.special,dest=snapshot.destinations||{};
   const edition=globalThis.ViceVault?.featuredWeek?.(hq,n);
@@ -94,8 +103,9 @@ window.ViceEventsPreview=(()=>{
   const eclipse=globalThis.ViceEclipse?.status?.();
   const eclipseStatus=!eclipse?.unlocked?'Unlocks at HQ 5':eclipse.active?'Scoring ends '+date(eclipse.end):'Claim week · ends '+date(eclipse.next);
   const vault='<article class="vxp-signature vx-special-vault" '+(edition?'data-vault-theme="'+edition.id+'"':'style="'+bg('boss')+'"')+'><div class="vx-signature-copy"><span class="vx-kicker">BLACKOUT VAULT · WEEKLY BOSS</span><h2>'+bossTitle+'</h2><p>'+esc(edition?.copy??'Record your best daily damage and earn a gear module.')+'</p><span class="vx-status">'+(edition?.preview?'Design preview · Week '+edition.week:'Resets '+date(ending)+' · 00:00 UTC')+'</span><div class="vx-preview-tools">'+eventBtn('vault',(edition?.preview?'Open preview':'Open Blackout Vault')+eventClaimMark(edition?.preview?0:ready.vault,'vault'))+(dest.vaultItems?eventBtn('claim-vault-items','Voucher in Items'+eventClaimMark(dest.vaultItems,'vault')):'')+(dest.vaultMail?eventBtn('claim-mail-vault','Rewards in Mail'+eventClaimMark(dest.vaultMail,'vault')):'')+(edition?.previewEnabled?eventBtn('vault-next','Next week ›'):'')+'</div></div></article>';
-  const eclipseCard=eclipse?'<article class="vxp-signature vx-special-eclipse" style="'+bg('eclipse')+'"><div class="vx-signature-copy"><span class="vx-kicker">FLAGSHIP EVENT · EVERY OTHER WEEK</span><h2 class="eclipse-wordmark"><img src="assets/blackglass-eclipse/wordmark.webp" alt="Blackglass Eclipse" decoding="async"></h2><p>Earn exclusive skins, avatars and an Operator through the reward vault.</p><span class="vx-status">'+eclipseStatus+'</span><button type="button" data-eclipse="open">'+(eclipse.unlocked?'Open Eclipse':'View Eclipse briefing')+eventClaimMark(ready.eclipse,'eclipse')+'</button>'+(dest.eclipseMail?eventBtn('claim-mail-eclipse','Rewards in Mail'+eventClaimMark(dest.eclipseMail,'eclipse')):'')+'</div></article>':'';
-  return '<section class="vx-specials" aria-label="Special Events">'+vault+eclipseCard+(globalThis.ViceSignalSiegeEvent?.card()||'')+(globalThis.ViceMosaicEvent?.card()||'')+(globalThis.VicePatchEvent?.card()||'')+'</section>';
+  const eclipseInactive=eclipse&&(!eclipse.unlocked||!eclipse.active);
+  const eclipseCard=eclipse?'<article class="vxp-signature vx-special-eclipse'+(eclipseInactive?' vx-inactive-event':'')+'"'+(eclipseInactive?' data-vx-inactive="true"':'')+' style="'+bg('eclipse')+'"><div class="vx-signature-copy"><span class="vx-kicker">FLAGSHIP EVENT · EVERY OTHER WEEK</span><h2 class="eclipse-wordmark"><img src="assets/blackglass-eclipse/wordmark.webp" alt="Blackglass Eclipse" decoding="async"></h2>'+(eclipseInactive?'':'<p>Earn exclusive skins, avatars and an Operator through the reward vault.</p><span class="vx-status">'+eclipseStatus+'</span>')+'<div class="vx-special-actions">'+(eclipse.unlocked?'<button type="button" data-eclipse="open">'+(eclipse.active?'Open Eclipse':'View results')+eventClaimMark(ready.eclipse,'eclipse')+'</button>':'<button type="button" disabled>Access Denied</button>')+(dest.eclipseMail?eventBtn('claim-mail-eclipse','Rewards in Mail'+eventClaimMark(dest.eclipseMail,'eclipse')):'')+'</div></div>'+(eclipseInactive?specialRibbon(eclipse.unlocked?'Scoring ended':'Unlocks at HQ5',eclipse.unlocked?'Next edition '+date(eclipse.next):'Return when your HQ is ready'):'')+'</article>':'';
+  return '<section class="vx-specials" aria-label="Special Events">'+specialOrder([vault,eclipseCard,globalThis.ViceSignalSiegeEvent?.card(),globalThis.ViceMosaicEvent?.card(),globalThis.VicePatchEvent?.card()])+'</section>';
  }
  function salvageSchedule(n,run){
   const starts=n<run.start,target=starts?run.start:run.end;

@@ -116,9 +116,9 @@ function siegeClaimMark(n){
  return n?'<span class="vx-event-claim-mark" data-claim-theme="siege" aria-label="'+number(n)+' reward'+(n===1?'':'s')+' ready to claim"><i aria-hidden="true"></i><b>'+number(n)+'</b></span>':'';
 }
 function card(){
- const s=model.view();
+ const s=model.view(),idle=s.phase!=='active';
  const mail=eventMailFor('siege').length,e=editionFor(s.edition);
- return '<article class="vxp-signature vx-signal-siege" data-siege-edition="'+e.id+'"'+(e.id==='ember'?'':' style="--sg-edition-art:url('+bannerArt(e)+')"')+'><div class="vx-signature-copy"><span class="vx-kicker">'+(e.id==='ember'?'SPECIAL EVENT':'WEEKLY SIEGE')+' · 5 DAYS</span><h2>'+esc(e.name)+'</h2><p>Earn Pulse Charges in missions. Aim at every live target with one pulse.</p><span class="vx-status">'+esc(period(s))+'</span><button type="button" data-siege-open>Open '+esc(e.name)+siegeClaimMark(readyTotal(readyViews(s)))+'</button>'+(mail?'<button type="button" data-vxp="claim-mail-siege">Siege prizes in Mail'+siegeClaimMark(mail)+'</button>':'')+'</div></article>';
+ return '<article class="vxp-signature vx-signal-siege'+(idle?' vx-inactive-event':'')+'"'+(idle?' data-vx-inactive="true"':'')+' data-siege-edition="'+e.id+'"'+(e.id==='ember'?'':' style="--sg-edition-art:url('+bannerArt(e)+')"')+'><div class="vx-signature-copy"><span class="vx-kicker">'+(e.id==='ember'?'SPECIAL EVENT':'WEEKLY SIEGE')+' · 5 DAYS</span><h2>'+esc(e.name)+'</h2><p>Earn Pulse Charges in missions. Aim at every live target with one pulse.</p><span class="vx-status">'+esc(period(s))+'</span><div class="vx-special-actions"><button type="button" data-siege-open>'+(idle?'View ':'Open ') +esc(e.name)+siegeClaimMark(readyTotal(readyViews(s)))+'</button>'+(mail?'<button type="button" data-vxp="claim-mail-siege">Siege prizes in Mail'+siegeClaimMark(mail)+'</button>':'')+'</div></div>'+(idle?(window.ViceSpecialRibbon?.(s.phase==='claim'?'Attacks ended':'Between editions',period(s))||''):'')+'</article>';
 }
 function bar(s){
  const e=editionFor(s.edition),ms=s.milestones.filter(m=>m.attacks<=milestoneLimit),top=ms.at(-1)?.attacks||1;

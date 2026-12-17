@@ -30,14 +30,16 @@ function status(s){return s.phase==='active'?'Play ends':s.phase==='claim'?'Clai
 function readableClock(at){const m=Math.max(0,Math.ceil((at-Date.now())/60000)), h=Math.floor(m/60);return h>=24?Math.floor(h/24)+'d '+h%24+'h':h?h+'h '+m%60+'m':Math.max(1,m)+'m';}
 function timerAt(s){return s.phase==='active'?s.end:s.phase==='claim'?s.deadline:s.phase==='scheduled'?s.start:0;}
 function count(s){return s.tiles.filter(t=>t.ready).length+s.chests.filter(c=>c.ready).length;}
+const labelFor=s=>status(s)+' '+stamp.format(timerAt(s))+' UTC';
 function card(){
  if(!save.classId)return '';
  setUpRehearsal();
  const s=model.view(), ready=count(s), mail=eventMailFor('mosaic').length;
- if(s.phase==='closed'&&!mail)return '';
+ const idle=s.phase!=='active';
+ const band=idle?(window.ViceSpecialRibbon?.(s.phase==='scheduled'?'Not open yet':'Event ended',s.phase==='claim'?labelFor(s):s.phase==='scheduled'?labelFor(s):'Check Mail for earned prizes')||''):'';
  const label=timerAt(s)?status(s)+' '+stamp.format(timerAt(s))+' UTC':'Rewards are in Mail';
  const mark=v=>v?'<b class="mx-notify" aria-label="'+v+' ready">'+v+'</b>':'';
- return '<article class="vxp-signature mx-event-card"><div class="vx-signature-copy"><span class="vx-kicker">'+(practice?'REHEARSAL · SEPARATE SAVE':'GLOBAL EVENT · PERSONAL BOARD')+'</span><span class="mx-card-crystal" aria-hidden="true"></span><h2 class="mx-word"><span>Prism</span><strong>Fracture</strong></h2><p>Reveal fifteen fragments of a lost city. Complete rows and columns to open caches.</p><span class="vx-status">'+label+'</span><div class="mx-card-actions">'+(s.phase!=='closed'?'<button type="button" data-mx-open>Open Prism Fracture '+mark(ready)+'</button>':'')+(mail?'<button type="button" data-mx-mail>Rewards in Mail '+mark(mail)+'</button>':'')+'</div></div></article>';
+ return '<article class="vxp-signature mx-event-card'+(idle?' vx-inactive-event':'')+'"'+(idle?' data-vx-inactive="true"':'')+'><div class="vx-signature-copy"><span class="vx-kicker">'+(practice?'REHEARSAL · SEPARATE SAVE':'GLOBAL EVENT · PERSONAL BOARD')+'</span><span class="mx-card-crystal" aria-hidden="true"></span><h2 class="mx-word"><span>Prism</span><strong>Fracture</strong></h2><p>Reveal fifteen fragments of a lost city. Complete rows and columns to open caches.</p><span class="vx-status">'+label+'</span><div class="mx-card-actions vx-special-actions">'+(['active','claim'].includes(s.phase)?'<button type="button" data-mx-open>'+(idle?'View claims':'Open Prism Fracture')+' '+mark(ready)+'</button>':'')+(mail?'<button type="button" data-mx-mail>Rewards in Mail '+mark(mail)+'</button>':'')+'</div></div>'+band+'</article>';
 }
 function cardTile(t){
  if(t.collected)return '<div class="mx-revealed" data-mx-revealed="'+t.id+'" aria-hidden="true"></div>';

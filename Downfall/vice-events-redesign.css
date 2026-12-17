@@ -226,3 +226,12 @@ body #homeLauncher #nav > [data-screen="events"] .vice-event-nav-badge[hidden]{d
 #signalSiegeDialog .sg-tabs button{position:relative}
 #signalSiegeDialog .sg-tabs button .vx-event-claim-mark{position:absolute;top:1px;right:1px;font-size:9px;min-width:14px;padding:1px 2px;min-height:12px}
 #signalSiegeDialog .sg-tabs button .vx-event-claim-mark i{display:none}
+
+/* Shared Patch Protocol treatment. Underlying card art is kept in place. */
+#content .vx-specials .vxp-signature.vx-inactive-event{position:relative;overflow:visible;min-height:202px;margin-inline:3px;isolation:isolate}
+#content .vx-specials .vx-inactive-event .vx-signature-copy{position:relative;z-index:1;width:100%;max-width:none}
+#content .vx-specials .vx-inactive-event .vx-signature-copy>p,#content .vx-specials .vx-inactive-event .vx-status{display:none}
+#content .vx-specials .vx-inactive-event .vx-special-actions{position:absolute;z-index:4;bottom:0;left:0;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+#content .vx-specials .vx-inactive-event .vx-signature-copy{align-self:stretch;min-height:168px}
+#content .vx-specials .vx-inactive-event .vx-state-ribbon{top:54%}
+#content .vx-specials .vx-inactive-event .pp-lock-text strong{font:400 clamp(1rem,4.4vw,1.35rem)/1 "Patch Lockout","Arial Narrow",sans-serif;display:flex;align-items:center;justify-content:center;gap:6px;color:#fff0cd;letter-spacing:.06em;text-transform:uppercase;text-shadow:0 1px 4px #291224,0 0 8px #ec8d5788}
