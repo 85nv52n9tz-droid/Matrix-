@@ -16,7 +16,6 @@
 <script src="vice-weekly-calendar.js?v=vice-live-20261217-068"></script>
 <script src="vice-blackglass.js?v=vice-live-20261217-068"></script>
 <meta charset="utf-8">
-<script src="vice-device-hq-kit.js?v=69"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0a1318">
 <title>Vice City</title>
@@ -4386,6 +4385,12 @@ const constructionSlots=['queue','secondQueue','exchangeQueue','custodianQueue']
 const hq8CampusIds=['core','salvage','server','cells','lab','bunks','yard'];
 const hq8CampusNeeds=()=>hq8CampusIds.some(id=>level(id)<8);
 const hq8CampusBusy=()=>constructionProjects().some(({job})=>hq8CampusIds.includes(job.id));
+function hq10TestBlock(){
+ if(!save.classId)return 'Start your campaign first';
+ if(save.prestige||level('core')>10)return 'Already past HQ10';
+ if(hq8CampusIds.every(id=>level(id)>=10))return 'Campus already level 10';
+ return constructionProjects().length?'Wait for construction':'';
+}
 const constructionCapacity=()=>new Set([...availableConstructionSlots(),...constructionProjects().map(({key})=>key)]).size;
 const availableConstructionSlots=()=>constructionSlots.filter((key,i)=>i===0||key==='secondQueue'&&level('core')>=2||key==='exchangeQueue'&&premiumActive('construction')||key==='custodianQueue'&&classSeat('build'));
 const constructionProjects=()=>constructionSlots.filter(key=>save[key]).map(key=>({key,job:save[key]}));
@@ -10710,9 +10715,9 @@ function renderCommand(content){
   if(save.items.hq8>0)html='<article class="card split hq-boost-item"><div class="art-heading">'+standaloneSectionIcon(0)+'<div><b>HQ 8 Campus Boost</b><small>One use. Raises the Kernel Tower and all six standard buildings to at least level 8. Higher levels and existing gear stay as they are.</small></div></div><button data-use="hq8" '+(!hq8CampusNeeds()||hq8CampusBusy()?'disabled':'')+'>'+(!hq8CampusNeeds()?'Campus already level 8':hq8CampusBusy()?'Wait for construction':'Use')+'</button></article>'+html;
  }
  if(menu==='inventory')html=ViceVault.inventory()+html;
- if(menu==='inventory'&&globalThis.ViceDeviceHqKit?.active()){
-  const blocked=ViceDeviceHqKit.blocked(save,constructionProjects().length>0);
-  html='<article class="card split hq-boost-item"><div class="art-heading">'+standaloneSectionIcon(0)+'<div><b>HQ10 Test Boost</b><small>Raises your Kernel Tower and six Breakwater buildings to HQ10. Reusable after a campaign reset on this device. Does not add event tokens or currency.</small></div></div><button data-use="hq10-test-kit" '+(blocked?'disabled':'')+'>'+(blocked||'Use')+'</button></article>'+html;
+ if(menu==='inventory'){
+  const blocked=hq10TestBlock();
+  html='<article class="card split hq-boost-item"><div class="art-heading">'+standaloneSectionIcon(0)+'<div><b>HQ10 Campus Boost</b><small>Temporary test item. Raises your Kernel Tower and six Breakwater buildings to level 10. Available again after a campaign reset.</small></div></div><button data-use="hq10-test-kit" '+(blocked?'disabled':'')+'>'+(blocked||'Use')+'</button></article>'+html;
  }
  if(menu==='shop')html=renderShop();
  if(menu==='vip')html=renderVip();
@@ -10890,8 +10895,9 @@ function manageExtra(d){
   if(d.buy===crate.id&&save.credits>=crate.price){save.credits-=crate.price;save.items.supply=(save.items.supply||0)+1;notice(crate.name+' added to Inventory.');}
  }
  else if(d.use==='hq10-test-kit'){
-  const before=level('core');
-  if(!globalThis.ViceDeviceHqKit?.apply(save,constructionProjects().length>0))return true;
+  const blocked=hq10TestBlock(),before=level('core');
+  if(blocked){notice(blocked);return true;}
+  for(const id of hq8CampusIds)save.levels[id]=Math.max(10,level(id));
   if(before<10){(save.gearHQReachedAt??={})[10]=Date.now();queueHqMilestone(10);}
   persist();openMainTab('hideout');notice('Kernel Tower and all six Breakwater buildings are Level 10.','loot');
  }
@@ -16458,7 +16464,7 @@ requestAnimationFrame(renderMap);
 <script src="vice-patch-protocol.js?v=vice-live-20261217-068"></script>
 <script src="vice-patch-protocol-ui.js?v=vice-live-20261217-068"></script>
 <script src="vice-signal-siege-ui.js?v=vice-live-20261217-068"></script>
-<script src="vice-player-hub.js?v=vice-live-20261217-069"></script>
+<script src="vice-player-hub.js?v=vice-live-20261217-070"></script>
 <script src="vice-undergrid.js?v=vice-live-20261217-068"></script>
 <script>
  if(window.ViceUndergrid)ViceUndergrid.install({
@@ -16480,7 +16486,6 @@ requestAnimationFrame(renderMap);
 </script>
 <script>
  finishGameBoot();
- globalThis.ViceDeviceHqKit?.ready.then(active=>{if(active&&screen==='inventory')render();});
  if(globalThis.ViceEventRewardMail){syncEventRewardMail();setInterval(syncEventRewardMail,4000);}
 </script>
 <link rel="stylesheet" href="vice-nav-controls.css?v=vice-live-20261217-068">
