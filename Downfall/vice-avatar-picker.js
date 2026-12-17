@@ -69,5 +69,5 @@ document.addEventListener('click',event=>{
 },true);
 function init(){if(typeof save!=='undefined')sync(save);}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
-window.ViceAvatarPicker={sync};
+window.ViceAvatarPicker={sync,open};
 })();

@@ -441,8 +441,18 @@ const allianceCommand = (() => {
   }
   m.last=at;
  }
+ function grantPreviewTreasury(){
+  const s=state(),g=guild();
+  if(!gameKey.startsWith('vice-blackout-vault-private-preview-')||s.previewTreasuryGranted||
+    !g||!s.id.startsWith('alliance-')||member(g)?.rank!==5)return false;
+  s.previewTreasuryGranted=true;
+  s.credits+=10000;g.funds+=10000;g.materials+=10000;
+  persist();
+  return true;
+ }
  function tick(now){
   initialize();
+  if(grantPreviewTreasury())notify('Alliance preview grant','Added 10,000 Alliance Credits, 10,000 Funds and 10,000 Network Materials.');
   migrateTerritory(now);
   const s=state();
   if(advanceStages(now)){persist();if(screen==='marches')render();}
@@ -498,6 +508,7 @@ const allianceCommand = (() => {
     const created=s.guilds[s.id]=makeGuild(name,tag,playerId,now);
     [created.funds,created.materials]=allianceWorld.hqCost();
     s.applications={};
+    if(grantPreviewTreasury())notify('Alliance preview grant','Added 10,000 Alliance Credits, 10,000 Funds and 10,000 Network Materials.');
     break;
    }
    case 'apply':{
@@ -609,7 +620,7 @@ const allianceCommand = (() => {
  function claimGifts(g,at,only=null){
   const ready=g.gifts.filter(x=>x.end>at&&!x.claimed[playerId]&&(only===null||String(x.id)===only));
   const value=ready.reduce((n,x)=>n+x.value,0);
-  for(const item of ready)item.claimed[playerId]=true;
+  for(const item of ready){item.claimed[playerId]=true;globalThis.ViceMosaicEvent?.record('alliance',1,at,'command:'+state().id+':'+item.id);}
   state().credits+=value;
   return {count:ready.length,value};
  }
@@ -817,6 +828,46 @@ const allianceCommand = (() => {
   }
   return '<section class="ac'+(g&&page==='home'?' ac-overview':'')+'">'+(g?'':header)+(page!=='home'?button('page','‹ Overview','home'):'')+body+'</section>';
  }
+ function previewHQKit(){
+  if(!gameKey.startsWith('vice-blackout-vault-private-preview-'))return null;
+  const {id}=state(),g=guild(),director=Boolean(g&&id&&!id.startsWith('network-')&&member(g)?.rank===5);
+  const hq=director?allianceWorld.network(id)?.hq:null,current=hq?.level||1;
+  const blocker=!director?'Create your own alliance first':!hq?'Place your Alliance HQ first':
+   !hq.hp?'Repair your Alliance HQ first':hq.buildEnd?'Finish building your Alliance HQ first':
+   hq.siege?'Wait for the siege to end':hq.upgradeEnd?'Finish your current upgrade first':'';
+  const used=save.items?.alliancePreviewHqUsed||{};
+  const levels=Array.from({length:allianceWorld.maxHQ-1},(_,i)=>i+2).filter(level=>!used[level]&&level>current);
+  return {blocker,current,levels};
+ }
+ function usePreviewHQKit(next){
+  const kit=previewHQKit(),g=guild();
+  if(!kit||kit.blocker||next!==kit.current+1||!kit.levels.includes(next)||!allianceWorld.previewRaiseHQ(next))return false;
+  for(let progress=rankOf(g);progress.n<next;progress=rankOf(g))g.xp+=threshold(progress.n)-progress.remaining;
+  (save.items.alliancePreviewHqUsed??={})[next]=true;
+  return true;
+ }
+ function canMaxTestAlliance(){
+  const g=guild();
+  return Boolean(save.items.allianceTestCache&&member(g)?.rank===5);
+ }
+ function maxTestAlliance(){
+  if(!canMaxTestAlliance())return false;
+  const g=guild();
+  for(let level=rankOf(g).n,remaining=rankOf(g).remaining;level<30;level++,remaining=0){
+   g.xp+=threshold(level)-remaining;
+  }
+  for(const [id] of technology)g.tech[id]=5;
+  g.research=null;
+  return true;
+ }
+ function useTestCache(){
+  const g=guild();
+  if(!save.items.allianceTestCache||!member(g))return false;
+  state().credits+=1000;
+  g.funds+=1000;
+  g.materials+=1000;
+  return true;
+ }
  function stages(){return state().stages??=[];}
  function stageBuilding(stage){return guild()?.structures.find(b=>b.id===stage.building&&!b.stored);}
  function canStage(b){const g=guild();return Boolean(g&&member(g)&&b&&allianceWorld.deployed()&&connectivity(g).has(b.id));}
@@ -976,6 +1027,6 @@ const allianceCommand = (() => {
   }
   ctx.restore();
  }
- return {operationJobs,worldAccess:()=>({id:state().id,guilds:state().guilds,agents:state().agents,supports:g=>g?.structures.filter(b=>!b.stored&&b.layer==='warzone')||[],supportName:b=>buildings[b.type][0],supportArt:b=>buildings[b.type][7],supportPurpose:b=>buildingPurpose[b.type],supportMax:b=>buildings[b.type][2],repairSupport,recallSupport:returnUnits,loseSupport:(b,at)=>returnUnits(b,Math.floor(b.garrison.reduce((n,row)=>n+row.count,0)/2),at),inspectSupport:inspect,donate,gainFor:gain,level:g=>rankOf(g).n,rewardCredits:n=>{state().credits+=n;},gain:(amount,kind,at)=>{const g=guild();if(g)gain(g,playerId,amount,kind,at);}}),joined:()=>Boolean(guild()),open,back,action,renderHub,tick,bonus,activity,reserved,stages,stageBuilding,sendStage,stageOptions,stageRows,selectStage,launchStage,finishStage,recallStage,inspectAt,draw,changeHubField,migrateTerritory,hasPlacement:()=>Boolean(placement),confirmPlacement,placementHint:()=>placement?(placementIssue(guild(),placement,view)||'Ready to place '+buildings[placement][0]+'.'):'',
+ return {grantPreviewTreasury,previewHQKit,usePreviewHQKit,operationJobs,worldAccess:()=>({id:state().id,guilds:state().guilds,agents:state().agents,supports:g=>g?.structures.filter(b=>!b.stored&&b.layer==='warzone')||[],supportName:b=>buildings[b.type][0],supportArt:b=>buildings[b.type][7],supportPurpose:b=>buildingPurpose[b.type],supportMax:b=>buildings[b.type][2],repairSupport,recallSupport:returnUnits,loseSupport:(b,at)=>returnUnits(b,Math.floor(b.garrison.reduce((n,row)=>n+row.count,0)/2),at),inspectSupport:inspect,donate,gainFor:gain,level:g=>rankOf(g).n,rewardCredits:n=>{state().credits+=n;},gain:(amount,kind,at)=>{const g=guild();if(g)gain(g,playerId,amount,kind,at);}}),useTestCache,canMaxTestAlliance,maxTestAlliance,joined:()=>Boolean(guild()),open,back,action,renderHub,tick,bonus,activity,reserved,stages,stageBuilding,sendStage,stageOptions,stageRows,selectStage,launchStage,finishStage,recallStage,inspectAt,draw,changeHubField,migrateTerritory,hasPlacement:()=>Boolean(placement),confirmPlacement,placementHint:()=>placement?(placementIssue(guild(),placement,view)||'Ready to place '+buildings[placement][0]+'.'):'',
   cancelPlacement:()=>{placement='';}};
 })();

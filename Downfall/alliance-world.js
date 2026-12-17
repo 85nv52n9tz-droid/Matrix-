@@ -361,7 +361,7 @@ const allianceWorld=(()=>{
   return targets().find(t=>t.id===id)||null;
  }
  const record=t=>state().sites[t.id]??={owner:null,respawn:0};
- const localDev=()=>false;
+ const localDev=()=>['localhost','127.0.0.1','[::1]'].includes(location.hostname)&&new URLSearchParams(location.search).get('allianceDev')==='1';
  const schedule=(t,at)=>{
   const weekly=t.worldKind==='nexus';
   const period=weekly?7*day:75*hour;
@@ -1164,13 +1164,8 @@ const allianceWorld=(()=>{
   return '';
  }
  const draftFor=(t,at)=>dailyRiftState().drafts[dailyRiftId(own(),t.laneBoss,at)];
- function eligibleRiftAllies(){
-  const agents=commands().agents||{},g=team(own());
-  return Object.keys(g?.members||{}).filter(id=>agents[id]?.units>=2).slice(0,3);
- }
  function stageRiftAllies(t,count,at=Date.now()){
-  if(dailyRiftGate(t,at)||![1,2,3].includes(count))return false;
-  const members=eligibleRiftAllies().slice(0,count);if(members.length<count)return false;
+  if(dailyRiftGate(t,at)||!gameKey.startsWith('vice-blackout-vault-private-preview-')||![1,2,3].includes(count))return false;
   const h=state().relocation.position,points=[];
   for(const radius of [110,165,220,270])for(let i=0;i<12;i++){
    const angle=i*Math.PI/6,p={x:Math.round(h.x+radius*Math.cos(angle)),y:Math.round(h.y+radius*Math.sin(angle))};
@@ -1179,14 +1174,12 @@ const allianceWorld=(()=>{
    if(points.length<count)points.push(p);
   }
   if(points.length<count)return false;
-  dailyRiftState().drafts[dailyRiftId(own(),t.laneBoss,at)]={simulated:count,points:points.map((p,i)=>({...p,member:members[i]}))};
+  dailyRiftState().drafts[dailyRiftId(own(),t.laneBoss,at)]={simulated:count,points};
   persist();return true;
  }
  function launchDailyRift(t,count,at=Date.now()){
   const blocked=dailyRiftGate(t,at);if(blocked)return blocked;
-  const available=eligibleRiftAllies();
-  const helpers=(draftFor(t,at)?.points||[]).filter(p=>available.includes(p.member)&&laneOf(p)===t.laneBoss&&covers(network(),p));
-  const allies=helpers.length;
+  const allies=(draftFor(t,at)?.points||[]).filter(p=>laneOf(p)===t.laneBoss&&covers(network(),p)).length;
   if(allies<1)return 'At least two members must be deployed in the same lane.';
   if(![5,10,20].includes(count))return 'Choose a valid rally squad.';
   if(marchPoolFull('attack'))return 'No attack march slot available.';
@@ -1203,10 +1196,9 @@ const allianceWorld=(()=>{
   const opponent=rivalCorner.find(i=>i!==cornerOf(own()));
   const rivalName=team('network-'+opponent)?.name||'Simulated rival alliance';
   for(const row of sent)changeReadyVirusTier(bots.find(b=>b.id===row.id),row.tier,-row.count);
-  const worldRally=helpers.map(p=>{commands().agents[p.member].units-=2;return {id:p.member,units:2};});
   save.marches.push({id:t.id,layer,pool:'attack',worldAlliance:own(),skin:nextMarchSkin(),bots:assigned,survivors:assigned,tierSent:sent,tierSurvivors:sent,
    start:at,arrive:at+leg,depart:at+leg+9000,end:at+leg*2+9000,losses:0,...route,
-   worldRally,worldRift:{lane:t.laneBoss,hp,contributors:allies+1,contributions,rivalScore,rivalName,key:dailyRiftId(own(),t.laneBoss,at),matchEnd,
+   worldRift:{lane:t.laneBoss,hp,contributors:allies+1,contributions,rivalScore,rivalName,key:dailyRiftId(own(),t.laneBoss,at),matchEnd,
     reward:profile.reward.slice(0,3)}});
   persist();return '';
  }
@@ -1239,18 +1231,18 @@ const allianceWorld=(()=>{
   const now=Date.now(),box=$('warzoneIntel'),p=riftProfile(),row=dailyRiftState().entries[dailyRiftId(own(),t.laneBoss,now)];
   const invalid=dailyRiftGate(t,now),members=(draftFor(t,now)?.simulated||0)+1;
   const hp=row?.hp||p.defense*4,damage=row?.score||0,reset=(dailyKey(now)+1)*day;
-  const simButtons=[1,2,3].map(n=>'<button data-rift-stage="'+n+'" aria-pressed="'+(members===n+1)+'" '+(invalid||eligibleRiftAllies().length<n?'disabled':'')+'>'+n+' AI '+(n===1?'ally':'allies')+'</button>').join(' ');
+  const simButtons=[1,2,3].map(n=>'<button data-rift-stage="'+n+'" aria-pressed="'+(members===n+1)+'" '+(invalid?'disabled':'')+'>'+n+' simulated '+(n===1?'ally':'allies')+'</button>').join(' ');
   const launch=[5,10,20].map(n=>'<button data-rift-launch="'+n+'" '+(invalid||members<2||!miningSelection(n)||marchPoolFull('attack')?'disabled':'')+'>Send '+n+' viruses</button>').join(' ');
   box.innerHTML=modalTitle(t.name,'DAILY ALLIANCE RALLY · '+t.laneBoss.toUpperCase()+' LANE')+
    '<p>Ranks by rally damage, not the killing blow. One scored rally per alliance per adjacent lane. Resets at midnight UTC · '+clock(reset)+'.</p>'+
    '<p>Sentinel integrity: '+(hp-damage)+' / '+hp+' · '+damage+' damage scored</p><progress value="'+(hp-damage)+'" max="'+hp+'" aria-label="Sentinel integrity"></progress>'+
    (row?'<p>Your alliance: '+row.score+' damage · '+row.contributors+' members<br>'+htmlText(row.rivalName)+' (simulated): '+row.rivalScore+' damage</p>':
-    '<p>Stage at least one ready AI ally from your alliance in this lane. These rallies and rankings run in your local campaign, not against other players.</p><div class="aw-actions">'+simButtons+'</div><p>'+members+' / 2 minimum staged</p><div class="aw-actions">'+launch+'</div>')+
+    '<p>Stage at least one ally in this lane with your HQ. This private preview uses simulated members.</p><div class="aw-actions">'+simButtons+'</div><p>'+members+' / 2 minimum staged</p><div class="aw-actions">'+launch+'</div>')+
    '<p>Participation: '+costText(p.reward.slice(0,3).map(n=>Math.floor(n*.55)))+' · Winner bonus at reset.</p>'+
    (invalid?'<p>'+htmlText(invalid)+'</p>':'');
   box.onclick=e=>{
    const b=e.target.closest('button');if(!b)return;
-   if(b.dataset.riftStage){if(!stageRiftAllies(t,Number(b.dataset.riftStage))){notice('You need ready AI allies and clear positions inside your covered lane.');return;}dailyRiftIntel(t);}
+   if(b.dataset.riftStage){if(!stageRiftAllies(t,Number(b.dataset.riftStage))){notice('Not enough clear positions for the simulated allies inside your covered lane.');return;}dailyRiftIntel(t);}
    if(b.dataset.riftLaunch){const error=launchDailyRift(t,Number(b.dataset.riftLaunch));if(error){notice(error);return;}box.close();notice('Daily alliance rally dispatched.');}
   };
   if(!box.open)box.showModal();
@@ -1478,5 +1470,12 @@ const allianceWorld=(()=>{
   if(building){showStructure(building);return;}
   show(p);
  }
- return {dailyLaneStatus,openDailyLane,dailyLanes,dailyRiftGate,stageRiftAllies,launchDailyRift,riftProfile,launchRiftMining,deliverRiftMining,laneOf,laneCombatIssue,tickLaneRaid,relocationIssue,maxHQ,hqCost,cornerPoint,districtOpen,required,layer,name,state,home,draw,status,tap,show,localDev,district,protectedAt,middle,distance,network,connectivity,construct,beaconPlanner,inspectNetwork,showStructure,frontierIssue,infrastructureHit,abandon,beginPlacement,cancelPlacement:()=>{chosenConstruction=null;},buildOverview,buildingJobs,networkBuildings,storeLegacy,supportPlacementIssue,coversPoint:(p,id)=>covers(network(id),p),relocate,deployed,gate,target,supportTarget,prepareBeaconRally,launchBeaconRally,rallyDispatchIssue,beaconRallyPanel,cancelBeaconRally,repulse,recall,defence,bonuses,collectReward,startMarch,returnRally,processArrivals,targets,eventClock,intel,completeConstruction,issue,capacity,used,repair,tick};
+ function previewRaiseHQ(next){
+  const id=own(),hq=network()?.hq;
+  if(!gameKey.startsWith('vice-blackout-vault-private-preview-')||!id||id.startsWith('network-')||
+    team(id)?.members?.operator?.rank!==5||!operational(hq)||hq.upgradeEnd||next!==hq.level+1||next>maxHQ)return false;
+  hq.level=next;hq.hp+=35;networksRevision++;
+  return true;
+ }
+ return {dailyLaneStatus,openDailyLane,dailyLanes,dailyRiftGate,stageRiftAllies,launchDailyRift,riftProfile,launchRiftMining,deliverRiftMining,laneOf,laneCombatIssue,tickLaneRaid,relocationIssue,maxHQ,hqCost,previewRaiseHQ,cornerPoint,districtOpen,required,layer,name,state,home,draw,status,tap,show,localDev,district,protectedAt,middle,distance,network,connectivity,construct,beaconPlanner,inspectNetwork,showStructure,frontierIssue,infrastructureHit,abandon,beginPlacement,cancelPlacement:()=>{chosenConstruction=null;},buildOverview,buildingJobs,networkBuildings,storeLegacy,supportPlacementIssue,coversPoint:(p,id)=>covers(network(id),p),relocate,deployed,gate,target,supportTarget,prepareBeaconRally,launchBeaconRally,rallyDispatchIssue,beaconRallyPanel,cancelBeaconRally,repulse,recall,defence,bonuses,collectReward,startMarch,returnRally,processArrivals,targets,eventClock,intel,completeConstruction,issue,capacity,used,repair,tick};
 })();

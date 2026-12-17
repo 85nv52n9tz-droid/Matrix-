@@ -49,6 +49,7 @@ window.ViceVault=(()=>{
   const chapterArchives=(S.chapterArchives||[]).filter(r=>r.week>=c.week-16);
   if(S.bracket!==null&&S.pieces.length>=5){
    const rank=ranked(S.bracket,true).findIndex(row=>row.you)+1;
+   if(rank===1)globalThis.VicePlayerHub?.recordEventWin?.('vault:'+S.week);
    if(S.entryHq>=11&&rank>0)chapterArchives.push({week:S.week,entryHq:S.entryHq,rank});
    if(!S.claimed)archives.push({week:S.week,entryHq:S.entryHq,rank,bonus:payouts[S.bracket][Math.min(rank-1,3)],claimed:false});
    if(rank>0&&variants[(S.week-1)%variants.length]==='Ghostlight')

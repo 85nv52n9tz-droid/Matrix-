@@ -75,6 +75,7 @@ window.ViceEventsPreview=(()=>{
  const rewardText=values=>values.map((n,i)=>fmt(n)+' '+['Parts','Data','Cells'][i]).join(' · ');
  const eventBtn=(action,label,opts='')=>'<button type="button" data-vxp="'+action+'" '+opts+'>'+label+'</button>';
  const badge=(n,plain=false)=>n?'<span class="vx-claim'+(plain?' vx-claim-compact':'')+'" aria-label="'+n+' reward'+(n===1?'':'s')+' ready"><i aria-hidden="true"></i>'+n+(plain?'':' ready')+'</span>':'';
+ const eventClaimMark=(n,theme)=>n?'<span class="vx-event-claim-mark" data-claim-theme="'+theme+'" aria-label="'+n+' reward'+(n===1?'':'s')+' ready to claim"><i aria-hidden="true"></i><b>'+n+'</b></span>':'';
  const claimReady=n=>{
   if(rotationPaused())return {rush:0,salvage:0};
   const run=runAt(n),salvage=save.eventsRedesign?.salvage?.[run.start],r=save.eventsRedesign?.rush;
@@ -85,16 +86,16 @@ window.ViceEventsPreview=(()=>{
  const bg=name=>'--vxp-art:url('+art[name]+')';
  const vaultDoor=()=>document.getElementById('vaultMapEntry')?.click();
  function specialEvents(n){
-  const hq=level('core'), ready=eventClaimSnapshot(n).special;
+  const hq=level('core'), snapshot=eventClaimSnapshot(n),ready=snapshot.special,dest=snapshot.destinations||{};
   const edition=globalThis.ViceVault?.featuredWeek?.(hq,n);
   const ending=edition?.end??(week(n)+7*DAY);
   const boss=edition?.title??globalThis.ViceVault?.featuredBossName?.(hq)??'Ghostlight Sentinel';
   const bossTitle=esc(boss).replace(' ','<br> ');
   const eclipse=globalThis.ViceEclipse?.status?.();
   const eclipseStatus=!eclipse?.unlocked?'Unlocks at HQ 5':eclipse.active?'Scoring ends '+date(eclipse.end):'Claim week · ends '+date(eclipse.next);
-  const vault='<article class="vxp-signature vx-special-vault" '+(edition?'data-vault-theme="'+edition.id+'"':'style="'+bg('boss')+'"')+'><div class="vx-signature-copy"><span class="vx-kicker">BLACKOUT VAULT · WEEKLY BOSS</span><h2>'+bossTitle+'</h2>'+badge(edition?.preview?0:ready.vault)+'<p>'+esc(edition?.copy??'Record your best daily damage and earn a gear module.')+'</p><span class="vx-status">'+(edition?.preview?'Design preview · Week '+edition.week:'Resets '+date(ending)+' · 00:00 UTC')+'</span><div class="vx-preview-tools">'+eventBtn('vault',edition?.preview?'Open preview':'Open Blackout Vault')+(edition?.previewEnabled?eventBtn('vault-next','Next week ›'):'')+'</div></div></article>';
-  const eclipseCard=eclipse?'<article class="vxp-signature vx-special-eclipse" style="'+bg('eclipse')+'"><div class="vx-signature-copy"><span class="vx-kicker">FLAGSHIP EVENT · EVERY OTHER WEEK</span><h2 class="eclipse-wordmark"><img src="assets/blackglass-eclipse/wordmark.webp" alt="Blackglass Eclipse" decoding="async"></h2>'+badge(ready.eclipse)+'<p>Earn exclusive skins, avatars and an Operator through the reward vault.</p><span class="vx-status">'+eclipseStatus+'</span><button type="button" data-eclipse="open">'+(eclipse.unlocked?'Open Eclipse':'View Eclipse briefing')+'</button></div></article>':'';
-  return '<section class="vx-specials" aria-label="Special Events">'+vault+eclipseCard+'</section>';
+  const vault='<article class="vxp-signature vx-special-vault" '+(edition?'data-vault-theme="'+edition.id+'"':'style="'+bg('boss')+'"')+'><div class="vx-signature-copy"><span class="vx-kicker">BLACKOUT VAULT · WEEKLY BOSS</span><h2>'+bossTitle+'</h2><p>'+esc(edition?.copy??'Record your best daily damage and earn a gear module.')+'</p><span class="vx-status">'+(edition?.preview?'Design preview · Week '+edition.week:'Resets '+date(ending)+' · 00:00 UTC')+'</span><div class="vx-preview-tools">'+eventBtn('vault',(edition?.preview?'Open preview':'Open Blackout Vault')+eventClaimMark(edition?.preview?0:ready.vault,'vault'))+(dest.vaultItems?eventBtn('claim-vault-items','Voucher in Items'+eventClaimMark(dest.vaultItems,'vault')):'')+(dest.vaultMail?eventBtn('claim-mail-vault','Rewards in Mail'+eventClaimMark(dest.vaultMail,'vault')):'')+(edition?.previewEnabled?eventBtn('vault-next','Next week ›'):'')+'</div></div></article>';
+  const eclipseCard=eclipse?'<article class="vxp-signature vx-special-eclipse" style="'+bg('eclipse')+'"><div class="vx-signature-copy"><span class="vx-kicker">FLAGSHIP EVENT · EVERY OTHER WEEK</span><h2 class="eclipse-wordmark"><img src="assets/blackglass-eclipse/wordmark.webp" alt="Blackglass Eclipse" decoding="async"></h2><p>Earn exclusive skins, avatars and an Operator through the reward vault.</p><span class="vx-status">'+eclipseStatus+'</span><button type="button" data-eclipse="open">'+(eclipse.unlocked?'Open Eclipse':'View Eclipse briefing')+eventClaimMark(ready.eclipse,'eclipse')+'</button>'+(dest.eclipseMail?eventBtn('claim-mail-eclipse','Rewards in Mail'+eventClaimMark(dest.eclipseMail,'eclipse')):'')+'</div></article>':'';
+  return '<section class="vx-specials" aria-label="Special Events">'+vault+eclipseCard+(globalThis.ViceSignalSiegeEvent?.card()||'')+(globalThis.ViceMosaicEvent?.card()||'')+(globalThis.VicePatchEvent?.card()||'')+'</section>';
  }
  function salvageSchedule(n,run){
   const starts=n<run.start,target=starts?run.start:run.end;
@@ -110,7 +111,7 @@ window.ViceEventsPreview=(()=>{
  function calendar(n){
   if(rotationPaused()){
    const rewards=eventClaimSnapshot(n);
-   if(globalThis.ViceContractsHubEnabled)return '<div class="vx-calendar-stack">'+(globalThis.ViceWeeklyCalendar?.calendar(save,n,level('core'))||'')+'<section class="vx-other" aria-label="Current events"><div class="vxp-box"><h3>Contracts</h3><p>Daily, Weekly and Monthly goals for your HQ.</p>'+eventBtn('contracts','Open Contracts')+'</div></section></div>';
+   if(globalThis.ViceContractsHubEnabled)return '<div class="vx-calendar-stack">'+(globalThis.ViceWeeklyCalendar?.calendar(save,n,level('core'),rewards.destinations)||'')+'<section class="vx-other" aria-label="Current events"><div class="vxp-box"><h3>Contracts</h3><p>Daily, Weekly and Monthly goals for your HQ.</p>'+eventBtn('contracts','Open Contracts'+eventClaimMark(rewards.contracts,'contracts'))+'</div></section></div>';
    const convoy=globalThis.ViceEventIntel?.card(n,false)||'';
    const winter=globalThis.ViceWinterSignalEnabled===false?'':(window.viceWinter?.card()||'');
    const field=rewards.extra.field?briefButton('data-vxp="claim-field"','District Daily Contracts','Completed Field Dispatches','◇','',rewards.extra.field):'';
@@ -152,7 +153,7 @@ window.ViceEventsPreview=(()=>{
   const prestige=(selected===0||rewards.extra.prestige)?(globalThis.VicePrestigeRotation?.card(n)||''):'';
   const extra=(html,title,note,id='',ready=0)=>html?'<details class="vx-extra" '+(id?'data-vxp-extra="'+id+'" '+(expandedExtra.has(id)?'open':''):'')+'><summary><span><b>'+title+'</b><small>'+note+'</small></span>'+badge(ready)+'<i aria-hidden="true">›</i></summary>'+html+'</details>':'';
   const entryBanner=(attr,kind,title,caption,ready)=>'<button type="button" class="vx-entry-banner vx-entry-'+kind+'" '+attr+'><span><b>'+title+'</b><small>'+caption+'</small></span>'+badge(ready)+'<i aria-hidden="true">›</i></button>';
-  const specials=entryBanner('data-vxp="special"','special','Special Events',specialCount===2?'Blackout Vault &amp; Blackglass Eclipse':'Blackout Vault weekly boss',rewards.specialCount);
+  const specials=entryBanner('data-vxp="special"','special','Special Events',globalThis.ViceSignalSiegeEvent?'Rotating boss battles, class wheels and special challenges':specialCount===2?'Blackout Vault &amp; Blackglass Eclipse':'Blackout Vault weekly boss',rewards.specialCount);
   const archive=entryBanner('data-event-view="results"','archive','Past Event Rewards','Claim prizes from completed events',rewards.past);
   const field=rewards.extra.field?briefButton('data-vxp="claim-field"','District Daily Contracts','Completed Field Dispatches','◇','',rewards.extra.field):'';
   const relay=rewards.extra.relay?briefButton('data-vxp="claim-relay"','Relay Circuit','Completed relay route','◇','',rewards.extra.relay):'';
@@ -202,7 +203,7 @@ window.ViceEventsPreview=(()=>{
   if(detail.startsWith('circuit-')&&globalThis.ViceWeeklyCalendar){
    const w=globalThis.ViceWeeklyCalendar.week(circuitWeek).find(q=>'circuit-'+q.id===detail);
    requestAnimationFrame(circuitBoard);
-   return globalThis.ViceWeeklyCalendar.detail(save,w,now,level('core'));
+   return globalThis.ViceWeeklyCalendar.detail(save,w,now,level('core'),eventClaimSnapshot(now).destinations);
   }
   if(detail==='rush'||detail==='salvage')return '<section class="vxp-events" aria-label="Events">'+(detail==='rush'?renderRush(now):renderSalvage(now))+'</section>';
   const r=eventClaimSnapshot(now);
@@ -231,7 +232,7 @@ window.ViceEventsPreview=(()=>{
  }
  setInterval(circuitBoard,4000);
  const originalOpen=openMainTab;
- openMainTab=function(next){if(next==='events'){selected=0;detail='';tab='calendar';agendaExpanded=false;}return originalOpen(next);};
+ openMainTab=function(next){if(next==='events'){if(typeof syncEventRewardMail==='function')syncEventRewardMail();const ready=eventClaimSnapshot();selected=0;detail='';tab=((typeof weeklySiegeEventsLanding!=='undefined'&&weeklySiegeEventsLanding)||ready.specialCount>0&&!ready.calendar)?'special':'calendar';agendaExpanded=false;}return originalOpen(next);};
  const originalStart=FirstSignal.start;
  FirstSignal.start=function(rank){const result=originalStart(rank);if(result)begin(Date.now(),true);return result;};
  function resolveRun(route,n){
@@ -273,6 +274,8 @@ window.ViceEventsPreview=(()=>{
   if(!b||b.disabled||screen!=='events')return;
   const a=b.dataset.vxp,n=Date.now();
   if(a==='exit'){goGameBack();return;}
+  if(a.startsWith('claim-mail-')){openEventMail(a.slice(11),b.dataset.rewardKey||'');return;}
+  if(a==='claim-vault-items'){openMainTab('inventory');return;}
   if(a==='vault'){vaultDoor();return;}
   if(a==='circuit-map'){openMainTab('map');if(mapLayer!=='city')changeMapLayer('city');return;}
   if(/^circuit-(recon|combat|mining)$/.test(a)&&globalThis.ViceWeeklyCalendar){circuitWeek=n;detail=a;top();render();document.querySelector('.wc-detail [data-vxp="back"]')?.focus({preventScroll:true});return;}
@@ -300,7 +303,13 @@ window.ViceEventsPreview=(()=>{
   }
   render();
  });
- setInterval(()=>{const changed=refreshRush();if(changed&&screen==='events'&&eventView==='calendar')render();},4000);
+ let claimPaint='';
+ setInterval(()=>{
+  const refreshed=refreshRush();
+  if(screen!=='events'||eventView!=='calendar'||detail)return;
+  const r=eventClaimSnapshot(),shade=JSON.stringify([r.special,r.calendar,r.destinations,r.contracts]);
+  if(refreshed||shade!==claimPaint){claimPaint=shade;render();}
+ },4000);
  const retiredMail=n=>{
   const r=save.eventsRedesign?.rush;if(!r)return [];
   const mail=[];

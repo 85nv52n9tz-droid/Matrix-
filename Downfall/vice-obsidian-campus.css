@@ -396,7 +396,7 @@ body:has(#deck:not([hidden]) .oc-campus[data-chapter=breakwater])::before{
 
 /* Obsidian fills its own screen: no unrelated deck background above or below. */
 body #deck[data-section=hideout]:has(.oc-campus[data-chapter=obsidian]){
- background:#1c1114;
+ background:#0b1a24;
  border:0;
 }
 body #deck[data-section=hideout]:has(.oc-campus[data-chapter=obsidian])::before,
@@ -444,13 +444,13 @@ body #deck[data-section=hideout]:has(.oc-campus[data-chapter=obsidian]) #content
  height:max(510px,calc(100dvh - var(--head) - 98px - env(safe-area-inset-bottom)));
 }
 #deck #content .oc-campus[data-chapter=obsidian] .oc-lot[data-new-design=true] .oc-foundry-art{
- filter:drop-shadow(0 4px 6px #070910b8);width:97%;height:82%;inset:0 1.5% auto;
+ width:97%;height:82%;inset:0 1.5% auto;
 }
 #deck #content .oc-campus[data-chapter=obsidian] .oc-lot[data-facility=core] .oc-foundry-art{
  width:104%;height:94%;inset:-4% -2% auto;
 }
 #deck #content .oc-campus[data-chapter=obsidian] .oc-lot[data-locked=true] .oc-foundry-art{
- filter:saturate(.37) brightness(.59) drop-shadow(0 4px 6px #070910b8);
+ filter:none;
 }
 
 /* Obsidian uses one complete painting, from the HUD edge through the Back area. */
@@ -461,8 +461,8 @@ body #deck[data-section=hideout]:has(.oc-campus[data-chapter=obsidian]) #content
  height:max(565px,calc(100dvh - var(--head)));background:none;
 }
 #deck #content .oc-campus[data-chapter=obsidian] .oc-map::before{
- inset:0;background:url(assets/prestige/obsidian-lava-basin.webp) center/100% 100% no-repeat;
- filter:brightness(.76) saturate(.69);
+ inset:0;background:url(assets/prestige/obsidian-harbour.webp) center/100% 100% no-repeat;
+ filter:brightness(.94) saturate(.94);
  mask:none;-webkit-mask:none;
 }
 #deck #content .oc-campus[data-chapter=obsidian] .oc-ocean-swells{
@@ -494,32 +494,17 @@ body #deck[data-section=hideout]:has(.oc-campus[data-chapter=obsidian]) #content
  max-width:100%;padding:0 2px;font-size:clamp(9px,2.45vw,13px);text-wrap:balance;
 }
 
-/* Molten currents are separate from Breakwater's ocean renderer. */
-#deck #content .oc-campus[data-chapter=obsidian] .oc-lava-basin{
- position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen;
-}
-.oc-lava-basin g{opacity:.27;animation:oc-lava-heat 9s ease-in-out var(--flash) infinite}
-.oc-lava-basin path{fill:none;stroke-linecap:round;animation:oc-lava-travel var(--period) linear var(--phase) infinite}
-.oc-lava-bloom{stroke:#ff481c;stroke-width:18;stroke-dasharray:19 81;filter:url(#oc-heat-bloom);opacity:.76}
-.oc-lava-current{stroke:#db411b;stroke-width:4.5;stroke-dasharray:8 6 3 83;opacity:.82}
-.oc-lava-thread{stroke:#ffa544;stroke-width:1.7;stroke-dasharray:4 9 2 85;opacity:.84}
-@keyframes oc-lava-travel{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
-@keyframes oc-lava-heat{0%,100%{opacity:.18}38%{opacity:.48}62%{opacity:.28}}
-@media(prefers-reduced-motion:reduce){
- html:not([data-hq-motion=on]) .oc-lava-basin :is(g,path){animation:none}
- html:not([data-hq-motion=on]) .oc-lava-basin{opacity:.38}
-}
 #deck #content .oc-campus[data-chapter=obsidian] .oc-lot[data-elite=false]:not([data-facility=core]){width:28%}
 
 .oc-fixture-glow{opacity:.16;mix-blend-mode:screen;animation:oc-fixture-brighten 4.9s ease-in-out var(--delay) infinite}
 @keyframes oc-fixture-brighten{0%,100%{opacity:.12}36%{opacity:.26}51%{opacity:.89}73%{opacity:.32}}
 
-/* The visible HQ deck and overscroll area share a volcanic ground, never the ocean. */
+/* The visible HQ deck and overscroll area share the same sea tone. */
 body:has(#deck:not([hidden])[data-section=hideout] .oc-campus[data-chapter=obsidian]){
- background:#1c1114;overflow:hidden;overscroll-behavior:none;
+ background:#0b1a24;overflow:hidden;overscroll-behavior:none;
 }
 body:has(#deck:not([hidden])[data-section=hideout] .oc-campus[data-chapter=obsidian])::before{
- background:#1c1114;
+ background:#0b1a24;
 }
 body #deck[data-section=hideout]:has(.oc-campus[data-chapter=obsidian]){
  /* Explicit CSS viewport height, not a percentage of Safari's grid track. */
@@ -571,8 +556,18 @@ body #deck[data-section=hideout]:has(.oc-campus[data-chapter=obsidian]) #content
  width:89%;height:76%;inset:5% 5.5% auto;
 }
 
-/* A deliberate in-game Off disables all ambient motion even with OS motion enabled. */
-html[data-hq-motion=off] #content .oc-campus :is(.oc-building-fx,.oc-foundry-art,.oc-lava-basin,.oc-traffic) *{
- animation:none!important;
+/* Ground the sprite in the existing asphalt, rather than drawing a new base. */
+#deck #content .oc-campus[data-chapter=obsidian] .oc-lot :is(.oc-art,.oc-foundry-art){
+ overflow:visible;filter:none;
 }
-html[data-hq-motion=off] #content .oc-campus :is(.oc-traffic,.oc-foundry-smoke){display:none}
+#deck #content .oc-campus[data-chapter=obsidian] .oc-lot .oc-structure-shell{
+ filter:saturate(.84) brightness(.93) contrast(1.05);
+}
+#deck #content .oc-campus[data-chapter=obsidian] .oc-lot[data-locked=true] .oc-structure-shell{
+ filter:saturate(.38) brightness(.59);
+}
+#deck #content .oc-campus[data-chapter=obsidian] .oc-lot[data-locked=true] .oc-structure-ground{opacity:.65}
+.oc-structure-cast{opacity:.64}
+#deck #content .oc-campus[data-chapter=obsidian] .oc-lot[data-facility=core] .oc-foundry-art{
+ width:97%;height:88%;inset:-3% 1.5% auto;
+}

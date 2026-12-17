@@ -33,5 +33,23 @@ function html(){
  const rowLabel=(done,label)=>'<li><b>'+(done?'Done':'Open')+'</b> '+label+'</li>';
  return '<section class="vice-refinery-section vice-field-glass" aria-label="Earn Nullglass"><h3>Earn Nullglass in the field</h3><p>Complete both jobs on the same UTC day for <strong>2 Nullglass</strong>. No materials or refinery batch spent.</p><ul>'+rowLabel(row?.scan,'Complete a World Map target scan')+rowLabel(row?.gather,'Return from a World Map mining run')+'</ul><p>'+(row?.paid?'Daily cache earned. ':'')+'First Prestige boss wins also award Nullglass: 4 at HQ 11, 2 at HQ 12–16 and 3 at HQ 17–20.'+(window.ViceHelix?.active(save)?' First Helix boss wins grant 3 at HQ 21–24 and 4 at HQ 25–30.':'')+'</p><button type="button" data-menu="map">Open World Map</button></section>';
 }
-window.ViceNullglassProgression={firstClear,activity,html};
+function upgradeHint(short){
+ const n=Math.max(0,Math.ceil(Number(short)||0));if(!n||!save.prestige)return '';
+ const r=refineryState(),today=save.nullglassProgression?.days?.[day(Date.now())];
+ const refinery='<button type="button" data-menu="refinery">Open Refinery</button>';
+ const map='<button type="button" data-nullglass-map>Open World Map</button>';
+ const boss=siteById('city-boss-'+(campaignBossRequired(level('core')+1)||level('core')));
+ let advice,action;
+ if(r.used<refineryLimit&&canPay(refineryCost(r.used))){
+  advice='Your next Refinery batch is ready and yields 1–5 Nullglass.';action=refinery;
+ }else if(!today?.paid){
+  advice=today?.scan?'Return from a World Map mining run today for 2 Nullglass.':today?.gather?'Complete a World Map target scan today for 2 Nullglass.':'Complete a World Map target scan and mining run today for 2 Nullglass.';action=map;
+ }else if(boss&&!bossDefeated(boss)&&!locked(boss)&&!soloAccessReason(boss)){
+  advice='Your first win against '+htmlText(boss.name)+' awards Nullglass.';action='<button type="button" data-target="'+htmlText(boss.id)+'">Locate campaign boss</button>';
+ }else{
+  advice=r.used>=refineryLimit?'Today’s Refinery batches and field cache are used. Both reset at 00:00 UTC.':'The daily field cache is claimed. Check the next Refinery batch’s material costs.';action=refinery;
+ }
+ return '<div class="vp-upgrade-supply vice-nullglass-hint"><div><strong>You’re '+num(n)+' Nullglass short</strong><small>'+advice+'</small></div>'+action+'</div>';
+}
+window.ViceNullglassProgression={firstClear,activity,html,upgradeHint};
 })();

@@ -29,9 +29,9 @@
   const rule=routes[id];
   if(!rule)return {allowed:false,label:'Unavailable',reason:'This class is not available.'};
   const owned=state.owned.includes(id);
-  const unlocked=rule.kind==='hq'?state.hq>=rule.level:rule.kind==='vip'?state.vip>=rule.level:state.events?.[id]===true;
-  return {kind:rule.kind,label:rule.kind==='event'&&unlocked?'Event reward':id==='broker'?'Blackglass Eclipse':label(rule),allowed:owned||unlocked,
-   reason:rule.kind==='event'?(id==='broker'?'Earn the Ascension Vault in Blackglass Eclipse.':'Reserved for a future event reward.'):'Reach '+label(rule)+' to make this class eligible. You’ll still need an open class slot.'};
+  const unlocked=rule.kind==='hq'?state.hq>=rule.level:rule.kind==='vip'?state.vip>=rule.level:(state.events?.[id]===true||(id==='medic'&&state.hq>=30));
+  return {kind:rule.kind,label:rule.kind==='event'&&unlocked?'Event reward':id==='broker'?'Blackglass Eclipse':id==='medic'?'Patch Protocol':label(rule),allowed:owned||unlocked,
+   reason:rule.kind==='event'?(id==='broker'?'Earn the Ascension Vault in Blackglass Eclipse.':'Patch Protocol opens at HQ10. Recruit after banking Medic shards across at least three editions, or qualify automatically at HQ30.'):'Reach '+label(rule)+' to make this class eligible. You’ll still need an open class slot.'};
  }
  function startHQ(id,hq){
   const rule=routes[id];

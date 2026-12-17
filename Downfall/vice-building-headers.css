@@ -202,3 +202,20 @@
  letter-spacing:.06em;text-transform:uppercase;clip-path:polygon(0 0,calc(100% - 7px) 0,100% 7px,100% 100%,0 100%);
 }
 #deck #breakwaterFacilityBody .oc-briefing-launch::after{content:'›';font-size:1.15rem}
+
+/* A real workroom scene rather than the campus sprite on the four chapter cards. */
+#deck #breakwaterFacilityBody .oc-advanced-card [data-obsidian-workroom]::after{
+ background:linear-gradient(90deg,#13121ae3,#1416238a 46%,transparent 83%),
+ linear-gradient(0deg,var(--oc-card-base),transparent 49%);
+}
+
+#deck #breakwaterFacilityBody .oc-advanced-card [data-oc-chapter-art][data-move=core]{
+ background:var(--oc-room-art) 68% center / cover no-repeat,#141221;
+}
+#deck #breakwaterFacilityBody .oc-advanced-card [data-oc-palette]{background:#111922}
+#deck #breakwaterFacilityBody .oc-advanced-card [data-oc-palette=salvage]{--oc-scene-grade:hue-rotate(66deg) saturate(1.24) brightness(1.08)}
+#deck #breakwaterFacilityBody .oc-advanced-card [data-oc-palette=bunks]{--oc-scene-grade:hue-rotate(-66deg) saturate(1.23) brightness(1.09)}
+#deck #breakwaterFacilityBody .oc-advanced-card [data-oc-palette=server]{--oc-scene-grade:hue-rotate(55deg) saturate(1.28) brightness(1.09)}
+#deck #breakwaterFacilityBody .oc-advanced-card [data-oc-palette=cells]{--oc-scene-grade:hue-rotate(13deg) saturate(1.12)}
+#deck #breakwaterFacilityBody .oc-advanced-card [data-oc-palette=lab]{--oc-scene-grade:saturate(1.12)}
+#deck #breakwaterFacilityBody .oc-advanced-card [data-oc-palette=yard]{--oc-scene-grade:hue-rotate(-51deg) saturate(1.1)}

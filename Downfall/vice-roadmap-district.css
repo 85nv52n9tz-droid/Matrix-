@@ -1,7 +1,7 @@
 /* District operations: map art remains isolated from all other shortcuts. */
 #world .map-tools > #vdcMapEntry{position:relative;place-items:center;width:44px;height:44px;min-width:44px;min-height:44px;padding:1px;border:1px solid #aa8a6877;background:radial-gradient(ellipse at 55% 45%,#37304e,#171626 74%);box-shadow:0 2px 9px #100915,inset 0 1px 0 #e9b98935;border-radius:8px}
-#world .map-tools > #vdcMapEntry:not([hidden]){display:grid}
-#world .map-tools > #vdcMapEntry[hidden]{display:none}
+#world[data-realm=city] .map-tools > #vdcMapEntry{display:grid}
+#world:not([data-realm=city]) .map-tools > #vdcMapEntry{display:none}
 #vdcMapEntry img{width:35px;height:35px;object-fit:contain;filter:drop-shadow(0 0 4px #ba90ec48);pointer-events:none}
 #vdcMapEntry .vdc-map-ready{display:none;position:absolute;right:3px;top:3px;width:8px;height:8px;border-radius:50%;border:1px solid #fff3c6;background:#ffd27b;box-shadow:0 0 7px #ffc462;pointer-events:none}
 #vdcMapEntry[data-ready=true] .vdc-map-ready{display:block}

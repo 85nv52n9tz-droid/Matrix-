@@ -6,6 +6,12 @@ const atlas={
   lab:['campus',0,0,'#be83ff'],bunks:['campus',100,0,'#6df1e9'],yard:['campus',0,100,'#cce878'],synapse:['campus',100,100,'#ff7d85'],
   loom:['prestige',0,0,'#d5a9ff'],aegis:['prestige',100,0,'#f9cd77'],dynamo:['prestige',0,100,'#a5e2ff']
 };
+const obsidianInteriorAtlas=Object.freeze({
+ synapse:['obsidian-workrooms',0,0,'#ff9b78'],
+ aegis:['obsidian-workrooms',100,0,'#ffd291'],
+ loom:['obsidian-workrooms',0,100,'#9fe7cd'],
+ dynamo:['obsidian-workrooms',100,100,'#a6ddff']
+});
 const labAtlas={
  'Glass Nursery':['labs',0,0], 'Bastion Foundry':['labs',100,0], 'Relay Spire':['labs',0,100],
  'Replication Cradle':['labs',100,100], 'Crimson Crucible':['elabs',0,0], 'Eclipse Spire':['elabs',100,0]
@@ -44,11 +50,14 @@ function render(){
   if(add(stage,role?'HQ BUILDING / '+role:'HQ BUILDING',t(source,'h2'),state,req,action)){
    source.classList.add('vice-bld-old-title');
    const id=room.dataset.room||stage.dataset.move;
-   setArt(stage,atlas[id]);
+   const workshop=room.dataset.chapterInterior&&obsidianInteriorAtlas[id];
+   setArt(stage,workshop||atlas[id]);
+   if(workshop)stage.dataset.obsidianWorkroom=id;
    if(room.dataset.chapterArt){stage.dataset.ocChapterArt='1';stage.style.setProperty('--vice-fac-accent','var(--oc-room-accent)');}
-   if(room.matches('.oc-matched-room')&&atlas[id]){
+   if((room.matches('.oc-matched-room')||room.dataset.chapterPalette===id)&&atlas[id]){
     stage.dataset.ocPalette=id;
-    stage.style.setProperty('--vice-fac-accent',room.style.getPropertyValue('--room-ink'));
+    const ink=room.dataset.chapterPalette?globalThis.ViceObsidianCampus?.breakwaterBuilding(id)?.[4]:room.style.getPropertyValue('--room-ink');
+    if(ink)stage.style.setProperty('--vice-fac-accent',ink);
     const scene=document.createElement('span');scene.className='oc-palette-scene';scene.setAttribute('aria-hidden','true');stage.prepend(scene);
    }
    const copy=one(stage,'.vice-bld-copy'), desc=one(room,solo?'.solo-room-controls>p':'.facility-title small');

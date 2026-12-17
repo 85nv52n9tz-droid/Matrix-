@@ -28,7 +28,7 @@ const breakwaterBuilding=id=>breakwater.find(lot=>lot[0]===id);
 const artDimensions={salvage:[364,265],cells:[355,328],core:[354,428],lab:[353,337],bunks:[270,410],server:[347,333],yard:[361,318]};
 // Lots are registered to the flat terraces in the full-frame 2:3 painting.
 const obsidianLots=Object.freeze({
- core:[50,18.6],synapse:[29,34.2],aegis:[71,34.2],loom:[29,50.1],dynamo:[71,50.1],
+ core:[46.8,16.4],synapse:[29,34.2],aegis:[71,34.2],loom:[29,50.1],dynamo:[71,50.1],
  salvage:[21,65.3],server:[50,65.3],cells:[77,65.3],lab:[23,80.1],bunks:[50,80.1],yard:[75,80.1]
 });
 const obsidianNewArt=Object.freeze({
@@ -94,10 +94,22 @@ function facilityFx(id){
  return windows+blueSides+diamond+'<g class="oc-antenna-radar" transform="translate(177 65)" stroke="#8cfaff" fill="none"><ellipse class="oc-radar-ring" rx="29" ry="7" stroke-width="2.5"/><ellipse class="oc-radar-ring oc-radar-second" rx="39" ry="10" stroke-width="2"/><circle r="3" fill="#e5ffff"/></g><path class="oc-tower-beacon" d="M177 13v54m-5-19h10" fill="none" stroke="#9af0ff" stroke-width="3.5" stroke-linecap="round"/>';
 
 }
-function campusArt(id,art,animated){
+// Same coordinate space and alpha as the sprite, so grounding scales with the building.
+const groundProfiles=Object.freeze({core:[.972,.40],synapse:[.895,.36],aegis:[.925,.39],loom:[.925,.42],dynamo:[.945,.34],
+ salvage:[.947,.38],server:[.946,.38],cells:[.949,.38],lab:[.952,.37],bunks:[.957,.36],yard:[.947,.39]});
+function harbourGround(id,art,w,h){
+ const [floor,wide]=groundProfiles[id],y=h*floor,x=w*.5,key='oc-ground-'+id;
+ // Upper-right dock lights: the cast stays on the asphalt, back and to the left.
+ // Pivot at the true floor so the cast never detaches from the sprite's feet.
+ const matrix=[.93,.025,.66,.085,x*.07-y*.66,y*.915-x*.025].map(v=>Number(v.toFixed(2))).join(' ');
+ const img='<image href="assets/'+art+'" width="'+w+'" height="'+h+'"/>';
+ return '<g class="oc-structure-ground" aria-hidden="true"><defs><filter id="'+key+'" x="-40%" y="-40%" width="180%" height="180%" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 .012 0 0 0 0 .029 0 0 0 0 .041 0 0 0 1 0"/><feGaussianBlur stdDeviation="'+(w*.010).toFixed(2)+'"/></filter><radialGradient id="'+key+'-contact"><stop stop-color="#040914" stop-opacity=".78"/><stop offset=".68" stop-color="#070a0d" stop-opacity=".43"/><stop offset="1" stop-color="#070a0d" stop-opacity="0"/></radialGradient></defs>'+
+  '<g class="oc-structure-cast" transform="matrix('+matrix+')" filter="url(#'+key+')">'+img+'</g><ellipse cx="'+x+'" cy="'+(y-w*.007)+'" rx="'+(wide*w)+'" ry="'+(w*.026)+'" fill="url(#'+key+'-contact)"/></g>';
+}
+function campusArt(id,art,animated,grounded=false){
  const [w,h]=artDimensions[id],motion=animated?facilityFx(id):'';
  const fx=motion?'<g class="oc-building-fx">'+motion+'</g>':'';
- return '<svg class="oc-art" data-fx="'+id+'" aria-hidden="true" focusable="false" viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="xMidYMax meet"><image href="assets/'+art+'" width="'+w+'" height="'+h+'"/>'+fx+'</svg>';
+ return '<svg class="oc-art" data-fx="'+id+'" aria-hidden="true" focusable="false" viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="xMidYMax meet">'+(grounded?harbourGround(id,art,w,h):'')+'<image class="oc-structure-shell" href="assets/'+art+'" width="'+w+'" height="'+h+'"/>'+fx+'</svg>';
 }
 const reqInsignia='<svg aria-hidden="true" viewBox="0 0 32 32" fill="none"><path fill="#563924" stroke="#f4cd8b" d="M16 1 29 6v12l-5 8-8 5-8-5-5-8V6z"/><path stroke="#ba864c" d="m16 4 10 4v9l-4 7-6 4-6-4-4-7V8z"/><path stroke="#ffe1aa" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M11 20h10m-9 0v-7l4-4 4 4v7m-4-7v4"/></svg>';
 const harbourRoutes=Object.freeze([
@@ -114,8 +126,8 @@ const harbourRoutes=Object.freeze([
 function harbourRoadMask(id){
  return id==='server'?1:['cells','yard','lab','bunks'].includes(id)?2:3;
 }
-function harbourSurf(){
- return '<canvas class="oc-surf oc-ocean-swells" data-harbour-surf data-coast="breakwater" aria-hidden="true"></canvas>';
+function harbourSurf(coast='breakwater'){
+ return '<canvas class="oc-surf oc-ocean-swells" data-harbour-surf data-coast="'+coast+'" aria-hidden="true"></canvas>';
 }
 const swashClamp=x=>Math.max(0,Math.min(1,x));
 const swashEase=x=>{const t=swashClamp(x);return t*t*(3-2*t);};
@@ -155,6 +167,16 @@ const shoreSpots=Object.freeze([
  ['south',163,1365,32,145,1],['south',259,1402,24,133,1],
  ['south',350,1453,20,130,.89],['south',599,1481,-14,140,.6],
  ['south',689,1455,-27,145,.95],['south',778,1418,-24,141,.9],['south',873,1379,-35,118,1]
+]);
+// Separate coastline anchors keep the shared surf renderer off the build lots.
+const obsidianShore=Object.freeze([
+ ['northwest',84,137,27,118,.52],['northwest',191,86,10,113,.59],
+ ['west',52,346,75,103,.59],['west',51,586,86,134,.69],
+ ['west',50,848,94,102,.61],['west',47,1124,81,125,.73],
+ ['east',956,341,-84,116,.62],['east',960,579,-91,122,.68],
+ ['east',958,823,-96,110,.59],['east',962,1112,-78,104,.63],
+ ['south',144,1390,23,119,.71],['south',283,1441,11,132,.56],
+ ['south',551,1461,-9,145,.71],['south',775,1425,-20,134,.71],['south',900,1362,-36,111,.58]
 ]);
 let foamAtlas=null;
 function buildFoamAtlas(doc){
@@ -200,7 +222,8 @@ function startHarbourSurf(canvas){
   if(w&&h&&(canvas.width!==w||canvas.height!==h)){canvas.width=w;canvas.height=h;}
  };
  resize();const watcher=root.ResizeObserver?new root.ResizeObserver(resize):null;watcher?.observe(canvas);
- const swells=shoreSpots.map(spot=>make(spot,root.performance.now(),true));
+ const coast=canvas.dataset?.coast==='obsidian'?obsidianShore:shoreSpots;
+ const swells=coast.map(spot=>make(spot,root.performance.now(),true));
  function draw(now){
   raf=root.requestAnimationFrame(draw);
   if(now-last<37||!w||!h)return;
@@ -273,27 +296,8 @@ function foundryArt(id,art,on){
   pulse('M44 39l6 11 -3 3 5 8 4 -5 3 5 6 -13','#8eb5fa',-3.4);
  const ink={core:'#f1baff',synapse:'#ffe49f',aegis:'#ffe4a1',loom:'#adcffe'}[id];
  const soft=(key,color)=>'<radialGradient id="'+prefix+'-'+key+'"><stop stop-color="'+color+'" stop-opacity=".9"/><stop offset=".57" stop-color="'+color+'" stop-opacity=".56"/><stop offset="1" stop-color="'+color+'" stop-opacity="0"/></radialGradient>';
- return '<svg class="oc-foundry-art" viewBox="0 0 100 '+h+'" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false" data-foundry-fx="'+id+'" data-fx-running="'+Boolean(fx)+'"><defs>'+soft('main',id==='loom'?'#a9ffd0':ink||'#acccff')+soft('blue','#9aeafa')+'</defs><image href="assets/'+art+'" width="100" height="'+h+'"/>'+fx+'</svg>';
+ return '<svg class="oc-foundry-art" viewBox="0 0 100 '+h+'" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false" data-foundry-fx="'+id+'" data-fx-running="'+Boolean(fx)+'"><defs>'+soft('main',id==='loom'?'#a9ffd0':ink||'#acccff')+soft('blue','#9aeafa')+'</defs>'+harbourGround(id,art,100,h)+'<image class="oc-structure-shell" href="assets/'+art+'" width="100" height="'+h+'"/>'+fx+'</svg>';
 
-}
-// Disconnected currents follow the outer basin. Vary the timing so the whole rim never pulses at once.
-const obsidianCurrents=Object.freeze([
- ['north','M80 149 Q130 68 252 47 T422 33',14,-7],
- ['north','M539 23 Q654 16 738 44 T935 112',17,-11],
- ['west','M92 192 Q36 219 32 291 T58 372',12,-4],
- ['west','M67 439 Q22 499 34 560 T48 633',17,-12],
- ['west','M57 690 Q13 753 26 822 T47 916',15,-2],
- ['west','M66 1022 Q20 1088 44 1154 T75 1272',13,-9],
- ['east','M953 183 Q987 242 979 320 T955 407',15,-12],
- ['east','M943 458 Q983 526 977 614 T953 691',14,-3],
- ['east','M958 744 Q993 822 981 894 T950 979',16,-6],
- ['east','M953 1043 Q986 1102 966 1180 T907 1329',12,-10],
- ['south','M95 1324 Q147 1402 251 1423 T464 1465',17,-11],
- ['south','M513 1467 Q624 1471 741 1448 T916 1353',14,-6]
-]);
-function obsidianLava(){
- return '<svg class="oc-lava-basin" data-obsidian-lava aria-hidden="true" focusable="false" viewBox="0 0 1000 1500" preserveAspectRatio="none"><defs><filter id="oc-heat-bloom"><feGaussianBlur stdDeviation="8"/></filter></defs>'+obsidianCurrents.map(([side,path,speed,phase],n)=>
-  '<g data-lava-side="'+side+'" style="--period:'+speed+'s;--phase:'+phase+'s;--flash:'+(-n*1.6)+'s"><path class="oc-lava-bloom" pathLength="100" d="'+path+'"/><path class="oc-lava-current" pathLength="100" d="'+path+'"/><path class="oc-lava-thread" pathLength="100" d="'+path+'"/></g>').join('')+'</svg>';
 }
 function render({hq,field,dossier='',chapter,maxHq=30}){
  const thermal=chapter==='Helix'?'helix':chapter==='Breakwater'?'breakwater':'obsidian';
@@ -306,11 +310,11 @@ function render({hq,field,dossier='',chapter,maxHq=30}){
   const shiftedX=destination?destination[0]:thermal==='breakwater'?x:8+x*.92,shiftedY=destination?destination[1]:y;
   const locked=a.unlock>hq,job=a.job,s=locked?'HQ '+a.unlock:job?'Upgrading':a.level?'Lv. '+a.level:'Build';
   const timer=job?'<time data-clock="'+job.end+'">'+esc(job.text)+'</time>':'<span>'+s+'</span>';
-  return '<button type="button" class="oc-lot" data-facility="'+id+'" data-elite="'+(a.unlock>1)+'" data-locked="'+locked+'" aria-label="'+esc(name+' · '+(locked?'Unlocks at HQ '+a.unlock:s))+'" data-carried="'+Boolean(carried)+'" data-new-design="'+Boolean(newArt)+'" style="--x:'+shiftedX+'%;--y:'+shiftedY+'%;--ink:'+(newArt?newArt[1]:carried?carried[4]:ink)+'">'+(newArt?foundryArt(id,newArt[0],!locked&&a.level>0&&a.active!==false):carried?campusArt(id,carried[5],Boolean(a.level)&&!locked):'<span aria-hidden="true" class="oc-pad"></span><img src="assets/'+art+'" alt="" aria-hidden="true" decoding="async">')+'<strong>'+name+'</strong>'+timer+'</button>';
+  return '<button type="button" class="oc-lot" data-facility="'+id+'" data-elite="'+(a.unlock>1)+'" data-locked="'+locked+'" aria-label="'+esc(name+' · '+(locked?'Unlocks at HQ '+a.unlock:s))+'" data-carried="'+Boolean(carried)+'" data-new-design="'+Boolean(newArt)+'" style="--x:'+shiftedX+'%;--y:'+shiftedY+'%;--ink:'+(newArt?newArt[1]:carried?carried[4]:ink)+'">'+(newArt?foundryArt(id,newArt[0],!locked&&a.level>0&&a.active!==false):carried?campusArt(id,carried[5],Boolean(a.level)&&!locked,thermal==='obsidian'):'<span aria-hidden="true" class="oc-pad"></span><img src="assets/'+art+'" alt="" aria-hidden="true" decoding="async">')+'<strong>'+name+'</strong>'+timer+'</button>';
  }).join('');
  const labels='<button type="button" class="oc-labels" data-oc-labels aria-label="Building names and levels" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M2 10c5-7 11-7 16 0-5 7-11 7-16 0Z" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="10" r="2.4" fill="currentColor"/></svg><span>Labels</span></button>';
  const clearance='<button type="button" class="oc-requirements" data-hq-requirements-open aria-haspopup="dialog">'+reqInsignia+'<span class="oc-req-copy"><small>'+(hq<maxHq?'Next clearance':'Endgame')+'</small><strong>HQ '+(hq<maxHq?(hq+1)+' Requirements':hq+' Status')+'</strong></span><span aria-hidden="true" class="oc-req-next">›</span></button>';
- return '<section class="oc-campus" data-chapter="'+thermal+'" aria-label="'+esc(chapter)+' HQ campus">'+labels+clearance+'<div class="oc-map" aria-label="Tappable HQ building area">'+(thermal==='breakwater'?harbourSurf()+harbourTraffic(field):thermal==='obsidian'?obsidianLava():ground)+details+'</div></section>';
+ return '<section class="oc-campus" data-chapter="'+thermal+'" aria-label="'+esc(chapter)+' HQ campus">'+labels+clearance+'<div class="oc-map" aria-label="Tappable HQ building area">'+(thermal==='breakwater'?harbourSurf()+harbourTraffic(field):thermal==='obsidian'?harbourSurf('obsidian'):ground)+details+'</div></section>';
 
 }
 // Decorative only: randomized arrivals, speed and pauses; no shared master loop or save writes.
@@ -320,8 +324,10 @@ function chooseShift(options,previous,rng=Math.random){
  const pool=alternatives.length?alternatives:options;
  return pool[Math.floor(rng()*pool.length)];
 }
-const campusMotionEnabled=(preference,reduced)=>typeof preference==='boolean'?preference:!reduced;
 function enableHarbour(doc){
+ // Explicit opt-in for the motion-test link, limited to the private Breakwater rehearsal.
+ const forceMotion=false;
+ if(forceMotion)doc.documentElement.dataset.hqMotion='on';
  const content=doc.getElementById('content');if(!content)return;
  const reduced=root.matchMedia('(prefers-reduced-motion: reduce)');
  const shortLandscape=root.matchMedia('(orientation:landscape) and (max-height:490px)');
@@ -344,8 +350,7 @@ function enableHarbour(doc){
  let scene=null,stop=null;
  const refresh=()=>{
   refreshLabels();
-  const on=!doc.hidden&&campusMotionEnabled(root.ViceReadMotionPreference?.(),reduced.matches)&&!shortLandscape.matches;
-  doc.documentElement.dataset.hqMotion=on?'on':'off';
+  const on=!doc.hidden&&(forceMotion||!reduced.matches)&&!shortLandscape.matches;
   const traffic=on?content.querySelector('.oc-traffic'):null,surf=on?content.querySelector('[data-harbour-surf]'):null;
   const next=traffic||surf;
   if(next===scene)return;
@@ -426,9 +431,8 @@ function enableHarbour(doc){
  }
  new root.MutationObserver(refresh).observe(content,{childList:true});
  doc.addEventListener('visibilitychange',refresh);
- doc.addEventListener('vice:map-motion',refresh);
  reduced.addEventListener?.('change',refresh);shortLandscape.addEventListener?.('change',refresh);refresh();
 }
-const api={lots,breakwater,breakwaterBuilding,obsidianBuildingArt,render,jitter,chooseShift,harbourRoadMask,swashProfile,swashNoise,campusMotionEnabled,shoreSpots,obsidianCurrents,obsidianLots};
+const api={lots,breakwater,breakwaterBuilding,obsidianBuildingArt,render,jitter,chooseShift,harbourRoadMask,swashProfile,swashNoise,shoreSpots,obsidianShore,obsidianLots};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else {root.ViceObsidianCampus=Object.freeze(api);root.document?.addEventListener('DOMContentLoaded',()=>enableHarbour(root.document),{once:true});}
 })(globalThis);

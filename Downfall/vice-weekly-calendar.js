@@ -107,7 +107,7 @@ function mail(save,now,scale,sim,sent={}){
   const mine=rankings(save,w,w.end,row.hq,save.name,sim).find(r=>r.you);
   if(!mine)continue;
   const payout=prize(w,mine.rank,row.hq,scale),{pack,cores,effect,nullglass,helixCrystal}=payout;
-  rewards.push({key:'weekly-circuit:'+key,title:w.name+' · Rank #'+mine.rank,body:'Final score: '+mine.points+' pts. '+pack.join(' / ')+' Parts / Data / Cells'+(cores?' · '+cores+' Prism Core'+(cores===1?'':'s'):'')+(chapterRewards?.describe(payout)||'')+'.'+(effect?' Winner perk: '+rotationAt(w.start).copy+' from the round close.':'') ,pack,cores,effect,nullglass,helixCrystal});
+  rewards.push({key:'weekly-circuit:'+key,rank:mine.rank,title:w.name+' · Rank #'+mine.rank,body:'Final score: '+mine.points+' pts. '+pack.join(' / ')+' Parts / Data / Cells'+(cores?' · '+cores+' Prism Core'+(cores===1?'':'s'):'')+(chapterRewards?.describe(payout)||'')+'.'+(effect?' Winner perk: '+rotationAt(w.start).copy+' from the round close.':'') ,pack,cores,effect,nullglass,helixCrystal});
  }
  return rewards;
 }
@@ -124,18 +124,19 @@ const fdate=t=>new Intl.DateTimeFormat('en-GB',{weekday:'short',day:'numeric',mo
 const label=w=>fdate(w.start)+' – '+fdate(w.end-1);
 const style=w=>'style="--wc-ink:'+w.ink+';--wc-art:url(assets/events/briefings/'+w.art+'.webp)"';
 const number=n=>Number(n).toLocaleString('en-GB');
-function calendar(save,now,hq){
+const rewardBadge=n=>n?'<span class="vx-event-claim-mark" data-claim-theme="circuit" aria-label="'+n+' reward'+(n===1?'':'s')+' in Mail"><i aria-hidden="true"></i><b>'+n+'</b></span>':'';
+function calendar(save,now,hq,rewards={}){
  const rounds=week(now);
- return '<section class="wc-calendar" aria-label="Weekly competitions"><header class="wc-banner"><h2>Weekly Circuit</h2><p>'+fdate(rounds[0].start)+' – '+fdate(rounds[2].end-1)+' · UTC</p></header><div class="wc-rounds">'+rounds.map(w=>{
+ return '<section class="wc-calendar" aria-label="Weekly competitions"><header class="wc-banner"><h2>Weekly Circuit '+rewardBadge(rewards.weekly)+'</h2><p>'+fdate(rounds[0].start)+' – '+fdate(rounds[2].end-1)+' · UTC</p>'+(rewards.weekly?'<button type="button" class="wc-reward-mail" data-vxp="claim-mail-weekly">Open Weekly Circuit rewards in Mail</button>':'')+'</header><div class="wc-rounds">'+rounds.map(w=>{
   const s=status(w,now),e=entry(save,w);
-  return '<button type="button" class="wc-card" '+style(w)+' data-vxp="circuit-'+w.id+'" data-phase="'+s+'" data-slot="'+w.id+'"><span><small>'+w.days+' · '+s+(w.id==='mining'?' · WEEKLY FINAL':'')+'</small><strong>'+w.name+'</strong>'+(e?.pts?'<em>'+number(e.pts)+' pts</em>':'')+'</span><b aria-hidden="true">›</b></button>';
+  return '<button type="button" class="wc-card" '+style(w)+' data-vxp="circuit-'+w.id+'" data-phase="'+s+'" data-slot="'+w.id+'"><span><small>'+w.days+' · '+s+(w.id==='mining'?' · WEEKLY FINAL':'')+'</small><strong>'+w.name+'</strong>'+(e?.pts?'<em>'+number(e.pts)+' pts</em>':'')+rewardBadge(rewards.weeklyByRound?.[w.key])+'</span><b aria-hidden="true">›</b></button>';
  }).join('')+'</div><article class="wc-box wc-rotation"><small>4-WEEK PRIZE ROTATION</small><h3>'+rotationAt(now).name+'</h3><p>Fri–Sun final winner: '+rotationAt(now).copy+'.</p><ul>'+Array.from({length:3},(_,i)=>{const next=rotationAt(now+WEEK*(i+1));return '<li><b>'+fdate(weekStart(now)+WEEK*(i+1))+'</b><span>'+next.name+'</span></li>';}).join('')+'</ul></article><p class="wc-note">One competition at a time. Rankings reset each week. Seasonal and special operations have their own tab.</p></section>';
 }
-function detail(save,w,now,hq){
+function detail(save,w,now,hq,rewards={}){
  if(!w)return '';
  const phase=status(w,now),e=entry(save,w),[min,max]=bracket(e?.hq??cleanHQ(hq));
  return '<section class="wc-detail" '+style(w)+'><header><div><small>'+(w.id==='mining'?'WEEKLY FINAL · ':'')+phase+' · '+label(w)+'</small><h2>'+w.name+'</h2></div><button type="button" data-vxp="back" aria-label="Close">×</button></header>'+
-  '<div class="wc-body"><article class="wc-box"><small>SCORING · HQ '+min+'–'+max+'</small><h3>'+number(e?.pts||0)+' points</h3>'+(w.dynamic?'<ul class="wc-scoring">'+w.rules.map(([title,value])=>'<li><b>'+title+'</b><small>'+value+'</small></li>').join('')+'</ul>':'<p>'+w.rule+'</p>')+'<p>'+(phase==='Live'?(w.id==='mining'?'Prizes go to Mail at the Sunday-night close (00:00 UTC Monday).':'Closes '+fdate(w.end)+' at 00:00 UTC.'):phase==='Upcoming'?'Scoring starts '+fdate(w.start)+' at 00:00 UTC.'+(w.id==='mining'?' Prizes go to Mail at the Sunday-night close (00:00 UTC Monday).':''):'Scoring closed. Earned prizes are sent to Mail.')+'</p>'+(phase==='Live'?'<button type="button" data-vxp="circuit-map">Open World Map</button>':'')+'</article>'+
+  '<div class="wc-body">'+(rewards.weeklyByRound?.[w.key]?'<button type="button" data-vxp="claim-mail-weekly" data-reward-key="weekly-circuit:'+w.key+'">'+rewardBadge(rewards.weeklyByRound[w.key])+' Open this reward in Mail</button>':'')+'<article class="wc-box"><small>SCORING · HQ '+min+'–'+max+'</small><h3>'+number(e?.pts||0)+' points</h3>'+(w.dynamic?'<ul class="wc-scoring">'+w.rules.map(([title,value])=>'<li><b>'+title+'</b><small>'+value+'</small></li>').join('')+'</ul>':'<p>'+w.rule+'</p>')+'<p>'+(phase==='Live'?(w.id==='mining'?'Prizes go to Mail at the Sunday-night close (00:00 UTC Monday).':'Closes '+fdate(w.end)+' at 00:00 UTC.'):phase==='Upcoming'?'Scoring starts '+fdate(w.start)+' at 00:00 UTC.'+(w.id==='mining'?' Prizes go to Mail at the Sunday-night close (00:00 UTC Monday).':''):'Scoring closed. Earned prizes are sent to Mail.')+'</p>'+(phase==='Live'?'<button type="button" data-vxp="circuit-map">Open World Map</button>':'')+'</article>'+
   '<article class="wc-box"><h3>'+ (phase==='Final'?'Final standings':'Leaderboard')+'</h3><p>Compete against simulated operators in your HQ bracket. Your bracket locks when you first score.</p><div data-wc-leader></div></article>'+
   '<article class="wc-box"><h3>Placement rewards</h3><p>All ranked operators earn supplies. Equal scores share the same place and prize.</p>'+(w.dynamic&&w.id!=='mining'?'':'<p><b>First place: '+rotationAt(w.start).name+'</b> · '+rotationAt(w.start).copy+'.'+(rotationAt(w.start).days?' Activates at round close and affects new jobs or marches only.':'')+'</p>')+'<div class="wc-payout">'+[[1,'1st'],[2,'2nd–3rd'],[4,'4th–10th'],[11,'11th+']].map(([n,place])=>{const r=prize(w,n,e?.hq??hq,typeof economyScale==='function'?economyScale:undefined);return '<div><b>'+place+'</b><span>'+r.pack.map(number).join(' / ')+(r.cores?' · '+r.cores+' Core'+(r.cores===1?'':'s'):'')+(chapterRewards?.describe(r)||'')+'</span></div>';}).join('')+'</div><small>PARTS / DATA / CELLS · DELIVERED TO MAIL</small></article></div></section>';
 }

@@ -205,3 +205,24 @@ body #homeLauncher #nav > [data-screen="events"] .vice-event-nav-badge[hidden]{d
  padding-inline:max(8px,env(safe-area-inset-left)) max(8px,env(safe-area-inset-right));
  background:linear-gradient(100deg,#2b1a3b,#372547 48%,#241732);box-shadow:0 1px #7d5d80,0 4px 8px #130d1c66;
 }
+
+/* Claim markers name the exact reward destination rather than another red dot. */
+.vx-event-claim-mark{
+ --claim-ink:#ffd599;--claim-bg:#382918;
+ display:inline-flex;align-items:center;justify-content:center;gap:3px;flex:none;
+ min-height:17px;min-width:19px;padding:1px 4px;box-sizing:border-box;border:1px solid var(--claim-ink);
+ border-radius:5px;background:var(--claim-bg);color:var(--claim-ink);font:800 10px/1 ViceEventMeta,ui-monospace,monospace;
+ vertical-align:middle;white-space:nowrap;box-shadow:0 0 5px #08080755;
+}
+.vx-event-claim-mark i{display:block;width:7px;height:7px;background:currentColor;transform:rotate(45deg);border-radius:1px}
+.vx-event-claim-mark[data-claim-theme=eclipse]{--claim-ink:#edb9ff;--claim-bg:#3a2351}
+.vx-event-claim-mark[data-claim-theme=eclipse] i{border-radius:50%;transform:none;mask-image:radial-gradient(circle at 72% 25%,transparent 37%,#000 44%)}
+.vx-event-claim-mark[data-claim-theme=siege]{--claim-ink:#aff7cb;--claim-bg:#153d2b}
+.vx-event-claim-mark[data-claim-theme=siege] i{clip-path:polygon(40% 0,100% 0,66% 43%,100% 43%,22% 100%,46% 58%,0 58%);transform:none}
+.vx-event-claim-mark[data-claim-theme=circuit]{--claim-ink:#ffd9a1;--claim-bg:#4b3520}
+.vx-event-claim-mark[data-claim-theme=circuit] i{width:9px;height:6px;transform:none;clip-path:polygon(0 0,50% 36%,100% 0,100% 100%,0 100%)}
+.vx-event-claim-mark[data-claim-theme=contracts]{--claim-ink:#bbf3bb;--claim-bg:#28432b}
+#content [data-vxp=contracts] .vx-event-claim-mark,#content .vxp-signature button .vx-event-claim-mark{margin-left:5px}
+#signalSiegeDialog .sg-tabs button{position:relative}
+#signalSiegeDialog .sg-tabs button .vx-event-claim-mark{position:absolute;top:1px;right:1px;font-size:9px;min-width:14px;padding:1px 2px;min-height:12px}
+#signalSiegeDialog .sg-tabs button .vx-event-claim-mark i{display:none}

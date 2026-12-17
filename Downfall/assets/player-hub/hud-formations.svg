@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80">
+<defs>
+<linearGradient id="hull" x2=".7" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#fff1e8"/><stop offset=".26" stop-color="#aa97b2"/><stop offset=".62" stop-color="#4c3b68"/><stop offset="1" stop-color="#9a72a4"/></linearGradient>
+<linearGradient id="jet" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#fff3b9"/><stop offset=".25" stop-color="#ffad6b"/><stop offset=".72" stop-color="#bb72d8" stop-opacity=".6"/><stop offset="1" stop-color="#955bd2" stop-opacity="0"/></linearGradient>
+<g id="ship">
+<path d="m-4 34 4 13 4-13z" fill="url(#jet)"/>
+<path d="M0 0l9 13 3 6 8 8 3 9-11-4-5-1-3 7h-8l-3-7-5 1-11 4 3-9 8-8 3-6z" fill="url(#hull)" stroke="#cdb5df" stroke-width="1"/>
+<path d="M0 3 5 15 4 28 0 33l-4-5-1-13zm11 19 8 7-7-2-4 1zM-11 22l-8 7 7-2 4 1z" fill="#2d213f" stroke="#674e77" stroke-width=".8"/>
+<path d="m0 10 2 7-2 6-2-6zM-17 29l7-4m27 4-7-4" fill="#ffd18e" stroke="#ffc27a" stroke-width="1.3"/>
+<path d="m-4 35 4 1 4-1" fill="none" stroke="#fff0ba" stroke-width="1.7"/>
+</g>
+</defs>
+<use href="#ship" transform="translate(21 38) scale(.68)"/>
+<use href="#ship" transform="translate(59 38) scale(.68)"/>
+<use href="#ship" transform="translate(40 5) scale(1.12)"/>
+<path d="M12 64l-2 3m58-3 2 3m-30-8v8" stroke="#f9bf88" stroke-width="1.4" stroke-linecap="round" opacity=".85"/>
+</svg>

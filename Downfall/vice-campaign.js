@@ -75,7 +75,7 @@
    if(button.dataset.campaignArc){selection=Number(button.dataset.campaignArc);render();return;}
    if(button.dataset.campaignClaim){
     const confirmed=campaign.claim(Number(button.dataset.campaignClaim),button.dataset.campaignChoice);
-    if(confirmed){selection=0;notice((confirmed.isFinale?'Chapter complete':'Mission complete')+' · '+confirmed.row.title,'loot');sync();render();}
+    if(confirmed){window.ViceSignalSiegeEvent?.record('campaign',1,Date.now(),String(confirmed.row.hq));persist();selection=0;notice((confirmed.isFinale?'Chapter complete':'Mission complete')+' · '+confirmed.row.title,'loot');sync();render();}
     return;
    }
    const target=button.dataset.campaignGo;

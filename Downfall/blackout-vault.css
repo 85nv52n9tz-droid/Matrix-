@@ -23,7 +23,7 @@
  box-sizing:border-box!important;width:44px!important;min-width:44px!important;max-width:44px!important;height:44px!important;min-height:44px!important;max-height:44px!important;padding:3px!important;border-radius:8px!important
 }
 #world .map-tools>button[hidden]{display:none!important}
-#world #vaultMapEntry img{display:block;width:36px;height:36px;border-radius:5px;object-fit:cover;pointer-events:none}
+#world #vaultMapEntry img{display:block;width:40px;height:40px;border-radius:6px;object-fit:cover;filter:saturate(1.2) contrast(1.08);pointer-events:none}
 .vault-chip-icon{width:17px;height:17px;object-fit:cover;border-radius:3px;flex:0 0 auto;vertical-align:middle}
 #deck .vault-slot-chip:not(.has-chip) .vault-chip-icon{opacity:.5}
 .vault-chip-detail{width:39px;height:39px;object-fit:cover;border-radius:6px;flex:0 0 auto}

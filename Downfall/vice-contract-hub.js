@@ -176,6 +176,7 @@ function paint(force=false){
  if(button&&t-summaryStamp>700){
   summaryStamp=t;const n=Object.values(all).reduce((sum,b)=>sum+readyCount(b),0);
   button.setAttribute('aria-label',n?'Contracts · '+n+' rewards ready':'Contracts');button.title='Contracts';
+  if(button.dataset)button.dataset.ready=String(n>0);
   const dot=button.querySelector('.vdc-map-ready');if(dot){dot.hidden=!n;dot.textContent=n?String(Math.min(99,n)):'';}
  }
  if(!dialog?.open)return;
@@ -212,6 +213,8 @@ function showCache(tier){
    if(ct.view(type,hq(),Date.now()).key!==key){renderCachePopup();return;}
    if(ct.claimCache(type,tier,Date.now(),reward=>{chapterRewards?.grant(reward);give(reward.pack);if(reward.cores)premiumState().balance+=reward.cores;if(reward.instantCompile){const stock=premiumState().stock;stock.research=(stock.research||0)+reward.instantCompile;}})){
     selectedCache.gained=true;
+    root.ViceSignalSiegeEvent?.record('contract',1,Date.now(),type+':'+key+':'+tier);
+    if(type==='weekly')root.ViceMosaicEvent?.record('weekly-contract',1,Date.now(),key+':'+tier);
     persist();sync();paint();
    }
    renderCachePopup();
@@ -254,6 +257,12 @@ function open(){
  if(!dialog.open){tab='daily';dialog.showModal();}
  paint(true);
 }
-root.ViceContractsHub={open,ready,record(id,count,t,detail){if(ct.record(id,count,t,hq(),Date.now(),detail))paint();},mailRewards:ct.mailRewards};
+let batchDepth=0;const pending=[];
+function applyCredit([id,count,t,detail]){return ct.record(id,count,t,gearHQAt(t),Date.now(),detail);}
+root.ViceContractsHub={open,ready,
+ beginBatch(){batchDepth++;},
+ endBatch(){if(!batchDepth||--batchDepth)return;let dirty=false;for(const credit of pending.splice(0).sort((a,b)=>a[2]-b[2]))dirty=applyCredit(credit)||dirty;if(dirty)paint();},
+ record(id,count,t,detail){const credit=[id,count,t,detail];if(batchDepth)pending.push(credit);else if(applyCredit(credit))paint();},
+ mailRewards:ct.mailRewards};
 setInterval(paint,1000);
 })(typeof window!=='undefined'?window:globalThis);

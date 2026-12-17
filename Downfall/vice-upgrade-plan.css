@@ -18,3 +18,9 @@
 .vp-upgrade-ready{margin-top:.6rem;color:#bcf4df}.vp-upgrade-ready summary{cursor:pointer;padding:.36rem 0;min-height:40px;font-size:.83rem}
 
 .vp-upgrade-supply{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .65rem;margin:.6rem 0}.vp-upgrade-supply button{min-height:44px;font-size:.84rem}.vp-upgrade-supply small{font-size:.77rem;color:#bbcae4}
+
+.vice-nullglass-hint{border:1px solid #bc8de16e;border-radius:.55rem;padding:.55rem .7rem;background:#21182b;color:#f7e9ff}
+.vice-nullglass-hint strong,.vice-nullglass-hint small{display:block;color:inherit}
+.vice-nullglass-hint small{margin-top:.2rem;line-height:1.35}
+.vice-nullglass-hint button{margin-left:auto;min-height:44px}
+.oc-nullglass-guide:empty{display:none}

@@ -1,0 +1,13 @@
+#undergridDialog{width:min(91vw,470px);max-height:84dvh;padding:0;border:1px solid #527575;border-radius:12px;background:#101a20;color:#ecf4f1;overflow:auto}
+#undergridDialog::backdrop{background:#061018bc}
+.ug-scene{position:relative;display:flex;align-items:flex-end;min-height:172px;padding:18px 16px;box-sizing:border-box;background:linear-gradient(90deg,#0b161afa,transparent 95%),linear-gradient(0deg,#101a20,transparent 80%),url(assets/prestige/undergrid-station.webp) center / cover no-repeat,#172b2d}
+.ug-scene h2,.ug-body h3{margin:0;color:#eef8ef}
+.ug-scene h2{font:500 clamp(26px,7vw,40px)/1.05 ViceEventDisplay,system-ui,sans-serif;margin:.28rem 0}
+.ug-scene p,.ug-body p{margin:.4rem 0;color:#d5e3db;line-height:1.4}
+.ug-scene small,.ug-kicker{font:700 12px/1.25 ViceEventMeta,monospace;color:#a6dccf}
+.ug-scene form{position:absolute;top:6px;right:6px}
+.ug-body{display:grid;gap:.32rem;padding:0 16px 16px;font:400 14px/1.35 system-ui,sans-serif}
+.ug-actions{display:grid;gap:8px}
+.ug-body button{min-height:44px;padding:7px 10px;text-align:left;border:1px solid #58877f;background:#1b3434;color:#edf8f3;border-radius:6px}
+.ug-body button:disabled{opacity:.54}
+.ug-scene form button{min-height:40px;min-width:40px;border-radius:7px;background:#0a151be8;color:#fff;border:1px solid #5a7880}

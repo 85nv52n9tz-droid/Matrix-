@@ -11,13 +11,14 @@
   forger:[make('gearCost','Equipment discount',.25),make('buildCost','Construction discount',.15)],
   custodian:[make('reinforce','Reinforcement power',.30),make('hold','Extra garrison time',30,'s')],
   broker:[make('credits','Victory credits',.35),make('loot','Assault loot',.18)],
-  medic:[make('trainingTime','Less training time',.25),make('trainingCost','New virus training discount',.12)]
+  medic:[make('eventSupply','More Parts, Data and Cells from special-event chests',.50),make('eventExchange','Less Prism Core cost on special-event purchases',.25),make('trainingTime','Shorter virus training',.08),make('trainingCost','Cheaper training for new viruses',.05)]
  });
  Object.values(perks).forEach(Object.freeze);
  const pct=n=>String(Math.round(n*1000)/10);
  function value(id,key,rank=1){
   const x=perks[id]?.find(r=>r.key===key);
-  return x?x.base*window.ViceClassProgression.multiplier(rank,id):0;
+  if(!x)return 0;if(id==='medic')return x.base;
+  const scaled=x.base*window.ViceClassProgression.multiplier(rank,id);return scaled;
  }
  function queueSpeed(id,kind,vip,rank){
   const m=window.ViceClassProgression.multiplier(rank,id);

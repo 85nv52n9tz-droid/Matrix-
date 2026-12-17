@@ -122,6 +122,7 @@ window.ViceDistrictContracts=(()=>{
   persist();paint();
  }
  function launchConvoy(choice){
+  if(typeof obsidianHandoffPending==='function'&&obsidianHandoffPending())return false;
   if(globalThis.ViceContractsHubEnabled||!['escort','intercept'].includes(choice))return;
   const t=Date.now(),i=convoyInfo(t),s=i.s,n=convoyNode(i),q=squad();
   if(i.locked||!i.open||!s||s.status!=='scouted'||!n||!q.count||marchPoolFull('attack')||save.marches.some(m=>m.id===n.id))return;
@@ -276,7 +277,7 @@ window.ViceDistrictContracts=(()=>{
  }
  function tick(){
   const t=Date.now();recoverExpiredConvoys(t);
-  if(globalThis.ViceContractsHubEnabled){pins=[];button.hidden=screen!=='map'||mapLayer!=='city'||!save.classId;return;}
+  if(globalThis.ViceContractsHubEnabled){pins=[];return;}
   const i=convoyInfo(t);
   if(i.s?.status==='scouting'&&i.s.until<=t){i.s.status='scouted';persist();}
   const d=dayAt(t),s=state();
@@ -284,7 +285,6 @@ window.ViceDistrictContracts=(()=>{
   const n=i.open&&!i.locked&&i.s?.status!=='resolved'?convoyNode(i):null;
   if(n)pins.push([n.id,'#c79aff',true]);
   const relay=window.ViceRelaySurvey?.target();if(relay)pins.push([relay.id,'#86f7ef',true]);
-  button.hidden=screen!=='map'||mapLayer!=='city'||!save.classId;
   const claimable=paintRewardBadges();
   if(dialog?.open){
    const signature=[d,i.key,i.s?.status,i.open,save.marches.length,Math.floor(t/5000),claimable].join('/');
@@ -297,10 +297,11 @@ window.ViceDistrictContracts=(()=>{
   g.save();g.fillStyle='#122237';g.strokeStyle=pin[1];g.lineWidth=1.5;
   g.beginPath();g.moveTo(x,y-r);g.lineTo(x+r,y);g.lineTo(x,y+r);g.lineTo(x-r,y);g.closePath();g.fill();g.stroke();g.restore();
  }
- button=document.createElement('button');button.id='vdcMapEntry';button.type='button';button.hidden=true;
+ button=document.getElementById('vdcMapEntry');
+ if(!button)return;
  const navTitle=globalThis.ViceContractsHubEnabled?'Contracts':'Daily Contracts';button.setAttribute('aria-label',navTitle);button.title=navTitle;
- button.innerHTML=art('dispatch-beacon','vdc-map-icon')+'<span class="vdc-map-ready" aria-hidden="true"></span>';button.onclick=()=>{const ready=rewardCounts();open(!ready.contracts&&ready.relay?'relay':'contracts');};
- document.getElementById('vaultMapEntry').after(button);
+ button.querySelector('.vdc-map-ready').hidden=!!globalThis.ViceContractsHubEnabled;
+ button.onclick=()=>{if(globalThis.ViceContractsHubEnabled){open('contracts');return;}const ready=rewardCounts();open(!ready.contracts&&ready.relay?'relay':'contracts');};
  setInterval(tick,850);tick();
  return {scan:(node,t)=>!globalThis.ViceContractsHubEnabled&&stamp('recon',node,t),settle,marker,open,windows,rewardCounts:()=>globalThis.ViceContractsHubEnabled?{contracts:0,relay:0,convoy:0}:rewardCounts()};
 })();

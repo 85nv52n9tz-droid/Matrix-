@@ -96,3 +96,29 @@ body:has(#deck[data-section=shop],#deck[data-section=premium]) #gameNavigation b
 #deck #content .vice-prism-shop .prism-reward-art{width:42px;min-width:42px;flex:0 0 42px;filter:saturate(1.22) brightness(1.17) drop-shadow(0 0 5px #c559f992)}
 #deck #content .vice-prism-shop .prism-tier-gem{width:18px;flex:0 0 18px;filter:saturate(1.15) brightness(1.18) drop-shadow(0 0 3px #d861ff85)}
 #deck #content .vice-prism-shop .core-tiers button{display:flex;align-items:center;justify-content:center;gap:2px;min-height:34px;white-space:nowrap;padding-inline:2px}
+
+/* Earn Cores: illustrated Breakwater strips, with readable plate numbers. */
+@font-face{font-family:"Prism Sector";src:url("assets/interface/russo-one-592d103839.woff2") format("woff2");font-display:swap;font-weight:400}
+#deck #content .vice-prism-shop .core-tiers{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;--tier-glow:#d5a35f;--tier-color:#31261f;--tier-art-size:60%}
+#deck #content .vice-prism-shop .core-tiers button{
+ position:relative;isolation:isolate;overflow:hidden;display:flex;justify-content:flex-start;
+ min-width:0;min-height:30px;height:30px;padding:2px 5px;border:1px solid #635c55;border-radius:4px 7px 4px 4px;
+ background:linear-gradient(103deg,#111517 7%,#172023ad 33%,transparent 72%),var(--tier-art) right 2px center/var(--tier-art-size) auto no-repeat,radial-gradient(ellipse at 79% 53%,var(--tier-glow) -24%,var(--tier-color) 56%,#14171c 94%);
+ color:#fff2d6;box-shadow:inset 0 1px #ecdbb92b,inset 0 -1px #0007;text-align:left
+}
+#deck #content .vice-prism-shop [data-core-tier="2"]{--tier-art:url("assets/cyberverse-ui/breakwater-buildings/salvage.webp");--tier-glow:#89ad86;--tier-color:#253b32;--tier-rim:#a3c391}
+#deck #content .vice-prism-shop [data-core-tier="3"]{--tier-art:url("assets/cyberverse-ui/breakwater-buildings/cells.webp");--tier-glow:#d3a25c;--tier-color:#533827;--tier-rim:#dfab76}
+#deck #content .vice-prism-shop [data-core-tier="4"]{--tier-art:url("assets/cyberverse-ui/breakwater-buildings/server.webp");--tier-glow:#81b7ba;--tier-color:#293c43;--tier-rim:#a6d1cf}
+#deck #content .vice-prism-shop [data-core-tier="5"]{--tier-art:url("assets/cyberverse-ui/breakwater-buildings/lab.webp");--tier-glow:#8eae74;--tier-color:#384230;--tier-rim:#a9bf87}
+#deck #content .vice-prism-shop [data-core-tier="6"]{--tier-art:url("assets/cyberverse-ui/breakwater-buildings/yard.webp");--tier-glow:#d48951;--tier-color:#4a2e23;--tier-rim:#e5a078}
+#deck #content .vice-prism-shop [data-core-tier="7"]{--tier-art:url("assets/cyberverse-ui/breakwater-buildings/bunks.webp");--tier-art-size:54%;--tier-glow:#83a8ae;--tier-color:#253939;--tier-rim:#97bec2}
+#deck #content .vice-prism-shop [data-core-tier="8"]{--tier-art:url("assets/vice-interiors/city.webp");--tier-art-size:72%;--tier-rim:#dba46c}
+#deck #content .vice-prism-shop [data-core-tier="9"]{--tier-art:url("assets/breakwater-city.webp");--tier-art-size:76%;--tier-rim:#94cabf}
+#deck #content .vice-prism-shop [data-core-tier="10"]{--tier-art:url("assets/cyberverse-ui/breakwater-buildings/core.webp");--tier-art-size:58%;--tier-glow:#dec586;--tier-color:#4c3928;--tier-rim:#e9bf82}
+#deck #content .vice-prism-shop .core-tiers button[aria-pressed="true"]{border-color:#ffd791;box-shadow:inset 0 0 0 1px #ffd79155,0 0 6px #e9b36458}
+#deck #content .vice-prism-shop .core-tiers button:focus-visible{outline:2px solid #fff1cd;outline-offset:-3px}
+.prism-tier-label{display:flex;align-items:baseline;gap:3px;text-shadow:0 1px 3px #070709}
+.prism-tier-label small{font:400 .65rem/1 "Prism Sector",system-ui,sans-serif;letter-spacing:.08em;color:#ebd4a7}
+.prism-tier-label strong{font:400 clamp(1rem,3.8vw,1.22rem)/1 "Prism Sector",system-ui,sans-serif;color:#fff2d4}
+.prism-tier-ready{position:absolute;right:4px;top:4px;width:7px;height:7px;border:1px solid #fff1bd;border-radius:2px;transform:rotate(45deg);background:#ffc66f;box-shadow:0 0 5px #ffb652,0 1px 3px #17141a}
+#deck #content .vice-prism-shop .premium-quest[data-routed="true"]{outline:1px solid #e9c47b;outline-offset:-1px;background-color:#493d395f;box-shadow:0 0 10px #cfab745b;scroll-margin:8px}

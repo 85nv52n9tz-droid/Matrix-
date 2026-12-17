@@ -10,7 +10,7 @@
   custodian:'Holding alliance positions under pressure',
   forger:'Upgrading gear and construction for less',
   broker:'Making routine victories pay more',
-  medic:'Rebuilding squads quickly and cheaply'
+  medic:'Boosting supplies from event rewards'
  };
  const progression=window.ViceClassProgression;
  const {perks,value,format,queueSpeed}=window.ViceClassPerks;
@@ -55,7 +55,7 @@
   const rows=keys.map(key=>{
    const pos=effects.findIndex(row=>row.key===key),row=effects[pos]||active.find(x=>x.key===key);
    const v=value(c.id,key,rank),a=value(otherId,key,otherRank);
-   const role=pos===0?'Specialty':pos===1?(c.id==='architect'?'Supporting bonus · Campus operations':'Supporting bonus'):pos===2?(c.id==='architect'?'Campus operations':'VIP bonus'):'Current operator only';
+   const role=pos===0?'Specialty':pos===1?(c.id==='architect'?'Supporting bonus · Campus operations':'Supporting bonus'):pos>=2?(c.id==='medic'?'Training bonus':c.id==='architect'?'Campus operations':'VIP bonus'):'Current operator only';
    return '<div data-perk-role="'+pos+'"'+(!current?' data-delta="'+(v>a?'gain':v<a?'loss':'same')+'"':'')+'><dt><small>'+role+'</small>'+row.label+'</dt><dd>'+(!current?'<span>'+format(a,row.unit)+'</span><span class="cc-arrow" aria-hidden="true">→</span>':'')+'<strong>'+format(v,row.unit)+'</strong></dd></div>';
   }).join('');
   const seats=progression.seats[c.id]||[],oldSeats=progression.seats[otherId]||[];
@@ -90,10 +90,16 @@
      const tag=kind==='hq'?'data-stage-hq-swap':'data-swap-class-slot';
      return '<button type="button" class="cc-swap-card" '+tag+'="'+i+':'+c.id+'" aria-label="Swap into slot '+(i+1)+' · '+current.name+'" '+(!swapReady||occupied?'disabled':'')+(kind==='hq'?' aria-pressed="'+Boolean(selected)+'"':'')+'><span class="cc-swap-number">Slot '+(i+1)+'</span><span class="cc-swap-copy"><strong>'+current.name+'</strong><small>'+(selected?'Selected · '+c.name:pending&&pending!==id?'Pending · '+m.classes.find(x=>x.id===pending).name:'Replace this class')+'</small></span></button>';
     }).join('')+((kind==='hq')?pendingActions(m,true):'')+'</section>':'';
+  const packet=m.medicProgress;
+  const packetTracker=c.id==='medic'&&packet?'<section class="cc-medic-progress"><small>Patch Protocol · Recruitment</small>'+
+    (packet.unlocked||owned?'<strong>Recruited</strong>':packet.endgame?'<strong>HQ30 · Ready to recruit</strong>':
+    '<strong>'+Math.min(packet.shards,packet.needed)+' / '+packet.needed+' Medic shards</strong><progress aria-label="Medic shards" value="'+Math.min(packet.shards,packet.needed)+'" max="'+packet.needed+'"></progress><span>'+Math.min(packet.editions,packet.editionsNeeded)+' / '+packet.editionsNeeded+' editions · '+packet.editionSpins+' spins each</span>')+
+    '<span>Wheel tokens buy spins; shards recruit. Bonuses apply while Packet Medic is active. Only ordinary supplies are boosted.</span>'+
+    (packet.canPlay?'<button type="button" data-cc-patch>Open Patch Protocol</button>':'<span>Wheel opens at HQ'+packet.entryHQ+'</span>')+'</section>':'';
   const capped=rank>=progress.cap;
   const upgrade=owned?'<button type="button" class="cc-upgrade" data-class-rank="'+c.id+'" '+(rank>=max||capped||!m.afford(c.id)?'disabled':'')+'>'+(rank>=max?'Max rank':capped?'Rank '+(rank+1)+' at HQ '+progress.nextHQ:'Upgrade to Rank '+(rank+1)+' · '+m.cost(c.id))+'</button>':'';
   return '<div class="cc-file"'+vipTag(c)+' style="--cc-class:'+c.color+'"><div class="cc-file-hero">'+image(c,'cc-file-art'+(c.id==='runner'?'':' cc-file-square'),true)+'<div class="cc-file-title"><small>'+c.role+' · '+(owned?'Rank '+rank+' / '+max:gate.label+' · Rank 1 preview')+'</small><h2 id="ccFileTitle">'+c.name+'</h2><span>'+c.power+'</span></div><button type="button" class="cc-close" data-cc-close aria-label="Close operator preview" autofocus>×</button></div>'+
-   '<div class="cc-file-body"><section class="cc-purpose"><small>Best for</small><b>'+bestFor[c.id]+'</b></section><h3>'+(current?'Operator bonuses':other?'Compared with '+other.name:vipCandidate?'Bonuses added by pairing':'Operator bonuses')+'</h3>'+
+   '<div class="cc-file-body"><section class="cc-purpose"><small>Best for</small><b>'+bestFor[c.id]+'</b></section>'+packetTracker+'<h3>'+(current?'Operator bonuses':other?'Compared with '+other.name:vipCandidate?'Bonuses added by pairing':'Operator bonuses')+'</h3>'+
    (!current?'<p class="cc-intro">'+(other?'Current slot first, then '+c.name:'Preview with '+m.current.name)+'. '+(vipCandidate?'Your HQ operators stay active.':'This operator grants its bonuses while equipped. A swap replaces only the chosen slot.')+'</p>':'')+
    '<dl class="cc-effects">'+rows+utilities+timers+'</dl>'+(!current?'<p class="cc-gate">Operator bonuses only. Odds shown in pp are percentage points.</p>':'')+'<div class="cc-dossier-actions">'+command+swaps+upgrade+'</div></div></div>';
  }

@@ -52,3 +52,11 @@ body:has(#deck[data-section="events"] .wc-detail) #gameNavigation{display:none}
 #content .wc-detail>header div{display:grid;min-width:0;gap:7px}
 #content .wc-detail>header small{max-width:27ch;color:#f2dfff}
 #content .wc-detail>header button{align-self:flex-start;flex-basis:44px}
+
+/* Keep the calendar header compact without shrinking the round controls. */
+#content .vxp-events .wc-banner{min-height:clamp(70px,21vw,103px);padding:8px 13px;justify-content:center}
+#content .vxp-events .wc-banner h2{font-size:clamp(20px,5.7vw,26px)}
+#content .vxp-events .wc-banner p{margin-top:4px}
+#content .wc-banner h2 .vx-event-claim-mark{vertical-align:.15em}
+#content .wc-banner .wc-reward-mail{min-height:38px;align-self:flex-start;padding:4px 8px;margin-top:7px;border:1px solid #d6a567;border-radius:5px;background:#3c281d;color:#fff0d5;font-size:12px}
+#content .wc-card .vx-event-claim-mark{margin-top:3px}

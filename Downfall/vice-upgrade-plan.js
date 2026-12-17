@@ -46,7 +46,8 @@ function render(plan=snapshot()){
   '<p>'+ (job?'Upgrade in progress · <time data-clock="'+job.end+'">'+esc(queueClock(job))+'</time>':gate?esc(gate):affordable?'Ready to start at the Kernel Tower.':'Requirements met. Gather the remaining materials.')+'</p>'+
   (job?'':'<dl aria-label="Upgrade materials">'+materials.map(m=>'<div><dt>'+esc(m.name)+'</dt><dd>'+esc(num(m.have))+' / '+esc(num(m.need))+(m.short?' <span>'+esc(num(m.short))+' short</span>':'')+'</dd></div>').join('')+'</dl>')+
   (crossing&&!job?'<div class="vp-upgrade-supply"><button type="button" data-facility="core">Open Kernel Tower</button></div>':'')+
-  (!job&&guidance?'<div class="vp-upgrade-supply"><button type="button" data-'+guidance[0]+'="'+guidance[1]+'">'+guidance[2]+'</button><small>'+(guidance[1]==='refinery'?'See field rewards and refinery batches.':guidance[0]==='helix-locate'?'Mine a Crystal Vein or clear a Helix relay.':'Check power and staffing to raise production.')+'</small></div>':'')+
+  (!job?(window.ViceNullglassProgression?.upgradeHint(materials.find(m=>m.name==='Nullglass')?.short)||''):'')+
+  (!job&&guidance&&guidance[1]!=='refinery'?'<div class="vp-upgrade-supply"><button type="button" data-'+guidance[0]+'="'+guidance[1]+'">'+guidance[2]+'</button><small>'+(guidance[1]==='refinery'?'See field rewards and refinery batches.':guidance[0]==='helix-locate'?'Mine a Crystal Vein or clear a Helix relay.':'Check power and staffing to raise production.')+'</small></div>':'')+
   (missing.length?'<h3>What’s left</h3><ul>'+missing.map(row).join('')+'</ul>':'')+
   (done.length?'<details class="vp-upgrade-ready"><summary>'+done.length+' completed '+(done.length===1?'requirement':'requirements')+'</summary><ul>'+done.map(row).join('')+'</ul></details>':'')+
  '</div></details>';

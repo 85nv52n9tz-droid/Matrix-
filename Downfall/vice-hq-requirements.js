@@ -48,9 +48,11 @@ function render(rank,plan){
  if(!plan)return '<div class="pa-content hqr-content" style="'+styling(rank)+'">'+hero+(rank===30?'<div class="pa-actions"><button type="button" data-helix-locate="30">Locate the final Helix district</button><button type="button" data-chapter-open="null">Null Stage Prestige</button></div>':'')+'</div>';
  const rows=plan.rows.map(({name,detail,state,route})=>'<li data-met="'+(state==='ready')+'"><button type="button" data-'+route[0]+'="'+esc(route[1])+'" class="hqr-row"><span class="pa-mark" aria-hidden="true">'+(state==='ready'?'✓':state==='working'?'◷':'·')+'</span><span class="pa-label"><b>'+esc(name)+'</b><small>'+esc(detail)+'</small></span><strong class="pa-value">'+stateName[state]+'</strong></button></li>').join('');
  const supplies=plan.materials.map(({name,have,need,short})=>'<li data-met="'+!short+'"><span class="pa-mark" aria-label="'+(short?'Needed':'Ready')+'">'+(short?'·':'✓')+'</span><span class="pa-label"><b>'+esc(name)+'</b></span><strong class="pa-value">'+esc(num(have))+' / '+esc(num(need))+'</strong></li>').join('');
+ const glass=!plan.job&&plan.materials.find(m=>m.name==='Nullglass');
+ const glassHint=glass?.short?window.ViceNullglassProgression?.upgradeHint(glass.short)||'':'';
  const sovereign=rank===20&&plan.gate&&typeof ViceUpgradePlan.sovereigntyChecklist==='function'?ViceUpgradePlan.sovereigntyChecklist():'';
  return '<div class="pa-content hqr-content" style="'+styling(rank)+'">'+hero+
-  (plan.job?'<section class="pa-req"><h3>Time remaining</h3><time data-clock="'+plan.job.end+'">'+esc(queueClock(plan.job))+'</time></section>':(supplies?'<section class="pa-req"><div class="pa-req-head"><h3>Upgrade materials</h3><span class="pa-count">Have / Required</span></div><ul class="pa-list">'+supplies+'</ul></section>':''))+
+  (plan.job?'<section class="pa-req"><h3>Time remaining</h3><time data-clock="'+plan.job.end+'">'+esc(queueClock(plan.job))+'</time></section>':(supplies?'<section class="pa-req"><div class="pa-req-head"><h3>Upgrade materials</h3><span class="pa-count">Have / Required</span></div><ul class="pa-list">'+supplies+'</ul>'+glassHint+'</section>':''))+
   '<section class="pa-req"><div class="pa-req-head"><h3>Upgrade checklist</h3><span class="pa-count">'+through+' / '+plan.rows.length+' ready</span></div><ul class="pa-list hqr-checks">'+rows+'</ul></section>'+sovereign+
   '<div class="pa-actions"><button type="button" class="pa-primary" data-facility="core">Open Kernel Tower</button></div></div>';
 }

@@ -1,0 +1,466 @@
+.pp-card{border:1px solid #88cb838f!important;min-height:205px;background:linear-gradient(91deg,#10201ae8 1%,#142b23c7 45%,#193c251f 95%),url("assets/vice-classes/medic.webp") right 38% / cover!important;color:#ecffe9}
+.pp-card .vx-signature-copy{max-width:100%}
+.pp-card h2,#patchProtocolDialog .pp-hero h2{font-family:Impact,"Arial Narrow",system-ui,sans-serif;font-weight:950;font-style:oblique 8deg;text-transform:uppercase;letter-spacing:.056em;color:#e7ffdd;text-shadow:0 2px #274735,0 0 15px #82ff936a}
+.pp-card h2 strong,#patchProtocolDialog .pp-hero h2 strong{color:#cded88}
+.pp-card-buttons{display:flex;gap:5px;margin-top:7px;flex-wrap:wrap}
+.pp-badge{display:inline-grid;place-items:center;border-radius:50%;min-width:19px;min-height:19px;background:#b6ec8d;color:#20341f;padding:0 3px}
+#patchProtocolDialog{--pp-cream:#f0ffe4;--pp-mint:#bdedbc;--pp-brass:#dce48c;box-sizing:border-box;position:fixed;inset:0;margin:auto;width:min(100%,450px);max-width:none;height:min(100dvh,900px);max-height:none;overflow:auto;overscroll-behavior:contain;padding:0 0 max(9px,env(safe-area-inset-bottom));border:1px solid #77936a98;border-radius:0;background:radial-gradient(ellipse at 48% 44%,#264536 0%,#152c23 39%,#0f1f19 68%,#0c1614);color:var(--pp-cream);font-family:system-ui,sans-serif;text-align:left}
+#patchProtocolDialog::backdrop{background:#07140fdd;backdrop-filter:blur(4px)}
+#patchProtocolDialog *{box-sizing:border-box}
+#patchProtocolDialog button{font-family:inherit;cursor:pointer}
+#patchProtocolDialog button:focus-visible,#patchProtocolDialog input:focus-visible{outline:2px solid #ecffba;outline-offset:2px}
+#patchProtocolDialog .pp-hero{position:relative;display:block;height:auto;min-height:93px;margin:0;padding:max(12px,env(safe-area-inset-top)) 48px 11px 13px;background:linear-gradient(90deg,#0a2016 1%,#143121da 40%,#26432a25 100%),url("assets/vice-classes/medic.webp") right 38% / cover;box-shadow:inset 0 0 0 1px #aad08038,0 5px 17px #07170f9e;border-bottom:1px solid #709e63}
+#patchProtocolDialog .pp-hero:after{display:none}
+.pp-hero small{color:#d6fab8;font-size:.67rem;font-weight:850;letter-spacing:.09em}
+#patchProtocolDialog .pp-hero h2{font-size:clamp(1.45rem,6.7vw,2.1rem);margin:3px 0 4px;line-height:.98}
+.pp-hero p{margin:0;font-size:.73rem;color:#e0f1d5}
+#patchProtocolDialog button[data-pp-close]{position:absolute;top:max(7px,env(safe-area-inset-top));right:7px;width:42px;min-height:42px;padding:0;border:0;background:none;box-shadow:none;color:#efffe9;font-size:1.87rem;text-shadow:0 0 9px #88d891}
+.pp-content{padding:8px clamp(8px,3vw,14px) 0}
+.pp-class{min-height:48px;background:linear-gradient(115deg,#2b503a,#1a322a 90%);border:1px solid #72996680;box-shadow:inset 0 0 0 2px #1b3727;display:flex;align-items:center;justify-content:space-between;gap:5px;padding:5px 9px}
+.pp-class div{display:grid;gap:2px;min-width:0}
+.pp-class strong{font-size:.96rem;color:#f0ffdf}.pp-class small{font-size:.72rem;color:#c8e8bf}
+.pp-class progress{width:min(26vw,105px);height:8px;accent-color:#b7e68a}
+.pp-wheel-tools{display:flex;justify-content:space-between;gap:8px;margin:7px 0 5px}
+#patchProtocolDialog :is(.pp-wheel-tools button,.pp-class button,.pp-result button,.pp-pop button){border:1px solid #80aa73;border-radius:4px;background:linear-gradient(#30533c,#243e30);color:#eeffe1;padding:4px 8px;min-height:33px;font-size:.77rem;font-weight:720;box-shadow:none}
+.pp-wheel-tools b{display:inline-grid;min-width:19px;place-items:center;background:#a1d58a;color:#142e1f;margin-left:4px;padding:1px 4px}
+.pp-wheel-frame{position:relative;width:min(100%,325px,44dvh);aspect-ratio:1;margin:12px auto 7px;isolation:isolate;display:grid;place-items:center;border-radius:50%;background:repeating-conic-gradient(from 0deg,#507854 0 2deg,#172c22 2deg 5deg,#8baa6b 5deg 6deg,#233e2c 6deg 18deg);box-shadow:0 0 0 1px #516f50,0 0 0 5px #203c29,0 0 0 6px #708857,0 9px 34px #091610a8,0 0 26px #a9df6c46}
+.pp-wheel-frame:before{content:"";position:absolute;inset:6px;border-radius:50%;border:4px double #b6c185;box-shadow:inset 0 0 10px #29352a,0 0 7px #d0f59d40;pointer-events:none;z-index:3}
+.pp-wheel{position:absolute;inset:10px;border-radius:50%;overflow:hidden;background:conic-gradient(var(--pp-divisions));box-shadow:inset 0 0 24px #102c20c4;will-change:transform}
+.pp-wheel:after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;background:radial-gradient(circle,transparent 0 34%,#cfffa621 34% 34.5%,transparent 34.5% 92%,#d2ffb146);box-shadow:inset 0 0 20px #07180f95}
+.pp-wedge{position:absolute;inset:0;transform:rotate(var(--pp-ray));pointer-events:none}
+.pp-wedge>span{position:absolute;top:8%;left:50%;transform:translateX(-50%);width:60px;display:grid;justify-items:center;gap:0;z-index:2}
+.pp-wedge img{width:clamp(19px,8vw,39px);height:clamp(19px,8vw,39px);object-fit:contain;filter:drop-shadow(0 2px 4px #10291c) saturate(1.23) brightness(1.18)}
+.pp-wedge b{font-size:clamp(.47rem,2.15vw,.67rem);font-weight:820;color:#f3ffe7;text-shadow:0 1px 2px #102119,0 0 4px #0b1e13;white-space:nowrap}
+.pp-pointer{position:absolute;top:-9px;left:50%;width:28px;height:30px;transform:translateX(-50%);clip-path:polygon(6% 0,94% 0,100% 26%,50% 100%,0 26%);background:linear-gradient(#f8ffbd,#b9d36a 55%,#83b775);filter:drop-shadow(0 2px 5px #0c2713);z-index:5}
+.pp-hub{position:absolute;display:grid;place-items:center;width:27%;aspect-ratio:1;border-radius:50%;z-index:4;background:radial-gradient(#385f42,#214433 62%,#142e23 79%);box-shadow:0 0 0 2px #c5e19b,inset 0 0 0 3px #244932,inset 0 0 15px #c7f7a946,0 0 21px #99ee7894}
+.pp-emblem{width:69%;height:69%;filter:drop-shadow(0 0 6px #bcf697a6)}
+.pp-spin-hints{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:5px;font-size:.76rem;color:#d9f3d4;margin:5px 0}
+.pp-spin-hints label{display:flex;align-items:center;gap:3px;white-space:nowrap}
+.pp-spin-hints input{accent-color:#bce180;width:17px;height:17px}
+.pp-spin-buttons{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+#patchProtocolDialog .pp-spin-buttons button{display:flex;align-items:center;justify-content:space-between;gap:3px;padding:6px 9px;min-height:40px;border-radius:4px;border:1px solid #c1e288;background:linear-gradient(#759c55,#436a36 85%);color:#f7ffe7;font-size:.9rem;font-weight:900;text-shadow:0 1px #2b5129}
+#patchProtocolDialog .pp-spin-buttons button:disabled,#patchProtocolDialog .pp-pop button:disabled{opacity:.6;cursor:default}
+.pp-spin-buttons small{font-size:.65rem;font-weight:750;color:#e8ffc1;white-space:nowrap}
+.pp-result{display:flex;align-items:center;justify-content:space-between;gap:5px;padding:3px 0;min-height:28px;color:#e4fad8;font-size:.7rem}
+#patchProtocolDialog .pp-result button{min-height:27px;flex:none;font-size:.65rem}
+.pp-milestones{padding:6px;border:1px solid #698b5f8d;background:#1a3329;box-shadow:inset 0 1px #b6e69320}
+.pp-track-title{display:flex;justify-content:space-between;align-items:baseline;gap:5px;font-size:.72rem;color:#e6f3ce}
+.pp-track{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:4px;gap:2px}
+.pp-track:before{content:"";position:absolute;left:5%;right:5%;top:40%;height:2px;background:linear-gradient(90deg,#c7ee8b var(--pp-progress),#476544 var(--pp-progress));box-shadow:0 0 6px #a0e57c53}
+#patchProtocolDialog .pp-track button{position:relative;display:grid;justify-items:center;gap:1px;border:0;background:none;color:#e4f6da;padding:0;font-size:.72rem;box-shadow:none}
+.pp-track img{width:45px;height:34px;max-width:100%;object-fit:contain;filter:brightness(.77) saturate(.81)}
+.pp-track button:last-child img{filter:brightness(1.06) saturate(1.02) drop-shadow(0 0 4px #d4bd63)}
+.pp-track [data-state="ready"] img{filter:brightness(1.24) saturate(1.24) drop-shadow(0 0 5px #d7f6a3)}
+.pp-track [data-state="claimed"] img{filter:brightness(1.08) drop-shadow(0 0 4px #b9d389)}
+.pp-hint{margin:6px 1px;color:#b8d4b4;font-size:.7rem;line-height:1.25}
+.pp-veil{position:fixed;inset:0;z-index:15;display:grid;place-items:center;padding:16px;background:#06170fbd;backdrop-filter:blur(4px)}
+#patchProtocolDialog .pp-pop{position:relative;width:min(335px,100%);max-height:76dvh;overflow:auto;padding:13px 13px 12px;border:1px solid #b2d79b;border-radius:8px;background:linear-gradient(153deg,#3b6042,#1d392f 56%,#142a22);box-shadow:0 12px 34px #0b1810cc}
+.pp-pop h3{margin:0 36px 8px 0;color:#e5ffc4;font-size:1.11rem}.pp-pop h4{margin:7px 0 0}
+.pp-pop p,.pp-pop :is(ul,ol),.pp-pop li{font-size:.79rem;line-height:1.35;color:#dbf1d3}
+.pp-pop :is(ul,ol){padding-left:1.15rem}.pp-odds-list{padding:0!important;list-style:none}.pp-odds-list li{display:flex;justify-content:space-between;gap:5px;border-bottom:1px solid #86a66d33;padding:1px 0}
+#patchProtocolDialog .pp-pop>button[data-pp-dismiss]{position:absolute;top:1px;right:4px;min-height:35px;width:38px;padding:0;border:0;background:none;font-size:1.5rem}
+.pp-wallet,.pp-pop-actions{display:flex;justify-content:space-between;gap:7px;flex-wrap:wrap;margin:9px 0;font-size:.79rem}
+.pp-large-chest{width:100px;height:67px;object-fit:contain;filter:drop-shadow(0 0 9px #e0ff9e63)}
+@media(max-width:340px){.pp-wedge>span{width:48px}.pp-wedge b{font-size:.53rem}.pp-hero small{font-size:.59rem}}
+
+/* Second-pass wheel: equal mechanical slots, different disclosed odds. */
+#patchProtocolDialog .pp-hero{min-height:80px;padding-block:max(8px,env(safe-area-inset-top)) 7px}
+.pp-content{padding-top:6px}
+.pp-class{min-height:39px;padding-block:3px}
+.pp-wheel-tools{margin:5px 0}
+.pp-wheel-frame{width:min(100%,310px,38dvh);margin:11px auto 5px}
+.pp-wedge-back,.pp-wheel-rim{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.pp-wedge-back{opacity:.39;z-index:0}
+.pp-wedge-back image{filter:saturate(.95) brightness(.42)}
+.pp-wedge-back path{opacity:.58}
+.pp-wheel-rim{z-index:4;fill:none;stroke:#d4efaa8f;stroke-width:1;transform:rotate(0)}
+.pp-wheel-rim circle:first-child{stroke-dasharray:3 8 14 10}
+.pp-wheel-rim circle:nth-child(2){stroke:#9cc19c9b;stroke-dasharray:27 3 5 9}
+.pp-wheel-rim circle:last-child{stroke-width:1.2;stroke-dasharray:1 7;opacity:.58}
+.pp-wheel-frame[data-moving="true"] .pp-wheel-rim{animation:pp-rim-shift 2.4s cubic-bezier(.15,.72,.32,1) both}
+.pp-wheel-frame[data-moving="true"] .pp-hub{animation:pp-core-charge .68s ease-in-out infinite alternate}
+.pp-wheel-frame[data-moving="true"] .pp-pointer{animation:pp-pointer-tap .17s ease-in-out infinite alternate}
+.pp-wedge{z-index:2}
+.pp-wedge[data-wedge="shard"] img,.pp-loot-grid img[data-art="shard"]{border-radius:7px;border:1px solid #dfeaa1;object-fit:cover;object-position:center 28%}
+.pp-wedge[data-wedge="shard"] img{width:clamp(21px,7.4vw,36px);height:clamp(21px,7.4vw,36px);filter:brightness(1.18) saturate(1.19) drop-shadow(0 2px 4px #10291c)}
+.pp-wedge b{font-size:clamp(.51rem,2.3vw,.66rem)}
+.pp-spin-hints{margin:2px 0 4px}
+.pp-spin-buttons{gap:8px}
+#patchProtocolDialog .pp-spin-buttons button{isolation:isolate;position:relative;overflow:hidden;min-height:41px;border:1px solid #d3dd90;border-radius:4px;background:linear-gradient(115deg,#a0a4556b,transparent 47%),radial-gradient(at 90% 118%,#e9de8f76,transparent 58%),linear-gradient(#55794b,#234335);box-shadow:inset 0 1px #e5e9ac77,inset 0 -4px 7px #132b1d,0 3px 5px #102018;text-shadow:0 1px #29331a}
+#patchProtocolDialog .pp-spin-buttons button:before{content:"";position:absolute;z-index:-1;inset:3px 4px;pointer-events:none;border:1px solid #e0f7a228;border-radius:2px;background:repeating-linear-gradient(127deg,transparent 0 8px,#eef9aa13 8px 9px)}
+#patchProtocolDialog .pp-spin-buttons button[data-pp-spin="10"]{border-color:#f7d98d;background:linear-gradient(113deg,#ab955f66,transparent 49%),radial-gradient(at 92% 120%,#fbea9e6e,transparent 56%),linear-gradient(#72794a,#253f2e)}
+.pp-result{min-height:25px;padding:3px 0}
+.pp-hint{margin:5px 1px 0;font-size:.66rem}
+.pp-cache-svg{width:48px;height:37px;max-width:100%;filter:brightness(.88) drop-shadow(0 1px 2px #09190d)}
+.pp-track button:last-child .pp-cache-svg{width:54px;filter:brightness(1.14) drop-shadow(0 0 4px #d2c1746b)}
+.pp-track [data-state="ready"] .pp-cache-svg{filter:brightness(1.24) drop-shadow(0 0 6px #d7f6a3)}
+.pp-track [data-state="claimed"] .pp-cache-svg{filter:brightness(1.14) drop-shadow(0 0 4px #b9d389)}
+.pp-pop .pp-loot-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));list-style:none;gap:6px;margin:10px 0;padding:0}
+.pp-loot-grid li{display:flex;align-items:center;gap:6px;min-height:49px;padding:4px;background:linear-gradient(140deg,#416044,#22382b);border:1px solid #a3c68573}
+.pp-loot-grid li:nth-child(even){margin-top:3px}
+.pp-loot-grid li img{width:33px;height:33px;object-fit:contain;flex:none}
+.pp-loot-grid li div{display:grid;gap:1px;min-width:0}
+.pp-loot-grid li b{font-size:.95rem;line-height:1.05;color:#f5efad}
+.pp-loot-grid li span{font-size:.69rem;line-height:1.1;color:#e0f4d7}
+.pp-loot-grid[data-animate="yes"] li{animation:pp-loot-in .34s cubic-bezier(.15,.74,.31,1) both;animation-delay:calc(var(--pp-order) * 85ms)}
+@keyframes pp-loot-in{from{opacity:0;transform:translateY(-8px) scale(.94)}to{opacity:1;transform:none}}
+@keyframes pp-rim-shift{0%{transform:rotate(0);opacity:.7}40%{opacity:1}100%{transform:rotate(-150deg);opacity:.8}}
+@keyframes pp-core-charge{from{box-shadow:0 0 0 2px #c5e19b,inset 0 0 15px #a9ea81,0 0 15px #a4f18b90}to{box-shadow:0 0 0 3px #ecffa9,inset 0 0 28px #daffa3,0 0 37px #d5ff8fc6}}
+@keyframes pp-pointer-tap{to{transform:translateX(-50%) rotate(9deg);filter:drop-shadow(0 1px 4px #d6e868)}}
+@media (max-height:735px){
+ .pp-wheel-frame{width:min(100%,290px,37dvh)}
+ #patchProtocolDialog .pp-hero h2{font-size:clamp(1.35rem,5.9vw,1.85rem)}
+ .pp-wedge img{width:clamp(22px,6.5vw,31px);height:clamp(22px,6.5vw,31px)}
+ .pp-track .pp-cache-svg{height:32px}
+}
+@media (max-height:620px){
+ .pp-wheel-frame{width:min(100%,235px,35dvh)}
+ .pp-hero p,.pp-class small,.pp-result{font-size:.67rem}
+ .pp-wedge b{font-size:.49rem}
+ .pp-hint{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+ #patchProtocolDialog .pp-loot-grid li,.pp-wheel-frame[data-moving="true"] :is(.pp-hub,.pp-pointer,.pp-wheel-rim){animation:none}
+}
+:root[data-event-animations="off"] #patchProtocolDialog .pp-loot-grid li,
+:root[data-event-animations="off"] .pp-wheel-frame[data-moving="true"] :is(.pp-hub,.pp-pointer,.pp-wheel-rim){animation:none}
+
+/* Dark copper and graphite frame; the Medic's green is a light source, not the room. */
+#patchProtocolDialog{--pp-cream:#fff3e2;--pp-mint:#cce0dc;--pp-brass:#efd19a;background:radial-gradient(ellipse at 47% 46%,#354758 0%,#242d41 38%,#191a2b 74%);border-color:#b99d887f}
+#patchProtocolDialog .pp-hero{min-height:86px;background:linear-gradient(90deg,#141d2ae8 1%,#23304ce0 38%,#253a4f35 68%,#21244000 95%),url("assets/vice-classes/medic.webp") right 16% / auto 260% no-repeat,#20253b;box-shadow:inset 0 0 0 1px #dfba9863,0 3px 12px #161527a6;border-color:#c5a8888f}
+#patchProtocolDialog .pp-hero h2{color:#f8f0e9;text-shadow:0 2px #3d344e,0 0 13px #d9b19e75}
+#patchProtocolDialog .pp-hero h2 strong{color:#f7d795}
+.pp-hero small{color:#fed6a0}.pp-hero p{color:#ece4e4}
+#patchProtocolDialog button[data-pp-close],#patchProtocolDialog .pp-pop [data-pp-dismiss]{position:absolute;right:8px;top:8px;width:37px;min-height:37px;padding:0;border:1px solid #bd9e85aa;border-radius:11px;background:linear-gradient(145deg,#354458,#23243b);color:#ffe4b4;box-shadow:inset 0 1px #f5bd8c40,0 2px 8px #141324;font-size:1.45rem;line-height:1;text-shadow:0 2px #423247,0 0 9px #e3b59a67}
+#patchProtocolDialog .pp-hero button[data-pp-close] img{filter:sepia(1) saturate(.85) brightness(1.25)}
+.pp-class{position:relative;isolation:isolate;justify-content:flex-start;gap:8px;min-height:47px;overflow:hidden;border-radius:10px 8px 13px 8px;background:linear-gradient(90deg,#2b3347e0,#293a52b0 76%,#31334490),url("assets/vice-interiors/elabs.webp") center 54%/cover;border-color:#bdab906f;box-shadow:inset 0 1px #eed6a438,0 3px 10px #13162666}
+.pp-class-portrait{width:36px;height:36px;object-fit:cover;object-position:center 24%;border-radius:8px;border:1px solid #c4eece91;box-shadow:0 0 8px #83d9c36b}
+.pp-class [data-pp-operator],.pp-class [data-pp-recruit],.pp-class progress{margin-left:auto;flex:none}
+.pp-class strong{color:#fff1d6}.pp-class small{color:#d6e6e6}
+.pp-class progress{appearance:none;-webkit-appearance:none;width:min(25vw,98px);height:10px;border:1px solid #c6aa8699;border-radius:5px;background:#1b2636;box-shadow:inset 0 1px 4px #101624,0 0 6px #8cb0af32;overflow:hidden}
+.pp-class progress::-webkit-progress-bar{background:#1b2636;border-radius:4px}
+.pp-class progress::-webkit-progress-value{background:linear-gradient(90deg,#84bbad,#d4ead0 61%,#efc789);box-shadow:0 0 6px #b5e7c89e}
+.pp-class progress::-moz-progress-bar{background:linear-gradient(90deg,#84bbad,#efc789)}
+.pp-wheel-frame{background:radial-gradient(circle,#243142 56%,#394c60 73%,#151b29 76%);box-shadow:0 0 0 1px #9d9989,0 0 0 4px #232936,0 0 0 5px #89796d,0 11px 31px #121122a6,0 0 18px #72bac461}
+.pp-wheel-frame:before{inset:6px;border:2px solid #d7ba9d83;box-shadow:inset 0 0 8px #85c4ca46,0 0 6px #ddbc7d58}
+.pp-wheel{inset:12px;box-shadow:inset 0 0 13px #10121d}
+.pp-wheel:after{background:radial-gradient(circle,transparent 58%,#15152c55 100%);box-shadow:inset 0 0 9px #141728a8}
+.pp-wedge-back{opacity:1}
+.pp-wedge-back .pp-sector-scene{filter:saturate(1.33) contrast(1.11) brightness(1.18);opacity:.91}
+.pp-divider-shadow{stroke:#151829;stroke-width:5}
+.pp-divider-edge{stroke:#e8c096;stroke-width:2}
+.pp-divider-tip{stroke:#fff2c4;stroke-width:3}
+.pp-wheel-rim{z-index:4;stroke:none;transform-origin:center;filter:drop-shadow(0 2px 2px #171727)}
+.pp-wheel-rim .pp-bezel-base{stroke:#121827;stroke-width:14;stroke-dasharray:none}
+.pp-wheel-rim .pp-bezel-face{stroke:url(#pp-rim-metal);stroke-width:8;stroke-dasharray:none}
+.pp-wheel-rim .pp-bezel-datum{stroke:#ddd0ae;stroke-width:.75;opacity:.69}
+.pp-wheel-rim .pp-bezel-light{stroke:#9dc6cf;stroke-width:1.2;stroke-dasharray:3 7;opacity:.82}
+.pp-bearing-sights path:first-child{fill:#cbb696;stroke:#172539;stroke-width:.85}
+.pp-bearing-sights path:nth-child(2){fill:none;stroke:#c5f3e8;stroke-width:.9}
+.pp-pointer{width:29px;height:31px;clip-path:polygon(9% 0,91% 0,100% 30%,50% 100%,0 30%);background:linear-gradient(120deg,#f7dac1,#e7aa72 38%,#9290a8 63%,#a3dfdb);filter:drop-shadow(0 2px 5px #121024)}
+.pp-hub{width:27%;background:radial-gradient(#4b8990,#324754 66%,#181e35 83%);box-shadow:0 0 0 2px #b0af98,inset 0 0 0 3px #435663,0 0 16px #9fece78e}
+.pp-emblem{width:91%;height:91%;filter:drop-shadow(0 0 6px #b7ebdc80)}
+.pp-wheel-frame[data-moving="true"] .pp-wheel-rim{animation:pp-rim-metal-turn 3s cubic-bezier(.15,.66,.19,1) both}
+.pp-wheel-frame[data-moving="true"] .pp-hub{animation:pp-hub-flicker .66s ease-in-out infinite alternate}
+@keyframes pp-rim-metal-turn{0%{transform:rotate(0);filter:drop-shadow(0 2px 2px #171727)}42%{filter:drop-shadow(0 0 7px #b4ebd6ac)}100%{transform:rotate(-216deg);filter:drop-shadow(0 2px 2px #171727)}}
+@keyframes pp-hub-flicker{from{filter:brightness(.95)}to{filter:brightness(1.32)}}
+#patchProtocolDialog :is(.pp-wheel-tools button,.pp-class button,.pp-result button,.pp-pop button){border-color:#bca48d99;background:linear-gradient(#46576f,#2e384f);color:#fff0d9;border-radius:8px}
+.pp-wheel-tools b{background:#aad4cf;color:#1b3544;border-radius:5px}
+.pp-spin-hints{color:#efe4e1}
+#patchProtocolDialog .pp-spin-buttons button{border-radius:9px;border-color:#abd6ca;background:linear-gradient(115deg,#7fa6ae79,transparent 53%),linear-gradient(#526885,#26394c);box-shadow:inset 0 1px #cee6e28c,inset 0 -4px 7px #1e263a,0 3px 5px #17182b;color:#fff1dc;text-shadow:0 1px #2b304a}
+#patchProtocolDialog .pp-spin-buttons button[data-pp-spin="10"]{border-color:#ebca93;background:linear-gradient(117deg,#b9987666,transparent 55%),linear-gradient(#7a6570,#413c55)}
+.pp-spin-buttons small,.pp-result{color:#f0e3d7}
+.pp-milestones{border-radius:11px 9px 12px 9px;border-color:#c0a6898e;background:linear-gradient(100deg,#3d435be0,#2a3348e0 77%,#454161d0),url("assets/vice-interiors/obsidian-workrooms.webp") center/cover;box-shadow:inset 0 1px #e4c9a056,0 3px 12px #14132980}
+.pp-track-title{color:#ffe3ba}.pp-track:before{background:linear-gradient(90deg,#f4d29b var(--pp-progress),#60596d var(--pp-progress))}
+#patchProtocolDialog .pp-track button{color:#f1e2d2}
+.pp-track button .pp-cache-svg{filter:saturate(1.3) drop-shadow(0 1px 3px #131024)}
+.pp-track [data-state="ready"] .pp-cache-svg{filter:brightness(1.28) saturate(1.37) drop-shadow(0 0 6px #ffe0ada3)}
+.pp-hint{color:#c6d2d7}
+#patchProtocolDialog .pp-pop{padding:0;overflow:auto;max-height:min(76dvh,665px);border-color:#d6af8dc2;border-radius:15px 10px 17px 11px;background:linear-gradient(147deg,#3d405b,#2a3148 63%,#202840);box-shadow:inset 0 0 0 2px #b3a0872f,0 12px 45px #141224d9}
+#patchProtocolDialog .pp-pop .pp-pop-hero{height:auto;min-height:66px;padding:9px 44px 6px 11px;display:block;box-shadow:none;border-bottom:1px solid #dcbc9f92;background:linear-gradient(90deg,#242339ef,#34304895 67%,#262e4142),url("assets/vice-interiors/elabs.webp") center 50%/cover}
+.pp-pop-hero:after{display:none}
+.pp-pop-hero small{color:#f2c995;font-weight:820;font-size:.64rem;letter-spacing:.065em}
+#patchProtocolDialog .pp-pop-hero h3{margin:5px 0 1px;color:#fff0dc;font-size:1.08rem;line-height:1.06}
+.pp-pop-payload{padding:0 11px 10px}
+.pp-pop-payload p,.pp-pop-payload li{color:#f1e6e1}
+.pp-pop .pp-loot-grid li{background:linear-gradient(148deg,#556271,#343850);border-color:#c8b6a27f;border-radius:8px}
+.pp-loot-grid li b{color:#fff1b7}.pp-loot-grid li span{color:#fff4e5}
+.pp-odds-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+.pp-odds-list article{display:grid;grid-template-columns:23px minmax(0,1fr) auto;gap:4px;align-items:center;background:#2a3652;border:1px solid #a49c9f73;border-radius:6px;padding:4px}
+.pp-odds-list article img{width:23px;height:23px;object-fit:contain}
+.pp-odds-list article div{min-width:0}
+.pp-odds-list article b{display:block;font-size:.63rem;font-weight:650;color:#e7e1e4;line-height:1.12}
+.pp-odds-list article strong{font-variant-numeric:tabular-nums;color:#ffdfaa;font-size:.67rem}
+.pp-odds-meter{display:block;height:2px;margin-top:3px;background:linear-gradient(90deg,#9ecbc8 var(--pp-odds),#49475f var(--pp-odds))}
+.pp-wildcard{margin-top:9px;border:1px solid #cf9fd387;border-radius:9px;padding:5px 7px;background:radial-gradient(ellipse at 80% 12%,#64527bad,transparent 74%),#3c2f50}
+#patchProtocolDialog .pp-wildcard header{display:flex;justify-content:flex-start;align-items:center;height:auto;gap:7px;margin:0;padding:3px 0;background:none;border:0;box-shadow:none}
+.pp-wildcard header:after{display:none}
+.pp-wildcard header img{width:33px;height:33px;object-fit:contain}
+.pp-wildcard header h4{margin:0;color:#ffe2b3;line-height:1.15}
+.pp-wildcard header small{color:#e9d6ed;font-size:.67rem}
+.pp-wildcard ul{list-style:none;padding:0;margin:3px 0}
+.pp-wildcard li{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:4px;padding:4px 0;border-bottom:1px solid #cfabd82f;font-size:.67rem}
+.pp-wildcard li:last-child{border:0}
+.pp-wildcard li span{color:#ecd5ed}
+.pp-pop-payload .pp-shard-cap{font-size:.69rem;color:#ddd1e1}
+@media (max-height:710px){
+ #patchProtocolDialog .pp-hero{min-height:75px}
+ .pp-class{min-height:40px}
+ .pp-class-portrait{width:29px;height:29px}
+ .pp-wheel-frame{width:min(100%,290px,36dvh)}
+}
+
+/* v0.49: machined faceplate, framed and illustrated prizes. */
+.pp-wheel-frame{background:radial-gradient(circle at 45% 24%,#5a4d51 35%,#302f40 61%,#131b2a 68%,#37303e 74%);box-shadow:0 0 0 1px #b49779,0 0 0 4px #1b1824,0 0 0 5px #715c54,0 11px 27px #0d0d1b,0 0 18px #e6a86e30}
+.pp-wheel-frame:before{border:0;inset:9px;box-shadow:inset 0 0 8px #050611;z-index:3}
+.pp-wheel{inset:9px}
+.pp-wheel:after{background:radial-gradient(circle,#1b2636 0 22%,transparent 40% 76%,#10111e64 98%);box-shadow:inset 0 0 7px #130f20a8}
+.pp-wedge-back .pp-sector-item{filter:drop-shadow(0 2px 3px #090c19) saturate(1.2) brightness(1.26)}
+.pp-wedge-back .pp-sector-portrait{filter:saturate(1.14) contrast(1.05) brightness(1.22)}
+.pp-wedge-back path{opacity:1}
+.pp-divider-shadow{stroke:#161222;stroke-width:4}
+.pp-divider-edge{stroke:#f1c89d;stroke-width:1.1}
+.pp-wheel-rim .pp-bezel-base{stroke:#181622;stroke-width:17}
+.pp-wheel-rim .pp-bezel-face{stroke-width:10}
+.pp-wheel-rim .pp-bezel-datum{stroke:#f0c18a;stroke-width:1;opacity:.74}
+.pp-wheel-rim .pp-bezel-groove{stroke:#070e1c;stroke-width:2}
+.pp-bearing-sights path:first-child{fill:#342637;stroke:#ebbd90;stroke-width:.8}
+.pp-bearing-sights path:nth-child(2){stroke:#ffdc9d;stroke-width:1.6}
+.pp-bearing-sights path:nth-child(3){stroke:#f8e5bc;stroke-width:1;opacity:.65}
+.pp-wheel-frame[data-moving="true"] .pp-wheel-rim{animation:none}
+.pp-pointer{top:-13px;width:38px;height:38px;clip-path:none;background:none;filter:drop-shadow(0 2px 4px #4c2636) drop-shadow(0 0 5px #f2b95fa1)}
+.pp-hub{width:28%;background:radial-gradient(#30445c,#1a2235 69%,#0d1224 85%);box-shadow:0 0 0 1px #edc78d,0 0 0 4px #131825,0 3px 14px #14262a}
+.pp-emblem{width:99%;height:99%;filter:drop-shadow(0 0 6px #95cabc66)}
+.pp-track{grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.28fr);align-items:end;gap:1px}
+.pp-track .pp-cache-svg{width:100%;height:39px}
+.pp-track button:nth-child(1) .pp-cache-svg{height:31px}
+.pp-track button:nth-child(2) .pp-cache-svg{height:33px}
+.pp-track button:nth-child(3) .pp-cache-svg{height:35px}
+.pp-track button:last-child .pp-cache-svg{width:100%;height:54px;filter:saturate(1.27) drop-shadow(0 0 7px #f6b755b0)}
+.pp-track button:last-child b{color:#ffe4ae;text-shadow:0 0 7px #f8b86188}
+.pp-spins-left{padding:2px 7px;border:1px solid #d1a67b86;border-radius:5px;background:#282438;color:#ffe9ce}
+.pp-spins-left b{color:#ffdfa4;font-variant-numeric:tabular-nums}
+.pp-pop .pp-loot-grid li{min-height:55px;padding:5px;gap:6px;background:linear-gradient(145deg,#483f56,#302e46 72%);border-color:#d1a98f99;box-shadow:inset 0 1px #edc89b36}
+.pp-loot-grid li img{width:32px;height:35px}
+.pp-loot-grid li b{font:900 1.25rem/.98 'Avenir Next Condensed','Arial Narrow',system-ui,sans-serif;font-variant-numeric:tabular-nums;color:#ffe5a6;text-shadow:0 1px #462f54,0 0 8px #ffcf7556}
+.pp-loot-grid li span{font-size:.71rem;font-weight:730;color:#fff3e5}
+.pp-loot-grid li small{font-size:.59rem;color:#ddd6e3;line-height:1.15}
+@media (max-height:760px){.pp-hint{display:none}.pp-wheel-frame{width:min(100%,290px,35dvh)}}
+
+/* v0.50: composited painted hardware, matched game item art and milestone renders. */
+.pp-wheel-frame{background:radial-gradient(circle,#191827 53%,#2b2632 67%,#1b1927 74%);box-shadow:0 8px 27px #090814ad,0 0 18px #dba9704b}
+.pp-wheel-frame:before{display:none}
+.pp-wheel{inset:10px}
+.pp-wheel-rim{inset:-1%;width:102%;height:102%;object-fit:contain;filter:drop-shadow(0 3px 3px #120d1b);mask-image:radial-gradient(circle closest-side,transparent 0 69%,#000 70%)}
+.pp-wheel-frame[data-moving="true"] .pp-wheel-rim{animation:none}
+.pp-pointer{top:-11px;width:41px;height:36px;object-fit:contain;filter:drop-shadow(0 2px 2px #13101d)}
+.pp-wheel-frame[data-moving="true"] .pp-pointer{animation:none}
+.pp-hub{width:28%;background:none;box-shadow:0 2px 9px #0c1123,inset 0 0 2px #ecc18880}
+.pp-emblem{width:100%;height:100%;object-fit:contain;filter:none}
+.pp-wedge-back .pp-sector-item{filter:drop-shadow(0 3px 2px #090b174f) saturate(1.05) brightness(1.09)}
+.pp-track:before{top:auto;bottom:17px}
+#patchProtocolDialog .pp-track button{min-width:0;align-items:end}
+.pp-track .pp-cache-face{position:relative;display:grid;place-items:center;width:100%;height:42px}
+.pp-track .pp-cache-render,.pp-track button:last-child .pp-cache-render{width:92%;height:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 2px 2px #121521)}
+.pp-track button:first-child .pp-cache-render{width:82%}
+.pp-track button:last-child .pp-cache-face{height:54px}
+.pp-track button:last-child .pp-cache-render{width:100%;filter:drop-shadow(0 0 6px #f9c87580)}
+.pp-track [data-state="ready"] .pp-cache-render{filter:brightness(1.24) drop-shadow(0 0 6px #ffdc927c)}
+.pp-cache-check{position:absolute;right:0;top:0;width:16px;height:16px;border-radius:50%;background:#334f4c;color:#aef2bd;border:1px solid #9ee7c07a;font:700 10px/14px system-ui;text-align:center}
+.pp-track [data-state="claimed"] .pp-cache-render{opacity:.72}
+.pp-pointer{top:-14px;width:43px;height:42px}
+.pp-track .pp-cache-render,.pp-track button:last-child .pp-cache-render{position:absolute;inset:0;margin:auto}
+.pp-track .pp-cache-face{min-height:0}
+.hq-patch-unlock{margin:9px 0;padding:9px 12px;border:1px solid #d2af7f9c;background:linear-gradient(90deg,#1c2231ef,#293542b7 65%,#2637398a),url("assets/vice-classes/medic.webp") right 21% / auto 220% no-repeat;color:#fff1d8}
+.hq-patch-unlock p{margin:3px 0 7px;line-height:1.35}.hq-patch-unlock button{border-color:#ad9b7d}
+.pp-pop-payload .pp-medic-boost{color:#cef1d4;font-weight:650}
+
+/* v0.53 larger wheel; exchange stays adjacent to the spin controls. */
+.pp-wheel-frame{width:min(100%,318px,42dvh);margin:16px auto 8px}
+.pp-spin-hints{display:grid;grid-template-columns:1fr auto auto;gap:4px;margin:4px 0 7px}
+#patchProtocolDialog .pp-odds-chip{display:flex;align-items:center;gap:4px;padding:4px 6px;min-height:27px;border-radius:12px 4px 12px 4px;border:1px solid #d9b1ea9e;background:linear-gradient(127deg,#5f426c,#312741);color:#f8e2ff;font-size:.71rem;white-space:nowrap;box-shadow:inset 0 1px #edbfef51}
+.pp-spins-left{white-space:nowrap;font-size:.69rem;padding-inline:5px}
+.pp-spin-buttons{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+#patchProtocolDialog .pp-spin-buttons button{justify-content:flex-start;min-height:46px;padding:4px 4px;gap:4px;font-size:clamp(.67rem,2.65vw,.85rem);text-align:left;line-height:1.05}
+#patchProtocolDialog .pp-spin-buttons button img{width:clamp(17px,5.5vw,27px);height:28px;object-fit:contain;flex:none}
+.pp-spin-buttons button span{min-width:0;display:grid;gap:4px}
+.pp-spin-buttons button small{font-size:clamp(.57rem,1.8vw,.68rem);line-height:1}
+#patchProtocolDialog .pp-spin-buttons button[data-pp-spin="1"]{background:linear-gradient(122deg,#426e6d,#2c3e54);border-color:#aed4c5}
+#patchProtocolDialog .pp-spin-buttons button[data-pp-spin="10"]{background:linear-gradient(122deg,#746047,#513b4a);border-color:#efc48b}
+#patchProtocolDialog .pp-spin-buttons button[data-pp-spin="10"] img{filter:drop-shadow(-3px 0 #ffe49d77) drop-shadow(3px 0 #ffe49d77)}
+#patchProtocolDialog .pp-spin-buttons button[data-pp-exchange]{background:linear-gradient(122deg,#634c77,#333352);border-color:#cbb3f5a9}
+.pp-wallet{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.pp-wallet span{display:flex;align-items:center;gap:4px;padding:5px;border:1px solid #bda1b558;border-radius:7px;background:#23283a}
+.pp-wallet-prism,.pp-buy-prism{width:24px;height:24px;object-fit:contain;vertical-align:middle;flex:none}
+.pp-wallet b{margin-left:auto;color:#ffd9a4;font-variant-numeric:tabular-nums}
+.pp-pop-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#patchProtocolDialog .pp-pop-actions button{display:flex;gap:5px;align-items:center;min-height:44px;text-align:left;background:linear-gradient(117deg,#57517f,#343451);border-color:#c8aed698}
+#patchProtocolDialog .pp-pop-actions button[data-pp-buy="10"]{background:linear-gradient(117deg,#806660,#40384e);border-color:#e8c492}
+.pp-pop-actions button b,.pp-pop-actions button small{display:block;line-height:1.15}
+.pp-pop-actions button small{color:#eed5c8;font-size:.69rem}
+.pp-cache-reveal{display:grid;place-items:center;margin-top:6px;background:radial-gradient(ellipse at center,#a39d6864,transparent 63%)}
+.pp-cache-reveal .pp-cache-face{position:relative;display:block;height:89px;width:min(155px,65%)}
+.pp-cache-reveal img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.pp-cache-reveal .pp-cache-check{display:none}
+.pp-cache-reveal [data-pop-open] .pp-cache-render{animation:pp-cache-award .58s .13s both}
+.pp-cache-reveal [data-pop-open] .pp-cache-before{animation:pp-cache-lift .24s forwards}
+@keyframes pp-cache-lift{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:translateY(-5px) scale(1.07)}}
+@keyframes pp-cache-award{0%{opacity:0;transform:scale(.93);filter:brightness(1.6)}45%{opacity:1;transform:scale(1.05);filter:brightness(1.15)}100%{opacity:1;transform:none;filter:none}}
+@media(max-width:355px){.pp-spin-hints label{font-size:.65rem}.pp-spin-hints input{width:14px;height:14px}.pp-spins-left{font-size:.63rem}}
+@media(max-height:735px){.pp-wheel-frame{width:min(100%,299px,40dvh);margin:13px auto 6px}}
+@media(max-height:620px){.pp-wheel-frame{width:min(100%,260px,37dvh);margin:10px auto 3px}.pp-spin-hints{margin-bottom:4px}}
+#patchProtocolDialog .pp-track button>b{display:grid;place-items:center;min-width:29px;min-height:16px;padding:0 3px;border:1px solid #c1a29d87;border-radius:6px 2px 6px 2px;background:linear-gradient(150deg,#545069,#302b47);box-shadow:inset 0 1px #f0c8a448;color:#ffe4bf;font:900 .69rem/1 system-ui,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.075em}
+#patchProtocolDialog .pp-track button:last-child>b{border-color:#f6c881;background:linear-gradient(150deg,#816244,#473646);color:#fff0b8}
+.pp-cache-check{display:none}
+.cc-medic-progress{display:grid;gap:4px;padding:9px 11px;background:linear-gradient(125deg,#314252,#272638);border:1px solid #9abfa78c;border-radius:7px;color:#f4eedf}
+.cc-medic-progress small{font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#cfeac9}
+.cc-medic-progress span{font-size:.72rem;color:#e0e1e7}
+.cc-medic-progress progress{width:100%;height:8px;accent-color:#9ed5ae}
+.cc-medic-progress button{justify-self:start;padding:6px 10px}
+.pp-wedge-back .pp-shard-outline{stroke:#ffda85;stroke-width:2.8;stroke-linejoin:round;filter:drop-shadow(0 0 2.5px #ffc264);opacity:1}
+
+#patchProtocolDialog .pp-class{padding:2px 5px;gap:4px}
+#patchProtocolDialog .pp-class .pp-class-link{display:flex;align-items:center;justify-content:flex-start;gap:6px;flex:1;min-width:0;text-align:left;border:0;background:none;padding:3px 3px;border-radius:6px}
+.pp-class-link progress{max-width:21%;margin-inline-start:auto}
+.pp-class-link .pp-class-chevron{font-size:1.15rem;color:#f5d6a7;line-height:1;flex:none}
+#patchProtocolDialog .pp-spin-buttons button[data-pp-spin]{justify-content:center;text-align:center}
+.pp-spin-buttons .pp-token-label{display:block;text-transform:uppercase;font:900 clamp(.8rem,3.3vw,1.02rem)/1 'Avenir Next Condensed','Arial Narrow',system-ui,sans-serif;letter-spacing:.025em;text-shadow:0 0 10px #e3f5f13c}
+
+/* Draw the shard highlight on the actual radial dividers, never across the picture. */
+.pp-wedge-back .pp-shard-edge{stroke:#efbb57;stroke-width:2.4;filter:drop-shadow(0 0 2px #f5ac39)}
+.pp-wheel-frame[data-glow="true"] .pp-shard-edge{animation:pp-shard-divider-breathe 2.35s ease-in-out infinite}
+@keyframes pp-shard-divider-breathe{0%,100%{stroke:#d6a243;filter:drop-shadow(0 0 1px #d6a243)}55%{stroke:#ffda7b;filter:drop-shadow(0 0 3px #ffb941)}}
+@media(prefers-reduced-motion:reduce){.pp-wheel-frame .pp-shard-edge{animation:none!important}}
+#patchProtocolDialog .pp-loot-grid li b{justify-self:start;min-width:23px;padding:2px 4px 3px;border:1px solid #a88e672e;border-radius:4px 2px 4px 2px;background:linear-gradient(165deg,#67504045,#28253a45);box-shadow:inset 0 1px #e0bd8538;color:#ceb185;text-shadow:0 1px #201d34;font-size:1.05rem;letter-spacing:.025em}
+.pp-pop-payload .pp-bulk-note{color:#ead3af;font-weight:740;font-size:.71rem}
+
+@font-face{font-family:"Patch Condensed";src:url("assets/interface/barlow-condensed-7f74a5a9a6.woff2") format("woff2");font-display:swap;font-weight:100 900}
+#patchProtocolDialog .pp-spin-buttons .pp-token-label{display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap}
+.pp-token-label strong{font:900 1.52rem/.8 "Patch Condensed","Avenir Next Condensed",sans-serif;letter-spacing:.015em;color:#f4d5a9;text-shadow:0 2px #271c33,0 0 8px #edb97052}
+.pp-token-label>span{font:850 .79rem/1 "Patch Condensed","Avenir Next Condensed",sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#f6eddd}
+.pp-exchange-copy strong{font:850 .87rem/.95 "Patch Condensed","Avenir Next Condensed",sans-serif;text-transform:uppercase;letter-spacing:.10em;color:#f2e1ff}
+.pp-exchange-copy small{font-size:.60rem;letter-spacing:.01em;text-transform:none}
+.pp-exchange-copy small b{font:950 .80rem/.85 "Patch Condensed","Avenir Next Condensed",sans-serif;color:#f8dba6}
+.pp-wedge-back .pp-shard-edge{stroke:#ffcf65;stroke-width:4;filter:drop-shadow(0 0 3.3px #ffb73d);stroke-linecap:round}
+@keyframes pp-shard-divider-breathe{0%,100%{stroke:#ffbf49;filter:drop-shadow(0 0 2.6px #ffaa2d)}55%{stroke:#ffe39b;filter:drop-shadow(0 0 4.8px #ffc758)}}
+
+#patchProtocolDialog{background:repeating-linear-gradient(119deg,transparent 0 5px,#dcb27909 5px 6px,transparent 6px 12px),radial-gradient(ellipse at 47% 46%,#354653 0%,#292b3d 39%,#1a192a 76%)}
+#patchProtocolDialog .pp-class{min-height:57px;padding:2px 7px;background:linear-gradient(90deg,#202a3699,#272c3c78 58%,#2a313733 90%),url("assets/events/patch-protocol/medic-panel.webp") center 50% / cover;border-color:#ad9a7fa1}
+#patchProtocolDialog .pp-class .pp-class-link{display:grid;grid-template-columns:minmax(0,1fr) 16px;grid-template-rows:auto minmax(8px,auto);column-gap:7px;row-gap:4px;align-items:center;padding:3px 2px}
+.pp-class-link>div{grid-column:1;grid-row:1}
+.pp-class-link .pp-class-chevron{grid-column:2;grid-row:1 / span 2;justify-self:end}
+.pp-class .pp-class-link progress{grid-column:1;grid-row:2;width:min(100%,226px);max-width:none;height:8px;margin:0;border-color:#d6b486bf;box-shadow:0 0 6px #a5ddc78c,inset 0 1px 5px #18182c;background:#1b2538aa}
+.pp-class-link progress::-webkit-progress-value{background:linear-gradient(90deg,#88d5bb,#d0f6c3 61%,#f1c781);box-shadow:0 0 6px #b6f2bf}
+.pp-class-link progress::-moz-progress-bar{background:linear-gradient(90deg,#88d5bb,#d0f6c3,#f1c781)}
+.pp-class-link small,.pp-class-link strong{text-shadow:0 1px 3px #0d1420}
+.pp-wedge-back .pp-shard-edge{stroke:#ffda80;stroke-width:3.8}
+.pp-wedge-back .pp-rim-flare{fill:#f7c662;filter:drop-shadow(0 0 2px #ffad2c)}
+.pp-wedge-back .pp-rim-track{fill:none;stroke:#ffd989;stroke-width:1.7;stroke-linecap:round;filter:drop-shadow(0 0 2px #ffb133)}
+.pp-wheel-frame[data-glow="true"] .pp-rim-flare,.pp-wheel-frame[data-glow="true"] .pp-rim-track{animation:pp-rim-tip-breathe 2.35s ease-in-out infinite}
+@keyframes pp-rim-tip-breathe{0%,100%{opacity:.73}55%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.pp-wheel-frame :is(.pp-rim-flare,.pp-rim-track){animation:none!important}}
+
+@font-face{font-family:"Patch Engraved";src:url("assets/interface/chakra-petch-a067ed2fcb.woff2") format("woff2");font-display:swap;font-weight:600 900}
+#patchProtocolDialog .pp-spin-buttons img.pp-token-numeral{width:27px;height:31px;object-fit:contain;filter:drop-shadow(0 1px 2px #131421)}
+#patchProtocolDialog .pp-spin-buttons [data-pp-spin="10"] img.pp-token-numeral{width:38px}
+.pp-token-label>span{font:800 clamp(.58rem,2.4vw,.72rem)/1 "Patch Engraved",system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:#ffedcf;text-shadow:0 1px #221e32}
+.pp-exchange-copy strong{font:800 .76rem/.98 "Patch Engraved",system-ui,sans-serif;letter-spacing:.09em;color:#f8eaff;text-shadow:0 0 7px #eab5eb53}
+#patchProtocolDialog .pp-loot-grid li b{display:inline-block;justify-self:start;min-width:0;padding:0 7px 0 0;border:0;border-radius:0;background:none;box-shadow:none;color:#e0c192;text-shadow:0 1px #211a2a;font:900 1.22rem/.99 "Patch Engraved","Avenir Next Condensed",sans-serif;letter-spacing:.035em;position:relative}
+#patchProtocolDialog .pp-loot-grid li b:after{content:"";position:absolute;right:0;top:.16em;width:4px;height:9px;border-left:1px solid #c8a273;border-right:1px solid #b78b576e;transform:skewX(-15deg);opacity:.72}
+.pp-track::before{display:none}
+.pp-ember-rail{position:absolute;pointer-events:none;left:5%;right:5%;bottom:16px;height:7px;border-radius:7px;background:linear-gradient(#292233,#151824);border:1px solid #9f72546b;box-shadow:inset 0 1px 2px #120f1b;z-index:0}
+.pp-ember-rail i{position:absolute;height:100%;left:0;bottom:0;width:var(--pp-progress);border-radius:6px;background:linear-gradient(100deg,#d26c2e 0%,#f0994d 29%,#ffd899 58%,#f4a356 78%,#ffdf99 100%);background-size:210% 100%;box-shadow:0 0 7px #e991509a}
+.pp-ember-rail i:after{content:"";position:absolute;right:-1px;top:50%;transform:translateY(-50%);width:7px;height:7px;border-radius:35% 50% 45% 65%;background:#ffe4aa;box-shadow:0 0 5px 2px #faab65}
+.pp-track[data-glow="true"] .pp-ember-rail i{animation:pp-ember-rail 1.85s linear infinite}
+@keyframes pp-ember-rail{to{background-position:210% 0}}
+@media(prefers-reduced-motion:reduce){.pp-track .pp-ember-rail i{animation:none!important}}
+.pp-wedge-back .pp-shard-filigree{fill:none;stroke:#e8b06e;stroke-width:.82;stroke-linecap:round;opacity:.93;filter:drop-shadow(0 1px .8px #663519)}
+.pp-wedge-back .pp-shard-inlay{fill:#fff1ad;stroke:#b27138;stroke-width:.58}
+#patchProtocolDialog .pp-track [data-state="ready"] .pp-cache-face:before{content:"";position:absolute;inset:-4px 0 0;border-radius:50%;pointer-events:none;background:radial-gradient(ellipse,#ffd18e95 0%,#f994467c 42%,transparent 74%);opacity:.85;transform:scale(.93)}
+.pp-track[data-glow="true"] [data-state="ready"] .pp-cache-face:before{animation:pp-ready-cache 1.08s ease-in-out infinite}
+@keyframes pp-ready-cache{0%,100%{opacity:.57;transform:scale(.88)}54%{opacity:1;transform:scale(1.13)}}
+@media(prefers-reduced-motion:reduce){.pp-track [data-state="ready"] .pp-cache-face:before{animation:none!important}}
+
+@font-face{font-family:"Patch Display";src:url("assets/interface/orbitron-cd30326c28.woff2") format("woff2");font-weight:500 900;font-display:swap}
+.pp-spin-buttons{grid-template-columns:clamp(52px,19vw,72px) clamp(52px,19vw,72px) clamp(96px,34vw,127px);justify-content:space-evenly;gap:5px}
+#patchProtocolDialog .pp-spin-buttons button[data-pp-spin]{padding:3px 6px;min-height:44px;background:linear-gradient(155deg,#323543,#25263a);box-shadow:inset 0 1px #e1c3a048;border-color:#a59170a0}
+#patchProtocolDialog .pp-spin-buttons button[data-pp-spin="10"]{background:linear-gradient(155deg,#353240,#2b293c);border-color:#c8a179}
+#patchProtocolDialog .pp-spin-buttons button[data-pp-spin]:before{background:none;border-color:#eacaa62a}
+#patchProtocolDialog .pp-spin-buttons button[data-pp-spin] img.pp-token-numeral{width:33px;height:34px;filter:none!important;box-shadow:none!important;background:none!important}
+#patchProtocolDialog .pp-spin-buttons button[data-pp-spin="10"] img.pp-token-numeral{width:43px}
+#patchProtocolDialog .pp-loot-grid li b{padding:0 0 4px;font:900 1.18rem/1 "Patch Display",system-ui,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.035em;color:#dfbc88;text-shadow:none;background:linear-gradient(183deg,#ebd4ac 5%,#e0b576 44%,#ab754e 52%,#e5be85 76%,#c08e62 97%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 1px #221b30)}
+#patchProtocolDialog .pp-loot-grid li b:after{content:"";position:absolute;left:0;right:-3px;bottom:0;top:auto;height:1px;width:auto;background:linear-gradient(90deg,#bb9360 0%,#edc584 39%,transparent 100%);border:0;transform:skewX(-28deg)}
+.pp-wedge-back .pp-rim-finial{fill:url(#pp-finial-metal);stroke:#7f4b29;stroke-width:.72;filter:drop-shadow(0 0 1.3px #f6b951)}
+.pp-wedge-back .pp-finial-etch{fill:none;stroke:#7a4932;stroke-width:.72;stroke-linecap:round}
+.pp-wedge-back .pp-finial-pin{fill:#fce5a4;stroke:#845030;stroke-width:.63}
+.pp-card-locked{min-height:140px;filter:saturate(.79)}
+.pp-card-locked .vx-status{border-color:#bba494;color:#fff1d6}
+
+#content .vxp-signature.pp-card-locked{min-height:210px;align-items:stretch;overflow:visible;filter:none;margin-inline:3px;border-color:#9d6155!important;background:linear-gradient(106deg,#281a23f0 4%,#2d2229b9 42%,#221f2275 72%,#23192434),url("assets/vice-classes/medic.webp") right 32% / cover!important;box-shadow:inset 0 0 22px #190e18b2,0 5px 13px #110c1b66}
+#content .pp-card-locked .pp-lock-copy{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:4px;z-index:1;padding:4px 0 0}
+#content .pp-card-locked .vx-kicker{color:#f8c886;font-size:.61rem}
+#content .pp-card-locked h2{margin:0;width:min(100%,20ch);color:#fbefe1;text-shadow:0 2px 2px #291920,0 0 10px #dba87451}
+#content .pp-card-locked h2 strong{color:#f4d39b}
+.pp-lock-controls{margin-top:auto;padding-bottom:1px}
+#content .pp-card-locked .pp-lock-controls button{min-height:32px;padding:5px 12px;border:1px solid #d58f747f;background:linear-gradient(148deg,#58352f,#2b2330);color:#f5c9b4;opacity:1;box-shadow:inset 0 1px #eca89442;font:850 .76rem/1 "Patch Engraved",system-ui,sans-serif;text-transform:uppercase;letter-spacing:.10em;cursor:default}
+.pp-lock-controls button span{color:#e59d69;margin-right:3px}
+.pp-lock-band{position:absolute;z-index:2;left:-4px;right:-4px;top:53%;height:55px;transform:translateY(-50%) rotate(-5.2deg);display:grid;place-items:center;pointer-events:none;isolation:isolate}
+.pp-lock-band:before,.pp-lock-band:after{content:"";position:absolute;z-index:-1;top:15%;bottom:11%;width:14px;background:linear-gradient(175deg,#702f27,#1e111a 64%);box-shadow:0 3px 5px #130d18;clip-path:polygon(0 0,100% 13%,96% 100%,4% 88%)}
+.pp-lock-band:before{left:-3px;transform:translateY(7px) skewY(25deg)}
+.pp-lock-band:after{right:-3px;transform:translateY(-6px) scaleX(-1) skewY(26deg)}
+.pp-lock-text{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:3px 4% 4px;background:url("assets/events/patch-protocol/lockdown-band.webp") center / 100% 100% no-repeat;filter:drop-shadow(0 4px 3px #140914);text-align:center}
+.pp-lock-text strong{font:900 clamp(.94rem,4.5vw,1.28rem)/1 "Patch Display","Arial Narrow",sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#ffe5aa;-webkit-text-stroke:.2px #ad6c3f;text-shadow:0 2px 1px #220f1a,0 0 8px #ff9e387e}
+.pp-lock-text small{font:850 clamp(.54rem,2.4vw,.65rem)/1 "Patch Engraved",system-ui,sans-serif;letter-spacing:.12em;color:#efd0c0;text-shadow:0 1px 2px #210e17}
+
+/* These are wheel hardware switches, not UI cards with digits on top. */
+#patchProtocolDialog .pp-spin-buttons button[data-pp-spin]{--pp-switch-art:url("assets/events/patch-protocol/switch-1.webp");min-height:47px;isolation:isolate;background:none;border:0;box-shadow:none;padding:3px 2px;overflow:visible;border-radius:11px}
+#patchProtocolDialog .pp-spin-buttons button[data-pp-spin="10"]{--pp-switch-art:url("assets/events/patch-protocol/switch-10.webp")}
+#patchProtocolDialog .pp-spin-buttons button[data-pp-spin]:before{inset:0;border:0;border-radius:0;background:var(--pp-switch-art) center / 100% 100% no-repeat;filter:drop-shadow(0 2px 1px #1512229e)}
+#patchProtocolDialog .pp-spin-buttons button[data-pp-spin] img.pp-token-numeral{height:30px;position:relative;top:-1px}
+#patchProtocolDialog .pp-spin-buttons button[data-pp-spin]:enabled:hover:before{filter:brightness(1.14) drop-shadow(0 2px 2px #221b27)}
+#patchProtocolDialog .pp-spin-buttons button[data-pp-spin]:enabled:active{transform:translateY(1px)}
+#patchProtocolDialog .pp-spin-buttons button[data-pp-spin]:disabled:before{filter:saturate(.68)}
+
+@font-face{font-family:"Patch Lockout";src:url("assets/interface/russo-one-592d103839.woff2") format("woff2");font-display:swap;font-weight:400}
+#content .pp-card-locked .pp-lock-text strong{display:flex;justify-content:center;align-items:center;gap:5px;padding:1px 0 2px;font:400 clamp(1.08rem,5vw,1.52rem)/1 "Patch Lockout","Arial Narrow",sans-serif;letter-spacing:.045em;white-space:nowrap;color:#ffe9bf;-webkit-text-stroke:.22px #e7a061;text-shadow:0 2px 1px #491a1e,0 0 9px #ff805b89}
+.pp-lock-text em{color:#ffd07d;font-style:normal;text-shadow:0 2px 1px #481a20,0 0 8px #ff8b4ba8}
+.pp-no-entry-glyph{width:.7em;height:.70em;box-sizing:border-box;display:inline-grid;place-items:center;border:2px solid #ff9d7f;border-radius:50%;box-shadow:0 0 5px #ff674e80}
+.pp-no-entry-glyph:after{content:"";display:block;width:80%;height:2px;background:#ffb497;border-radius:2px}
+@media(prefers-reduced-motion:no-preference){:root:not([data-event-animations="off"]) #content .pp-card-locked .pp-lock-text strong{animation:pp-lockout-dim 3.3s ease-in-out infinite}}
+@keyframes pp-lockout-dim{0%,100%{filter:brightness(1.14)}50%{filter:brightness(.78)}}
+.pp-spin-buttons{grid-template-columns:repeat(3,clamp(54px,19vw,72px));justify-content:space-evenly;gap:3px}
+#patchProtocolDialog .pp-spin-buttons button[data-pp-exchange]{isolation:isolate;min-height:47px;justify-content:center;border:0;padding:3px 2px;background:none;box-shadow:none;overflow:visible;border-radius:11px}
+#patchProtocolDialog .pp-spin-buttons button[data-pp-exchange]:before{inset:0;border:0;border-radius:0;background:url("assets/events/patch-protocol/switch-exchange.webp") center / 100% 100% no-repeat;filter:drop-shadow(0 2px 1px #1512229e)}
+#patchProtocolDialog .pp-spin-buttons button[data-pp-exchange] .pp-exchange-prism{width:30px;height:29px;object-fit:contain;position:relative;top:-1px;filter:drop-shadow(0 0 4px #e5a8f26b)}
+#patchProtocolDialog .pp-spin-buttons button[data-pp-exchange]:enabled:hover:before{filter:brightness(1.14) drop-shadow(0 2px 2px #221b27)}
+#patchProtocolDialog .pp-spin-buttons button[data-pp-exchange]:enabled:active{transform:translateY(1px)}
+#patchProtocolDialog .pp-spin-buttons button[data-pp-exchange]:disabled:before{filter:saturate(.68)}
+
+/* Use the empty corners outside the circular wheel, without adding a toolbar row. */
+.pp-stage{position:relative;padding-block:2px 1px;min-width:0}
+.pp-stage .pp-wheel-frame{margin-top:13px;margin-bottom:12px}
+#patchProtocolDialog .pp-stage .pp-odds-chip{position:absolute;top:4px;left:0;z-index:6;min-height:30px}
+/* Three matching readouts directly beneath the wheel switches. */
+.pp-spin-controls{margin-top:6px}
+.pp-spin-buttons{grid-template-columns:repeat(3,clamp(83px,24vw,101px));row-gap:3px;justify-items:center}
+#patchProtocolDialog .pp-spin-buttons>button{width:clamp(54px,19vw,72px)}
+#patchProtocolDialog .pp-spin-buttons .pp-control-chip{margin:0;display:flex;align-items:center;justify-content:center;gap:4px;box-sizing:border-box;width:100%;height:24px;position:relative;isolation:isolate;padding:2px 3px;background:linear-gradient(160deg,#353045,#1e1b2b 75%);border:1px solid #635573;border-radius:4px;color:#f2e9f5;font:750 clamp(.53rem,2.15vw,.62rem)/1 "Patch Engraved",system-ui,sans-serif;letter-spacing:.015em;text-align:center;white-space:nowrap}
+.pp-control-chip b{color:#ffdfb0}
+#patchProtocolDialog .pp-spin-buttons .pp-skip-control{position:relative;width:100%;margin:0;cursor:pointer;touch-action:manipulation}
+.pp-skip-control input{position:absolute;z-index:2;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.pp-skip-lamp{width:6px;height:6px;flex:none;border:1px solid #a18ab9;border-radius:2px;background:#2a2233}
+#patchProtocolDialog .pp-skip-control input:checked+.pp-skip-face{border-color:#b282d3;background:linear-gradient(160deg,#543a69,#2a1e3c);color:#fff0ff}
+.pp-skip-control input:checked+.pp-skip-face .pp-skip-lamp{background:#ffdcff;border-color:#f8b8ff;box-shadow:0 0 5px 1px #d48fffaa}
+.pp-skip-control input:focus-visible+.pp-skip-face{outline:2px solid #fff1cb;outline-offset:1px}
+.pp-skip-control:active .pp-skip-face{transform:translateY(1px)}
+.pp-spin-controls .pp-result{margin-bottom:3px}
+@media(max-width:345px){.pp-stage .pp-wheel-frame{width:min(calc(100% - 18px),270px,37dvh)}#patchProtocolDialog .pp-stage .pp-odds-chip{font-size:.64rem;min-height:27px}}
+
+
+/* Mirrored odds and results shortcuts outside the spinning artwork. */
+#patchProtocolDialog .pp-stage .pp-wheel-shortcut{position:absolute;z-index:6;top:4px;display:flex;align-items:center;justify-content:center;gap:4px;min-height:30px;padding:3px 6px;border:1px solid #bd92ce;border-radius:8px 3px 8px 3px;background:linear-gradient(140deg,#523862,#30233e);box-shadow:inset 0 1px #e8b5f051;color:#fae7ff;font:750 clamp(.61rem,2.3vw,.70rem)/1 "Patch Engraved",system-ui,sans-serif;white-space:nowrap}
+#patchProtocolDialog .pp-stage .pp-odds-chip{left:0}
+#patchProtocolDialog .pp-stage .pp-drops-chip{right:0;border-radius:3px 8px 3px 8px;border-color:#cb91ec;background:linear-gradient(144deg,#693f87,#42305d);color:#fff0ff}
+.pp-shortcut-icon{width:15px;height:15px;flex:none;color:#e8bafd;filter:drop-shadow(0 0 4px #b75ae789)}
+#patchProtocolDialog .pp-stage .pp-wheel-shortcut:disabled{opacity:.55;cursor:default}
+#patchProtocolDialog .pp-stage .pp-wheel-shortcut:focus-visible{outline:2px solid #fff1cb;outline-offset:1px}

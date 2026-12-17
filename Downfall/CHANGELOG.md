@@ -1,3 +1,9 @@
+## 2026-12-17: VICE v0.68
+
+- Added Signal Siege, Prism Fracture and Patch Protocol to Special Events. Patch Protocol opens at HQ10 and starts without test tokens or shards.
+- Updated Player Hub, Operator Command and Earn Cores, and fixed chapter progression, contract credit and map issues.
+- Existing campaign and Vault saves are retained. No private rehearsal data is included. See changes.html for the dated update log. Live rollback checkpoint: 4a7fe7e.
+
 ## 2026-12-16: Breakwater, Obsidian and the Weekly Circuit
 
 - New tappable HQ campuses, full-screen terrain and building artwork.
