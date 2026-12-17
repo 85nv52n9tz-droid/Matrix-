@@ -60,7 +60,7 @@ const api={round,tracks,milestones,model,leaderboard,podiumReward};
 if(typeof module!=='undefined'&&module.exports){module.exports=api;return;}
 const sim=false;
 const rewardDemo=false;
-const enabled=sim||location.hostname.startsWith('vice-map')||Boolean(document.querySelector('meta[name="vice-eclipse-test"]'));
+const enabled=true;
 const now=()=>sim?A+((save.blackglassDemoDay||0)*D)+((Date.now()%D+D)%D):Date.now();
 const progress=()=>model(save);
 let reveal=null;
