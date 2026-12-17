@@ -119,7 +119,8 @@ const harbourRoutes=Object.freeze([
  ['yard','#ffad7b',7,'M488 1400V1168Q488 1132 541 1132H765','M765 1151H550Q512 1151 512 1182V1400'],
  ['lab','#b58aff',8,'M488 1400V878Q488 835 551 835H742','M742 850H551Q512 850 512 878V1400'],
  ['bunks','#92d6a1',7,'M488 1400V1173Q488 1140 451 1140H245','M245 1122H450Q512 1122 512 1173V1400'],
- ['crew','#d9ecff',10,'M488 1400V386Q488 347 477 322V277','M522 277V339Q512 359 512 386V1400']
+ ['crew','#d9ecff',10,'M488 1400V386Q488 347 477 322V277','M522 277V339Q512 359 512 386V1400'],
+ ['starter-haul','#ffd6a4',10,'M488 1400V386Q488 347 477 322V277','M522 277V339Q512 359 512 386V1400']
 ]);
 // Upper service roads end by the SSD; the southern routes begin well below that
 // junction. The Miner Rack and Kernel Tower trips use the shared central section.
@@ -261,7 +262,7 @@ function startHarbourSurf(canvas){
 function harbourTraffic(field){
  const truck='<image class="oc-vehicle-art" href="assets/cyberverse-ui/breakwater-hauler.webp" x="-26" y="-14" width="52" height="30"/>';
  const car='<image class="oc-vehicle-art" href="assets/cyberverse-ui/breakwater-crew-rover.webp" x="-20" y="-13" width="40" height="27"/>';
- const traffic=harbourRoutes.filter(([id])=>id==='crew'||field(id)?.level>0).map(([id,hue,seconds,inbound,outbound])=>'<g data-hauler="'+id+'" data-seconds="'+seconds+'" visibility="hidden" style="color:'+hue+'" fill="'+hue+'">'+(id==='crew'?car:truck)+'</g><path data-vehicle-path="'+id+'-in" d="'+inbound+'"/><path data-vehicle-path="'+id+'-out" d="'+outbound+'"/>').join('');
+ const traffic=harbourRoutes.filter(([id])=>id==='crew'||(id==='starter-haul'?!field('salvage')?.level:field(id)?.level>0)).map(([id,hue,seconds,inbound,outbound])=>'<g data-hauler="'+id+'" data-seconds="'+seconds+'" visibility="hidden" style="color:'+hue+'" fill="'+hue+'">'+(id==='crew'?car:truck)+'</g><path data-vehicle-path="'+id+'-in" d="'+inbound+'"/><path data-vehicle-path="'+id+'-out" d="'+outbound+'"/>').join('');
 
  const lamps=[[432,365],[567,367],[475,457],[526,456],[473,591],[530,590],[474,742],[526,744],[474,890],[528,890],[474,1042],[528,1044],[473,1190],[526,1191],[474,1298],[527,1300]].map(([x,y],i)=>'<g class="oc-lamp" data-harbour-lamp="'+i+'" transform="translate('+x+' '+y+')"><circle r="20" fill="url(#ocLampGlow)"/><circle class="oc-lamp-dark" r="7" fill="#17202b" opacity="0"/></g>').join('');
  return traffic?'<svg class="oc-traffic" aria-hidden="true" focusable="false" viewBox="0 0 1000 1500" preserveAspectRatio="none"><defs><radialGradient id="ocLampGlow"><stop stop-color="#ffecba" stop-opacity=".92"/><stop offset="1" stop-color="#ffc574" stop-opacity="0"/></radialGradient></defs>'+lamps+traffic+'</svg>':'';
@@ -421,7 +422,7 @@ function enableHarbour(doc){
    if(lamp){lamp.dataset.flicker='true';later(()=>{delete lamp.dataset.flicker;},jitter(480,2100));}
    later(blink,jitter(1700,6500));
   }
-  send(vehicles.find(v=>v.dataset.hauler==='salvage')||vehicles[0],.28);
+  send(vehicles.find(v=>v.dataset.hauler==='salvage'||v.dataset.hauler==='starter-haul')||vehicles[0],.28);
   later(dispatch,jitter(700,1700));later(blink,jitter(900,2300));
   return ()=>{
    pending.forEach(root.clearTimeout);if(raf)root.cancelAnimationFrame(raf);jobs.clear();roadUsers.clear();

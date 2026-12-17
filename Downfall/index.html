@@ -3851,7 +3851,7 @@ img.full-class,img.signature-pose{object-fit:contain;background:none!important}
 <script src="vice-prestige-story.js?v=vice-live-20261217-068"></script>
 <script src="vice-helix-age.js?v=vice-live-20261217-068"></script>
 <script src="vice-chapter-flow.js?v=vice-live-20261217-068"></script>
-<script src="vice-obsidian-campus.js?v=vice-live-20261217-068"></script>
+<script src="vice-obsidian-campus.js?v=vice-live-20261217-hq089"></script>
 <link rel="stylesheet" href="vice-obsidian-campus.css?v=vice-live-20261217-068">
 <link rel="stylesheet" href="vice-chapter-flow.css?v=vice-live-20261217-068">
 <link rel="stylesheet" href="vice-achievements.css?v=vice-live-20261217-068">
@@ -5047,7 +5047,7 @@ function render(){
  if(screen==='hideout'){
   panelTitle(save.prestige?(level('core')>=21?'Helix HQ':'Obsidian HQ'):hideout.name,'Lv. '+level('core')+' · '+powerUsed()+'/'+powerCap()+' power · '+troopCount()+'/'+troopCap()+' bots');
   const f=facilities.find(item=>item.id===facilitySelected);
-  content.innerHTML=f?renderFacilityInterior(f):!save.prestige&&!campusTest?soloCampus():obsidianCampus();
+  content.innerHTML=f?renderFacilityInterior(f):globalThis.ViceObsidianCampus?.render?obsidianCampus():soloCampus();
   if($('hqStatusDialog').open)renderHqStatus();
   if($('breakwaterFacility').open)renderBreakwaterFacility();
   enteringFacility=false;
@@ -7839,7 +7839,7 @@ function refreshBreakwaterBuildPanel(button,f,gate,cost){
 }
 function soloFacilityRoom(f,insideCard=false){
  const lot=soloCampusLots.find(item=>item.id===f.id),rank=level(f.id),job=constructionProject(f.id),gate=constructionGate(f.id),running=active(f);
- const campusArt=campusTest?globalThis.ViceObsidianCampus?.breakwaterBuilding(f.id):null;
+ const campusArt=globalThis.ViceObsidianCampus?.breakwaterBuilding(f.id);
  const portrait='assets/cyberverse-ui/solo-facilities/'+f.id+'.webp?v=2.2.3';
  const emblem=hardwareArt(f.id);
  const timer=job?'<span class="solo-room-timer">Building · <time data-clock="'+job.end+'">'+queueClock(job)+'</time></span>':'';
@@ -7864,7 +7864,7 @@ function soloFacilityRoom(f,insideCard=false){
 function campusCardAvailable(id){
  if(screen!=='hideout')return false;
  if(save.prestige)return level('core')<21&&facilities.some(f=>f.id===id);
- return Boolean(campusTest&&ViceObsidianCampus.breakwaterBuilding(id));
+ return Boolean(globalThis.ViceObsidianCampus?.breakwaterBuilding(id));
 }
 function renderBreakwaterFacility(){
  const dialog=$('breakwaterFacility'),facility=facilities.find(item=>item.id===dialog.dataset.facility);
@@ -15700,7 +15700,7 @@ function refreshPrestigeScreen(){
 }
 function openPrestigeScreen(mode='hq'){
  const dialog=$('prestigeScreen');
- if(!dialog.open){paMode=mode;dialog.classList.toggle('oc-clearance-dossier',mode==='hq'&&Boolean(campusTest)&&!save.prestige);refreshPrestigeScreen();$('paBody').scrollTop=0;dialog.showModal();}
+ if(!dialog.open){paMode=mode;dialog.classList.toggle('oc-clearance-dossier',mode==='hq'&&Boolean(globalThis.ViceObsidianCampus?.render)&&!save.prestige);refreshPrestigeScreen();$('paBody').scrollTop=0;dialog.showModal();}
 }
 function closePrestigeScreen(){
  const dialog=$('prestigeScreen');
