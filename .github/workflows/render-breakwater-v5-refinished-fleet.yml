@@ -1,0 +1,38 @@
+name: Render Breakwater V5 Refinished Fleet
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'Downfall/assets/breakwater-v5-refinish-fleet.blender.py'
+      - 'Downfall/assets/export-breakwater-fleet.js'
+      - '.github/workflows/render-breakwater-v5-refinished-fleet.yml'
+      - 'Downfall/vice-fleet-elite.js'
+      - 'Downfall/vice-fleet-exchange.js'
+      - 'Downfall/vice-fleet-nightglass.js'
+      - 'Downfall/vice-fleet-vip.js'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Blender and Node
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender nodejs
+      - name: Export existing detailed fleet meshes
+        run: node Downfall/assets/export-breakwater-fleet.js
+      - name: Apply V5 materials and render original fleet
+        working-directory: Downfall/assets
+        run: blender --background --python breakwater-v5-refinish-fleet.blender.py
+      - name: Publish preview and native Blender scene
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Downfall/assets/breakwater-v5-fleet-meshes.json Downfall/assets/breakwater-v5-refinished-fleet.blend Downfall/assets/breakwater-v5-refinished-fleet.png
+          git commit -m "Publish V5 refinished existing fleet models" || echo "No render changes to commit"
+          git pull --rebase origin main
+          git push
