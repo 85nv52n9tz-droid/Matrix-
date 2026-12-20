@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1180" viewBox="0 0 1500 1180">
+<defs>
+ <linearGradient id="plate" x2=".15" y2="1"><stop stop-color="#9ba49a"/><stop offset=".12" stop-color="#59675f"/><stop offset=".48" stop-color="#3e4a43"/><stop offset=".82" stop-color="#29342e"/><stop offset="1" stop-color="#111915"/></linearGradient>
+ <linearGradient id="steel" x2=".2" y2="1"><stop stop-color="#aeb4a8"/><stop offset=".13" stop-color="#68736a"/><stop offset=".5" stop-color="#3e4941"/><stop offset=".85" stop-color="#252e28"/><stop offset="1" stop-color="#141b17"/></linearGradient>
+ <linearGradient id="bronze" x2=".1" y2="1"><stop stop-color="#d4b486"/><stop offset=".2" stop-color="#a47d4d"/><stop offset=".58" stop-color="#6b4e30"/><stop offset="1" stop-color="#30271d"/></linearGradient>
+ <linearGradient id="glass" x2="0" y2="1"><stop stop-color="#8ceaf1"/><stop offset=".22" stop-color="#319cab"/><stop offset=".75" stop-color="#14515d"/><stop offset="1" stop-color="#10252a"/></linearGradient>
+ <linearGradient id="dark" x2=".1" y2="1"><stop stop-color="#4c5b50"/><stop offset=".2" stop-color="#28342d"/><stop offset=".8" stop-color="#131b17"/><stop offset="1" stop-color="#080e0b"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%"><feGaussianBlur in="SourceAlpha" stdDeviation="8"/><feOffset dy="10"/><feComponentTransfer><feFuncA type="linear" slope=".7"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <filter id="texture"><feTurbulence type="fractalNoise" baseFrequency=".72" numOctaves="3" seed="19"/><feColorMatrix values=".55 0 0 0 .12 .55 0 0 0 .12 .55 0 0 0 .12 0 0 0 .20 0"/></filter>
+ <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="8" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2"/></filter>
+ <g id="bolt"><circle r="9" fill="#151c18" stroke="#c0a47a" stroke-width="3"/><circle r="4" fill="#6c7569"/><path d="M-4 2L4-2" stroke="#161c17" stroke-width="2"/></g>
+ <g id="glyph-home" fill="none" stroke="#c2c6b9" stroke-width="5" stroke-linejoin="round"><path d="M-17-1L0-17 17-1V17H-17Z"/><path d="M-7 17V3H7V17"/></g>
+ <g id="glyph-ops" fill="none" stroke="#c2c6b9" stroke-width="5"><circle r="13"/><path d="M0-22V-13M0 13V22M-22 0H-13M13 0H22M-15-15l6 6m18 18l6 6m0-30l-6 6m-18 18l-6 6"/></g>
+ <g id="glyph-crew" fill="none" stroke="#c2c6b9" stroke-width="5"><circle cy="-8" r="9"/><path d="M-18 18Q-16 0 0 0T18 18Z"/></g>
+ <g id="glyph-alliance" fill="none" stroke="#c2c6b9" stroke-width="5"><path d="M-19-9L0-20 19-9V9L0 20-19 9Z"/><path d="M-19-9L0 2 19-9M0 2V20"/></g>
+ <g id="glyph-events" fill="none" stroke="#c2c6b9" stroke-width="5"><path d="M-15-18H15V18H-15Z M-8-23V-13M8-23V-13M-15-7H15M-8 0H-2M5 0H10M-8 8H-2"/></g>
+ <g id="glyph-more" fill="none" stroke="#c2c6b9" stroke-width="5" stroke-linecap="round"><path d="M-17-12H17M-17 0H17M-17 12H17"/></g>
+ <g id="nav">
+  <rect x="-96" y="-53" width="192" height="106" rx="12" fill="#0b100d" opacity=".8" transform="translate(0 7)"/>
+  <rect x="-96" y="-58" width="192" height="106" rx="12" fill="url(#steel)" stroke="#1a211c" stroke-width="7"/>
+  <rect x="-90" y="-52" width="180" height="94" rx="9" fill="none" stroke="#b4a17b" stroke-opacity=".72" stroke-width="2"/>
+  <path d="M-78-43H78" stroke="#e1d4b6" stroke-opacity=".25" stroke-width="2"/>
+  <path d="M-83 35H83" stroke="#080e0b" stroke-width="4" opacity=".7"/>
+  <use href="#bolt" x="-78" y="-39"/><use href="#bolt" x="78" y="-39"/>
+  <use href="#bolt" x="-78" y="29"/><use href="#bolt" x="78" y="29"/>
+ </g>
+ <g id="button">
+  <rect x="-95" y="-28" width="190" height="58" rx="8" fill="#090f0c" opacity=".8" transform="translate(0 5)"/>
+  <rect x="-95" y="-32" width="190" height="58" rx="8" fill="url(#steel)" stroke="#b39467" stroke-width="3"/>
+  <rect x="-88" y="-26" width="176" height="45" rx="5" fill="none" stroke="#d3c4a0" stroke-opacity=".35" stroke-width="1.5"/>
+  <path d="M-75-20H75" stroke="#f1e4c7" stroke-opacity=".28" stroke-width="2"/>
+  <circle cx="-77" cy="-13" r="4" fill="#b99a6b"/><circle cx="77" cy="-13" r="4" fill="#b99a6b"/>
+ </g>
+</defs>
+<rect width="1500" height="1180" fill="#0d1310"/>
+<text x="58" y="66" fill="#d9c8a6" font-family="Arial" font-size="20" letter-spacing="6" font-weight="bold">BREAKWATER / INTERFACE HARDWARE STUDY</text>
+<text x="58" y="111" fill="#f0eadb" font-family="Arial" font-size="42" font-weight="bold" letter-spacing="2">NAVIGATION DOCK — FIVE REFINEMENT STAGES</text>
+<text x="58" y="146" fill="#9ca99c" font-family="Arial" font-size="18" letter-spacing="2">VERSION 5 MATERIAL LANGUAGE · WEATHERED CAST METAL · MACHINED EDGES · RECESSED GLYPHS</text>
+<g transform="translate(750 270)" filter="url(#shadow)">
+ <rect x="-680" y="-92" width="1360" height="184" rx="24" fill="#080e0b" stroke="#806541" stroke-width="12"/>
+ <rect x="-666" y="-80" width="1332" height="160" rx="17" fill="url(#plate)" stroke="#a48b65" stroke-width="4"/>
+ <rect x="-650" y="-64" width="1300" height="128" rx="12" fill="none" stroke="#131b16" stroke-width="5"/>
+ <g transform="translate(-535 0)"><use href="#nav"/><use href="#glyph-home" transform="translate(0 -8)"/><text y="34" fill="#e7dfce" font-family="Arial" font-size="14" text-anchor="middle" font-weight="bold">HQ</text></g>
+ <g transform="translate(-322 0)"><use href="#nav"/><use href="#glyph-ops" transform="translate(0 -8)"/><text y="34" fill="#e7dfce" font-family="Arial" font-size="14" text-anchor="middle" font-weight="bold">OPS</text></g>
+ <g transform="translate(-107 0)"><use href="#nav"/><use href="#glyph-crew" transform="translate(0 -8)"/><text y="34" fill="#e7dfce" font-family="Arial" font-size="14" text-anchor="middle" font-weight="bold">CREW</text></g>
+ <g transform="translate(107 0)"><use href="#nav"/><use href="#glyph-alliance" transform="translate(0 -8)"/><text y="34" fill="#e7dfce" font-family="Arial" font-size="14" text-anchor="middle" font-weight="bold">ALLIANCE</text></g>
+ <g transform="translate(322 0)"><use href="#nav"/><use href="#glyph-events" transform="translate(0 -8)"/><text y="34" fill="#e7dfce" font-family="Arial" font-size="14" text-anchor="middle" font-weight="bold">EVENTS</text></g>
+ <g transform="translate(535 0)"><use href="#nav"/><use href="#glyph-more" transform="translate(0 -8)"/><text y="34" fill="#e7dfce" font-family="Arial" font-size="14" text-anchor="middle" font-weight="bold">MORE</text></g>
+ <rect x="-560" y="-70" width="190" height="4" fill="#c59a61"/><rect x="-560" y="68" width="110" height="5" fill="#d3ad74"/>
+ <use href="#bolt" x="-650" y="-66"/><use href="#bolt" x="650" y="-66"/><use href="#bolt" x="-650" y="66"/><use href="#bolt" x="650" y="66"/>
+</g>
+<g transform="translate(58 420)">
+ <text y="0" fill="#d4b17c" font-family="Arial" font-size="17" font-weight="bold" letter-spacing="3">UI COMPONENTS / TACTILE BUTTON SYSTEM</text>
+ <g transform="translate(110 105)"><use href="#button"/><text y="7" fill="#e8dfcc" font-family="Arial" font-size="17" text-anchor="middle" font-weight="bold">UPGRADE</text><text y="62" fill="#aab3a6" font-family="Arial" font-size="13" text-anchor="middle">PRIMARY ACTION</text></g>
+ <g transform="translate(350 105)"><use href="#button"/><rect x="-95" y="-32" width="190" height="58" rx="8" fill="url(#dark)" stroke="#7d8c7d" stroke-width="3"/><text y="7" fill="#d4d5c6" font-family="Arial" font-size="17" text-anchor="middle" font-weight="bold">INSPECT</text><text y="62" fill="#aab3a6" font-family="Arial" font-size="13" text-anchor="middle">SECONDARY ACTION</text></g>
+ <g transform="translate(590 105)"><use href="#button"/><rect x="-95" y="-32" width="190" height="58" rx="8" fill="url(#bronze)" stroke="#d0ac78" stroke-width="3"/><text y="7" fill="#f1e2c7" font-family="Arial" font-size="17" text-anchor="middle" font-weight="bold">DEPLOY</text><text y="62" fill="#aab3a6" font-family="Arial" font-size="13" text-anchor="middle">CONFIRM / ACTIVE</text></g>
+ <g transform="translate(830 105)"><use href="#button"/><rect x="-95" y="-32" width="190" height="58" rx="8" fill="#333b35" stroke="#8d6656" stroke-width="3"/><text y="7" fill="#d3b5a6" font-family="Arial" font-size="17" text-anchor="middle" font-weight="bold">ABORT</text><text y="62" fill="#aab3a6" font-family="Arial" font-size="13" text-anchor="middle">DANGER ACTION</text></g>
+ <g transform="translate(1070 105)"><use href="#button"/><rect x="-95" y="-32" width="190" height="58" rx="8" fill="url(#dark)" stroke="#b89b70" stroke-width="3"/><rect x="-79" y="-14" width="18" height="20" rx="3" fill="url(#glass)" stroke="#b99a6b" stroke-width="2"/><text x="12" y="7" fill="#e3ddce" font-family="Arial" font-size="16" text-anchor="middle" font-weight="bold">RESEARCH</text><text y="62" fill="#aab3a6" font-family="Arial" font-size="13" text-anchor="middle">ICON + LABEL</text></g>
+ </g>
+<g transform="translate(58 660)">
+ <text y="0" fill="#d4b17c" font-family="Arial" font-size="17" font-weight="bold" letter-spacing="3">RESOURCE STRIP / STATUS PANELS</text>
+ <rect x="0" y="30" width="1384" height="100" rx="13" fill="url(#plate)" stroke="#a58a61" stroke-width="5" filter="url(#shadow)"/>
+ <rect x="12" y="42" width="1360" height="76" rx="8" fill="#202a24" stroke="#101713" stroke-width="4"/>
+ <g transform="translate(35 0)"><rect x="0" y="54" width="300" height="51" rx="6" fill="url(#steel)" stroke="#9a8059" stroke-width="2"/><rect x="9" y="61" width="34" height="34" rx="4" fill="url(#bronze)" stroke="#1a201b" stroke-width="2"/><path d="M17 79h18m-9-9v18" stroke="#d8c39b" stroke-width="3"/><text x="55" y="76" fill="#d7c8a8" font-family="Arial" font-size="12" letter-spacing="2">ALLOY</text><text x="55" y="94" fill="#eef0df" font-family="Arial" font-size="16" font-weight="bold">128.4K</text><use href="#bolt" x="285" y="80"/></g><g transform="translate(370 0)"><rect x="0" y="54" width="300" height="51" rx="6" fill="url(#steel)" stroke="#9a8059" stroke-width="2"/><rect x="9" y="61" width="34" height="34" rx="4" fill="url(#bronze)" stroke="#1a201b" stroke-width="2"/><path d="M17 79h18m-9-9v18" stroke="#d8c39b" stroke-width="3"/><text x="55" y="76" fill="#d7c8a8" font-family="Arial" font-size="12" letter-spacing="2">ENERGY</text><text x="55" y="94" fill="#eef0df" font-family="Arial" font-size="16" font-weight="bold">92.1K</text><use href="#bolt" x="285" y="80"/></g><g transform="translate(705 0)"><rect x="0" y="54" width="300" height="51" rx="6" fill="url(#steel)" stroke="#9a8059" stroke-width="2"/><rect x="9" y="61" width="34" height="34" rx="4" fill="url(#bronze)" stroke="#1a201b" stroke-width="2"/><path d="M17 79h18m-9-9v18" stroke="#d8c39b" stroke-width="3"/><text x="55" y="76" fill="#d7c8a8" font-family="Arial" font-size="12" letter-spacing="2">DATA</text><text x="55" y="94" fill="#eef0df" font-family="Arial" font-size="16" font-weight="bold">44.8K</text><use href="#bolt" x="285" y="80"/></g><g transform="translate(1040 0)"><rect x="0" y="54" width="300" height="51" rx="6" fill="url(#steel)" stroke="#9a8059" stroke-width="2"/><rect x="9" y="61" width="34" height="34" rx="4" fill="url(#bronze)" stroke="#1a201b" stroke-width="2"/><path d="M17 79h18m-9-9v18" stroke="#d8c39b" stroke-width="3"/><text x="55" y="76" fill="#d7c8a8" font-family="Arial" font-size="12" letter-spacing="2">SUPPLIES</text><text x="55" y="94" fill="#eef0df" font-family="Arial" font-size="16" font-weight="bold">16.2K</text><use href="#bolt" x="285" y="80"/></g>
+</g>
+<g transform="translate(58 855)">
+ <text y="0" fill="#d4b17c" font-family="Arial" font-size="17" font-weight="bold" letter-spacing="3">MENU / DETAIL PANEL / LOCKED DESTINATION</text>
+ <rect x="0" y="30" width="680" height="230" rx="13" fill="url(#plate)" stroke="#a58a61" stroke-width="5" filter="url(#shadow)"/>
+ <rect x="14" y="44" width="652" height="202" rx="8" fill="#1b251f" stroke="#101713" stroke-width="4"/>
+ <rect x="31" y="60" width="618" height="43" rx="5" fill="url(#bronze)" stroke="#d0b184" stroke-width="2"/>
+ <text x="53" y="88" fill="#f0e3ca" font-family="Arial" font-size="18" font-weight="bold" letter-spacing="2">OPERATIONS DIRECTORY</text>
+ <g fill="#c5c8b8" font-family="Arial" font-size="16"><text x="55" y="140">01  VIRUS TRAINING</text><text x="55" y="183">02  RESEARCH PROJECTS</text><text x="55" y="226">03  HANGAR INSPECTION</text></g>
+ <g fill="#28332b" stroke="#b4966d" stroke-width="3"><rect x="405" y="116" width="221" height="32" rx="5"/><rect x="405" y="159" width="221" height="32" rx="5"/><rect x="405" y="202" width="221" height="32" rx="5"/></g>
+ <g fill="#6ccbd2"><rect x="420" y="127" width="70" height="8" rx="3"/><rect x="420" y="170" width="110" height="8" rx="3"/><rect x="420" y="213" width="48" height="8" rx="3"/></g>
+ <rect x="740" y="30" width="644" height="230" rx="13" fill="url(#plate)" stroke="#a58a61" stroke-width="5" filter="url(#shadow)"/>
+ <rect x="754" y="44" width="616" height="202" rx="8" fill="#1b251f" stroke="#101713" stroke-width="4"/>
+ <rect x="774" y="62" width="576" height="51" rx="6" fill="url(#steel)" stroke="#a88a5e" stroke-width="3"/>
+ <text x="796" y="94" fill="#e8dfcc" font-family="Arial" font-size="19" font-weight="bold">DISTRICT COMMAND</text>
+ <text x="796" y="145" fill="#aeb7a9" font-family="Arial" font-size="14">STATUS / FACILITY CONTROL</text>
+ <rect x="796" y="165" width="380" height="16" rx="4" fill="#111915" stroke="#86714f" stroke-width="2"/><rect x="800" y="169" width="258" height="8" rx="3" fill="url(#glass)"/>
+ <rect x="1200" y="158" width="126" height="43" rx="5" fill="url(#bronze)" stroke="#d4b98d" stroke-width="2"/><text x="1263" y="185" text-anchor="middle" fill="#f2e3c8" font-family="Arial" font-size="15" font-weight="bold">OPEN</text>
+</g>
+<rect width="1500" height="1180" fill="#c9c5b5" filter="url(#texture)" opacity=".22"/>
+</svg>
