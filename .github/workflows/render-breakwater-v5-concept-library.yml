@@ -1,0 +1,35 @@
+name: Render Breakwater V5 Concept Library
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'Downfall/assets/breakwater-v5-concept-library.blender.py'
+      - '.github/workflows/render-breakwater-v5-concept-library.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Install Blender
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender
+      - name: Build all 20 concepts and render four boards
+        working-directory: Downfall/assets
+        run: |
+          blender --background --python breakwater-v5-concept-library.blender.py
+      - name: Publish concept boards and Blender source scene
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Downfall/assets/breakwater-v5-concept-library.blend Downfall/assets/breakwater-v5-hangars.png Downfall/assets/breakwater-v5-districts.png Downfall/assets/breakwater-v5-ships.png Downfall/assets/breakwater-v5-navigation.png
+          git commit -m "Publish Breakwater V5 concept library renders" || echo "No render changes to commit"
+          git push
