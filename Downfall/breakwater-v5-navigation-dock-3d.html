@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101511"><title>Breakwater · V5 Navigation Hardware / 3D Study</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;background:#0b100d;color:#e8e2d6;font:14px/1.5 system-ui,-apple-system,sans-serif}body{min-height:100vh}.wrap{max-width:1180px;margin:auto;padding:20px 14px 36px}.eyebrow{font-size:10px;letter-spacing:.22em;color:#b99a6b;font-weight:800}h1{font-size:clamp(25px,5vw,40px);line-height:1.1;margin:7px 0 10px}p{color:#adb5aa;max-width:780px;margin:0 0 16px}.stage{height:min(66vh,650px);min-height:380px;border:1px solid #61513b;background:radial-gradient(ellipse at 50% 42%,#29332c,#111713 66%,#080c09);border-radius:10px;overflow:hidden;position:relative;box-shadow:0 22px 60px #0009}canvas{display:block;width:100%;height:100%}.hint{position:absolute;bottom:12px;left:14px;color:#aeb5a9;font-size:11px;pointer-events:none;text-shadow:0 1px 3px #000}.chips{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0}.chip{border:1px solid #554832;color:#c9b58f;padding:6px 9px;border-radius:3px;font-size:11px;letter-spacing:.04em}.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:14px}.note{border:1px solid #303b32;background:#141b16;padding:12px;border-radius:5px}.note b{display:block;color:#e3d5bb;margin-bottom:4px;font-size:12px}.note span{color:#9fa99d;font-size:12px}.links{display:flex;gap:16px;flex-wrap:wrap;margin-top:18px}.links a{color:#d0b17c;text-decoration:none;border-bottom:1px solid #806b49;padding-bottom:2px}
+</style></head><body><main class="wrap"><div class="eyebrow">BREAKWATER / ART DIRECTION V-05 / 3D HARDWARE STUDY 01</div><h1>Navigation command dock</h1><p>A first genuine 3D hardware study, not a flat SVG mock-up. Six individually modelled navigation keys sit in a cast gunmetal carrier, with worn olive armour, tarnished bronze edging, recessed fasteners and restrained cyan instrument glass. Drag to orbit; pinch or scroll to zoom.</p>
+<div class="stage" id="stage"><div class="hint">DRAG TO ROTATE · PINCH / SCROLL TO ZOOM</div></div>
+<div class="chips"><span class="chip">CAST GUNMETAL</span><span class="chip">WEATHERED OLIVE ARMOUR</span><span class="chip">TARNISHED BRONZE</span><span class="chip">CYAN INSTRUMENT GLASS</span><span class="chip">PHYSICAL BEVELS & FASTENERS</span></div>
+<div class="notes"><div class="note"><b>01 / HQ</b><span>Primary command key with raised shield plate.</span></div><div class="note"><b>02 / OPS</b><span>Operational status key with inset cyan indicator.</span></div><div class="note"><b>03 / CREW</b><span>Personnel access with machined frame.</span></div><div class="note"><b>04 / ALLIANCE</b><span>Network key with twin recessed signal ports.</span></div><div class="note"><b>05 / EVENTS</b><span>Campaign key with bronze warning marker.</span></div><div class="note"><b>06 / MORE</b><span>Utility access with three mechanical studs.</span></div></div>
+<div class="links"><a href="./assets/breakwater-v5-navigation-dock.blender.py">Blender scene-generation script</a><a href="https://github.com/85nv52n9tz-droid/Matrix-/tree/main/Downfall/assets">Asset folder on GitHub</a></div>
+</main>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';import{OrbitControls}from'three/addons/controls/OrbitControls.js';
+const host=document.getElementById('stage'),scene=new THREE.Scene();scene.fog=new THREE.Fog(0x111713,12,28);
+const camera=new THREE.PerspectiveCamera(34,host.clientWidth/host.clientHeight,.1,100);camera.position.set(0,5.5,12.8);
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(host.clientWidth,host.clientHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;host.appendChild(renderer.domElement);
+const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.target.set(0,.1,0);controls.minDistance=8;controls.maxDistance=19;controls.maxPolarAngle=Math.PI*.78;
+scene.add(new THREE.HemisphereLight(0xc4d0c5,0x191b16,2.0));const key=new THREE.DirectionalLight(0xffe3bd,3.2);key.position.set(-5,9,7);key.castShadow=true;key.shadow.mapSize.set(2048,2048);scene.add(key);const rim=new THREE.DirectionalLight(0x7e9b9d,2.1);rim.position.set(6,5,-7);scene.add(rim);
+function mat(color,metalness,roughness){return new THREE.MeshStandardMaterial({color,metalness,roughness})}
+const gun=mat(0x303a37,.88,.38),olive=mat(0x42483b,.72,.49),bronze=mat(0x806747,.82,.38),dark=mat(0x111815,.7,.5),glass=new THREE.MeshPhysicalMaterial({color:0x3b9c9c,metalness:.35,roughness:.17,emissive:0x0b5558,emissiveIntensity:.65,clearcoat:.8});
+function box(parent,w,h,d,m,x,y,z,bevel=.06){const geo=new THREE.BoxGeometry(w,h,d,1,1,1);const mesh=new THREE.Mesh(geo,m);mesh.position.set(x,y,z);mesh.castShadow=true;mesh.receiveShadow=true;parent.add(mesh);return mesh}
+function cylinder(parent,r,depth,m,x,y,z,axis='y'){const o=new THREE.Mesh(new THREE.CylinderGeometry(r,r,depth,20),m);if(axis==='z')o.rotation.x=Math.PI/2;o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o}
+function labelTexture(txt){const c=document.createElement('canvas');c.width=512;c.height=180;const g=c.getContext('2d');g.clearRect(0,0,512,180);g.font='bold 76px system-ui';g.textAlign='center';g.fillStyle='#d7d2c2';g.shadowColor='#000';g.shadowBlur=8;g.fillText(txt,256,112);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t}
+const root=new THREE.Group();scene.add(root);
+// Main cast carrier, stepped backing and bronze perimeter rails.
+box(root,10.8,.62,2.65,gun,0,0,0);box(root,10.45,.18,2.36,dark,0,.38,0);box(root,10.15,.12,2.16,bronze,0,.49,0);box(root,9.98,.17,1.99,olive,0,.57,0);
+for(let z of [-1.12,1.12]){box(root,10.3,.12,.13,bronze,0,.68,z);for(let x=-4.65;x<=4.66;x+=.42)cylinder(root,.035,.08,dark,x,.76,z,'y')}
+for(let x of [-5.18,5.18]){box(root,.18,.3,2.35,bronze,x,.2,0);for(let z of [-.85,.85])cylinder(root,.09,.08,dark,x,.39,z)}
+const names=['HQ','OPS','CREW','ALLIANCE','EVENTS','MORE'];const widths=[1.43,1.43,1.43,1.72,1.43,1.43];let cursor=-4.72;
+names.forEach((name,i)=>{const w=widths[i],cx=cursor+w/2;cursor+=w+.12;const g=new THREE.Group();g.position.set(cx,.78,0);root.add(g);
+box(g,w,.2,1.67,dark,0,0,0);box(g,w-.1,.18,1.56,bronze,0,.12,0);box(g,w-.18,.22,1.46,gun,0,.25,0);box(g,w-.3,.12,1.27,olive,0,.39,0);
+for(let sx of [-w/2+.13,w/2-.13])for(let sz of [-.63,.63]){cylinder(g,.055,.075,bronze,sx,.48,sz);box(g,.014,.012,.075,dark,sx,.522,sz)}
+// individual inset glass / indicator and icon plate
+box(g,.5,.045,.44,dark,0,.47,-.18);box(g,.42,.028,.34,glass,0,.5,-.18);
+const plate=box(g,w-.38,.035,.34,bronze,0,.48,.43);plate.material=mat(0x66543b,.75,.48);
+const tex=labelTexture(name);const lm=new THREE.Mesh(new THREE.PlaneGeometry(w-.32,.28),new THREE.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false}));lm.position.set(0,.512,.43);lm.rotation.x=-Math.PI/2;g.add(lm);
+if(i===0){const crest=new THREE.Mesh(new THREE.OctahedronGeometry(.17,0),bronze);crest.position.set(0,.57,-.18);crest.scale.set(1,.35,1);g.add(crest)}else{for(let n=0;n<(i%3)+1;n++)cylinder(g,.045,.035,i===4?bronze:glass,-.15+n*.15,.56,-.18)}
+});
+// Rear brackets and underside feet
+for(let x of [-3.8,-1.3,1.3,3.8]){box(root,.42,.5,.38,gun,x,-.48,-.92);box(root,.52,.12,.5,bronze,x,-.73,-.92)}
+// subtle ground plane
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(200,200),mat(0x111713,.18,.82));floor.rotation.x=-Math.PI/2;floor.position.y=-1.05;floor.receiveShadow=true;scene.add(floor);
+function resize(){const w=host.clientWidth,h=host.clientHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h)}new ResizeObserver(resize).observe(host);
+function animate(){requestAnimationFrame(animate);controls.update();renderer.render(scene,camera)}animate();
+</script></body></html>
