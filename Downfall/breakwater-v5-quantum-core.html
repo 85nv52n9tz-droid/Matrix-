@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>Breakwater | V5 Quantum Core study</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 38%,#253033 0,#11191c 45%,#080d0f 100%);color:#d4d0c5;font:13px/1.45 system-ui,-apple-system,sans-serif;overflow:hidden}
+header{position:fixed;z-index:2;top:0;left:0;right:0;padding:18px 20px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none;text-shadow:0 2px 8px #000}
+.kicker{font-size:10px;letter-spacing:.22em;color:#b18b54}.heading{font-size:17px;letter-spacing:.12em;font-weight:650;margin-top:4px}.meta{text-align:right;color:#a8aaa3;font-size:10px;letter-spacing:.12em}
+#stage{position:absolute;inset:0}canvas{display:block;width:100%;height:100%}
+footer{position:fixed;bottom:0;left:0;right:0;padding:14px 18px 20px;background:linear-gradient(transparent,rgba(5,9,10,.92));display:flex;justify-content:space-between;align-items:end;gap:12px}
+.notes{max-width:70%;color:#9ea6a3;font-size:11px}.notes b{color:#c4a16a;font-weight:600;letter-spacing:.12em}
+.controls{display:flex;gap:7px;pointer-events:auto}.controls button{background:#202b2d;border:1px solid #68716d;color:#d7d0c1;padding:9px 12px;border-radius:3px;font-size:10px;letter-spacing:.1em}
+#loading{position:absolute;inset:0;display:grid;place-items:center;color:#8fa4a2;letter-spacing:.2em;font-size:11px}
+@media(max-width:600px){header{padding:14px}.meta{font-size:9px}.heading{font-size:14px}footer{padding:12px}.notes{max-width:58%;font-size:10px}.controls button{padding:8px}}
+</style></head><body>
+<header><div><div class="kicker">BREAKWATER / HARDWARE STUDY</div><div class="heading">QUANTUM CORE — V5 RECONSTRUCTION</div></div><div class="meta">CONCEPT PASS 01<br>GUNMETAL / BRONZE / CYAN</div></header>
+<div id="stage"><div id="loading">ASSEMBLING REACTOR MODEL…</div></div>
+<footer><div class="notes"><b>DESIGN INTENT</b><br>Hexagonal containment cage · suspended faceted energy crystal · twin orbital races · battered service armour · exposed conduits and fasteners.</div><div class="controls"><button id="spin">AUTO ROTATE: ON</button><button id="reset">RESET VIEW</button></div></footer>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+import {OrbitControls} from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js';
+const stage=document.querySelector('#stage'),scene=new THREE.Scene();scene.background=new THREE.Color('#101719');scene.fog=new THREE.Fog('#101719',10,26);
+const camera=new THREE.PerspectiveCamera(34,innerWidth/innerHeight,.1,100);camera.position.set(7,-10,6.3);
+const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;stage.appendChild(renderer.domElement);
+const controls=new OrbitControls(camera,renderer.domElement);controls.target.set(0,0,-.1);controls.enableDamping=true;controls.autoRotate=true;controls.autoRotateSpeed=.7;controls.minDistance=5;controls.maxDistance=18;
+scene.add(new THREE.HemisphereLight(0x9baeb0,0x16191a,2));
+function light(c,i,p){const l=new THREE.DirectionalLight(c,i);l.position.set(...p);scene.add(l)}light(0xffd3a0,3,[-5,-7,8]);light(0x79b9d1,3,[5,3,6]);light(0xffffff,1.5,[0,3,9]);
+const mats={steel:new THREE.MeshStandardMaterial({color:0x303c3d,metalness:.9,roughness:.39}),armour:new THREE.MeshStandardMaterial({color:0x596361,metalness:.8,roughness:.52}),bronze:new THREE.MeshStandardMaterial({color:0x87613b,metalness:.86,roughness:.42}),dark:new THREE.MeshStandardMaterial({color:0x11191a,metalness:.72,roughness:.6}),copper:new THREE.MeshStandardMaterial({color:0x98532e,metalness:.82,roughness:.4}),cyan:new THREE.MeshStandardMaterial({color:0x087b87,metalness:.35,roughness:.22,emissive:0x087f91,emissiveIntensity:2}),amber:new THREE.MeshStandardMaterial({color:0x9d4a0b,emissive:0xe56b12,emissiveIntensity:1.2}),crystal:new THREE.MeshPhysicalMaterial({color:0x3dabb7,metalness:.25,roughness:.16,transmission:.28,thickness:1.2,emissive:0x07535d,emissiveIntensity:.6})};
+const root=new THREE.Group();scene.add(root);
+function box(n,pos,sz,m,bev=.04,rot=0){const g=new THREE.BoxGeometry(...sz);const o=new THREE.Mesh(g,m);o.name=n;o.position.set(...pos);o.rotation.z=rot;root.add(o);return o}
+function cylinder(n,pos,r,d,m,seg=32){const o=new THREE.Mesh(new THREE.CylinderGeometry(r,r,d,seg),m);o.name=n;o.position.set(...pos);root.add(o);return o}
+function rod(n,a,b,r,m,seg=12){const A=new THREE.Vector3(...a),B=new THREE.Vector3(...b),v=B.clone().sub(A);const o=new THREE.Mesh(new THREE.CylinderGeometry(r,r,v.length(),seg),m);o.name=n;o.position.copy(A.add(B).multiplyScalar(.5));o.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),v.normalize());root.add(o);return o}
+function ring(n,r,t,pos,rot,m){const o=new THREE.Mesh(new THREE.TorusGeometry(r,t,12,96),m);o.name=n;o.position.set(...pos);o.rotation.set(...rot);root.add(o);return o}
+function sphere(n,pos,r,m,detail=1){const o=new THREE.Mesh(new THREE.IcosahedronGeometry(r,detail),m);o.name=n;o.position.set(...pos);root.add(o);return o}
+function bolt(pos,r=.055){cylinder('Captive bronze fastener',pos,r,.08,mats.bronze,16)}
+// plinth
+cylinder('Lower isolation plinth',[0,0,-1.78],2.28,.42,mats.steel,64);cylinder('Bronze gasket',[0,0,-1.53],2.17,.12,mats.bronze,64);cylinder('Armoured lower drum',[0,0,-1.25],1.98,.55,mats.armour,12);cylinder('Upper drum lip',[0,0,-.94],2.08,.12,mats.steel,12);
+for(let i=0;i<12;i++){const a=i*Math.PI/6,x=1.94*Math.cos(a),y=1.94*Math.sin(a);box('Replaceable armour tile',[x,y,-1.26],[.72,.17,.48],mats.armour,.05,a+Math.PI/2);bolt([x*1.055,y*1.055,-1.12]);box('Amber status slit',[x*1.055,y*1.055,-1.39],[.19,.04,.04],mats.amber,.01,a+Math.PI/2)}
+// hex frame
+const R=1.78,verts=[];for(let i=0;i<6;i++){const a=2*Math.PI*i/6+Math.PI/6;verts.push([R*Math.cos(a),R*Math.sin(a)])}
+for(let i=0;i<6;i++){const [x,y]=verts[i],[u,v]=verts[(i+1)%6];rod('Heavy corner stanchion',[x,y,-.78],[x,y,1.72],.135,mats.steel,8);sphere('Bronze corner cap',[x,y,1.72],.19,mats.bronze,1);rod('Bronze vertical seam',[x*1.025,y*1.025,-.6],[x*1.025,y*1.025,1.5],.035,mats.bronze,8);rod('Upper hex beam',[x,y,1.72],[u,v,1.72],.105,mats.bronze,8);rod('Lower hex beam',[x,y,-.78],[u,v,-.78],.09,mats.steel,8);rod('Diagonal truss',[x,y,-.28],[u,v,1.15],.055,mats.armour,8);for(const z of [-.48,.05,.62,1.18])bolt([x*1.075,y*1.075,z],.04)}
+// core crystal and magnetic collars
+cylinder('Lower magnetic socket',[0,0,-.69],.82,.22,mats.dark,48);ring('Lower copper coil',.73,.075,[0,0,-.49],[0,0,0],mats.copper);
+const crystal=sphere('Suspended faceted quantum crystal',[0,0,.48],1.0,mats.crystal,2);crystal.scale.set(.68,.68,1.13);
+cylinder('Luminous central spine',[0,0,.47],.12,1.78,mats.cyan,32);for(const z of [-.18,.12,.42,.72,1.02])ring('Magnetic levitation band',.54,.035,[0,0,z],[0,0,0],mats.cyan);
+cylinder('Upper magnetic socket',[0,0,1.48],.79,.2,mats.dark,48);ring('Upper containment coil',.72,.07,[0,0,1.35],[0,0,0],mats.bronze);
+// orbital races
+ring('Primary orbital race',2.42,.105,[0,0,.25],[1.19,.24,-.21],mats.steel);ring('Secondary bronze orbital race',2.58,.055,[0,0,.22],[1.19,.24,-.21],mats.bronze);
+for(let i=0;i<24;i++){const a=i*Math.PI/12,x=2.42*Math.cos(a),y=2.42*Math.sin(a);box('Orbital race clamp',[x,y,.24],[.16,.16,.12],mats.bronze,.02,a);if(i%3===0)sphere('Cyan orbital locator',[x*1.045,y*1.045,.24],.045,mats.cyan,1)}
+// shock mounts, conduits, service hardware
+for(let i=0;i<6;i++){const a=2*Math.PI*i/6+Math.PI/6,x=2.05*Math.cos(a),y=2.05*Math.sin(a);box('Radial shock mount',[x,y,.08],[.55,.42,.7],mats.steel,.06,a);box('Bronze inspection plate',[x*1.06,y*1.06,.1],[.32,.07,.42],mats.bronze,.02,a);sphere('Amber service indicator',[x*1.12,y*1.12,.38],.065,mats.amber,2);rod('Copper power conduit',[1.34*Math.cos(a),1.34*Math.sin(a),-.82],[1.26*Math.cos(a),1.26*Math.sin(a),-1.48],.065,mats.copper);rod('Black protective sleeve',[1.39*Math.cos(a),1.39*Math.sin(a),-.9],[1.3*Math.cos(a),1.3*Math.sin(a),-1.42],.09,mats.dark)}
+for(let i=0;i<12;i++){const a=2*Math.PI*i/12,x=2.12*Math.cos(a),y=2.12*Math.sin(a);box('Radial plinth vent',[x,y,-1.77],[.18,.045,.045],mats.dark,.01,a);const x2=2.29*Math.cos(a),y2=2.29*Math.sin(a);bolt([x2,y2,-1.55],.09)}
+box('Front serial plate',[0,-2.08,-1.23],[1.05,.08,.32],mats.dark,.03);
+const floorMesh=new THREE.Mesh(new THREE.PlaneGeometry(200,200),new THREE.MeshStandardMaterial({color:0x111719,roughness:.85}));floorMesh.rotation.x=-Math.PI/2;floorMesh.position.y=0;floorMesh.position.z=-2.13;floorMesh.rotation.set(0,0,0);floorMesh.position.set(0,0,-2.13);scene.add(floorMesh);
+// floor plane is horizontal in XY; camera views from elevated Z
+camera.up.set(0,0,1);camera.position.set(7,-10,6.3);controls.target.set(0,0,-.1);controls.update();
+document.querySelector('#loading').remove();let spinning=true;document.querySelector('#spin').onclick=()=>{spinning=!spinning;controls.autoRotate=spinning;document.querySelector('#spin').textContent='AUTO ROTATE: '+(spinning?'ON':'OFF')};document.querySelector('#reset').onclick=()=>{camera.position.set(7,-10,6.3);controls.target.set(0,0,-.1);controls.update()};
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+function animate(){requestAnimationFrame(animate);controls.update();renderer.render(scene,camera)}animate();
+</script></body></html>
