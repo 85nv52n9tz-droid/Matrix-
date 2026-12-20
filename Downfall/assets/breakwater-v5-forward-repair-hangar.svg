@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="700" viewBox="0 0 900 700">
+<defs>
+<linearGradient id="s" x2=".7" y2="1"><stop stop-color="#85857a"/><stop offset=".25" stop-color="#555950"/><stop offset=".7" stop-color="#303630"/><stop offset="1" stop-color="#171d1a"/></linearGradient>
+<linearGradient id="b" x2="0" y2="1"><stop stop-color="#c39a66"/><stop offset=".3" stop-color="#80603c"/><stop offset="1" stop-color="#29251e"/></linearGradient>
+<linearGradient id="g" x2="0" y2="1"><stop stop-color="#75d8e7"/><stop offset=".5" stop-color="#187a91"/><stop offset="1" stop-color="#12323a"/></linearGradient>
+<pattern id="wear" width="47" height="33" patternUnits="userSpaceOnUse"><path d="M2 7l10-2m16 18l9-2M5 29l6-1" stroke="#d2c6a6" opacity=".22"/><circle cx="23" cy="8" r="1" fill="#080c0a" opacity=".4"/></pattern>
+</defs>
+<ellipse cx="450" cy="615" rx="340" ry="28" fill="#000" opacity=".5"/>
+<path d="M90 573l91-48h526l102 49-88 42H174z" fill="#222924" stroke="#806543" stroke-width="8"/>
+<path d="M159 500l63-45h455l65 45v87l-62 28H221l-62-28z" fill="url(#s)" stroke="#171c18" stroke-width="12"/>
+<path d="M170 501l58-36h438l64 36v76l-60 24H229l-59-24z" fill="url(#b)" stroke="#a38a65" stroke-width="4"/>
+<path d="M183 504l49-28h430l52 28v65l-55 20H237l-54-20z" fill="#343c35" stroke="#151b17" stroke-width="6"/>
+<path d="M194 467l31-248 68-66h314l68 66 31 248-52 31H247z" fill="url(#s)" stroke="#171d19" stroke-width="13"/>
+<path d="M215 452l28-221 61-58h292l61 58 28 221-43 28H258z" fill="url(#s)" stroke="#aa8b5e" stroke-width="5"/>
+<path d="M290 173l30-43h260l30 43-18 23H308z" fill="url(#b)" stroke="#171d19" stroke-width="8"/>
+<path d="M327 139h226l15 24H312z" fill="#59645a" stroke="#202821" stroke-width="5"/>
+<path d="M320 238l34-34h192l34 34v224H320z" fill="#111916" stroke="#171d19" stroke-width="13"/>
+<path d="M333 242l29-25h176l29 25v208H333z" fill="#252e29" stroke="#a58a62" stroke-width="5"/>
+<path d="M347 251h206v185H347z" fill="#111a16" stroke="#59675d" stroke-width="5"/>
+<path d="M359 264h182v159H359z" fill="#202a25" stroke="#0b100e" stroke-width="5"/>
+<path d="M362 280h176m-176 17h176m-176 17h176m-176 17h176m-176 17h176m-176 17h176m-176 17h176m-176 17h176" stroke="#67736a" stroke-width="3" opacity=".55"/>
+<path d="M222 243l42-36-13 235-44 17zM636 207l42 36 15 216-44-17z" fill="#4e574f" stroke="#1a211c" stroke-width="9"/>
+<path d="M235 257l18-15-10 178-20 9zM649 242l18 15 12 168-20-8z" fill="url(#b)" opacity=".75"/>
+<path d="M276 180h348M293 188l-24 29m338-29l24 29" stroke="#b18a59" stroke-width="5"/>
+<path d="M271 220h40v28h-40zm318 0h40v28h-40z" fill="#1c2420" stroke="#9a805a" stroke-width="4"/>
+<rect x="273" y="301" width="13" height="82" rx="3" fill="url(#g)" stroke="#c39b65" stroke-width="4"/>
+<rect x="614" y="301" width="13" height="82" rx="3" fill="url(#g)" stroke="#c39b65" stroke-width="4"/>
+<path d="M129 428l49-25 27 15-5 81-59 20-23-14zM700 418l37-18 36 22 8 78-46 18-32-20z" fill="#48544a" stroke="#191f1b" stroke-width="8"/>
+<path d="M141 435l34-16 15 9-4 52-39 13-11-8zM712 427l25-12 23 13 6 51-29 12-22-13z" fill="#28342d" stroke="#9d8057" stroke-width="4"/>
+<path d="M152 442h25v23h-25zM723 435h25v22h-25z" fill="url(#g)" stroke="#151c18" stroke-width="4"/>
+<path d="M255 499h77v23h-77zM568 499h77v23h-77z" fill="#a47b48" stroke="#1b211c" stroke-width="4"/>
+<path d="M264 505l11 11m8-11l11 11m8-11l11 11m8-11l11 11m248-11l11 11m8-11l11 11m8-11l11 11m8-11l11 11" stroke="#292c24" stroke-width="4"/>
+<path d="M250 535h82m-82 9h82m236-9h82m-82 9h82" stroke="#9f9a7f" stroke-width="4" opacity=".75"/>
+<g fill="#b59b72" stroke="#171d19" stroke-width="3"><circle cx="210" cy="477" r="6"/><circle cx="690" cy="477" r="6"/><circle cx="220" cy="566" r="6"/><circle cx="680" cy="566" r="6"/><circle cx="291" cy="179" r="6"/><circle cx="609" cy="179" r="6"/><circle cx="331" cy="218" r="6"/><circle cx="569" cy="218" r="6"/><circle cx="338" cy="453" r="6"/><circle cx="562" cy="453" r="6"/></g>
+<path d="M230 278l10-13 7 2m-14 21l6-5m397 160l13 5 7-5M271 478l19-4m332-290l13 5" fill="none" stroke="#d2b98d" stroke-width="3" opacity=".7"/>
+<path d="M159 500l63-45h455l65 45v87l-62 28H221l-62-28zM194 467l31-248 68-66h314l68 66 31 248-52 31H247z" fill="url(#wear)" opacity=".85"/>
+<text x="450" y="664" text-anchor="middle" fill="#d0c2a5" font-family="Arial,sans-serif" font-size="17" letter-spacing="5">FORWARD REPAIR HANGAR / V-05</text></svg>
