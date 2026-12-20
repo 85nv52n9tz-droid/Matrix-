@@ -196,3 +196,5 @@ for o in bpy.context.scene.objects:
 bpy.context.view_layer.objects.active=bpy.context.selected_objects[0]
 bpy.ops.wm.save_as_mainfile(filepath='//breakwater-v5-quantum-core.blend')
 bpy.ops.render.render(write_still=True)
+
+# Render pipeline trigger: source aligned to uploaded Version 5 reference sheet.
