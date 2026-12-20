@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Breakwater · Redwing finish lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111a21;color:#e5e9e8;font:14px/1.45 system-ui,sans-serif}
+main{max-width:1250px;margin:auto;padding:24px 16px 40px}.eyebrow{color:#c18b55;letter-spacing:.18em;font-size:10px;font-weight:800}
+h1{font-size:clamp(25px,4vw,38px);margin:7px 0}.intro{color:#aab5bb;max-width:760px;margin:0 0 22px}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+article{background:linear-gradient(145deg,#28343c,#151e25);border:1px solid #394750;border-radius:8px;overflow:hidden}
+.head{padding:11px 12px;display:flex;justify-content:space-between;gap:5px}.step{font-size:10px;letter-spacing:.12em;color:#c99561;font-weight:800}.tag{font-size:9px;color:#aab5bb}
+.stage{aspect-ratio:1/1;background:radial-gradient(ellipse at 50% 55%,#46504e,#1b252c 70%);border-block:1px solid #39464c}
+canvas{width:100%;height:100%;display:block}h2{font-size:14px;margin:12px 12px 4px}.desc{font-size:11px;color:#aab5bb;margin:0 12px 14px;min-height:54px}
+.note{margin-top:18px;border:1px solid #394750;background:#172129;padding:13px;border-radius:8px;color:#b2bdc2;font-size:11px}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:430px){main{padding:16px 10px}.grid{gap:8px}}
+</style></head>
+<body><main>
+<div class="eyebrow">BREAKWATER / FLEET ASSET WORKSHOP</div>
+<h1>REDWING — five finish iterations</h1>
+<p class="intro">A standalone visual test using the existing Redwing signature-ship renderer. The silhouette and model stay consistent; each pass adds more restrained military wear, dust, paint loss and impact detail. Nothing on the live game screen is replaced.</p>
+<section class="grid">
+<article><div class="head"><span class="step">01 · BASELINE</span><span class="tag">CLEANER</span></div><div class="stage"><canvas id="v0"></canvas></div><h2>Service finish</h2><p class="desc">Existing hull rendering, shown as the control for comparison.</p></article>
+<article><div class="head"><span class="step">02 · EDGE WEAR</span><span class="tag">LIGHT USE</span></div><div class="stage"><canvas id="v1"></canvas></div><h2>Exposed edges</h2><p class="desc">Subtle rubbed corners, fine scratches and exposed metal on raised armour.</p></article>
+<article><div class="head"><span class="step">03 · FIELD DUST</span><span class="tag">USED</span></div><div class="stage"><canvas id="v2"></canvas></div><h2>Dust and soot</h2><p class="desc">Dry dust deposits, exhaust staining and grime around seams and engine housings.</p></article>
+<article><div class="head"><span class="step">04 · DAMAGE</span><span class="tag">BATTLE WORN</span></div><div class="stage"><canvas id="v3"></canvas></div><h2>Chipped armour</h2><p class="desc">More visible paint chips, tiny dents, darker recesses and scattered impact marks.</p></article>
+<article><div class="head"><span class="step">05 · FINAL PASS</span><span class="tag">HEAVY SERVICE</span></div><div class="stage"><canvas id="v4"></canvas></div><h2>Operational veteran</h2><p class="desc">Layered weathering, fine abrasion, dust and carefully controlled damage.</p></article>
+</section>
+<div class="note">Standalone test page only. It loads the existing <code>vice-signature-ship.js</code> renderer and adds non-destructive canvas finish overlays for comparison. No existing ship files, gameplay systems, saves, events or Alliance content are modified.</div>
+</main>
+<script src="./vice-signature-ship.js"></script>
+<script>
+(()=>{'use strict';
+const finish=[
+ {dust:0,soot:0,wear:0,chips:0,dents:0},
+ {dust:.04,soot:.03,wear:.22,chips:.08,dents:0},
+ {dust:.24,soot:.22,wear:.38,chips:.16,dents:.04},
+ {dust:.31,soot:.34,wear:.58,chips:.42,dents:.24},
+ {dust:.43,soot:.48,wear:.74,chips:.62,dents:.38}
+];
+function rng(seed){let x=seed>>>0;return()=>{x=(1664525*x+1013904223)>>>0;return x/4294967296}}
+function draw(n){
+ const c=document.getElementById('v'+n),r=c.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2),w=Math.max(210,r.width),h=Math.max(210,r.height);
+ c.width=Math.round(w*d);c.height=Math.round(h*d);const g=c.getContext('2d');g.setTransform(d,0,0,d,0,0);
+ if(!window.ViceSignature){g.fillStyle='#ddd';g.fillText('Signature ship renderer unavailable',12,22);return}
+ const size=Math.min(w*.78,h*.72),x=w*.5,y=h*.53;
+ ViceSignature.draw(g,{x,y},-.54,0,false,'#c18b55',false,0,'classic',{detail:true,size,still:true,poster:true});
+ if(!n)return;
+ const p=finish[n],random=rng(3901+n*137),overlay=document.createElement('canvas');overlay.width=c.width;overlay.height=c.height;
+ const og=overlay.getContext('2d'),img=og.createImageData(c.width,c.height);
+ for(let yy=0;yy<c.height;yy++)for(let xx=0;xx<c.width;xx++){
+  const i=(yy*c.width+xx)*4;if(g.getImageData(xx,yy,1,1).data[3]<30)continue;
+  const a=random(),b=random(),cc=random();
+  if(a<p.dust*.48){img.data[i]=174;img.data[i+1]=158;img.data[i+2]=132;img.data[i+3]=Math.round(18+p.dust*56)}
+  else if(b<p.soot*.2){img.data[i]=20;img.data[i+1]=23;img.data[i+2]=25;img.data[i+3]=Math.round(24+p.soot*58)}
+  else if(cc<p.wear*.085){img.data[i]=194;img.data[i+1]=180;img.data[i+2]=153;img.data[i+3]=Math.round(22+p.wear*54)}
+ }
+ og.putImageData(img,0,0);g.save();g.globalCompositeOperation='source-atop';g.drawImage(overlay,0,0);
+ const rr=rng(801+n*91);
+ for(let k=0;k<Math.round(45*p.wear+85*p.chips);k++){
+  const sx=x+(rr()-.5)*size*1.1,sy=y+(rr()-.5)*size*.62,len=(1+rr()*5)*d,a=(rr()-.5)*.85;
+  g.beginPath();g.moveTo(sx,sy);g.lineTo(sx+Math.cos(a)*len,sy+Math.sin(a)*len);
+  g.strokeStyle=rr()<.55?'rgba(211,195,165,.42)':'rgba(13,18,22,.56)';g.lineWidth=.35+rr()*.5;g.stroke();
+ }
+ for(let k=0;k<Math.round(7*p.chips+12*p.dents);k++){
+  const sx=x+(rr()-.5)*size*.88,sy=y+(rr()-.5)*size*.5,rad=(.5+rr()*1.4)*d;
+  g.beginPath();g.ellipse(sx,sy,rad*1.5,rad*.7,rr(),0,Math.PI*2);g.fillStyle='rgba(14,18,21,.58)';g.fill();
+  g.beginPath();g.ellipse(sx-rad*.25,sy-rad*.15,rad*.7,rad*.32,0,0,Math.PI*2);g.strokeStyle='rgba(202,186,157,.45)';g.lineWidth=.45;g.stroke();
+ }
+ g.restore();
+}
+function start(){for(let i=0;i<5;i++)draw(i)}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();
+</script></body></html>
