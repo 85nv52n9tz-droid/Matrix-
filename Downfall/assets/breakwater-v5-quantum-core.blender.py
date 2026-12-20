@@ -68,103 +68,108 @@ def text(body, loc, size, material, rot=(math.pi/2,0,0)):
     c=bpy.data.curves.new('Stamped lettering','FONT'); c.body=body; c.size=size; c.extrude=.001; c.align_x='CENTER'
     o=bpy.data.objects.new('Marking | '+body,c); bpy.context.collection.objects.link(o); o.location=loc; o.rotation_euler=rot; c.materials.append(material); return o
 
-# Orientation: central vertical axis Z. Broad hexagonal reactor base.
-cyl('Lower isolation plinth',(0,0,-1.78),2.28,.42,steel,64)
-cyl('Bronze plinth gasket',(0,0,-1.53),2.17,.12,bronze,64)
-cyl('Armoured lower drum',(0,0,-1.25),1.98,.55,armour,12)
-cyl('Upper drum lip',(0,0,-.94),2.08,.12,steel,12)
-# Segmented armour panels around the drum
-for i in range(12):
-    a=2*math.pi*i/12
-    x,y=1.94*math.cos(a),1.94*math.sin(a)
-    p=cube('Lower drum | replaceable armour tile',(x,y,-1.26),(.72,.17,.48),armour,.055,rot=(0,0,a+math.pi/2))
-    cyl('Tile captive bolt',(x*1.055,y*1.055,-1.12),.052,.08,bronze,16,rot=(math.pi/2,0,a))
-    cube('Tile amber status slit',(x*1.055,y*1.055,-1.39),(.19,.035,.035),amber,.01,rot=(0,0,a+math.pi/2))
+# VERSION 5 REFERENCE REBUILD
+# Compact six-sided plinth, four articulated retaining arms, single steel collar,
+# tall pointed blue crystal. The large orbital cage/rings from the earlier draft
+# are deliberately removed: they are not present in the uploaded V5 reference.
 
-# Hexagonal upper cage: six heavy uprights and cross braces.
-R=1.78; z0=-.78; z1=1.72
-verts=[]
+# Low, broad hexagonal armoured plinth
+cyl('Foundation | lower hex foot',(0,0,-1.72),1.62,.34,steel,6)
+cyl('Foundation | bronze gasket',(0,0,-1.51),1.54,.10,bronze,6)
+cyl('Foundation | recessed shoulder',(0,0,-1.34),1.43,.25,dark,6)
+cyl('Foundation | upper mounting deck',(0,0,-1.18),1.32,.12,steel,12)
 for i in range(6):
     a=2*math.pi*i/6+math.pi/6
-    verts.append((R*math.cos(a),R*math.sin(a)))
-for i,(x,y) in enumerate(verts):
-    # faceted corner stanchions
-    rod('Hex cage | corner stanchion',(x,y,z0),(x,y,z1),.135,steel,8)
-    ico('Hex cage | bronze corner cap',(x,y,z1),.19,bronze,1)
-    # vertical inset armour strip
-    rod('Hex cage | armour seam',(x*1.025,y*1.025,z0+.18),(x*1.025,y*1.025,z1-.2),.035,bronze,8)
-    for z in (-.48,.05,.62,1.18):
-        cyl('Corner stanchion | locking pin',(x*1.075,y*1.075,z),.045,.11,dark,16,rot=(math.pi/2,0,0))
-for i in range(6):
-    a=verts[i]; b=verts[(i+1)%6]
-    rod('Hex cage | upper perimeter beam',(a[0],a[1],z1),(b[0],b[1],z1),.105,bronze,8)
-    rod('Hex cage | lower perimeter beam',(a[0],a[1],z0),(b[0],b[1],z0),.09,steel,8)
-    # angled side braces create engineered truss faces
-    j=(i+1)%6
-    rod('Hex cage | diagonal truss',(a[0],a[1],-.28),(b[0],b[1],1.15),.055,armour,8)
+    x,y=1.47*math.cos(a),1.47*math.sin(a)
+    cube('Base | battered blue-grey armour facet',(x,y,-1.49),(.78,.19,.43),armour,.065,rot=(0,0,a+math.pi/2))
+    cube('Base | inset service hatch',(x*1.075,y*1.075,-1.48),(.32,.035,.19),dark,.02,rot=(0,0,a+math.pi/2))
+    for s in (-1,1):
+        px=x+s*.25*math.cos(a+math.pi/2); py=y+s*.25*math.sin(a+math.pi/2)
+        cyl('Base | captive bronze fastener',(px*1.08,py*1.08,-1.34),.043,.07,bronze,6,rot=(math.pi/2,0,a))
+    if i in (0,2,4):
+        cube('Base | worn ochre paint mark',(x*1.08,y*1.08,-1.66),(.29,.035,.055),bronze,.01,rot=(0,0,a+math.pi/2))
+    if i in (0,2):
+        cube('Base | cyan status window',(x*1.09,y*1.09,-1.49),(.23,.045,.08),cyan,.015,rot=(0,0,a+math.pi/2))
 
-# Suspended faceted crystal core and its containment collar
-cyl('Core lower magnetic socket',(0,0,-.69),.82,.22,dark,48)
-torus('Lower containment coil',.73,.075,(0,0,-.49),(0,0,0),copper)
-# elongated faceted crystal
-bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2,radius=1,location=(0,0,.48))
-core=bpy.context.object; core.name='Suspended faceted quantum crystal'; core.scale=(.68,.68,1.13); core.data.materials.append(crystal)
-# crystal internal luminous spine
-cyl('Core | central energy spine',(0,0,.47),.12,1.78,cyan,32)
-for z in (-.18,.12,.42,.72,1.02):
-    torus('Core | magnetic levitation band',.54,.035,(0,0,z),(0,0,0),cyan,64)
-cyl('Core upper magnetic socket',(0,0,1.48),.79,.2,dark,48)
-torus('Upper containment coil',.72,.07,(0,0,1.35),(0,0,0),bronze)
+# Central socket and tall, sharply pointed six-facet crystal.
+cyl('Crystal socket | recessed well',(0,0,-.99),.82,.20,dark,48)
+cyl('Crystal socket | machined bronze lip',(0,0,-.84),.76,.09,bronze,48)
+torus('Crystal socket | lower seal',.68,.05,(0,0,-.76),(0,0,0),steel,64)
+crystal_verts=[]
+crystal_rings=[(-.70,.34),(-.43,.46),(.65,.39),(1.10,.20),(1.43,.018)]
+for z,rad in crystal_rings:
+    for j in range(6):
+        a=2*math.pi*j/6+math.pi/6
+        crystal_verts.append((rad*math.cos(a),rad*math.sin(a),z))
+crystal_faces=[]
+for ri in range(len(crystal_rings)-1):
+    for j in range(6):
+        a=ri*6+j; b=ri*6+(j+1)%6
+        crystal_faces.append((a,b,b+6,a+6))
+crystal_faces.append(tuple(range((len(crystal_rings)-1)*6,len(crystal_rings)*6)))
+mesh=bpy.data.meshes.new('V5 crystal | tapered six-sided cut')
+mesh.from_pydata(crystal_verts,[],crystal_faces); mesh.materials.append(crystal)
+core=bpy.data.objects.new('Quantum crystal | pointed V5',mesh); bpy.context.collection.objects.link(core)
+bevel(core,.012,1)
+cyl('Crystal | restrained internal cyan filament',(0,0,.02),.045,1.42,cyan,20)
+for z in (-.54,-.35):
+    torus('Crystal | subtle levitation trace',.48,.022,(0,0,z),(0,0,0),cyan,64)
 
-# Two offset orbital rings around the cage, deliberately mechanical not neon tubes.
-ring1=torus('Primary orbital race | segmented steel',2.42,.105,(0,0,.25),(math.radians(68),math.radians(14),math.radians(-12)),steel)
-ring2=torus('Secondary orbital race | bronze',2.58,.055,(0,0,.22),(math.radians(68),math.radians(14),math.radians(-12)),bronze)
-# Ring clamps and small cyan tracer inserts distributed around the primary ring.
-for i in range(24):
-    a=2*math.pi*i/24
-    x=2.42*math.cos(a); y=2.42*math.sin(a)
-    # small metallic blocks on a ring-like horizontal approximation, visible hardware detail
-    cube('Orbital race | segmented clamp',(x,y,.24),(.16,.16,.12),bronze,.025,rot=(0,0,a))
-    if i%3==0:
-        ico('Orbital race | cyan locator',(x*1.045,y*1.045,.24),.045,cyan,1)
-
-# External radial shock mounts and service modules
-for i in range(6):
-    a=2*math.pi*i/6+math.pi/6
-    x,y=2.05*math.cos(a),2.05*math.sin(a)
-    cube('Radial shock mount',(x,y,.08),(.55,.42,.7),steel,.06,rot=(0,0,a))
-    cube('Shock mount | bronze face plate',(x*1.06,y*1.06,.1),(.32,.07,.42),bronze,.025,rot=(0,0,a))
-    for z in (-.08,.26):
-        cyl('Shock mount | bolt',(x*1.09,y*1.09,z),.055,.09,dark,16,rot=(math.pi/2,0,a))
-    # amber inspection lamp
-    ico('Service module | amber lamp',(x*1.12,y*1.12,.38),.065,amber,2)
-
-# Visible cable conduits descending into the base
-for i in range(6):
-    a=2*math.pi*i/6
-    x,y=1.34*math.cos(a),1.34*math.sin(a)
-    rod('Power conduit | copper',(x,y,-.82),(x*.94,y*.94,-1.48),.065,copper,12)
-    rod('Power conduit | protective sleeve',(x*1.035,y*1.035,-.9),(x*.97,y*.97,-1.42),.09,dark,12)
-
-# Base service access, vent slots, stamped identifiers
+# Single heavy horizontal retaining collar, crossing the lower crystal.
+torus('Main retaining collar | brushed steel',.91,.105,(0,0,-.10),(0,0,0),steel,96)
+torus('Main retaining collar | bronze inner lip',.83,.032,(0,0,-.10),(0,0,0),bronze,96)
 for i in range(12):
     a=2*math.pi*i/12
-    x,y=2.12*math.cos(a),2.12*math.sin(a)
-    cube('Plinth | radial vent',(x,y,-1.77),(.18,.045,.045),dark,.012,rot=(0,0,a))
+    x,y=.91*math.cos(a),.91*math.sin(a)
+    cube('Collar | individual clamp segment',(x,y,-.10),(.22,.15,.17),armour,.03,rot=(0,0,a+math.pi/2))
+    if i%2==0:
+        cyl('Collar | exposed hex bolt',(x*1.08,y*1.08,-.10),.043,.06,bronze,6,rot=(math.pi/2,0,a))
+
+# Four substantial articulated arms around the crystal. Each has a bolted
+# foot on the plinth, an angled link, a chunky knuckle and a hooked upper jaw.
+for i in range(4):
+    a=2*math.pi*i/4+math.pi/4
+    ux,uy=math.cos(a),math.sin(a)
+    px,py=1.08*ux,1.08*uy
+    # Heavy foot block mounted to the plinth shoulder
+    cube('Retaining arm %02d | foot casting'%i,(px,py,-.98),(.48,.42,.42),steel,.065,rot=(0,0,a))
+    cube('Retaining arm %02d | bronze foot plate'%i,(px*1.06,py*1.06,-.91),(.34,.07,.25),bronze,.025,rot=(0,0,a))
+    for s in (-1,1):
+        cyl('Retaining arm %02d | foot bolt'%i,(px+s*.13*math.cos(a+math.pi/2),py+s*.13*math.sin(a+math.pi/2),-.78),.052,.075,dark,12)
+    # Angled arm rising outwards then leaning back toward the crystal
+    lower=(1.28*ux,1.28*uy,-.77)
+    upper=(1.16*ux,1.16*uy,.72)
+    rod('Retaining arm %02d | main forged strut'%i,lower,upper,.145,armour,8)
+    rod('Retaining arm %02d | bronze edge rail'%i,(1.39*ux,1.39*uy,-.66),(1.27*ux,1.27*uy,.66),.045,bronze,8)
+    # articulated mid-joint and top knuckle
+    ico('Retaining arm %02d | lower pivot'%i,lower,.20,bronze,1)
+    cube('Retaining arm %02d | upper knuckle'%i,(1.16*ux,1.16*uy,.69),(.38,.34,.36),steel,.055,rot=(0,0,a))
+    cyl('Retaining arm %02d | pivot pin'%i,(1.16*ux*1.09,1.16*uy*1.09,.69),.09,.10,bronze,16,rot=(math.pi/2,0,a))
+    # inward-curving jaw terminates above the collar
+    rod('Retaining arm %02d | inward gripping jaw'%i,(1.16*ux,1.16*uy,.70),(.79*ux,.79*uy,.48),.115,steel,8)
+    cube('Retaining arm %02d | jaw contact shoe'%i,(.78*ux,.78*uy,.47),(.28,.22,.18),bronze,.035,rot=(0,0,a))
+    cube('Retaining arm %02d | cyan inspection insert'%i,(1.29*ux,1.29*uy,.12),(.055,.045,.28),cyan,.012,rot=(0,0,a))
+    for z in (-.48,.18):
+        cyl('Retaining arm %02d | locking pin'%i,(1.31*ux,1.31*uy,z),.052,.08,dark,12,rot=(math.pi/2,0,a))
+
+# Small exposed service hardware around the base: vents, anchors and access plate.
+for i in range(12):
+    a=2*math.pi*i/12
+    x,y=1.56*math.cos(a),1.56*math.sin(a)
+    cube('Plinth | radial cooling slot',(x,y,-1.70),(.17,.04,.035),dark,.008,rot=(0,0,a))
 for i in range(6):
     a=2*math.pi*i/6
-    x,y=2.29*math.cos(a),2.29*math.sin(a)
-    cyl('Plinth | anchor bolt',(x,y,-1.55),.09,.12,bronze,20)
-# Front-facing engraved serial plate
-cube('Serial plate',(0,-2.08,-1.23),(1.05,.08,.32),dark,.035)
-text('Q-05  /  QUANTUM CORE',(0,-2.13,-1.18),.105,bronze)
-text('CONTAINMENT  //  V5',(0,-2.13,-1.29),.075,armour)
+    x,y=1.60*math.cos(a),1.60*math.sin(a)
+    cyl('Plinth | anchor bolt',(x,y,-1.52),.075,.10,bronze,12)
+cube('Serial plate',(0,-1.64,-1.31),(.92,.07,.26),dark,.025)
+text('Q-05  /  QUANTUM CORE',(0,-1.68,-1.27),.082,bronze)
+text('CONTAINMENT  //  V5',(0,-1.68,-1.36),.062,armour)
 
-# Small physical wear marks: scattered dark chipped plates and exposed bronze nicks
-for i in range(30):
-    a=random.uniform(0,2*math.pi); z=random.uniform(-.65,1.55)
-    x,y=1.79*math.cos(a),1.79*math.sin(a)
-    ico('Surface wear | exposed metal nick',(x,y,z),random.uniform(.012,.028),bronze,1,scale=(1,.35,.55))
+# Irregular small exposed-metal nicks on the armoured feet and support struts.
+for i in range(26):
+    a=random.uniform(0,2*math.pi); z=random.uniform(-1.62,-1.22)
+    x,y=1.49*math.cos(a),1.49*math.sin(a)
+    ico('Paint loss | exposed bronze nick',(x,y,z),random.uniform(.012,.026),bronze,1,scale=(1,.35,.55))
 
 # Ground, camera and studio rig
 cube('Studio ground',(0,0,-2.12),(200,200,.12),floor,.02)
