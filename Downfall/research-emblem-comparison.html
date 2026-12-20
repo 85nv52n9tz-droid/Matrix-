@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Breakwater · Research Emblem Comparison</title>
+<style>
+:root{color-scheme:dark;--bg:#0c1919;--panel:#19302f;--steel:#718783;--bronze:#92704c;--cream:#e5dfc9}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0,#29403c 0,#102221 48%,#091515 100%);color:var(--cream);font:14px/1.4 system-ui,-apple-system,sans-serif;padding:22px 14px 40px}
+main{max-width:760px;margin:auto}.eyebrow{color:#a9b9ad;text-transform:uppercase;letter-spacing:.16em;font-size:10px;font-weight:800}h1{font-size:24px;margin:5px 0 4px}p{color:#aebbb0;margin:0 0 18px}
+section{border:1px solid #61736c;border-radius:8px;background:linear-gradient(145deg,#1d3431,#101f1f);box-shadow:0 10px 28px #0008,inset 0 1px #ffffff19;margin:14px 0;padding:13px}
+h2{font-size:15px;margin:0 0 12px;letter-spacing:.04em}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{min-width:0;border:1px solid #64736b;border-radius:6px;background:linear-gradient(150deg,#344743,#182826 72%);padding:9px;text-align:center}
+.tile small{display:block;color:#b7c1b2;font-size:10px;text-transform:uppercase;letter-spacing:.1em;margin-bottom:7px}
+.tile img,.art{width:100%;height:128px;object-fit:contain;display:block;filter:drop-shadow(0 8px 6px #0009)}
+.caption{font-size:11px;color:#c0c8b9;margin-top:7px}
+.all{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.mini{border:1px solid #63766e;border-radius:5px;background:#1c302e;padding:6px;text-align:center}
+.mini img{width:100%;height:66px;object-fit:contain;filter:drop-shadow(0 4px 3px #0009)}
+.mini span{display:block;font-size:10px;color:#d8d4c2;margin-top:3px}
+.note{font-size:11px;color:#9eaea2;margin-top:14px}
+@media(max-width:420px){body{padding:16px 10px 30px}.tile img,.art{height:108px}.all{gap:4px}.mini{padding:4px}.mini img{height:54px}.mini span{font-size:9px}}
+</style>
+</head>
+<body><main>
+<div class="eyebrow">Breakwater · isolated art test</div>
+<h1>Research emblem comparison</h1>
+<p>Existing in-game research artwork beside a new weathered hardware concept. This page does not change research, saves, events or alliance systems.</p>
+<section>
+<h2>Attack research · existing vs new</h2>
+<div class="compare">
+<div class="tile"><small>Current in-game emblem</small><img src="assets/research-tree/attack.webp" alt="Existing Attack research emblem"><div class="caption">Current asset · Attack</div></div>
+<div class="tile"><small>New concept · dusty finish</small>
+<svg class="art" viewBox="0 0 320 220" role="img" aria-label="Weathered blue crystal power module on a scratched industrial base">
+<defs>
+ <linearGradient id="base" x2=".2" y2="1"><stop stop-color="#7e8980"/><stop offset=".3" stop-color="#394743"/><stop offset="1" stop-color="#151f1d"/></linearGradient>
+ <linearGradient id="edge" x2="0" y2="1"><stop stop-color="#c09a65"/><stop offset=".35" stop-color="#765638"/><stop offset="1" stop-color="#30271e"/></linearGradient>
+ <linearGradient id="steel" x2="1" y2="1"><stop stop-color="#aab2a5"/><stop offset=".35" stop-color="#56645e"/><stop offset="1" stop-color="#273330"/></linearGradient>
+ <linearGradient id="crystal" x2="1" y2="1"><stop stop-color="#9bd8d4"/><stop offset=".35" stop-color="#277f87"/><stop offset="1" stop-color="#123c48"/></linearGradient>
+ <filter id="shadow"><feGaussianBlur stdDeviation="5"/></filter>
+</defs>
+<ellipse cx="162" cy="181" rx="125" ry="17" fill="#000" opacity=".65" filter="url(#shadow)"/>
+<path d="M35 118 87 84 263 105 287 139 229 178 49 156Z" fill="#101817" stroke="#111a18" stroke-width="5"/>
+<path d="m31 104 52-33 185 24 26 34-57 42L49 148Z" fill="url(#edge)" stroke="#241f18" stroke-width="3"/>
+<path d="m42 104 44-26 174 22 22 27-54 35L55 143Z" fill="url(#base)" stroke="#8b795b" stroke-width="2"/>
+<path d="m54 105 38-20 155 21 16 18-48 29-155-19Z" fill="#293632" stroke="#a38b66" stroke-width="2"/>
+<path d="m79 111 39-27 112 15 19 19-44 29-112-17Z" fill="#202c29" stroke="#77827a" stroke-width="2"/>
+<ellipse cx="164" cy="118" rx="54" ry="25" fill="#111b1a" stroke="#98744c" stroke-width="5"/>
+<ellipse cx="164" cy="116" rx="43" ry="18" fill="#334642" stroke="#64736a" stroke-width="3"/>
+<path d="m135 111 28-65 35 64-33 28Z" fill="url(#crystal)" stroke="#9cc8bb" stroke-width="2"/>
+<path d="m163 46 0 92 35-28Z" fill="#0d4652" opacity=".8"/><path d="m135 111 28-65v92Z" fill="#69a8a0" opacity=".48"/>
+<path d="m113 91 16-8 15 10-13 10Z M191 92l17-6 12 11-16 9Z" fill="url(#edge)" stroke="#b18c5b" stroke-width="2"/>
+<path d="m115 91 18 46 12-4-18-43 M208 97l-16 39-12-4 18-41" fill="url(#steel)" stroke="#a18a67" stroke-width="3"/>
+<g fill="#171d1a" stroke="#b49a6e" stroke-width="2"><circle cx="61" cy="111" r="5"/><circle cx="245" cy="126" r="5"/><circle cx="88" cy="137" r="4"/><circle cx="224" cy="145" r="4"/></g>
+<path d="m42 104 10-3 5 4-7 5 M250 97l10 2 5 8-8-3 M70 145l12 3-4 4 M231 151l9-7 6 3" fill="#c19a62" opacity=".8"/>
+<path d="m47 126 22 4m-8 5 12 2m153-34 15 2m-17 8 10 2" stroke="#d0c1a0" stroke-width="1.5" opacity=".4"/>
+<path d="m92 158 4 3m17-1 7 1m89 11 6-3m23-8 6-4" stroke="#b78d59" stroke-width="2" opacity=".7"/>
+</svg>
+<div class="caption">New crystal power module · worn steel, oxidised bronze, dust and chipped edges</div></div>
+</div>
+</section>
+<section><h2>Existing research emblem set</h2><div class="all">
+<div class="mini"><img src="assets/research-tree/economy.webp" alt="Economy"><span>Economy</span></div>
+<div class="mini"><img src="assets/research-tree/defense.webp" alt="Defense"><span>Shield</span></div>
+<div class="mini"><img src="assets/research-tree/attack.webp" alt="Attack"><span>Attack</span></div>
+<div class="mini"><img src="assets/research-tree/logistics.webp" alt="Logistics"><span>Logistics</span></div>
+<div class="mini"><img src="assets/research-tree/alliance.webp" alt="Alliance"><span>Alliance</span></div>
+</div><div class="note">Reference assets are loaded directly from the current Breakwater research-art folder. The new concept is an isolated preview illustration, not yet installed as a production emblem.</div></section>
+</main></body></html>
