@@ -184,7 +184,7 @@ bpy.ops.object.camera_add(location=(7,-10,6.3)); cam=bpy.context.object; cam.nam
 cam.rotation_euler=(Vector((0,0,-.1))-cam.location).to_track_quat('-Z','Y').to_euler(); cam.data.lens=58; bpy.context.scene.camera=cam
 
 scene=bpy.context.scene
-scene.render.engine='BLENDER_EEVEE_NEXT'; scene.eevee.taa_render_samples=96
+scene.render.engine='CYCLES'; scene.cycles.samples=32
 scene.render.resolution_x=1600; scene.render.resolution_y=1600; scene.render.resolution_percentage=100
 scene.render.image_settings.file_format='PNG'; scene.render.filepath='//breakwater-v5-quantum-core.png'
 scene.world.color=(.025,.035,.04); scene.view_settings.view_transform='AgX'
