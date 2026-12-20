@@ -4,7 +4,7 @@
 # First-pass reconstruction from the recovered V5 design brief:
 # faceted gunmetal hexagonal cage, suspended cyan crystal, orbital rings,
 # tarnished bronze hardware, restrained amber service indicators.
-import bpy, math, random
+import bpy, math, random, os
 from mathutils import Vector
 random.seed(27)
 
@@ -186,7 +186,8 @@ cam.rotation_euler=(Vector((0,0,-.1))-cam.location).to_track_quat('-Z','Y').to_e
 scene=bpy.context.scene
 scene.render.engine='CYCLES'; scene.cycles.samples=32
 scene.render.resolution_x=1600; scene.render.resolution_y=1600; scene.render.resolution_percentage=100
-scene.render.image_settings.file_format='PNG'; scene.render.filepath='//breakwater-v5-quantum-core.png'
+OUT_DIR = os.path.dirname(os.path.abspath(__file__))
+scene.render.image_settings.file_format='PNG'; scene.render.filepath=os.path.join(OUT_DIR, 'breakwater-v5-quantum-core.png')
 scene.world.color=(.025,.035,.04); scene.view_settings.view_transform='AgX'
 scene.render.image_settings.color_mode='RGBA'
 # Select the assembly and save native Blender project before rendering.
@@ -194,7 +195,7 @@ bpy.ops.object.select_all(action='DESELECT')
 for o in bpy.context.scene.objects:
     if 'Studio' not in o.name: o.select_set(True)
 bpy.context.view_layer.objects.active=bpy.context.selected_objects[0]
-bpy.ops.wm.save_as_mainfile(filepath='//breakwater-v5-quantum-core.blend')
+bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT_DIR, 'breakwater-v5-quantum-core.blend'))
 bpy.ops.render.render(write_still=True)
 
 # Render pipeline trigger: source aligned to uploaded Version 5 reference sheet.
