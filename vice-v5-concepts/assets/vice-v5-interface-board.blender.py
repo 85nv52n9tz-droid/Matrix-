@@ -145,8 +145,7 @@ area("Fill / cold steel",(7,-5,5),1100,6,(.48,.68,.78))
 area("Rim / overhead",(0,3,8),2100,5,(.78,.83,.8))
 
 scene=bpy.context.scene
-scene.render.engine="BLENDER_EEVEE_NEXT"
-scene.eevee.taa_render_samples=64
+scene.render.engine="BLENDER_EEVEE"
 scene.render.resolution_x=2400; scene.render.resolution_y=1600; scene.render.resolution_percentage=100
 scene.render.image_settings.file_format="PNG"; scene.render.image_settings.color_mode="RGBA"
 scene.render.filepath=os.path.join(OUT,"vice-v5-interface-board.png")
