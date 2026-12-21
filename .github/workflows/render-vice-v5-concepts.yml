@@ -17,7 +17,7 @@ jobs:
       - name: Install Blender
         run: |
           sudo apt-get update
-          sudo apt-get install -y blender
+          sudo apt-get install -y blender libegl1 libgl1
       - name: Render concept board
         working-directory: vice-v5-concepts/assets
         run: blender --background --python vice-v5-interface-board.blender.py
