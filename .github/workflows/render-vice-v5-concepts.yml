@@ -1,0 +1,31 @@
+name: Render VICE V5 Interface Concept
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'vice-v5-concepts/**'
+      - '.github/workflows/render-vice-v5-concepts.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Blender
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender
+      - name: Render concept board
+        working-directory: vice-v5-concepts/assets
+        run: blender --background --python vice-v5-interface-board.blender.py
+      - name: Publish render and Blender scene
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+users.noreply.github.com"
+          git add vice-v5-concepts/assets/vice-v5-interface-board.png vice-v5-concepts/assets/vice-v5-interface-board.blend
+          git commit -m "Render VICE V5 interface concept board" || echo "No render changes"
+          git pull --rebase origin main
+          git push
