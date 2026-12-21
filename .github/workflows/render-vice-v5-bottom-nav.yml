@@ -1,0 +1,40 @@
+name: Publish VICE V5 bottom navigation concept
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'vice-v5-concepts/bottom-nav/**'
+      - '.github/workflows/render-vice-v5-bottom-nav.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Chromium
+        run: |
+          npm install playwright
+          npx playwright install --with-deps chromium
+      - name: Render iPhone concept
+        run: |
+          node - <<'NODE'
+          const { chromium } = require('playwright');
+          (async () => {
+            const browser = await chromium.launch({headless:true});
+            const page = await browser.newPage({viewport:{width:430,height:980},deviceScaleFactor:2});
+            await page.goto('file://' + process.cwd() + '/vice-v5-concepts/bottom-nav/index.html');
+            await page.screenshot({path:'vice-v5-concepts/bottom-nav/vice-v5-bottom-nav.png',fullPage:true});
+            await browser.close();
+          })().catch(e=>{console.error(e);process.exit(1)});
+          NODE
+      - name: Commit rendered preview
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add vice-v5-concepts/bottom-nav/vice-v5-bottom-nav.png
+          git commit -m "Render VICE V5 bottom navigation concept" || echo "No render changes"
+          git pull --rebase origin main
+          git push
