@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>VICE CITY · V5 Bottom Navigation Concept</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#090e10;color:#e8e1d2;font-family:system-ui,-apple-system,sans-serif}
+body{display:grid;place-items:center;padding:22px 12px}
+main{width:min(100%,430px)}.eyebrow{font:800 10px/1.4 ui-monospace,monospace;letter-spacing:.2em;color:#c0a171;margin:0 0 9px}
+h1{font-size:23px;line-height:1.1;margin:0 0 8px;letter-spacing:.02em}.desc{font-size:12px;line-height:1.5;color:#aeb6ae;margin:0 0 16px}
+.phone{position:relative;width:100%;aspect-ratio:390/844;overflow:hidden;border:1px solid #75684e;border-radius:27px;background:#111917;box-shadow:0 20px 55px #000b,inset 0 0 0 5px #050809}
+.scene{position:absolute;inset:0 0 74px;background:radial-gradient(ellipse at 52% 40%,#536056 0,#29372f 28%,#17211d 62%,#0d1412 100%);overflow:hidden}
+.scene:before{content:"";position:absolute;inset:8% -15%;background:repeating-linear-gradient(118deg,transparent 0 38px,#d1c29a0b 39px 40px),linear-gradient(160deg,transparent 35%,#050a08aa 100%);transform:skewY(-8deg)}
+.horizon{position:absolute;left:8%;right:8%;top:22%;height:34%;border:1px solid #b6a47b33;transform:perspective(240px) rotateX(54deg);box-shadow:0 0 0 18px #c4b18b08,0 0 0 42px #c4b18b06}
+.tower{position:absolute;bottom:20%;left:38%;width:25%;height:39%;background:linear-gradient(90deg,#111b19,#667063 23%,#2d3932 52%,#111917);clip-path:polygon(18% 0,80% 0,100% 100%,0 100%);border:1px solid #a28d62;filter:drop-shadow(0 12px 9px #000b)}
+.tower:after{content:"";position:absolute;inset:12% 24%;border-left:2px solid #9c8962;border-right:2px solid #0a100e; background:repeating-linear-gradient(180deg,#a8b0a033 0 2px,transparent 2px 16px)}
+.gamehead{position:absolute;top:4%;left:5%;right:5%;display:flex;justify-content:space-between;color:#c9c4b2;font:9px ui-monospace,monospace;letter-spacing:.08em}
+.hud{position:absolute;top:9%;left:4%;right:4%;display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.res{padding:7px 3px 6px;text-align:center;background:linear-gradient(145deg,#3c493fdd,#17211bdd);border:1px solid #7a806d88;box-shadow:inset 0 1px #ffffff20}
+.res b{display:block;font:700 11px ui-monospace,monospace;color:#e3d6b9}.res small{display:block;margin-top:2px;font:7px ui-monospace,monospace;color:#aab2a5;letter-spacing:.12em}
+.loc{position:absolute;top:23%;left:6%;font:800 9px ui-monospace,monospace;letter-spacing:.18em;color:#c7b18a}.loc strong{display:block;margin-top:5px;font:700 21px Georgia,serif;letter-spacing:.02em;color:#eee3ca}
+.dock{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px;padding:6px 5px max(7px,env(safe-area-inset-bottom));min-height:74px;border-top:1px solid #b09a6d;background:linear-gradient(180deg,#3a453c 0%,#202a24 30%,#111915 100%);box-shadow:0 -8px 18px #000b,inset 0 1px #ffffff25}
+.nav{position:relative;min-width:0;min-height:57px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:1px solid #737e70;border-top-color:#9ca28c;background:linear-gradient(145deg,#515e53 0%,#303b32 42%,#1b251f 100%);box-shadow:inset 0 1px #ffffff30,inset 0 -2px 3px #0008,0 2px 3px #0008;color:#d2d3c6;text-align:center}
+.nav:before{content:"";position:absolute;inset:2px;border:1px solid #0a100c66;pointer-events:none}
+.nav .glyph{font-style:normal;font-size:17px;line-height:17px;text-shadow:0 1px 2px #000}
+.nav .label{font:7px ui-monospace,monospace;letter-spacing:.015em;white-space:nowrap}
+.nav.active{border-color:#d0b47d;border-top-color:#f0d7a5;background:linear-gradient(145deg,#85704e 0%,#594b35 45%,#302b22 100%);color:#fff0d0;box-shadow:inset 0 1px #fff5,inset 0 -3px #ad8e59,0 0 10px #d6b57a2b,0 2px 3px #0009}
+.nav.active:after{content:"";position:absolute;top:3px;left:50%;width:13px;height:2px;transform:translateX(-50%);background:#ead4a4;box-shadow:0 0 5px #f2d69a}
+.nav .dot{position:absolute;right:4px;top:4px;width:5px;height:5px;border-radius:50%;background:#c77d53;box-shadow:0 0 5px #d78c63}
+.screennote{font:9px ui-monospace,monospace;color:#7f8a80;margin:10px 2px 0;letter-spacing:.04em}
+@media(max-width:360px){.nav .label{font-size:6px}.dock{gap:2px;padding-left:3px;padding-right:3px}.nav .glyph{font-size:15px}}
+</style></head><body><main>
+<div class="eyebrow">VICE CITY / BREAKWATER · V5 VISUAL DEVELOPMENT</div><h1>Primary bottom navigation</h1>
+<p class="desc">Dedicated iPhone-scale concept render using the eight established game destinations. The V5 finish is applied as battered field hardware: worn blue-green armour, dark recesses, rubbed bronze edges and a restrained raised active state.</p>
+<div class="phone" id="game-frame">
+<div class="scene"><div class="gamehead"><span>09:41 · PORT MERIDIAN</span><span>◉ ◉ ▰</span></div>
+<div class="hud"><div class="res"><b>1.28M</b><small>PARTS</small></div><div class="res"><b>842K</b><small>DATA</small></div><div class="res"><b>96.4K</b><small>CELLS</small></div><div class="res"><b>2,410</b><small>CORES</small></div></div>
+<div class="loc">TACTICAL NETWORK / WORLD MAP<strong>Central Meridian</strong></div><div class="horizon"></div><div class="tower"></div></div>
+<nav class="dock" aria-label="Primary game navigation">
+<div class="nav active"><i class="glyph">⌖</i><span class="label">Map</span></div>
+<div class="nav"><i class="glyph">▤</i><span class="label">HQ</span></div>
+<div class="nav"><i class="glyph">⚙</i><span class="label">Ops</span></div>
+<div class="nav"><i class="glyph">◈</i><span class="label">Packets</span></div>
+<div class="nav"><i class="glyph">⌁</i><span class="label">Nano</span></div>
+<div class="nav"><i class="glyph">⚑</i><span class="label">Events</span><span class="dot"></span></div>
+<div class="nav"><i class="glyph">♜</i><span class="label">Champ</span></div>
+<div class="nav"><i class="glyph">✥</i><span class="label">Alliance</span></div>
+</nav></div>
+<p class="screennote">390 × 844 PRESENTATION · 8 PRIMARY DESTINATIONS · CONCEPT ONLY / LIVE GAME UNCHANGED</p>
+</main></body></html>
