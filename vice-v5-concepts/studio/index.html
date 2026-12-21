@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101719"><title>VICE CITY · V5 Interface Concepts</title>
+<style>
+:root{--ink:#d9d3c4;--muted:#929c98;--bronze:#b99a68;--cyan:#7faeae;--edge:#59645e;--deep:#0b1113}
+*{box-sizing:border-box}html,body{margin:0;background:#090e10;color:var(--ink);font-family:Inter,system-ui,-apple-system,sans-serif}
+body{padding:24px 14px 50px}.wrap{max-width:1120px;margin:auto}.eyebrow{font:800 10px/1.4 ui-monospace,monospace;letter-spacing:.22em;color:var(--bronze)}h1{font-size:clamp(27px,5vw,44px);line-height:1;margin:9px 0 12px;letter-spacing:.035em}.intro{max-width:780px;color:#aab3ad;font-size:13px;line-height:1.6}.chips{display:flex;flex-wrap:wrap;gap:7px;margin:16px 0 24px}.chip{border:1px solid #5d5544;background:#151b1c;color:#c7b38e;padding:5px 8px;font:9px ui-monospace,monospace;letter-spacing:.1em}
+.board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.panel{border:1px solid #62543e;background:linear-gradient(145deg,#20292a,#111819 62%,#0c1214);padding:12px;border-radius:5px;box-shadow:0 16px 38px #0009,inset 0 1px #ffffff12;min-width:0}.panel h2{font:700 13px ui-monospace,monospace;letter-spacing:.1em;color:#d6c5a2;margin:0 0 10px}.sub{font-size:11px;color:#99a39e;margin:-5px 0 12px}
+.phone{width:min(100%,390px);margin:auto;aspect-ratio:390/690;position:relative;overflow:hidden;border:1px solid #7d7157;border-radius:13px;background:radial-gradient(ellipse at 52% 45%,#394943 0,#202e2b 37%,#111a1b 75%,#0a1012);box-shadow:inset 0 0 0 5px #070b0d,0 10px 25px #0009}
+.sky{position:absolute;inset:0 0 78px;background:linear-gradient(180deg,#1a2729 0%,#293b38 43%,#111a1a 100%)}.sky:before{content:"";position:absolute;inset:25% -20% 0;background:repeating-linear-gradient(112deg,transparent 0 37px,#b8b49a0a 38px 39px),linear-gradient(160deg,transparent 25%,#060b0ccc 100%);transform:skewY(-8deg)}
+.city{position:absolute;bottom:22%;left:0;right:0;height:34%;background:linear-gradient(180deg,transparent,#0b1111 75%);clip-path:polygon(0 50%,9% 50%,9% 22%,17% 22%,17% 43%,28% 43%,28% 0,39% 0,39% 40%,48% 40%,48% 16%,58% 16%,58% 47%,68% 47%,68% 8%,80% 8%,80% 39%,91% 39%,91% 25%,100% 25%,100% 100%,0 100%)}
+.facility{position:absolute;bottom:26%;left:37%;width:27%;height:33%;background:linear-gradient(90deg,#111a19,#647066 19%,#303d38 50%,#111917);clip-path:polygon(14% 0,83% 0,100% 100%,0 100%);filter:drop-shadow(0 8px 8px #000b)}
+.facility:after{content:"";position:absolute;inset:12% 27%;border-left:2px solid #b39b70;border-right:2px solid #0b1110;background:repeating-linear-gradient(180deg,#c5c1a533 0 2px,transparent 2px 13px)}
+.topline{position:absolute;top:4%;left:5%;right:5%;display:flex;justify-content:space-between;font:8px ui-monospace,monospace;letter-spacing:.12em;color:#c6c4b6}
+.resources{position:absolute;top:9%;left:4%;right:4%;display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.res{padding:7px 2px 6px;text-align:center;background:linear-gradient(145deg,#3d4944e8,#17211feF);border:1px solid #81857488;box-shadow:inset 0 1px #ffffff22,0 2px 4px #0007}
+.res b{display:block;font:700 10px ui-monospace,monospace;color:#e2d7bf}.res small{display:block;margin-top:3px;font:7px ui-monospace,monospace;color:#aab5aa;letter-spacing:.1em}
+.location{position:absolute;top:23%;left:6%;font:8px ui-monospace,monospace;letter-spacing:.2em;color:#c7b28a}.location strong{display:block;font:700 21px Georgia,serif;letter-spacing:.02em;color:#eee4d0;margin-top:5px}
+.mission{position:absolute;left:5%;right:5%;bottom:5%;padding:9px 10px;border:1px solid #766746;background:linear-gradient(100deg,#202a28eF,#111819f2);box-shadow:0 5px 12px #0008}.mission small{font:8px ui-monospace,monospace;color:#bda16f;letter-spacing:.15em}.mission b{display:block;font:12px Georgia,serif;margin-top:3px}.mission span{display:block;font-size:9px;color:#9eaaa3;margin-top:2px}
+.dock{position:absolute;left:0;right:0;bottom:0;min-height:78px;display:grid;grid-template-columns:repeat(6,1fr);gap:3px;padding:6px 5px 8px;border-top:1px solid #b09a6d;background:linear-gradient(180deg,#39443d,#202a25 35%,#101715);box-shadow:0 -8px 18px #000c,inset 0 1px #ffffff24}
+.nav{position:relative;display:flex;min-width:0;flex-direction:column;align-items:center;justify-content:center;gap:5px;border:1px solid #788074;border-top-color:#a1a28b;background:linear-gradient(145deg,#505c51,#303a32 45%,#1b241f);box-shadow:inset 0 1px #ffffff30,inset 0 -2px 3px #0008,0 2px 3px #0009;color:#d3d4c7}
+.nav:before{content:"";position:absolute;inset:2px;border:1px solid #0a100c77}.glyph{font-size:17px;line-height:17px;text-shadow:0 2px 3px #000}.label{font:7px ui-monospace,monospace;letter-spacing:.04em;white-space:nowrap}
+.nav.active{border-color:#d2b47b;border-top-color:#f0d8a8;background:linear-gradient(145deg,#89734f,#594b35 48%,#302a20);color:#fff0d1;box-shadow:inset 0 1px #fff6,inset 0 -3px #a98a58,0 0 10px #d7b77a2b,0 2px 3px #0009}
+.nav.active:after{content:"";position:absolute;top:3px;left:50%;width:15px;height:2px;transform:translateX(-50%);background:#ead4a4;box-shadow:0 0 5px #f2d69a}
+.dot{position:absolute;right:4px;top:4px;width:5px;height:5px;border-radius:50%;background:#c77d53;box-shadow:0 0 5px #d78c63}
+.controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.control{min-height:55px;display:flex;align-items:center;gap:10px;padding:9px;border:1px solid #73796d;border-top-color:#a49a7b;background:linear-gradient(145deg,#414c44,#26312c 52%,#171f1c);box-shadow:inset 0 1px #ffffff25,inset 0 -3px 5px #0008,0 3px 5px #0008}
+.control .ico{width:28px;height:28px;display:grid;place-items:center;border:1px solid #8b805f;background:linear-gradient(145deg,#62614e,#262e29);color:#d9c59a;font-size:15px;box-shadow:inset 0 1px #fff3}
+.control b{display:block;font:700 9px ui-monospace,monospace;letter-spacing:.08em}.control small{display:block;color:#9da79e;font-size:8px;margin-top:3px}
+.control.primary{border-color:#b89b68;background:linear-gradient(145deg,#796747,#493e2d 60%,#28251e)}.control.danger{border-color:#8b5a4d;background:linear-gradient(145deg,#57403a,#2b2421)}
+.menu{border:1px solid #82704e;background:linear-gradient(145deg,#333d39,#171f1d 70%);padding:10px;box-shadow:inset 0 1px #ffffff21,0 8px 20px #0008}
+.menuhead{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #776747;padding-bottom:8px;margin-bottom:8px}.menuhead b{font:700 11px ui-monospace,monospace;letter-spacing:.12em}.menuhead span{font:8px ui-monospace,monospace;color:#b69a6b}
+.rowitem{display:flex;justify-content:space-between;align-items:center;padding:8px 4px;border-bottom:1px solid #68716944;font-size:10px;color:#c8c9bc}.rowitem:last-child{border:0}.rowitem strong{color:#d8bd87;font:700 9px ui-monospace,monospace}
+.wide{grid-column:1/-1}.foot{margin-top:16px;color:#8f9a94;font:10px/1.5 ui-monospace,monospace}.foot strong{color:#c1a575}
+@media(max-width:700px){.board{grid-template-columns:1fr}.wide{grid-column:auto}.phone{max-width:360px}.panel{padding:10px}}
+</style></head><body><main class="wrap">
+<div class="eyebrow">VICE CITY / BREAKWATER FOUNDATION · VISUAL DEVELOPMENT</div>
+<h1>V5 interface finish study</h1>
+<p class="intro">A standalone concept pass for the current VICE CITY direction: compact mobile-first game framing, rugged military-industrial hardware, worn blue-green armour, oxidised gunmetal, rubbed bronze edges, recessed fasteners and restrained instrument lighting. This is a visual proposal, not a modification to the playable game.</p>
+<div class="chips"><span class="chip">V5 MATERIAL LANGUAGE</span><span class="chip">IPHONE PROPORTIONS</span><span class="chip">NAVIGATION + MENUS</span><span class="chip">LIVE GAME UNTOUCHED</span></div>
+<div class="board">
+<section class="panel"><h2>01 / IN-GAME NAVIGATION</h2><p class="sub">Compact six-destination dock · raised active state · worn metal controls</p>
+<div class="phone"><div class="sky"><div class="topline"><span>09:41 · PORT MERIDIAN</span><span>◉ ◉ ▰</span></div><div class="resources"><div class="res"><b>1.28M</b><small>ALLOY</small></div><div class="res"><b>842K</b><small>FUEL</small></div><div class="res"><b>96.4K</b><small>DATA</small></div><div class="res"><b>12.8K</b><small>CORES</small></div></div><div class="location">BREAKWATER SECTOR<strong>Command District</strong></div><div class="city"></div><div class="facility"></div><div class="mission"><small>FIELD DIRECTIVE / 04</small><b>Secure the eastern relay</b><span>Recon activity detected beyond the seawall.</span></div></div>
+<div class="dock"><div class="nav active"><span class="glyph">⌂</span><span class="label">HQ</span></div><div class="nav"><span class="glyph">⌖</span><span class="label">OPS</span><i class="dot"></i></div><div class="nav"><span class="glyph">♙</span><span class="label">CREW</span></div><div class="nav"><span class="glyph">⬡</span><span class="label">ALLIANCE</span></div><div class="nav"><span class="glyph">▤</span><span class="label">EVENTS</span><i class="dot"></i></div><div class="nav"><span class="glyph">⋯</span><span class="label">MORE</span></div></div></div></section>
+<section class="panel"><h2>02 / BUTTON HARDWARE</h2><p class="sub">Primary, secondary, utility and danger treatments</p><div class="controls">
+<div class="control primary"><span class="ico">✚</span><div><b>UPGRADE</b><small>Primary action / bronze</small></div></div>
+<div class="control"><span class="ico">⌁</span><div><b>DEPLOY</b><small>Standard command</small></div></div>
+<div class="control"><span class="ico">▣</span><div><b>INSPECT</b><small>Secondary action</small></div></div>
+<div class="control danger"><span class="ico">⚑</span><div><b>ABORT</b><small>Warning / muted oxide</small></div></div>
+<div class="control"><span class="ico">＋</span><div><b>ADD SLOT</b><small>Utility control</small></div></div>
+<div class="control"><span class="ico">◈</span><div><b>CLAIM</b><small>Reward action</small></div></div>
+</div></section>
+<section class="panel"><h2>03 / MENU PANEL</h2><p class="sub">Dark instrument glass set into a battered metal frame</p><div class="menu"><div class="menuhead"><b>COMMAND OVERVIEW</b><span>SECTOR 07 / ONLINE</span></div><div class="rowitem"><span>District status</span><strong>SECURED</strong></div><div class="rowitem"><span>Active operations</span><strong>03</strong></div><div class="rowitem"><span>Fleet readiness</span><strong>92%</strong></div><div class="rowitem"><span>Signal integrity</span><strong>STABLE</strong></div></div></section>
+<section class="panel"><h2>04 / FACILITY DETAIL</h2><p class="sub">Upgrade card, material readout and action hierarchy</p><div class="menu"><div class="menuhead"><b>FORWARD REPAIR HANGAR</b><span>LVL 08</span></div><div class="rowitem"><span>Hull maintenance</span><strong>+12.5%</strong></div><div class="rowitem"><span>Fleet capacity</span><strong>04 / 06</strong></div><div class="rowitem"><span>Upgrade materials</span><strong>READY</strong></div><div class="controls" style="margin-top:9px"><div class="control primary"><span class="ico">↑</span><div><b>UPGRADE</b><small>02:45:00</small></div></div><div class="control"><span class="ico">i</span><div><b>DETAILS</b><small>Facility records</small></div></div></div></div></section>
+<section class="panel wide"><h2>05 / MATERIAL & DETAIL LANGUAGE</h2><p class="sub">Consistent finish rules for future menus, banners, pop-ups and navigation components</p><div class="controls">
+<div class="control"><span class="ico">▧</span><div><b>CAST GUNMETAL</b><small>Deep recesses · satin worn edges</small></div></div>
+<div class="control"><span class="ico">◇</span><div><b>TARNISHED BRONZE</b><small>Engraved trims · rubbed corners</small></div></div>
+<div class="control"><span class="ico">⌗</span><div><b>FIELD-PAINTED STEEL</b><small>Dust · scratches · chipped coating</small></div></div>
+<div class="control"><span class="ico">◉</span><div><b>INSTRUMENT GLASS</b><small>Low-intensity cyan status light</small></div></div>
+</div></section>
+</div>
+<p class="foot"><strong>CONCEPT ONLY</strong> · Separate visual study. Does not change VICE CITY gameplay, saves, live UI or source files. Navigation labels and screen composition are provisional where the hosted preview could not be inspected directly.</p>
+</main></body></html>
